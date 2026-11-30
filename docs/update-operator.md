@@ -96,6 +96,10 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
     If a PVC is already above the threshold, the Operator starts to resize it as soon as automatic resizing starts for it. Review the `storageScaling.autoscaling` settings before you upgrade the Operator. See [After the upgrade to 1.24.0](scaling-storage-resize.md#after-the-upgrade-to-1240).
 
+10. The Operator version 1.24.0 provides Percona ClusterSync for MongoDB (PCSM) 1.1.0, which stores the replication state on the target cluster in a different format and must not reuse the state that PCSM 0.9.0 created. Upgrading the Operator doesn't change a ClusterSync that runs PCSM 0.9.0, and it keeps replicating. When you raise the target cluster's `crVersion` to 1.24.0, the Operator restarts the PCSM Pod once with new settings, and PCSM 0.9.0 continues the sync. 
+    
+     To move to PCSM {{clustersync}}, run `pcsm reset` yourself, then start a new sync with a full initial clone, as described in [Upgrade PCSM from 0.9.0](clustersync-upgrade.md). You do this once. Later PCSM upgrades keep the replication state and don't need a reset.
+
 ## Update guides
 
 [Update manually](update-crd-manual.md){.md-button}
