@@ -2525,6 +2525,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Authenticate with S3 access keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-temporary-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use temporary credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6831,6 +6848,23 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Authenticate with S3 access keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-temporary-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use temporary credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7138,7 +7172,7 @@ window.addEventListener('afterprint', (event) => {
 <h2 id="choose-the-authentication-method">Choose the authentication method<a data-markdown-ignore class="headerlink" href="#choose-the-authentication-method" title="Permanent link">¶</a></h2>
 <p>You can use one of the following options to authenticate to S3:</p>
 <ul>
-<li><strong>S3 access keys</strong>. Store your AWS S3 access key and secret key in a Kubernetes Secret and reference it in your cluster configuration. This method <strong>works on any Kubernetes platform</strong> and requires that you manage the credentials yourself.</li>
+<li><strong>S3 access keys</strong>. Store your AWS S3 access key and secret key in a Kubernetes Secret and reference it in your cluster configuration. This method <strong>works on any Kubernetes platform</strong> and requires that you manage the credentials yourself. Starting with version 1.24.0, you can also use <a href="#use-temporary-credentials">temporary credentials with a session token</a>.</li>
 <li><strong>IAM role for service accounts (IRSA)</strong>. Assign an IAM role to the Kubernetes Service Account used by the Operator. With IRSA, you don’t need to manage static secrets since AWS automatically provides temporary credentials to the Pod, following best practices for security and rotation. This is the recommended approach on Amazon Elastic Kubernetes Service (EKS), because you can map S3 permissions to specific Kubernetes service accounts instead of sharing them across all pods on a node.</li>
 <li><strong>IAM instance profile</strong>. Attach an IAM role with S3 permissions to your EC2 worker nodes. Pods that run backup agents obtain credentials through the instance metadata service, so you don’t need to manage static secrets. Use this method when your cluster runs on EC2 instances and IRSA is not configured. All pods on the same node share the node’s permissions.</li>
 </ul>
@@ -7233,6 +7267,30 @@ plain text, use <code>stringData</code> instead of <code>data</code> and skip th
 </code></pre></div>
 </li>
 </ol>
+<h3 id="use-temporary-credentials">Use temporary credentials<a data-markdown-ignore class="headerlink" href="#use-temporary-credentials" title="Permanent link">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
+</div>
+<p>Temporary credentials from AWS Security Token Service (STS) include a session token. Examples are credentials obtained with <code>aws sts assume-role</code> or provided through AWS IAM Identity Center. Add the session to the Secret as the <code>AWS_SESSION_TOKEN</code> key, next to the access key and the secret key:</p>
+<div class="highlight"><span class="filename">deploy/backup-s3.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Opaque</span>
+<span class="nt">stringData</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">AWS_ACCESS_KEY_ID</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;access-key-id&gt;</span>
+<span class="w">  </span><span class="nt">AWS_SECRET_ACCESS_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;secret-access-key&gt;</span>
+<span class="w">  </span><span class="nt">AWS_SESSION_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;session-token&gt;</span>
+</code></pre></div>
+<p>The Operator passes the token to Percona Backup for MongoDB together with the keys.</p>
+<p>Temporary credentials expire, so you must keep them valid:</p>
+<ul>
+<li>Replace the values in the Secret before the credentials expire. Automate this, for example with a job that requests new credentials and updates the Secret.</li>
+<li>With <code>crVersion</code> 1.23.0 or later, the Operator notices the changed Secret within one reconciliation interval and applies the new credentials. With an earlier <code>crVersion</code>, it doesn’t detect the change.</li>
+<li>Request credentials that stay valid until running backups and restores finish.</li>
+</ul>
+<p>On Amazon EKS, consider <a href="#authenticate-with-irsa">IRSA</a> instead. With IRSA, AWS refreshes the credentials for you.</p>
+<p>If backups or restores fail with an access error, see <a href="debug-backup-restore.html#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials">Troubleshoot backups and restores</a>.</p>
 <p><a name="automate-access-to-amazon-s3-using-irsa"></a></p>
 <h2 id="authenticate-with-irsa">Authenticate with IRSA<a data-markdown-ignore class="headerlink" href="#authenticate-with-irsa" title="Permanent link">¶</a></h2>
 <p><a href="https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html">IAM Roles for Service Accounts (IRSA) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> lets Pods on Amazon EKS assume an IAM role through the cluster’s OpenID Connect (OIDC) provider. You do not store AWS access keys in a Kubernetes Secret. Instead, Percona Backup for MongoDB uses the AWS default credential provider chain and receives temporary credentials automatically.</p>
@@ -7662,7 +7720,7 @@ and see <a href="debug-backup-restore.html">Troubleshoot backups and restores</a
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 3, 2026 14:33:52 UTC">September 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:34:03 UTC">November 30, 2026</span>
       
         <br>
         Created:

@@ -7486,7 +7486,7 @@ To encrypt backups at rest on S3, see [Enable server-side encryption for backups
 
 You can use one of the following options to authenticate to S3:
 
-- **S3 access keys**. Store your AWS S3 access key and secret key in a Kubernetes Secret and reference it in your cluster configuration. This method **works on any Kubernetes platform** and requires that you manage the credentials yourself.
+- **S3 access keys**. Store your AWS S3 access key and secret key in a Kubernetes Secret and reference it in your cluster configuration. This method **works on any Kubernetes platform** and requires that you manage the credentials yourself. Starting with version 1.24.0, you can also use [temporary credentials with a session token](#use-temporary-credentials).
 - **IAM role for service accounts (IRSA)**. Assign an IAM role to the Kubernetes Service Account used by the Operator. With IRSA, you don’t need to manage static secrets since AWS automatically provides temporary credentials to the Pod, following best practices for security and rotation. This is the recommended approach on Amazon Elastic Kubernetes Service (EKS), because you can map S3 permissions to specific Kubernetes service accounts instead of sharing them across all pods on a node.
 - **IAM instance profile**. Attach an IAM role with S3 permissions to your EC2 worker nodes. Pods that run backup agents obtain credentials through the instance metadata service, so you don’t need to manage static secrets. Use this method when your cluster runs on EC2 instances and IRSA is not configured. All pods on the same node share the node’s permissions.
 
@@ -7581,6 +7581,38 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
    ```
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
+
+### Use temporary credentials
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+Temporary credentials from AWS Security Token Service (STS) include a session token. Examples are credentials obtained with `aws sts assume-role` or provided through AWS IAM Identity Center. Add the session to the Secret as the `AWS_SESSION_TOKEN` key, next to the access key and the secret key:
+
+deploy/backup-s3.yaml
+
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: my-cluster-name-backup-s3
+type: Opaque
+stringData:
+  AWS_ACCESS_KEY_ID: <access-key-id>
+  AWS_SECRET_ACCESS_KEY: <secret-access-key>
+  AWS_SESSION_TOKEN: <session-token>
+```
+
+The Operator passes the token to Percona Backup for MongoDB together with the keys.
+
+Temporary credentials expire, so you must keep them valid:
+
+- Replace the values in the Secret before the credentials expire. Automate this, for example with a job that requests new credentials and updates the Secret.
+- With `crVersion` 1.23.0 or later, the Operator notices the changed Secret within one reconciliation interval and applies the new credentials. With an earlier `crVersion`, it doesn’t detect the change.
+- Request credentials that stay valid until running backups and restores finish.
+
+On Amazon EKS, consider [IRSA](#authenticate-with-irsa) instead. With IRSA, AWS refreshes the credentials for you.
+
+If backups or restores fail with an access error, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials).
 
 ## Authenticate with IRSA
 
@@ -8081,6 +8113,7 @@ You must specify the following information:
 
 - `metadata.name` is the name of the Kubernetes secret which you will reference in the Custom Resource
 - `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are base64-encoded keys to access your S3 storage
+- `AWS_SESSION_TOKEN` is an optional base64-encoded session token. Add it if your storage gives you temporary credentials, for example through MinIO Security Token Service. Available starting with version 1.24.0. To keep temporary credentials valid, see [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials)
 
 Use the following command to encode the keys:
 
@@ -23964,6 +23997,24 @@ Starting with version 1.24.0, the backup agent checks the MongoDB server certifi
 
 You can also run PBM diagnostics inside the container. See [Exec into the container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.html) and the [PBM troubleshooting guide](https://docs.percona.com/percona-backup-mongodb/troubleshoot/troubleshooting.html) .
 
+### Backups or restores fail with an access error with temporary S3 credentials
+
+**Symptom:** backups or restores to Amazon S3 or MinIO fail with HTTP status 403 or an expired token error, although the IAM policy allows access to the bucket. The Secret holds temporary credentials, for example from AWS Security Token Service.
+
+**Cause:** the Secret has no `AWS_SESSION_TOKEN` key, the credentials have expired, or the Operator version is earlier than 1.24.0 and doesn’t pass the token to PBM.
+
+**Fix:**
+
+1. Check that the Secret has the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` keys. The command lists the keys without their values:
+
+   ```
+   kubectl describe secret <secret-name> -n $NAMESPACE
+   ```
+
+1. Request new credentials and update the Secret. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials) for how the Operator applies them.
+
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html).
+
 ## Restores
 
 ### Check restore status
@@ -28311,7 +28362,7 @@ Enable or disable verification of the storage server TLS certificate. Disabling 
 
 ### `backup.storages.STORAGE-NAME.s3.credentialsSecret`
 
-The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials).
 
 | Value type | Example                     |
 | ---------- | --------------------------- |
@@ -28439,7 +28490,7 @@ Disables verification of the storage server TLS certificate. This enables data u
 
 ### `backup.storages.STORAGE-NAME.minio.credentialsSecret`
 
-The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. Starting with version 1.24.0, it also contains the `AWS_SESSION_TOKEN` key, if your storage gives you temporary credentials, for example through MinIO Security Token Service. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials).
 
 | Value type | Example                        |
 | ---------- | ------------------------------ |
@@ -29538,7 +29589,7 @@ Specifies the path to the backup on the storage.
 
 ### `backupSource.s3.credentialsSecret`
 
-Specifies the Secrets object name with the credentials to access the storage with a backup.
+Specifies the Secrets object name with the credentials to access the storage with a backup. The Secret contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0.
 
 | Value type | Example                     |
 | ---------- | --------------------------- |

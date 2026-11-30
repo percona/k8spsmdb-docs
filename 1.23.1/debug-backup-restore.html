@@ -5018,6 +5018,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backups or restores fail with an access error with temporary S3 credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6868,6 +6879,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backups or restores fail with an access error with temporary S3 credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7190,6 +7212,21 @@ Status:
 <p>These logs show PBM backup execution, including storage uploads and any errors that occurred.</p>
 <p>Starting with version 1.24.0, the backup agent checks the MongoDB server certificate when <a href="operator.html#tlsallowinvalidcertificates"><code>tls.allowInvalidCertificates</code></a> is <code>false</code>. If the log reports <code>tls: failed to verify certificate</code>, the certificate is untrusted or the hostname does not match. Fix the certificate, or set the option back to <code>true</code>. See <a href="TLS.html#turn-on-server-certificate-checks">Turn on server certificate checks</a>.</p>
 <p>You can also run PBM diagnostics inside the container. See <a href="debug-shell.html">Exec into the container</a> and the <a href="https://docs.percona.com/percona-backup-mongodb/troubleshoot/troubleshooting.html">PBM troubleshooting guide <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
+<h3 id="backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials">Backups or restores fail with an access error with temporary S3 credentials<a data-markdown-ignore class="headerlink" href="#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> backups or restores to Amazon S3 or MinIO fail with HTTP status 403 or an expired token error, although the IAM policy allows access to the bucket. The Secret holds temporary credentials, for example from AWS Security Token Service.</p>
+<p><strong>Cause:</strong> the Secret has no <code>AWS_SESSION_TOKEN</code> key, the credentials have expired, or the Operator version is earlier than 1.24.0 and doesn’t pass the token to PBM.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Check that the Secret has the <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code> and <code>AWS_SESSION_TOKEN</code> keys. The command lists the keys without their values:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>secret<span class="w"> </span>&lt;secret-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Request new credentials and update the Secret. See <a href="backups-storage-s3.html#use-temporary-credentials">Use temporary credentials</a> for how the Operator applies them.</p>
+</li>
+<li>If the Operator version is earlier than 1.24.0, <a href="update-operator.html">upgrade the Operator</a>.</li>
+</ol>
 <h2 id="restores">Restores<a data-markdown-ignore class="headerlink" href="#restores" title="Permanent link">¶</a></h2>
 <h3 id="check-restore-status">Check restore status<a data-markdown-ignore class="headerlink" href="#check-restore-status" title="Permanent link">¶</a></h3>
 <p>To check the status of restore operations, run:</p>
@@ -7297,7 +7334,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 11:54:34 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:34:03 UTC">November 30, 2026</span>
       
         <br>
         Created:
