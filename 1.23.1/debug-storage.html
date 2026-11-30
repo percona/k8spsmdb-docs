@@ -5089,6 +5089,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#storage-shrinking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage shrinking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Storage shrinking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-size-in-the-custom-resource-changes-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The size in the Custom Resource changes back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-operator-rejects-the-shrink-because-of-disk-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Operator rejects the shrink because of disk usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-operator-rejects-the-shrink-of-a-single-member-replica-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Operator rejects the shrink of a single-member replica set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-shrink-doesnt-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The shrink doesn’t start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-volumes-keep-shrinking-and-growing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The volumes keep shrinking and growing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#see-also" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6762,6 +6834,78 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#storage-shrinking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage shrinking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Storage shrinking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-size-in-the-custom-resource-changes-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The size in the Custom Resource changes back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-operator-rejects-the-shrink-because-of-disk-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Operator rejects the shrink because of disk usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-operator-rejects-the-shrink-of-a-single-member-replica-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Operator rejects the shrink of a single-member replica set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-shrink-doesnt-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The shrink doesn’t start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-volumes-keep-shrinking-and-growing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The volumes keep shrinking and growing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#see-also" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6906,7 +7050,34 @@ window.addEventListener('afterprint', (event) => {
 </ul>
 <p>If you changed the default <code>search.storage</code> size and a search PVC didn’t follow, check whether its replica set has its own <code>replsets.&lt;replset-name&gt;.search.storage</code> value. The Operator adds it during automatic resizing, and it replaces the default size for this replica set. See <a href="scaling-storage-resize.html#search-volumes">Search volumes</a>.</p>
 <h2 id="pvc-resize-is-one-way">PVC resize is one-way<a data-markdown-ignore class="headerlink" href="#pvc-resize-is-one-way" title="Permanent link">¶</a></h2>
-<p>PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Recreating PVCs can cause data loss, so make sure you have a backup strategy in place. See <a href="backups.html">Backup and restore</a>.</p>
+<p>PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Starting with version 1.24.0, the Operator can recreate the PVCs for you, one member at a time. See <a href="scaling-storage-resize.html#shrink-storage">Shrink storage</a>. Make sure you have a backup before you shrink. See <a href="backups.html">Backup and restore</a>.</p>
+<h2 id="storage-shrinking">Storage shrinking<a data-markdown-ignore class="headerlink" href="#storage-shrinking" title="Permanent link">¶</a></h2>
+<p>Use this guidance if <a href="scaling-storage-resize.html#shrink-storage">shrinking storage</a> doesn’t behave as expected.</p>
+<h3 id="the-size-in-the-custom-resource-changes-back">The size in the Custom Resource changes back<a data-markdown-ignore class="headerlink" href="#the-size-in-the-custom-resource-changes-back" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> after you lower the storage size, the cluster state is <code>error</code> with the message <code>requested storage (&lt;new size&gt;) is less than actual storage (&lt;current size&gt;)</code>, and the size in the Custom Resource changes back to the current size.</p>
+<p><strong>Cause:</strong> <code>storageScaling.enableVolumeShrink</code> is <code>false</code>, so the Operator doesn’t shrink the volumes. It restores the previous size in the Custom Resource instead.</p>
+<p><strong>Fix:</strong> to shrink the volumes, set <code>storageScaling.enableVolumeShrink</code> to <code>true</code> and set the smaller size again, as described in <a href="scaling-storage-resize.html#shrink-the-storage">Shrink the storage</a>. If you don’t want to shrink, no action is needed: the cluster returns to <code>ready</code> on the next reconciliation. The <code>error</code> entry stays in <code>status.conditions</code> with its original timestamp, so check <code>status.state</code> for the current state.</p>
+<h3 id="the-operator-rejects-the-shrink-because-of-disk-usage">The Operator rejects the shrink because of disk usage<a data-markdown-ignore class="headerlink" href="#the-operator-rejects-the-shrink-because-of-disk-usage" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> the Operator log reports <code>PVC shrink rejected: pod &lt;pod&gt; disk usage exceeds 80% of target size &lt;size&gt;</code>, and the PVCs keep their size.</p>
+<p><strong>Cause:</strong> the data on that Pod doesn’t fit into the new size with the required headroom.</p>
+<p><strong>Fix:</strong> set a larger target size, free up space, or raise <a href="operator.html#storagescalingshrinkoptsmaxdiskusagepercent"><code>storageScaling.shrinkOpts.maxDiskUsagePercent</code></a>.</p>
+<h3 id="the-operator-rejects-the-shrink-of-a-single-member-replica-set">The Operator rejects the shrink of a single-member replica set<a data-markdown-ignore class="headerlink" href="#the-operator-rejects-the-shrink-of-a-single-member-replica-set" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> the Operator log reports <code>PVC shrink rejected for &lt;statefulset&gt;: single-member replica set has no sync source</code>.</p>
+<p><strong>Cause:</strong> the replica set has one member, so the new volume has nowhere to copy the data from.</p>
+<p><strong>Fix:</strong> <a href="scaling.html">scale the replica set</a> to at least two members, three recommended, shrink the storage, then scale it back if needed.</p>
+<h3 id="the-shrink-doesnt-start">The shrink doesn’t start<a data-markdown-ignore class="headerlink" href="#the-shrink-doesnt-start" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> the shrink doesn’t start, and the Operator log reports <code>PVC shrink waiting for ...</code>, for example for a backup, a restore or a member in an unhealthy state.</p>
+<p><strong>Cause:</strong> a preflight check isn’t met yet. The Operator retries on every reconciliation.</p>
+<p><strong>Fix:</strong> wait for the backup or restore to finish, or fix the unhealthy member. See <a href="scaling-storage-resize.html#before-you-shrink-storage">Before you shrink storage</a> for the full list of conditions.</p>
+<h3 id="the-volumes-keep-shrinking-and-growing">The volumes keep shrinking and growing<a data-markdown-ignore class="headerlink" href="#the-volumes-keep-shrinking-and-growing" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> the cluster goes to <code>initializing</code> again and again, <code>status.pvcShrink</code> reappears, and the PVCs alternate between a larger and a smaller size.</p>
+<p><strong>Cause:</strong> a GitOps tool such as Argo CD resets the storage size in the Custom Resource to the size in Git. Automatic resizing grows the volumes, the reset lowers the size again, and with shrinking turned on the Operator shrinks the volumes back.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Set <code>storageScaling.enableVolumeShrink</code> to <code>false</code> to stop new shrinks. A shrink that already started runs to the end.</li>
+<li>Configure Argo CD to ignore the storage size, as described in <a href="scaling-storage-resize.html#use-automatic-resizing-with-argo-cd">Use automatic resizing with Argo CD</a>.</li>
+<li>Set the size in the Custom Resource to the current size of the PVCs, then turn shrinking on again if you need it.</li>
+</ol>
 <h2 id="see-also">See also<a data-markdown-ignore class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="scaling-about.html">Scaling and storage</a></li>
@@ -6917,7 +7088,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 09:46:14 UTC">November 26, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
       
         <br>
         Created:

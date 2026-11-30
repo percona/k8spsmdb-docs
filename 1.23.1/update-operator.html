@@ -6804,6 +6804,9 @@ window.addEventListener('afterprint', (event) => {
 </ul>
 <p>If a PVC is already above the threshold, the Operator starts to resize it as soon as automatic resizing starts for it. Review the <code>storageScaling.autoscaling</code> settings before you upgrade the Operator. See <a href="scaling-storage-resize.html#after-the-upgrade-to-1240">After the upgrade to 1.24.0</a>.</p>
 </li>
+<li>
+<p>Starting with version 1.24.0, the Operator can <a href="scaling-storage-resize.html#shrink-storage">shrink storage</a>. Shrinking is turned off by default, so the upgrade doesn’t change the volumes. If you manage the cluster with Argo CD or another GitOps tool and use automatic resizing, the storage size in the Custom Resource can be smaller than the actual PVC size. Turning on shrinking then shrinks the volumes to the size in the Custom Resource. Before you turn it on, configure Argo CD as described in <a href="scaling-storage-resize.html#use-automatic-resizing-with-argo-cd">Use automatic resizing with Argo CD</a> and check that the sizes match.</p>
+</li>
 </ol>
 <h2 id="update-guides">Update guides<a data-markdown-ignore class="headerlink" href="#update-guides" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="update-crd-manual.html">Update manually</a>
@@ -6814,7 +6817,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 09:46:14 UTC">November 26, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
       
         <br>
         Created:

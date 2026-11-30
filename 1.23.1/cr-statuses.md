@@ -102,6 +102,7 @@ Common fields:
 - `status.conditions` – detailed condition list with reason and message
 - `status.search` – vector search (`mongot`) readiness per replica set or shard. Available when search is enabled.
 - `status.storageAutoscaling` – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the `mongos` log PVCs and the search PVCs. See [Check the resize status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#check-the-resize-status) for more information about this feature.
+- `status.pvcShrink` – progress of a storage shrink, with one entry per StatefulSet: `targetSize`, `startedAt`, `phase`, `processedPods` and `primaryPod`. Present only while a shrink runs. See [Monitor the shrink](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#monitor-the-shrink).
 - `status.vaultLastRequestedAt` – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when [`spec.vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#vaultrequestinterval) is set.
 
 ### Cluster state values

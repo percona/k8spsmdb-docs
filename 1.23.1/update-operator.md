@@ -92,6 +92,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
    If a PVC is already above the threshold, the Operator starts to resize it as soon as automatic resizing starts for it. Review the `storageScaling.autoscaling` settings before you upgrade the Operator. See [After the upgrade to 1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#after-the-upgrade-to-1240).
 
+1. Starting with version 1.24.0, the Operator can [shrink storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage). Shrinking is turned off by default, so the upgrade doesn’t change the volumes. If you manage the cluster with Argo CD or another GitOps tool and use automatic resizing, the storage size in the Custom Resource can be smaller than the actual PVC size. Turning on shrinking then shrinks the volumes to the size in the Custom Resource. Before you turn it on, configure Argo CD as described in [Use automatic resizing with Argo CD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#use-automatic-resizing-with-argo-cd) and check that the sizes match.
+
 ## Update guides
 
 [Update manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.html) [Update via Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.html) [Update via OLM (OpenShift)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.html)

@@ -101,6 +101,22 @@ Enables or disables [volume expansion](https://docs.percona.com/percona-operator
 | ---------- | ------- |
 | boolean    | `false` |
 
+### `storageScaling.enableVolumeShrink`
+
+Enables or disables [shrinking storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
+
+| Value type | Example |
+| ---------- | ------- |
+| boolean    | `false` |
+
+### `storageScaling.shrinkOpts.maxDiskUsagePercent`
+
+The maximum disk usage on any Pod, as a percentage of the new, smaller size. If the usage is higher, the Operator rejects the shrink. Minimum value is 1, maximum is 99. Default value is 80. Available starting with version 1.24.0.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `80`    |
+
 ### `storageScaling.enableExternalAutoscaling`
 
 Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Use an external autoscaler](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#use-an-external-autoscaler)

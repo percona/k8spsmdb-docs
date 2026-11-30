@@ -302,7 +302,7 @@ The table lists failures from the smallest to the largest scope first, then chan
 | Someone edits an object the Operator manages                    | **The Operator.** It reverts the fields it manages                                                                                                                                                 | [Change the cluster through the Custom Resource](#change-the-cluster-through-the-custom-resource)                                                       |
 | A scheduled backup is due                                       | **The Operator.** It creates the backup object, and a PBM agent makes the backup                                                                                                                   | [Scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-workflows.html#scheduled-backups)                         |
 | A TLS certificate gets close to its expiry date                 | **cert-manager, or you.** cert-manager renews the certificates it issued. You renew the certificates you supplied. Operator-generated certificates are valid until the year 9999                   | [Manage certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator-boundaries.html#manage-certificates)                        |
-| A disk fills up                                                 | **You, or the Operator.** You resize the storage. With storage autoscaling on, the Operator grows the volume                                                                                       | [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#automatic-storage-resizing)                   |
+| A disk fills up                                                 | **You, or the Operator.** You resize the storage. With storage autoscaling on, the Operator grows the volume                                                                                       | [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-automatically)                 |
 
 When something fails and you don’t know which layer to start with, see [Which layer is it?](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#which-layer-is-it) in Initial troubleshooting.
 
@@ -1413,7 +1413,7 @@ Scale your database infrastructure as demand grows:
 
 - **Horizontal scaling** — [Add replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.html) or scale [shards and mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html) when sharding is enabled.
 - **Vertical scaling** — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.
-- **Storage expansion** — Expand PersistentVolumeClaims for database volumes when your storage class supports it.
+- **Storage scaling** — [Expand PersistentVolumeClaims](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html) for database volumes when your storage class supports it, or [shrink them](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage) to cut storage costs after your data size decreases.
 - **Pod placement** — Use [affinity and anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html) to control which nodes run MongoDB Pods, arbiters, or mongos.
 
 ### Security and compliance
@@ -1744,15 +1744,15 @@ For the full list, see [Known limitations](https://docs.percona.com/percona-oper
 
 # About scaling and storage
 
-A cluster rarely stays the size you first deployed it at. This page covers the three ways the Operator lets a cluster grow - more members, bigger members, and bigger disks - and which of them need planning before you deploy.
+A cluster rarely stays the size you first deployed it at. This page covers the three ways the Operator lets you change the size of a cluster - members, resources and disks - and which of them need planning before you deploy.
 
 ## Ways to scale
 
-| Approach             | What changes                                                                   | Choose it when                                  |
-| -------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------- |
-| *Horizontal scaling* | The number of replica set members (`replsets.size`).                           | You need more redundancy or more read capacity. |
-| *Vertical scaling*   | CPU and memory requests and limits (`resources`).                              | Members are resource-bound rather than too few. |
-| *Storage scaling*    | The size of the persistent volumes behind the members (`replsets.volumeSpec`). | The dataset outgrows the disks.                 |
+| Approach             | What changes                                                                   | Choose it when                                                                               |
+| -------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| *Horizontal scaling* | The number of replica set members (`replsets.size`).                           | You need more redundancy or more read capacity.                                              |
+| *Vertical scaling*   | CPU and memory requests and limits (`resources`).                              | Members are resource-bound rather than too few.                                              |
+| *Storage scaling*    | The size of the persistent volumes behind the members (`replsets.volumeSpec`). | The dataset outgrows the disks. Alternatively, it shrinks and you want to cut storage costs. |
 
 Horizontal and vertical scaling are covered in [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.html).
 
@@ -1768,9 +1768,15 @@ Volume expansion is controlled by the `storageScaling` section of the Custom Res
 - `storageScaling.enableVolumeScaling` - lets the Operator resize PVCs when you change the size in the spec. When it is disabled, PVC sizes stay as they are even if the spec changes.
 - `storageScaling.enableExternalAutoscaling` - hands volume autoscaling to an external system such as the Kubernetes Vertical Pod Autoscaler. When enabled, the Operator skips its own autoscaling and resize operations.
 
-For the full step-by-step procedures - automatic resizing, Volume Expansion, manual resizing without Volume Expansion, and external autoscalers - see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html).
-
 Not every storage class supports expansion. If a resize does not take effect, start with [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html).
+
+### Shrinking volumes
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+The Operator can reduce the volume size. Kubernetes can’t shrink a PVC, so the Operator replaces the volume of one member at a time and lets MongoDB copy the data through an initial sync. Shrinking is turned off by default.
+
+For the full step-by-step procedures - automatic resizing, Volume Expansion, shrinking, manual resizing without Volume Expansion, and external autoscalers - see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html).
 
 ### Volume attributes
 
@@ -1778,7 +1784,7 @@ Some storage systems expose tunables such as IOPS and throughput through a `Volu
 
 ## Limitations
 
-- **Volumes cannot shrink.** Kubernetes supports expanding a PersistentVolumeClaim, not reducing it, and the Operator rejects a spec that asks for less storage than is already provisioned. To move to smaller volumes you have to create a new cluster and restore into it.
+- **Shrinking replaces volumes.** Kubernetes supports expanding a PersistentVolumeClaim, not reducing it. Starting with version 1.24.0, the Operator can [shrink storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage) by replacing the volumes one member at a time, which takes an initial sync per member and needs a replica set of at least two members. Without `enableVolumeShrink`, the Operator keeps the current size when the spec asks for less storage.
 - Expansion depends on the storage class. A `StorageClass` without `allowVolumeExpansion: true` cannot grow its volumes at all, so this is worth checking before you need it rather than during an incident.
 - Scaling a replica set changes its voting membership. Review [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.html) before changing member counts.
 
@@ -5859,6 +5865,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
    - Search PVCs start right after you upgrade the Operator to version 1.24.0, even if `crVersion` still has an older value.
 
    If a PVC is already above the threshold, the Operator starts to resize it as soon as automatic resizing starts for it. Review the `storageScaling.autoscaling` settings before you upgrade the Operator. See [After the upgrade to 1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#after-the-upgrade-to-1240).
+
+1. Starting with version 1.24.0, the Operator can [shrink storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage). Shrinking is turned off by default, so the upgrade doesn’t change the volumes. If you manage the cluster with Argo CD or another GitOps tool and use automatic resizing, the storage size in the Custom Resource can be smaller than the actual PVC size. Turning on shrinking then shrinks the volumes to the size in the Custom Resource. Before you turn it on, configure Argo CD as described in [Use automatic resizing with Argo CD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#use-automatic-resizing-with-argo-cd) and check that the sizes match.
 
 ## Update guides
 
@@ -13158,6 +13166,8 @@ Resizing works the same way for every volume: the storage size in the Custom Res
 
 Both ways use the [volume expansion](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#expanding-persistent-volumes-claims) capability of Kubernetes. If your storage doesn’t support it, [recreate the volumes](#resize-storage-without-volume-expansion) instead. You can also hand resizing to an [external autoscaler](#use-an-external-autoscaler).
 
+Kubernetes can’t make a PVC smaller. Starting with version 1.24.0, the Operator can [shrink storage](#shrink-storage) by replacing the volumes one member at a time.
+
 ## Before you start
 
 Check that the StorageClass of your volumes supports expansion:
@@ -13174,13 +13184,13 @@ AllowVolumeExpansion: true
 
 ## Volumes and their size
 
-Find your volume in the table to see where its size is set and since which Operator version each way of resizing works.
+Find your volume in the table to see where its size is set and since which Operator version each way of resizing works. To shrink volumes, see [Shrink storage](#shrink-storage).
 
-| Volume                                                          | PVC name                                             | Where you set the size                                                                                                       | Resize yourself | Resize automatically |
-| --------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------- |
-| Database data of replica sets and the config server replica set | `mongod-data-<statefulset-name>-<N>`                 | `replsets.volumeSpec`, `sharding.configsvrReplSet.volumeSpec`, `replsets.nonvoting.volumeSpec`, `replsets.hidden.volumeSpec` | 1.16.0          | 1.22.0               |
-| `mongos` logs                                                   | `mongos-logs-<cluster-name>-mongos-<N>`              | `sharding.mongos.logs.persistentVolumeClaim`                                                                                 | 1.23.1          | 1.24.0               |
-| Search indexes                                                  | `mongot-data-<cluster-name>-<replset-name>-search-0` | `search.storage`, or `replsets.search.storage` for one replica set or shard                                                  | 1.24.0          | 1.24.0               |
+| Volume                                                          | PVC name                                             | Where you set the size                                                                                                       | Resize yourself | Resize automatically | Shrink        |
+| --------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------- | ------------- |
+| Database data of replica sets and the config server replica set | `mongod-data-<statefulset-name>-<N>`                 | `replsets.volumeSpec`, `sharding.configsvrReplSet.volumeSpec`, `replsets.nonvoting.volumeSpec`, `replsets.hidden.volumeSpec` | 1.16.0          | 1.22.0               | 1.24.0        |
+| `mongos` logs                                                   | `mongos-logs-<cluster-name>-mongos-<N>`              | `sharding.mongos.logs.persistentVolumeClaim`                                                                                 | 1.23.1          | 1.24.0               | 1.24.0        |
+| Search indexes                                                  | `mongot-data-<cluster-name>-<replset-name>-search-0` | `search.storage`, or `replsets.search.storage` for one replica set or shard                                                  | 1.24.0          | 1.24.0               | Not supported |
 
 ### Database data volumes
 
@@ -13332,7 +13342,9 @@ To list the volumes of one type, add `-l app.kubernetes.io/component=mongos` or 
 
 ### If you set a smaller size
 
-The Operator restores the current size in the Custom Resource and reports the `requested storage (<new size>) is less than actual storage (<current size>)` error. For search volumes, it saves the current size as the replica set’s own size in `replsets.<replset-name>.search.storage`.
+If shrinking is turned off, the Operator restores the current size in the Custom Resource and reports the `requested storage (<new size>) is less than actual storage (<current size>)` error. For search volumes, it saves the current size as the replica set’s own size in `replsets.<replset-name>.search.storage`.
+
+To make database data or `mongos` log volumes smaller, see [Shrink storage](#shrink-storage).
 
 ## Resize storage automatically
 
@@ -13444,6 +13456,36 @@ The Operator also logs the same error with the `failed to check/resize PVC` mess
 
 When a volume reaches `maxSize`, the Operator stops resizing it and logs `PVC already at maxSize`. This isn’t an error, so `lastError` stays empty. Free up space or raise the limit. For other problems, see [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html).
 
+### Use automatic resizing with Argo CD
+
+Automatic resizing saves the new size in the Custom Resource. If you manage the Custom Resource with Argo CD or a similar GitOps tool, the tool treats the new size as a difference from your Git repository and syncs the Custom Resource back to the size in Git. The PVCs keep their larger size, but:
+
+- The Operator reports the `requested storage (...) is less than actual storage (...)` error, and members that you add later can get PVCs of the smaller size from Git.
+- If [shrinking](#shrink-storage) is turned on, the Operator shrinks the volumes back to the size in Git. Automatic resizing then grows them again. Every shrink replaces the volume of each member, and each member copies all its data again.
+
+To avoid this, configure Argo CD to ignore the storage size in the Custom Resource. Add the following to the `Application` that manages the cluster:
+
+```
+spec:
+  ignoreDifferences:
+  - group: psmdb.percona.com
+    kind: PerconaServerMongoDB
+    jqPathExpressions:
+    - .spec.replsets[].volumeSpec.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].nonvoting.volumeSpec.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].hidden.volumeSpec.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].search.storage.persistentVolumeClaim.resources.requests.storage
+    - .spec.sharding.configsvrReplSet.volumeSpec.persistentVolumeClaim.resources.requests.storage
+    - .spec.sharding.mongos.logs.persistentVolumeClaim.resources.requests.storage
+  syncPolicy:
+    syncOptions:
+    - RespectIgnoreDifferences=true
+```
+
+The paths cover every size that automatic resizing changes. `RespectIgnoreDifferences=true` makes Argo CD keep the live size when it syncs other changes. Without it, Argo CD only hides the difference and still applies the size from Git on the next sync.
+
+With this configuration, a size change in Git no longer reaches the cluster. To change the size yourself, edit the Custom Resource in the Kubernetes cluster, for example with `kubectl patch`. If you prefer to keep Git as the only source of the size, skip the configuration and update the size in Git each time automatic resizing grows a volume. Don’t turn on shrinking with this approach: until you update Git, every sync shrinks the volumes back.
+
 ### After the upgrade to 1.24.0
 
 Important
@@ -13455,9 +13497,140 @@ Automatic resizing of `mongos` log and search PVCs is available starting with ve
 
 If a PVC is already above the threshold, the Operator starts to resize it as soon as automatic resizing starts for it. To keep the volumes at their current size, review the `storageScaling.autoscaling` settings before you upgrade the Operator.
 
+## Shrink storage
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+You can shrink storage with the Operator to reduce the storage costs after your data has shrunk. For example, after you archived or dropped large collections.
+
+Since Kubernetes can only increase the storage and cannot reduce the size of an existing PVC, the Operator replaces the volumes instead: it deletes the PVC and the Pod of one member, lets Kubernetes create a smaller PVC for the new Pod, and waits until it receives the data from other members through an initial sync. Then it moves to the next member.
+
+Shrinking is turned off by default. To enable it, set the `storageScaling.enableVolumeShrink` option to `true`.
+
+You can shrink database data volumes and `mongos` log volumes. You can’t shrink search volumes. If you set a smaller size for a search volume, the Operator keeps the current size and reports the `volume shrinking is not supported for search` error.
+
+Argo CD and automatic resizing
+
+If you manage the cluster with Argo CD and use [automatic resizing](#resize-storage-automatically), configure Argo CD to ignore the storage size before you turn on shrinking. Otherwise, Argo CD resets the size that automatic resizing set, the Operator shrinks the volumes back, and the cluster keeps growing and shrinking its volumes. See [Use automatic resizing with Argo CD](#use-automatic-resizing-with-argo-cd).
+
+### How the Operator shrinks volumes
+
+The Operator shrinks each StatefulSet whose size you lowered. For example, for the `rs0` replica set, the Operator:
+
+1. Runs preflight checks. If a check fails, the Operator either waits or rejects the shrink. See [Before you shrink storage](#before-you-shrink-storage).
+1. Replaces the volumes of the secondary members one by one, starting with the highest Pod index. For each member, it deletes the PVC and the Pod and waits until the new Pod is ready and rejoins the replica set as a secondary.
+1. Steps down the primary and replaces its volume last.
+
+Non-voting and hidden members and `mongos` log volumes skip the step-down, because they never become primary. For a shard or the config server replica set of a sharded cluster, the Operator stops the balancer for the time of the shrink.
+
+The step-down triggers a primary election and briefly interrupts connections to the primary. Write availability during the rest of the shrink depends on the replica set topology: a two-voter replica set loses its voting majority while either member is unavailable, and a primary-secondary-arbiter replica set cannot acknowledge majority writes while a data-bearing member resyncs. For an online shrink, use at least three healthy data-bearing voting members and ensure the remaining members can satisfy your configured write concern.
+
+While the shrink runs, the cluster status is `initializing`. The Operator doesn’t run [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies) and doesn’t resize volumes automatically until the shrink finishes.
+
+### Before you shrink storage
+
+- The size in the Custom Resource matches the actual size of the PVCs. As soon as you turn on shrinking, the Operator shrinks every PVC that is larger than the size in the Custom Resource. The sizes can differ if a GitOps tool reset the size after [automatic resizing](#resize-storage-automatically). Compare them:
+
+  ```
+  kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{range .spec.replsets[*]}{.name}{": "}{.volumeSpec.persistentVolumeClaim.resources.requests.storage}{"\n"}{end}'
+  kubectl get pvc -n <namespace> -l app.kubernetes.io/instance=<cluster-name>
+  ```
+
+  If a PVC is larger, set its size in the Custom Resource, and in Git if you use GitOps, before you turn on shrinking.
+
+- The cluster is `ready`, and every replica set member is `PRIMARY`, `SECONDARY` or `ARBITER`.
+
+- The replica set has at least two members, three recommended. A single member has no sync source for the initial sync, so the Operator rejects the shrink.
+
+- You have a recent [backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html). While a member resyncs, the replica set has one data-bearing member less. In a three-member replica set, losing one more member during that time leaves it without a primary.
+
+- No backup or restore is running. The Operator waits until they finish.
+
+- The data on every Pod fits into the new size with headroom. By default, the used space must not exceed 80% of the new size. You can change this threshold with the [`storageScaling.shrinkOpts.maxDiskUsagePercent`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#storagescalingshrinkoptsmaxdiskusagepercent) option in the Custom Resource.
+
+- You planned for the time and load. Each member copies all of its data again through an initial sync, so a shrink takes longer and puts more load on the cluster than an expansion. Run it outside peak hours.
+
+- You checked the `reclaimPolicy` of the storage class. The Operator deletes the old PVCs. With `Delete`, Kubernetes also deletes the old volumes. With `Retain`, the old, larger PersistentVolumes stay until you delete them, and your storage provider keeps charging for them.
+
+- You set the size you want. You can’t stop a shrink once it starts. The Operator keeps the target size from `status.pvcShrink` until all members have the new volume, even if you change the size or turn off `enableVolumeShrink`.
+
+### Shrink the storage
+
+1. Edit the `deploy/cr.yaml` manifest. Configure the `storageScaling` subsection:
+
+   - Set the `storageScaling.enableVolumeShrink` option to `true`
+   - Optionally, set the disk usage threshold in the `storageScaling.shrinkOpts.maxDiskUsagePercent`:
+   - Set the smaller size for the component you want to shrink, for example a replica set:
+
+   ```
+   spec:
+     storageScaling:
+       enableVolumeShrink: true
+       shrinkOpts:
+         maxDiskUsagePercent: 80
+     replsets:
+     - name: rs0
+       volumeSpec:
+         persistentVolumeClaim:
+           resources:
+             requests:
+               storage: <NEW SMALLER SIZE>
+   ```
+
+   The same works for `sharding.configsvrReplSet.volumeSpec`, `replsets.nonvoting.volumeSpec`, `replsets.hidden.volumeSpec` and `sharding.mongos.logs.persistentVolumeClaim`. For `mongos`, the new log volumes start empty: the logs on the old volumes are lost.
+
+1. Apply the configuration:
+
+   ```
+   kubectl apply -f deploy/cr.yaml -n <namespace>
+   ```
+
+### Monitor the shrink
+
+The Operator records the progress in `status.pvcShrink` of the Custom Resource, with an entry for each StatefulSet it shrinks:
+
+```
+kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.status.pvcShrink}'
+```
+
+- `targetSize` - the new size
+- `startedAt` - when the shrink started
+- `phase` - the current step: `secondaries`, `stepdown` or `primary`
+- `processedPods` - the Pods that already have the smaller volume
+- `primaryPod` - the member the Operator handles last
+
+The entry disappears when the shrink for that StatefulSet finishes.
+
+### Verify the shrink
+
+```
+kubectl get psmdb -n <namespace>
+kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.status.pvcShrink}'
+kubectl get pvc -n <namespace>
+```
+
+The cluster returns to `ready`, `status.pvcShrink` is empty, and the PVCs of the component show the new capacity.
+
+### How shrinking works with volume expansion and automatic resizing
+
+The Operator compares the size in the Custom Resource with the current size of the PVCs:
+
+- A larger size is an expansion. The Operator resizes the PVCs in place if `enableVolumeScaling` is `true`.
+- A smaller size is a shrink. The Operator replaces the volumes if `enableVolumeShrink` is `true`. If shrinking is turned off, the Operator keeps the current size. With `enableVolumeScaling: true`, it also reports the `requested storage (...) is less than actual storage (...)` error.
+- If `enableExternalAutoscaling` is `true`, the Operator neither expands nor shrinks volumes.
+
+[Automatic resizing](#resize-storage-automatically) grows the volumes by writing the new size into the Custom Resource. Keep this in mind when you turn on both automatic resizing and shrinking:
+
+- If a GitOps tool such as Argo CD resets the size to the one in Git, the Operator shrinks the volumes back. See [Use automatic resizing with Argo CD](#use-automatic-resizing-with-argo-cd).
+- Automatic resizing is paused while a shrink runs. After the shrink, it grows the volume again as soon as the usage exceeds `autoscaling.triggerThresholdPercent`. Both thresholds default to 80%, so a volume that you shrink close to the limit can grow back shortly after. Shrink to a size that leaves more headroom than the autoscaling threshold.
+
+### Troubleshoot shrinking
+
+If the shrink doesn’t start, the Operator rejects it, or the size in the Custom Resource changes back, see [Storage shrinking](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html#storage-shrinking) in Troubleshoot storage for the symptom, cause and fix of each case.
+
 ## Resize storage without volume expansion
 
-Use this procedure only for replicated database data volumes if your storage doesn’t support volume expansion or your Operator is older than 1.16.0. You recreate the volumes one Pod at a time, and each new member copies the data from the others. This way you can also reduce the size of database data volumes. Do not apply these steps to search or `mongos` log PVCs: search requires an index rebuild, and deleting a log PVC loses its stored logs.
+Use this procedure only for replicated database data volumes if your storage doesn’t support volume expansion or your Operator is older than 1.16.0. You recreate the volumes one Pod at a time, and each new member copies the data from the others. This way you can also reduce the size of database data volumes. Starting with version 1.24.0, the Operator can do it for you: see [Shrink storage](#shrink-storage). Do not apply these steps to search or `mongos` log PVCs: search requires an index rebuild, and deleting a log PVC loses its stored logs.
 
 1. Set the new size in the Custom Resource and apply it:
 
@@ -24112,7 +24285,55 @@ If you changed the default `search.storage` size and a search PVC didn’t follo
 
 ## PVC resize is one-way
 
-PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Recreating PVCs can cause data loss, so make sure you have a backup strategy in place. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html).
+PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Starting with version 1.24.0, the Operator can recreate the PVCs for you, one member at a time. See [Shrink storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage). Make sure you have a backup before you shrink. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html).
+
+## Storage shrinking
+
+Use this guidance if [shrinking storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage) doesn’t behave as expected.
+
+### The size in the Custom Resource changes back
+
+**Symptom:** after you lower the storage size, the cluster state is `error` with the message `requested storage (<new size>) is less than actual storage (<current size>)`, and the size in the Custom Resource changes back to the current size.
+
+**Cause:** `storageScaling.enableVolumeShrink` is `false`, so the Operator doesn’t shrink the volumes. It restores the previous size in the Custom Resource instead.
+
+**Fix:** to shrink the volumes, set `storageScaling.enableVolumeShrink` to `true` and set the smaller size again, as described in [Shrink the storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-the-storage). If you don’t want to shrink, no action is needed: the cluster returns to `ready` on the next reconciliation. The `error` entry stays in `status.conditions` with its original timestamp, so check `status.state` for the current state.
+
+### The Operator rejects the shrink because of disk usage
+
+**Symptom:** the Operator log reports `PVC shrink rejected: pod <pod> disk usage exceeds 80% of target size <size>`, and the PVCs keep their size.
+
+**Cause:** the data on that Pod doesn’t fit into the new size with the required headroom.
+
+**Fix:** set a larger target size, free up space, or raise [`storageScaling.shrinkOpts.maxDiskUsagePercent`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#storagescalingshrinkoptsmaxdiskusagepercent).
+
+### The Operator rejects the shrink of a single-member replica set
+
+**Symptom:** the Operator log reports `PVC shrink rejected for <statefulset>: single-member replica set has no sync source`.
+
+**Cause:** the replica set has one member, so the new volume has nowhere to copy the data from.
+
+**Fix:** [scale the replica set](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.html) to at least two members, three recommended, shrink the storage, then scale it back if needed.
+
+### The shrink doesn’t start
+
+**Symptom:** the shrink doesn’t start, and the Operator log reports `PVC shrink waiting for ...`, for example for a backup, a restore or a member in an unhealthy state.
+
+**Cause:** a preflight check isn’t met yet. The Operator retries on every reconciliation.
+
+**Fix:** wait for the backup or restore to finish, or fix the unhealthy member. See [Before you shrink storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#before-you-shrink-storage) for the full list of conditions.
+
+### The volumes keep shrinking and growing
+
+**Symptom:** the cluster goes to `initializing` again and again, `status.pvcShrink` reappears, and the PVCs alternate between a larger and a smaller size.
+
+**Cause:** a GitOps tool such as Argo CD resets the storage size in the Custom Resource to the size in Git. Automatic resizing grows the volumes, the reset lowers the size again, and with shrinking turned on the Operator shrinks the volumes back.
+
+**Fix:**
+
+1. Set `storageScaling.enableVolumeShrink` to `false` to stop new shrinks. A shrink that already started runs to the end.
+1. Configure Argo CD to ignore the storage size, as described in [Use automatic resizing with Argo CD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#use-automatic-resizing-with-argo-cd).
+1. Set the size in the Custom Resource to the current size of the PVCs, then turn shrinking on again if you need it.
 
 ## See also
 
@@ -24220,6 +24441,22 @@ Enables or disables [volume expansion](https://docs.percona.com/percona-operator
 | Value type | Example |
 | ---------- | ------- |
 | boolean    | `false` |
+
+### `storageScaling.enableVolumeShrink`
+
+Enables or disables [shrinking storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
+
+| Value type | Example |
+| ---------- | ------- |
+| boolean    | `false` |
+
+### `storageScaling.shrinkOpts.maxDiskUsagePercent`
+
+The maximum disk usage on any Pod, as a percentage of the new, smaller size. If the usage is higher, the Operator rejects the shrink. Minimum value is 1, maximum is 99. Default value is 80. Available starting with version 1.24.0.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `80`    |
 
 ### `storageScaling.enableExternalAutoscaling`
 
@@ -29753,6 +29990,7 @@ Common fields:
 - `status.conditions` – detailed condition list with reason and message
 - `status.search` – vector search (`mongot`) readiness per replica set or shard. Available when search is enabled.
 - `status.storageAutoscaling` – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the `mongos` log PVCs and the search PVCs. See [Check the resize status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#check-the-resize-status) for more information about this feature.
+- `status.pvcShrink` – progress of a storage shrink, with one entry per StatefulSet: `targetSize`, `startedAt`, `phase`, `processedPods` and `primaryPod`. Present only while a shrink runs. See [Monitor the shrink](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#monitor-the-shrink).
 - `status.vaultLastRequestedAt` – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when [`spec.vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#vaultrequestinterval) is set.
 
 ### Cluster state values

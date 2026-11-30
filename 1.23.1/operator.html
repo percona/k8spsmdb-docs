@@ -5259,6 +5259,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#storagescalingenablevolumeshrink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        storageScaling.enableVolumeShrink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storagescalingshrinkoptsmaxdiskusagepercent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        storageScaling.shrinkOpts.maxDiskUsagePercent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#storagescalingenableexternalautoscaling" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -13454,6 +13476,28 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#storagescalingenablevolumeshrink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        storageScaling.enableVolumeShrink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#storagescalingshrinkoptsmaxdiskusagepercent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        storageScaling.shrinkOpts.maxDiskUsagePercent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#storagescalingenableexternalautoscaling" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -20329,6 +20373,38 @@ window.addEventListener('afterprint', (event) => {
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4m0-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span> boolean</td>
 <td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="storagescalingenablevolumeshrink"><code>storageScaling.enableVolumeShrink</code><a data-markdown-ignore class="headerlink" href="#storagescalingenablevolumeshrink" title="Permanent link">¶</a></h3>
+<p>Enables or disables <a href="scaling-storage-resize.html#shrink-storage">shrinking storage</a>. When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4m0-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span> boolean</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="storagescalingshrinkoptsmaxdiskusagepercent"><code>storageScaling.shrinkOpts.maxDiskUsagePercent</code><a data-markdown-ignore class="headerlink" href="#storagescalingshrinkoptsmaxdiskusagepercent" title="Permanent link">¶</a></h3>
+<p>The maximum disk usage on any Pod, as a percentage of the new, smaller size. If the usage is higher, the Operator rejects the shrink. Minimum value is 1, maximum is 99. Default value is 80. Available starting with version 1.24.0.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>80</code></td>
 </tr>
 </tbody>
 </table>
@@ -29830,7 +29906,7 @@ Percona Server for MongoDB backups.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 09:46:14 UTC">November 26, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
       
         <br>
         Created:
