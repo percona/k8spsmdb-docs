@@ -60,6 +60,7 @@ The Operator manages every cluster in the namespace it watches, so one Operator 
     ```bash
     kubectl create namespace $NAMESPACE
     ```
+
 2. Deploy the Operator in it:
 
     ```bash
