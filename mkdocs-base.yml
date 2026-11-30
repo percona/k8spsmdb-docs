@@ -319,6 +319,7 @@ nav:
         - Scaling and storage:
             - scaling.md
             - "Resize storage": scaling-storage-resize.md
+            - "Separate volumes for the journal and logs": storage-journal-logs.md
             - "Manage local storage": storage.md
             - "Configure VolumeAttributesClass": volume-attributes-class.md
         - Monitoring and observability:

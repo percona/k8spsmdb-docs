@@ -18,7 +18,10 @@ Horizontal and vertical scaling are covered in
 ## Storage
 
 Each data-bearing member gets its own persistent volume, defined in
-`replsets.volumeSpec`. The storage class you pick decides what you can do with that
+`replsets.volumeSpec`. By default, this volume holds the data, the WiredTiger journal and
+the logs. Starting with version 1.24.0, you can move the journal, the logs or both to
+volumes of their own, for example to put the journal on faster storage. See
+[Use separate volumes for the journal and logs](storage-journal-logs.md). The storage class you pick decides what you can do with that
 volume later, so it is worth choosing deliberately rather than falling back to the
 cluster default: whether it can be [resized](scaling-storage-resize.md) as data grows, and
 whether it supports [PVC snapshots](backups-pvc-snapshots.md) for backups. For

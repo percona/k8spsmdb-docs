@@ -1,0 +1,239 @@
+# Use separate volumes for the journal and logs
+
+!!! note "Version added: [1.24.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)"
+
+By default, each replica set member has one Persistent Volume Claim (PVC) where it stores the database data, the WiredTiger journal and the logs. 
+
+You can move the journal and logs to separate PVCs. This enables you to achieve the following:
+
+* **Journal on its own volume.** The WiredTiger journal is the write-ahead log that MongoDB uses to recover after a crash, so every write reaches it first. Put it on faster storage than the data, or size it on its own. See [Journaling in the MongoDB documentation :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/journaling/). Journal PVC requires WiredTiger as the storage engine and is not supported for In-Memory storage engine.
+* **Logs on their own volume.** Growing logs can't fill the data volume, and you can size and resize them separately.
+
+Both options are opt-in. If you don't set them, the Operator keeps using the single PVC, also after the upgrade.
+
+## What moves to the new volumes
+
+| Directory | Option | PVC name | Content |
+|---|---|---|---|
+| `/data/db/journal` | `journalStorage` | `mongod-journal-<statefulset-name>-<N>` | The WiredTiger journal |
+| `/data/db/logs` | `logStorage` | `mongod-logs-<statefulset-name>-<N>` | The `mongod` log, the log that the [log collector](persistent-logging.md) writes and its rotated files, and the audit log if it's written to this directory |
+
+The data files and the diagnostic data in `diagnostic.data` stay on the data PVC.
+
+The audit log goes to `/data/db/logs` if you set `auditLog.destination: file` without a `path`, or with a `path` in this directory. The Operator doesn't rotate or delete audit log files, so size the log volume for them or turn on [automatic resizing](scaling-storage-resize.md#resize-storage-automatically).
+
+You can configure journal and logs volumes for each replica set member type: regular data nodes, non-voting, hidden and config server replica set for a cluster. For each member type, you can set the storage options individually:
+
+* `replsets.journalStorage` and `replsets.logStorage`
+* `replsets.nonvoting.journalStorage` and `replsets.nonvoting.logStorage`
+* `replsets.hidden.journalStorage` and `replsets.hidden.logStorage`
+* `sharding.configsvrReplSet.journalStorage` and `sharding.configsvrReplSet.logStorage`
+
+Arbiters store no data and get no extra volumes. For `mongos` logs, see [Persistent logging](persistent-logging.md#for-mongos-pods).
+
+Note that once you configured journal PVCs, you cannot remove them. On the first start, an init container copies the existing journal from the data PVC to the new PVC and the data stays there. However, you can enable and disable logs PVCs.
+
+## Before you start
+
+* The Operator version is 1.24.0 and Percona Server for MongoDB cluster has `crVersion` 1.24.0 or later.
+* For `logStorage`, the [log collector](persistent-logging.md#configure-log-collector) is enabled: `logcollector.enabled: true`.
+* For `journalStorage`, the data volume is a PVC, not `emptyDir` or `hostPath`, and the storage engine is WiredTiger.
+* For a running cluster, `updateStrategy` is `SmartUpdate`. The Operator recreates the StatefulSet to add the volumes, and only Smart Update can restart the Pods with them. See [Update strategies](update.md#update-strategies).
+* You decided that you want a separate journal for good. You can't remove `journalStorage` later, only make the journal volume bigger. You can remove `logStorage`.
+
+## Configure separate volumes for a new cluster
+
+Add `journalStorage`, `logStorage` or both to a member type in the `deploy/cr.yaml` file. `resources.requests.storage` is required. `accessModes` defaults to `ReadWriteOnce`. `storageClassName` can differ from the data volume, for example a faster class for the journal:
+
+```yaml
+spec:
+  crVersion: 1.24.0
+  updateStrategy: SmartUpdate
+  logcollector:
+    enabled: true
+  replsets:
+  - name: rs0
+    size: 3
+    volumeSpec:
+      persistentVolumeClaim:
+        resources:
+          requests:
+            storage: 10Gi
+    journalStorage:
+      persistentVolumeClaim:
+        storageClassName: <fast-storage-class>
+        resources:
+          requests:
+            storage: 2Gi
+    logStorage:
+      persistentVolumeClaim:
+        resources:
+          requests:
+            storage: 2Gi
+```
+
+For a new cluster, apply the file. The Pods start with all three volumes.
+
+## Add separate volumes to a running cluster {.power-number}
+
+1. Check the update strategy of the cluster:
+
+    ```bash
+    kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.updateStrategy}{"\n"}'
+    ```
+
+    If the output is `SmartUpdate` or empty, the cluster already uses Smart Update. Otherwise, set it:
+
+    ```bash
+    kubectl patch psmdb <cluster-name> -n <namespace> --type=merge -p '{"spec":{"updateStrategy":"SmartUpdate"}}'
+    ```
+
+2. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes). 
+3. Apply the Custom Resource.
+
+    ```bash
+    kubectl apply -f deploy/cr.yaml -n <namespace>
+    ```
+
+    The Operator recreates the StatefulSet with the new volumes and keeps the data PVCs. Then it restarts the members one at a time, starting with the lowest Pod index. When the primary's turn comes, the Operator steps it down first. If a member that hasn't restarted yet becomes the new primary, the Operator steps that member down too when it reaches it. So expect at least one primary election and at most one per member. Applications lose their connection to the primary for a few seconds each time.
+
+    For the journal, the `journal-migration` init container copies the existing journal from the data volume to the new volume before `mongod` starts.
+
+4. Wait until the cluster is `ready`:
+
+    ```bash
+    kubectl get psmdb <cluster-name> -n <namespace>
+    ```
+
+5. After you add `logStorage`, the Operator doesn't move or delete old log files. They stay on the data volume under the new mount point, where `mongod` can't see them, and they can take up to several gigabytes. 
+   
+    You may want to delete these old log files. If backups are enabled, delete them through the `backup-agent` container, which mounts the data volume without the log volume. Run the command for each Pod:
+
+    ```bash
+    kubectl exec <pod-name> -n <namespace> -c backup-agent -- sh -c 'rm -f /data/db/logs/mongod.log* /data/db/logs/mongod.full.log* /data/db/logs/audit*'
+    ```
+
+    Without backups, mount the data PVC in a temporary Pod on the same node to delete the files.
+
+## Verify the volumes
+
+1. List the new PVCs:
+
+    ```bash
+    kubectl get pvc -n <namespace> | grep -E 'mongod-(journal|logs)-'
+    ```
+
+2. Check that the `mongod` container uses them:
+
+    ```bash
+    kubectl exec <pod-name> -n <namespace> -c mongod -- df -h /data/db /data/db/journal /data/db/logs
+    ```
+
+    Each path shows a different device.
+
+3. For the journal, check the copy:
+
+    ```bash
+    kubectl logs <pod-name> -n <namespace> -c journal-migration
+    ```
+
+    ??? example "Expected output"
+
+        ```{.text .no-copy}
+        migrating journal from /data/db/journal to /mnt/journal
+        journal migrated to /mnt/journal
+        ```
+
+## Resize the volumes
+
+The journal and log volumes resize like the data volume. Automatic resizing grows the volumes of one type in one StatefulSet: if a log volume of an `rs0` Pod crosses the threshold, all log volumes of `rs0` grow, and the other volumes keep their size. You can't shrink the journal and log volumes. See [Resize storage](scaling-storage-resize.md).
+
+## Remove the log volume
+
+1. Remove `logStorage` from the Custom Resource and apply it. The cluster must use Smart Update.
+
+    The Operator recreates the StatefulSet and restarts the members one at a time, primary last. The logs go back to the data volume.
+
+2. Delete the old log PVCs. The Operator keeps them with the logs they hold, and uses them again if you add `logStorage` later:
+
+    ```bash
+    kubectl delete pvc mongod-logs-<statefulset-name>-<N> -n <namespace>
+    ```
+
+To turn off the log collector, remove `logStorage` first. The Operator rejects a log volume without the log collector.
+
+**You can't remove the journal volume.**
+
+## Backups and restores
+
+* **Physical backups** include the journal, and a physical restore restores it to the journal volume. Log volumes keep their content.
+* **PVC snapshot backups** also take a snapshot of the journal volume, named `<snapshot-name>-journal`. The backup status lists it in `status.snapshots[].journalSnapshotName`. Log volumes aren't snapshotted. To restore such a backup, the target cluster must have `journalStorage` for the same member types. See [PVC snapshots](backups-pvc-snapshots.md).
+* **Logical backups** don't change.
+
+## Limitations
+
+--8<-- [start:journallogslimitations]
+
+* You can't remove a journal volume once you added it.
+* You can't shrink the journal and log volumes.
+* The Operator doesn't rotate or delete audit log files on the log volume.
+* The Operator doesn't delete old log files or log PVCs when you add or remove the log volume.
+
+--8<-- [end:journallogslimitations]
+
+## Troubleshooting
+
+### The cluster goes to `error` with `wrong psmdb options`
+
+**Symptom:** after you add an option, the cluster state is `error`, and `status.message` shows one of the following errors.
+
+**Cause and fix:**
+
+| Error | Cause | Fix |
+|---|---|---|
+| `dedicated storage requires crVersion 1.24.0 or newer` | `crVersion` is older than 1.24.0 | Set `crVersion` to 1.24.0 or later |
+| `logStorage requires the log collector to be enabled` | The log collector is off | Set `logcollector.enabled: true`, or remove `logStorage` |
+| `journalStorage is not supported with the inMemory storage engine` | `storage.engine` is `inMemory` | Remove `journalStorage` |
+| `journalStorage requires the data volume to be a persistentVolumeClaim` | The data volume is `emptyDir` or `hostPath` | Remove `journalStorage` |
+
+### The cluster goes to `error` with `requires updateStrategy SmartUpdate`
+
+**Symptom:** `status.message` shows `adding or removing log or journal storage on running pods requires updateStrategy SmartUpdate`. The Pods keep running without the new volume.
+
+**Cause:** the cluster uses `RollingUpdate` or `OnDelete`.
+
+**Fix:** set `updateStrategy` to `SmartUpdate`. The Operator then adds the volume.
+
+### The cluster goes to `error` with `journalStorage can't be disabled`
+
+**Symptom:** after you remove `journalStorage`, `status.message` shows `journalStorage can't be disabled on a running statefulset`. The Pods keep running.
+
+**Cause:** the journal lives on its own volume, and the Operator doesn't move it back.
+
+**Fix:** add `journalStorage` back to the Custom Resource with its current size.
+
+### A Pod doesn't start after you add the journal volume
+
+**Symptom:** a Pod stays in `Init:Error` or `Init:CrashLoopBackOff`, and `kubectl logs <pod-name> -n <namespace> -c journal-migration` shows `size mismatch for <file>, keeping the original journal`.
+
+**Cause:** the copy of the journal to the new volume didn't match the original. The init container keeps the journal on the data volume and stops, so `mongod` doesn't start with an incomplete journal.
+
+**Fix:**
+
+1. Check that the journal volume has free space and that the storage works: `kubectl describe pvc mongod-journal-<statefulset-name>-<N> -n <namespace>`.
+2. Delete the Pod to run the copy again: `kubectl delete pod <pod-name> -n <namespace>`.
+3. If the copy keeps failing, contact [Percona support](get-help.md). The other members keep running, and the replica set stays available while it has a majority.
+
+### A restore fails with `backup has a journal snapshot`
+
+**Symptom:** a restore from a PVC snapshot backup fails with `backup has a journal snapshot for replset <replset-name> but statefulset <statefulset-name> has no journalStorage`.
+
+**Cause:** the backup was taken with a separate journal volume, and the target cluster has none.
+
+**Fix:** add `journalStorage` to the target cluster, wait until it's `ready`, and start the restore again.
+
+For other storage problems, see [Troubleshoot storage](debug-storage.md).
+
+## Next steps
+
+[Resize storage](scaling-storage-resize.md){.md-button}

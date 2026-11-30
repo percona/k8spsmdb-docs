@@ -22,7 +22,7 @@ Logs of all other containers in the Pods are ephemeral, meaning they will not pe
 
 ### For replica set and config server Pods
 
-Fluent Bit gathers logs from the `mongod` container and saves them to the `/data/db/logs/mongod.full.log` file. The file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration.
+Fluent Bit gathers logs from the `mongod` container and saves them to the `/data/db/logs/mongod.full.log` file. By default, the file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration. Alternatively, you can store the logs on a PVC of their own starting with Operator version 1.24.0, so that they can't fill the data volume. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
 
 ### For mongos Pods
 
