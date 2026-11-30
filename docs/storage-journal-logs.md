@@ -88,7 +88,7 @@ For a new cluster, apply the file. The Pods start with all three volumes.
     kubectl patch psmdb <cluster-name> -n <namespace> --type=merge -p '{"spec":{"updateStrategy":"SmartUpdate"}}'
     ```
 
-2. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes). 
+2. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes-for-a-new-cluster).
 3. Apply the Custom Resource.
 
     ```bash
