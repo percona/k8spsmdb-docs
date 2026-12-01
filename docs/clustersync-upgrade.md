@@ -8,13 +8,14 @@ The Operator doesn't run `pcsm reset` for you, so you run it yourself from a tem
 
 !!! tip "Migrations close to cutover"
 
-    If the ClusterSync is a migration that is close to cutover, consider finishing it with PCSM 0.9.0 instead: [finalize the replication](clustersync-setup.md#finalize-the-replication) and delete the ClusterSync. A new migration that you start with the Operator 1.24.0 uses PCSM 1.1.0 from the beginning.
+    If the ClusterSync is a migration that is close to cutover, consider finishing it with PCSM 0.9.0 instead: [finalize the replication](clustersync-setup.md#finalize-the-replication) and delete the ClusterSync. A new migration that you start with the Operator 1.24.0 uses PCSM {{clustersync}} from the beginning.
 
     When you create the new ClusterSync on the same target, the PCSM Pod can restart for up to a minute with the `live pre-0.10.0 PCSM instance detected` message before it starts the sync. To avoid this, run steps 2 to 4 of this procedure before you create the new ClusterSync.
 
 ## Before you start
 
 * The Operator and the CRDs are upgraded to version 1.24.0. See [Upgrade the Operator and CRD](update-operator.md).
+* You have `jq` installed. Otherwise, install it.
 * You planned for a new initial clone. Replication stops from the moment you stop PCSM until the new clone finishes, and the new clone takes about as long as the first one. The initial clone [can't resume](clustersync.md#limitations) if it's interrupted.
 * You know that the new sync replaces the data on the target. PCSM drops and recreates the target collections that it replicates. Save any data on the target that you need to keep.
 * You exported the names of your ClusterSync, its target cluster and their namespace:
@@ -25,13 +26,14 @@ The Operator doesn't run `pcsm reset` for you, so you run it yourself from a tem
     export TARGET_CLUSTER=$(kubectl get psmdb-clustersync $CLUSTERSYNC_NAME -n $NAMESPACE -o jsonpath='{.spec.clusterName}')
     ```
 
-* You know whether PCSM connects to the target cluster with TLS. It does if the target cluster has TLS enabled and `crVersion` is 1.24.0 or later. To check, look for `tls=true` in the connection string:
+* You set the new PCSM image in the `PCSM_IMAGE` variable. Steps 2 and 5 of the upgrade flow use it. This command takes the repository of your current PCSM 0.9.0 image and sets the {{clustersync}} tag, so the image comes from the same registry. If you pull images from a private registry, the {{clustersync}} image must be available there:
 
     ```bash
-    kubectl get secret ${CLUSTERSYNC_NAME}-pcsm-secret -n $NAMESPACE -o jsonpath='{.data.target-uri}' | base64 --decode | grep -o 'tls=true'
+    export PCSM_IMAGE=$(kubectl get deployment ${CLUSTERSYNC_NAME}-pcsm -n $NAMESPACE -o jsonpath='{.spec.template.spec.containers[0].image}' | sed 's/:[^:/]*$//'):{{clustersync}}
+    echo $PCSM_IMAGE
     ```
 
-    No output means that PCSM connects without TLS. Then use the **TLS off** tabs in the steps.
+    Check the output, for example `percona/percona-clustersync-mongodb:{{clustersync}}`. If you refer to images by digest, set `PCSM_IMAGE` yourself.
 
 * You saved the ClusterSync configuration, so you can restore it if something goes wrong:
 
@@ -41,7 +43,7 @@ The Operator doesn't run `pcsm reset` for you, so you run it yourself from a tem
 
 ## Upgrade PCSM {.power-number}
 
-Run the steps one after another, without other changes to the ClusterSync or the target cluster in between. A change that affects the PCSM Pod makes the Operator update the PCSM Deployment and start the PCSM 0.9.0 Pod again. Examples of changes: the ClusterSync `image`, `size`, `pcsmConfig`, `resources`, `env`, labels, annotations or scheduling options, or the target cluster's `crVersion`, TLS mode or TLS certificates.
+Run the steps one after another, without other changes to the ClusterSync or the target cluster in between. A change that affects the PCSM Pod makes the Operator update the PCSM Deployment and start the PCSM 0.9.0 Pod again. Examples of changes are: the ClusterSync `image`, `size`, `pcsmConfig`, `resources`, `env`, labels, annotations or scheduling options, or the target cluster's `crVersion`, TLS mode or TLS certificates.
 
 1. Stop PCSM by scaling its Deployment to zero:
 
@@ -57,74 +59,24 @@ Run the steps one after another, without other changes to the ClusterSync or the
 
     The Operator keeps the Deployment at zero replicas until you change the ClusterSync image in step 5. Until then, `kubectl get psmdb-clustersync` shows the last state that PCSM reported, not the current one.
 
-2. Create a temporary Pod with the new PCSM image. The Pod reads the target connection string from the `<clustersync-name>-pcsm-secret` Secret that the Operator created for PCSM.
+2. Create a temporary Pod that runs the PCSM {{clustersync}} image. You will use this Pod to reset PCSM with the new version. The `pcsm reset` command also removes the data that PCSM 0.9.0 left on the target.
+    
+    The following command reuses the `PCSM_IMAGE` value and copies the other Pod settings from the PCSM Deployment. As a result, the temporary Pod gets the same connection string, TLS files, image pull Secrets, security contexts and scheduling options as PCSM. The Pod runs `sleep` instead of the PCSM server, so that you can run `pcsm reset` in it:
 
-    === "TLS off"
-
-        ```bash
-        kubectl apply -n $NAMESPACE -f - <<EOF
-        apiVersion: v1
-        kind: Pod
-        metadata:
-          name: pcsm-reset
-        spec:
-          restartPolicy: Never
-          terminationGracePeriodSeconds: 0
-          containers:
-          - name: pcsm
-            image: percona/percona-clustersync-mongodb:{{clustersync}}
-            command: ["sleep", "infinity"]
-            env:
-            - name: PCSM_TARGET_URI
-              valueFrom:
-                secretKeyRef:
-                  name: ${CLUSTERSYNC_NAME}-pcsm-secret
-                  key: target-uri
-        EOF
-        ```
-
-    === "TLS on"
-
-        If the target cluster has TLS enabled and `crVersion` is 1.24.0 or later, the connection string refers to TLS files. The Pod mounts the same TLS Secret as the PCSM Pod. Find its name first:
-
-        ```bash
-        export TLS_SECRET=$(kubectl get deployment ${CLUSTERSYNC_NAME}-pcsm -n $NAMESPACE -o jsonpath='{.spec.template.spec.volumes[?(@.name=="ssl")].secret.secretName}')
-        echo $TLS_SECRET
-        ```
-
-        The output is the Secret name, for example `my-target-cluster-ssl`. If it's empty, PCSM connects without TLS: use the **TLS off** tab.
-
-        Then create the Pod:
-
-        ```bash
-        kubectl apply -n $NAMESPACE -f - <<EOF
-        apiVersion: v1
-        kind: Pod
-        metadata:
-          name: pcsm-reset
-        spec:
-          restartPolicy: Never
-          terminationGracePeriodSeconds: 0
-          containers:
-          - name: pcsm
-            image: percona/percona-clustersync-mongodb:{{clustersync}}
-            command: ["sleep", "infinity"]
-            env:
-            - name: PCSM_TARGET_URI
-              valueFrom:
-                secretKeyRef:
-                  name: ${CLUSTERSYNC_NAME}-pcsm-secret
-                  key: target-uri
-            volumeMounts:
-            - name: ssl
-              mountPath: /etc/mongodb-ssl
-              readOnly: true
-          volumes:
-          - name: ssl
-            secret:
-              secretName: ${TLS_SECRET}
-        EOF
-        ```
+    ```bash
+    kubectl get deployment ${CLUSTERSYNC_NAME}-pcsm -n $NAMESPACE -o json | jq --arg image "$PCSM_IMAGE" '{
+      apiVersion: "v1",
+      kind: "Pod",
+      metadata: {name: "pcsm-reset"},
+      spec: (.spec.template.spec
+        | .restartPolicy = "Never"
+        | .terminationGracePeriodSeconds = 0
+        | .containers = [.containers[0]
+            | .image = $image
+            | .command = ["sleep", "infinity"]
+            | del(.args, .livenessProbe, .readinessProbe, .ports)])
+    }' | kubectl apply -n $NAMESPACE -f -
+    ```
 
     Wait until the Pod is ready:
 
@@ -132,20 +84,12 @@ Run the steps one after another, without other changes to the ClusterSync or the
     kubectl wait --for=condition=Ready pod/pcsm-reset -n $NAMESPACE --timeout=120s
     ```
 
-3. Delete the stored PCSM state on the target cluster:
+3. Delete the stored PCSM state on the target cluster. If PCSM connects to the target with TLS, the command first builds the certificate file that the connection string refers to, as the PCSM Pod does:
 
-    === "TLS off"
-
-        ```bash
-        kubectl exec pcsm-reset -n $NAMESPACE -- pcsm reset
-        ```
-
-    === "TLS on"
-
-        ```bash
-        kubectl exec pcsm-reset -n $NAMESPACE -- bash -c \
-          'cat /etc/mongodb-ssl/tls.key /etc/mongodb-ssl/tls.crt > /tmp/tls.pem && pcsm reset'
-        ```
+    ```bash
+    kubectl exec pcsm-reset -n $NAMESPACE -- bash -c \
+      'if [ -f /etc/mongodb-ssl/tls.key ]; then cat /etc/mongodb-ssl/tls.key /etc/mongodb-ssl/tls.crt > /tmp/tls.pem; fi; pcsm reset'
+    ```
 
     ??? example "Expected output"
 
@@ -161,7 +105,7 @@ Run the steps one after another, without other changes to the ClusterSync or the
 
     ```bash
     kubectl patch psmdb-clustersync $CLUSTERSYNC_NAME -n $NAMESPACE --type=merge \
-      -p '{"spec":{"image":"percona/percona-clustersync-mongodb:{{clustersync}}"}}'
+      -p "{\"spec\":{\"image\":\"$PCSM_IMAGE\"}}"
     ```
 
     The Operator updates the PCSM Deployment with the new image and scales it back to `spec.size`, which is `1` for a ClusterSync that ran PCSM 0.9.0.
@@ -197,7 +141,7 @@ Run the steps one after another, without other changes to the ClusterSync or the
             kubectl delete psmdb-clustersync $CLUSTERSYNC_NAME -n $NAMESPACE
             ```
 
-        2. Edit `clustersync-backup.yaml`: remove the `status` section, remove `resourceVersion`, `uid` and `creationTimestamp` from `metadata`, and set `spec.image` to `percona/percona-clustersync-mongodb:{{clustersync}}`.
+        2. Edit `clustersync-backup.yaml`: remove the `status` section, remove `resourceVersion`, `uid` and `creationTimestamp` from `metadata`, and set `spec.image` to the value of `$PCSM_IMAGE`.
 
         3. Create the ClusterSync:
 
@@ -239,24 +183,19 @@ The output is `true` after the clone. PCSM first runs the initial clone, then re
 
 ### The temporary Pod doesn't start
 
-**Symptom:** `kubectl wait` in step 2 times out, and the Pod has the status `CreateContainerConfigError`. `kubectl describe pod pcsm-reset -n $NAMESPACE` shows `Error: secret "<name>-pcsm-secret" not found`. If `CLUSTERSYNC_NAME` is empty, `kubectl apply` fails with `Invalid value: "-pcsm-secret"`.
+**Symptom:** step 2 doesn't create the Pod, or `kubectl wait` times out. Check the Pod:
 
-**Cause:** the Secret name in the Pod is wrong, usually because `CLUSTERSYNC_NAME` is empty or wrong.
+```bash
+kubectl describe pod pcsm-reset -n $NAMESPACE
+```
 
-**Fix:**
+**Cause and fix:**
 
-1. Check the Secret name: `kubectl get secret -n $NAMESPACE | grep pcsm-secret`.
-2. Set `CLUSTERSYNC_NAME`, delete the Pod and repeat steps 2 to 4.
-
-If the Pod runs but `pcsm reset` stops with `required flag --target not set`, the Pod has no `PCSM_TARGET_URI` environment variable. Delete the Pod and create it again from step 2.
-
-### The reset fails with `open /tmp/tls.pem: no such file or directory`
-
-**Symptom:** `pcsm reset` stops with `connect: open /tmp/tls.pem: no such file or directory`.
-
-**Cause:** PCSM connects to the target cluster with TLS, but you ran the **TLS off** command.
-
-**Fix:** run step 3 with the **TLS on** command. If the Pod has no `/etc/mongodb-ssl` mount, delete it and create it again with the **TLS on** manifest in step 2.
+| What you see | Cause | Fix |
+|---|---|---|
+| `deployments.apps "<name>-pcsm" not found`, and no Pod is created | `CLUSTERSYNC_NAME` is empty or wrong | Set `CLUSTERSYNC_NAME` to the name of your ClusterSync and repeat step 2 |
+| `ErrImagePull` or `ImagePullBackOff` | The image in `PCSM_IMAGE` doesn't exist, or your registry needs credentials that the PCSM Pod doesn't have | Push the PCSM {{clustersync}} image to your registry, check `echo $PCSM_IMAGE`, then delete the Pod and repeat step 2. The Pod uses the image pull Secrets of the PCSM Pod, set in the ClusterSync `imagePullSecrets` option |
+| `pods "pcsm-reset" is forbidden: violates PodSecurity "restricted:latest"` when you create the Pod | The namespace enforces a Pod Security Standard that the PCSM Pod settings don't meet, for example because the standard was turned on after PCSM started | The Pod copies the security contexts of the PCSM Pod. Set `podSecurityContext` and `containerSecurityContext` in the ClusterSync so that they meet the standard, then start again from step 1 |
 
 ### The PCSM 0.9.0 Pod starts again before the reset
 
