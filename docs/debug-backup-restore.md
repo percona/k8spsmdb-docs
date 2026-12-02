@@ -155,8 +155,9 @@ You can also run PBM diagnostics inside the container. See [Exec into the contai
 
 **Fix:**
 
-1. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
-2. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](backups-ondemand.md).
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md) so it no longer generates backup priorities.
+2. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
+3. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](backups-ondemand.md).
 
 ## Restores
 
