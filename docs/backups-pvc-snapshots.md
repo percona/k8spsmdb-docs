@@ -2,7 +2,7 @@
 
 Starting with version 1.23.0, you can back up and restore using Kubernetes volume snapshots. A snapshot is a point-in-time copy of a Persistent Volume Claim created through the [Volume Snapshot API :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/volume-snapshots/). Data stays on the storage backend instead of uploading to object storage.
 
-For how snapshots compare to logical and physical backups, and what they do not support, see [Backup types](backups.md#backup-types). This page lists what you need before you configure them.
+For how snapshots compare to logical and physical backups, and what they do not support, see [Backup types](backups-types.md). This page lists what you need before you configure them.
 
 If you already know you want snapshots, go to [Configure PVC snapshots](backups-pvc-setup.md). On Amazon EKS, start with [Set up PVC snapshots on EKS](backups-pvc-setup.md#add-a-volumesnapshotclass-on-eks).
 

@@ -98,6 +98,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 10. Starting with version 1.24.0, the Operator can [shrink storage](scaling-storage-resize.md#shrink-storage). Shrinking is turned off by default, so the upgrade doesn't change the volumes. If you manage the cluster with Argo CD or another GitOps tool and use automatic resizing, the storage size in the Custom Resource can be smaller than the actual PVC size. Turning on shrinking then shrinks the volumes to the size in the Custom Resource. Before you turn it on, configure Argo CD as described in [Use automatic resizing with Argo CD](scaling-storage-resize.md#use-automatic-resizing-with-argo-cd) and check that the sizes match.
 
+11. Starting with version 1.24.0, the Operator no longer sets backup priorities in the PBM configuration. PBM chooses the member for backups by its defaults: hidden members first, then secondaries, the primary last. This keeps incremental backups on the member of the base backup. In [cross-site deployments](replication-backups.md), backups can now also run on external members. To choose the members yourself, see [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). However, don't use priorities with incremental backups to prevent them from failing.
+
 ## Update guides
 
 [Update manually](update-crd-manual.md){.md-button}
