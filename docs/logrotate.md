@@ -241,7 +241,7 @@ kubectl apply -f deploy/cr.yaml -n <namespace>
     kubectl logs <pod-name> -c logrotate -n <namespace>
     ```
 
-2. If you set `logcollector.logrotate.configuration`, replace its `postrotate` blocks with the ones from the default configuration. See [Override the default logrotate configuration](#override-the-default-logrotate-configuration).
+2. If you set `logcollector.logrotate.configuration`, remove any old `prerotate` blocks that run `logRotate` and add the `postrotate` blocks from the new default configuration, replacing any existing rotation `postrotate` blocks. See [Override the default logrotate configuration](#override-the-default-logrotate-configuration).
 3. If the logs show an authentication error, check the `clusterAdmin` user in the users Secret. See [System users](system-users.md).
 
 ## See also
