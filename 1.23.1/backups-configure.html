@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.html">
       
       
-        <link rel="prev" href="constraints.html">
+        <link rel="prev" href="backups-types.html">
       
       
         <link rel="next" href="backups-storage.html">
@@ -44,7 +44,7 @@
 
     
       
-        <title>Backup and restore - Percona Operator for MongoDB</title>
+        <title>Configure backups - Percona Operator for MongoDB</title>
       
     
     
@@ -118,7 +118,7 @@
                  
                  
                  <meta property="og:type" content="website">
-                 <meta property="og:title" content="Percona Operator for MongoDB - Backup and restore">
+                 <meta property="og:title" content="Percona Operator for MongoDB - Configure backups">
                  <meta property="og:image" content="https://docs.percona.com/percona-operator-for-mongodb/latest/assets/images/kubernetes-operators.png">
                  <meta property="og:url" content="https://docs.percona.com/percona-operator-for-mongodb/latest/index.html">
                               
@@ -217,7 +217,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Backup and restore
+              Configure backups
             
           </span>
         </div>
@@ -2336,6 +2336,10 @@
       
         
       
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -2343,24 +2347,16 @@
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2" checked="">
         
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="backups-configure.html" class="md-nav__link md-nav__link--active">
-              
+          <label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Backup and restore
   </span>
   
 
-            </a>
-            
-              <label class="md-nav__link md-nav__link--active" for="__nav_9_2">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_9_2">
@@ -2368,6 +2364,185 @@
             Backup and restore
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="backups-types.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Backup types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Configure backups
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="backups-configure.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Configure backups
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#before-you-begin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you begin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-configure-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configure storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-enable-capabilities-that-must-come-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Enable capabilities that must come first
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-choose-how-to-back-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Choose how to back up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verify-the-backup-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verify the backup works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Restore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-manage-retention-and-delete-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Manage retention and delete backups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
             
               
                 
@@ -2396,7 +2571,7 @@
     <li class="md-nav__item md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_1">
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_3">
         
           
           
@@ -2411,14 +2586,14 @@
 
             </a>
             
-              <label class="md-nav__link " for="__nav_9_2_1">
+              <label class="md-nav__link " for="__nav_9_2_3">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_2_1">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3">
             <span class="md-nav__icon md-icon"></span>
             Configure storage for backups
           </label>
@@ -2587,7 +2762,7 @@
     <li class="md-nav__item md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_2">
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_4">
         
           
           
@@ -2602,14 +2777,14 @@
 
             </a>
             
-              <label class="md-nav__link " for="__nav_9_2_2">
+              <label class="md-nav__link " for="__nav_9_2_4">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_2_2">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_4">
             <span class="md-nav__icon md-icon"></span>
             Enable point-in-time recovery (PITR)
           </label>
@@ -2662,9 +2837,9 @@
     <li class="md-nav__item md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_3">
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_5">
         
-          <label class="md-nav__link" for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9_2_5" id="__nav_9_2_5_label" tabindex="0">
             
   
   <span class="md-ellipsis">
@@ -2675,8 +2850,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_2_3">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_5">
             <span class="md-nav__icon md-icon"></span>
             Make a backup
           </label>
@@ -2767,7 +2942,7 @@
     <li class="md-nav__item md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_4">
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_6">
         
           
           
@@ -2782,14 +2957,14 @@
 
             </a>
             
-              <label class="md-nav__link " for="__nav_9_2_4">
+              <label class="md-nav__link " for="__nav_9_2_6">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_2_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_6">
             <span class="md-nav__icon md-icon"></span>
             Use PVC snapshots
           </label>
@@ -2878,7 +3053,7 @@
     <li class="md-nav__item md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_6">
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_2_8">
         
           
           
@@ -2893,14 +3068,14 @@
 
             </a>
             
-              <label class="md-nav__link " for="__nav_9_2_6">
+              <label class="md-nav__link " for="__nav_9_2_8">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_2_6">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_8">
             <span class="md-nav__icon md-icon"></span>
             Restore from a backup
           </label>
@@ -6745,6 +6920,24 @@ window.addEventListener('afterprint', (event) => {
   
 
       
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="backups-types.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Backup and restore
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
     </ol>
   </nav>
 
@@ -6798,6 +6991,7 @@ used to recover to an arbitrary moment, and they are still unencrypted.</p>
 <li><a href="backups-encryption.html">Encrypt backups</a> — has the storage encrypt backup data as it is written.</li>
 </ul>
 <h2 id="3-choose-how-to-back-up">3. Choose how to back up<a data-markdown-ignore class="headerlink" href="#3-choose-how-to-back-up" title="Permanent link">¶</a></h2>
+<p>First choose the backup type: logical, physical, physical incremental or PVC snapshot. See <a href="backups-types.html">Backup types</a> to compare what each one copies and which restores it supports. Then choose when to run backups:</p>
 <ul>
 <li><a href="backups-scheduled.html">On a schedule</a> — the usual choice for production.</li>
 <li><a href="backups-ondemand.html">On demand</a> — before a risky change, or to test the setup.</li>
@@ -6828,7 +7022,7 @@ used to recover to an arbitrary moment, and they are still unencrypted.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 8, 2026 10:57:56 UTC">September 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 09:26:20 UTC">December 3, 2026</span>
       
         <br>
         Created:
@@ -6896,8 +7090,6 @@ used to recover to an arbitrary moment, and they are still unencrypted.</p>
     
 
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/promptremover.js"></script>
       

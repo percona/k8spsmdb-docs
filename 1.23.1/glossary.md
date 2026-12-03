@@ -68,6 +68,12 @@ A data-bearing replica set member that applications don’t see and that can’t
 
 See [Arbiter, non-voting and hidden nodes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#hidden-nodes).
 
+## Incremental backup
+
+A physical backup that copies only the data changed since the previous backup. A chain starts with an `incremental-base` backup, and PBM makes all its increments on the same member.
+
+See [Physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-incremental-backups).
+
 ## Initial sync
 
 A full copy of the data from another member to a member that starts with an empty data directory or fell too far behind. During an initial sync, the member is in the `STARTUP2` state.
@@ -79,6 +85,12 @@ See [Health checks and probes](https://docs.percona.com/percona-operator-for-mon
 A small Kubernetes object that works as a lock. The Operator uses a Lease so that only one backup runs at a time.
 
 See [Objects the Operator creates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/objects-created.html).
+
+## Logical backup
+
+A backup that reads the documents through MongoDB and uploads them to backup storage. It’s the default backup type and supports selective restore.
+
+See [Logical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#logical-backups).
 
 ## mongos
 
@@ -116,6 +128,12 @@ A request for storage. Each data-bearing member has a PVC that holds its data. T
 
 See [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html).
 
+## Physical backup
+
+A backup that copies the MongoDB data files to backup storage. It’s faster than a logical backup for large datasets.
+
+See [Physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-backups).
+
 ## PodDisruptionBudget (PDB)
 
 A Kubernetes object that limits how many Pods of a StatefulSet can be unavailable during voluntary disruptions such as a node drain. The Operator creates one for each StatefulSet.
@@ -127,6 +145,12 @@ See [Pod Disruption Budgets](https://docs.percona.com/percona-operator-for-mongo
 The replica set member that accepts writes. A replica set has at most one primary. The other data-bearing members are secondaries.
 
 See [Design and architecture](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture.html#percona-server-for-mongodb-in-brief).
+
+## PVC snapshot backup
+
+A backup of type `external` that uses Kubernetes volume snapshots of the data volumes. The data stays on the storage backend.
+
+See [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#pvc-snapshot-backups).
 
 ## Reconcile
 

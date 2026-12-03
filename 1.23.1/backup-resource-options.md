@@ -52,9 +52,12 @@ Not required when `type` is `external` (PVC snapshot backups). PBM still uses th
 
 ### `type`
 
-Specifies the backup type. Supported types are: `logical`, `physical`, `incremental-base`, `incremental`, `external`.
+Specifies the [backup type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html):
 
-Use `external` for [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html).
+- `logical` for a [logical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#logical-backups). The default if you leave `type` empty.
+- `physical` for a [physical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-backups).
+- `incremental-base` and `incremental` for [physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-incremental-backups).
+- `external` for a [PVC snapshot backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#pvc-snapshot-backups).
 
 | Value type | Example    |
 | ---------- | ---------- |

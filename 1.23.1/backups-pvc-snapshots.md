@@ -4,7 +4,7 @@
 
 Starting with version 1.23.0, you can back up and restore using Kubernetes volume snapshots. A snapshot is a point-in-time copy of a Persistent Volume Claim created through the [Volume Snapshot API](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) . Data stays on the storage backend instead of uploading to object storage.
 
-For how snapshots compare to logical and physical backups, and what they do not support, see [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types). This page lists what you need before you configure them.
+For how snapshots compare to logical and physical backups, and what they do not support, see [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html). This page lists what you need before you configure them.
 
 If you already know you want snapshots, go to [Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.html). On Amazon EKS, start with [Set up PVC snapshots on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.html#add-a-volumesnapshotclass-on-eks).
 
