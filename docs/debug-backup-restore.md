@@ -147,6 +147,18 @@ You can also run PBM diagnostics inside the container. See [Exec into the contai
 2. Request new credentials and update the Secret. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials) for how the Operator applies them.
 3. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md).
 
+### An incremental backup fails with `NoSuchKey`
+
+**Symptom:** an `incremental` backup goes to `error`, and the error contains `get backup files: create backupCursor: (NoSuchKey) 2: No such file or directory`.
+
+**Cause:** the increment ran on another member than the `incremental-base` backup of its chain, usually because `backup.configuration.backupOptions.priority` is set or changed. Only the member that made the base backup can make its increments.
+
+**Fix:**
+
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md) so it no longer generates backup priorities.
+2. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
+3. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](backups-ondemand.md).
+
 ## Restores
 
 ### Check restore status

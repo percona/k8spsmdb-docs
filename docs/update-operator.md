@@ -100,6 +100,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 11. Starting with version 1.24.0, the `mongod` containers have a [startup probe](architecture-probes.md#mongod-pods), and the liveness probe no longer restarts a member that is in `STARTUP` or `STARTUP2`. The database Pods get the new probes when you set `crVersion` to `1.24.0`. If you raised `livenessProbe.failureThreshold` only to protect slow-starting members, you can return it to the default. Before resetting `livenessProbe.initialDelaySeconds`, check how long your members need to become ready: this option also sets the [Smart Update wait limit](architecture-reconciliation.md#how-smart-update-works), so a larger value may still be needed.
 
+12. Starting with version 1.24.0, the Operator no longer sets backup priorities in the PBM configuration. PBM chooses the member for backups by its defaults: hidden members first, then secondaries, the primary last. This keeps incremental backups on the member of the base backup. In [cross-site deployments](replication-backups.md), backups can now also run on external members. To choose the members yourself, see [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). However, don't use priorities with incremental backups to prevent them from failing.
+
 ## Update guides
 
 [Update manually](update-crd-manual.md){.md-button}
