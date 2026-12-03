@@ -6,7 +6,9 @@ To change PBM configuration, edit the `deploy/cr.yaml` Custom Resource manifest 
 
 ## Examples
 
-This example shows how to adjust the node priority for backups:
+### Node priorities
+
+This example shows how to adjust the node priority for backups. Don't set priorities if you use incremental backups: see [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority).
 
 ```yaml
 spec:
@@ -18,6 +20,8 @@ spec:
           "cluster1-rs0-0.cluster1-rs0.psmdb.svc.cluster.local:27017": 2.5
           "cluster1-rs0-1.cluster1-rs0.psmdb.svc.cluster.local:27017": 2.5
 ```
+
+### Configure parallel data download
 
 This example shows how to configure the parallel data download for physical restores:
 

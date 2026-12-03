@@ -126,7 +126,38 @@ kubectl logs pod/my-cluster-name-rs0-2 -c backup-agent -n $NAMESPACE
 
 These logs show PBM backup execution, including storage uploads and any errors that occurred.
 
+Starting with version 1.24.0, the backup agent checks the MongoDB server certificate when [`tls.allowInvalidCertificates`](operator.md#tlsallowinvalidcertificates) is `false`. If the log reports `tls: failed to verify certificate`, the certificate is untrusted or the hostname does not match. Fix the certificate, or set the option back to `true`. See [Turn on server certificate checks](TLS.md#turn-on-server-certificate-checks).
+
 You can also run PBM diagnostics inside the container. See [Exec into the container](debug-shell.md) and the [PBM troubleshooting guide :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/troubleshoot/troubleshooting.html).
+
+### Backups or restores fail with an access error with temporary S3 credentials
+
+**Symptom:** backups or restores to Amazon S3 or MinIO fail with HTTP status 403 or an expired token error, although the IAM policy allows access to the bucket. The Secret holds temporary credentials, for example from AWS Security Token Service.
+
+**Cause:** the Secret has no `AWS_SESSION_TOKEN` key, the credentials have expired, or the Operator version is earlier than 1.24.0 and doesn't pass the token to PBM.
+
+**Fix:**
+
+1. Check that the Secret has the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` keys. The command lists the keys without their values:
+
+    ```bash
+    kubectl describe secret <secret-name> -n $NAMESPACE
+    ```
+
+2. Request new credentials and update the Secret. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials) for how the Operator applies them.
+3. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md).
+
+### An incremental backup fails with `NoSuchKey`
+
+**Symptom:** an `incremental` backup goes to `error`, and the error contains `get backup files: create backupCursor: (NoSuchKey) 2: No such file or directory`.
+
+**Cause:** the increment ran on another member than the `incremental-base` backup of its chain, usually because `backup.configuration.backupOptions.priority` is set or changed. Only the member that made the base backup can make its increments.
+
+**Fix:**
+
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md) so it no longer generates backup priorities.
+2. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
+3. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](backups-ondemand.md).
 
 ## Restores
 
@@ -207,6 +238,41 @@ kubectl exec -it <pod-name> -c mongod -n $NAMESPACE -- ls -la /data/db/pbm-resto
 ```
 
 PBM keeps only the latest restore logs because it cleans up the data directory during the process.
+
+### All Pods terminate when a physical or snapshot restore starts
+
+Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the `mongos` and arbiter Pods. This is expected, and you don't need to take any action. See [Downtime to expect](backups-restore.md#downtime-to-expect).
+
+To watch the restore, run:
+
+```bash
+kubectl get psmdb-restore -n $NAMESPACE
+```
+
+### Restore stays in the `waiting` state
+
+A physical or PVC snapshot restore can stay in the `waiting` state while `status.error` remains empty. This happens when at least one replica set member is not ready, for example because its Pod can't be scheduled. The Operator has no timeout for this wait. If only one member is down, the Operator has already stopped the healthy members.
+
+The Operator log repeats `Waiting for statefulsets to be ready before restore` or `Waiting for pbm-agent.` while it waits.
+
+To recover, bring the missing member back:
+
+1. Check the Operator log for the waiting message:
+
+    ```bash
+    kubectl logs deploy/<operator-deployment-name> -n $NAMESPACE
+    ```
+
+2. Find the Pods that are not ready and check why:
+
+    ```bash
+    kubectl get pods -n $NAMESPACE
+    kubectl describe pod <pod-name> -n $NAMESPACE
+    ```
+
+3. Fix the cause, for example free up resources or restore the node the Pod needs.
+
+The restore continues without further action once all members are ready.
 
 ### If a physical restore fails
 

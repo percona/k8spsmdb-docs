@@ -23,6 +23,10 @@ The metadata part of the `deploy/backup/backup.yaml` contains metadata about the
 
 * `name` - The name of the backup resource used to identify it in your deployment. You also use the backup name for the restore operation.
 
+* `annotations` - The Operator reads the following annotations:
+
+    * `percona.com/cancel-backup: "true"` - cancels the backup if it is still running. Available starting with version 1.24.0. See [Cancel a running backup](backups-cancel.md).
+
 ## `spec`
 
 This subsection includes the configuration of a backup resource.
@@ -47,9 +51,12 @@ Not required when `type` is `external` (PVC snapshot backups). PBM still uses th
 
 ### `type`
 
-Specifies the backup type. Supported types are: `logical`, `physical`, `incremental-base`, `incremental`, `external`.
+Specifies the [backup type](backups-types.md):
 
-Use `external` for [PVC snapshot backups](backups-pvc-snapshots.md).
+* `logical` for a [logical backup](backups-types.md#logical-backups). The default if you leave `type` empty.
+* `physical` for a [physical backup](backups-types.md#physical-backups).
+* `incremental-base` and `incremental` for [physical incremental backups](backups-types.md#physical-incremental-backups).
+* `external` for a [PVC snapshot backup](backups-types.md#pvc-snapshot-backups).
 
 | Value type  | Example    |
 | ----------- | ---------- |

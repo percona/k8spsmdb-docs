@@ -12,6 +12,8 @@ How your TLS certificates are updated depends on how they were created:
 
 * The Operator also re-issues the certificates it manages when a hostname that the cluster needs is missing from them, for example after you enable `servicePerPod` for `mongos`. For legacy Operator-generated certificates, this requires the `<cluster-name>-ca-cert` Secret. If it is absent, regenerate the certificates; if the new certificates use a different CA, update client trust. See [When the Operator re-issues certificates](TLS.md#when-the-operator-re-issues-certificates).
 
+If [PCSM](clustersync.md) replicates data into this cluster, updating its certificates restarts the PCSM Pods. A restart during the initial clone stops the sync. Plan certificate updates after the clone finishes. See [TLS connections](clustersync.md#tls-connections).
+
 ## Check your certificates for expiration
 
 1. First, check the necessary secrets names (`my-cluster-name-ssl`,

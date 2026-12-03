@@ -8,12 +8,13 @@ This page describes known limitations of Percona Operator for MongoDB. Understan
 
 Starting with Operator version [1.22.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md), the Operator image is based on [Red Hat Universal Base Image (UBI) 10 :octicons-link-external-16:](https://catalog.redhat.com/software/base-images). RHEL 10 / UBI 10 requires the **x86-64-v3** CPU microarchitecture on `amd64` hosts. That level includes AVX2, BMI1, BMI2, and FMA (roughly Intel Haswell 2013 or newer, or AMD Excavator 2015 or newer).
 
-This requirement is stricter than the [AVX requirement for MongoDB 5.0 and later :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/8.0/install/system-requirements.html). Older hosts such as Sandy Bridge-class CPUs may meet the MongoDB AVX requirement but still fail with UBI 10.
+This requirement is stricter than the [AVX requirement for MongoDB 5.0 and later :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/8.0/system-requirements.html). Older hosts such as Sandy Bridge-class CPUs may meet the MongoDB AVX requirement but still fail with UBI 10.
 
 ## Backups and restores
 
 * Point-in-time recovery and selective restore are not available for [PVC snapshot backups](backups-pvc-snapshots.md) (type `external`).
 * When you delete an incremental base backup, Percona Backup for MongoDB also deletes all increments that derived from it from the backup storage. The `percona.com/delete-backup` finalizer applies to the base backup and is ignored for increments. This means that the Operator deletes the Backup resource for the base incremental backup but the Backup resources for increments remain because the Operator doesn't control their deletion.
+* [Physical incremental backups](backups-types.md#physical-incremental-backups) must run on the member that made the base backup of their chain. If you set [backup priorities](operator.md#backupconfigurationbackupoptionspriority), the Operator applies them, and an increment can run on another member and fail. Starting with version 1.24.0, the Operator sets no priorities of its own.
 * Restoring a collection under a different name is supported only on replica set clusters for unsharded collections from a full logical backup. It is not supported on sharded clusters. See [Restore a collection under a different name](backups-restore-new-name.md#limitations).
 * Selective restores have additional constraints in Percona Backup for MongoDB. See the [selective restore limitations :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/known-limitations.html#selective-backups-and-restores).
 * After a failed restore, the Operator cannot guarantee data consistency because it does not know at which stage the failure happened. See [Restore from a backup](backups-restore.md).
