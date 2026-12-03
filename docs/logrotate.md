@@ -44,7 +44,7 @@ Use the `logcollector.logrotate.configuration` section in the Custom Resource to
 
     1. You must provide the full `logrotate` configuration because the Operator replaces the default configuration with the one you provide. Refer to the [default configuration :octicons-link-external-16:](https://github.com/percona/percona-server-mongodb-operator/blob/v{{release}}/build/logcollector/logrotate/logrotate.conf) to see the built-in logrotate rules and use it as a guide for your custom settings.
 
-    2. Keep the `postrotate` block unchanged. It runs the `logRotate` command with the TLS settings and credentials of the cluster, reports failures, and cleans up the `mongod.log.<timestamp>` files. Without it, `mongod.log` keeps growing. The block calls the `mongodb-log-retention.sh` script, which the Operator adds to the database Pods starting with `crVersion` 1.24.0.
+    2. Keep the `postrotate` block unchanged. It runs the `logRotate` command with the TLS settings and credentials of the cluster, reports failures, and cleans up the `mongod.log.<timestamp>` files. Without it, `mongod.log` keeps growing. The block calls the `mongodb-log-retention.sh` script, which the Operator adds to the database Pods starting with `crVersion` 1.24.0. If you explicitly set `initImage`, use an Operator image compatible with `crVersion` that includes this helper; see [Init image](update-crversion.md#init-image).
 
     3. The `logcollector.logrotate.configuration` option is a single cluster-wide setting: the same configuration is used by the `logrotate` sidecars in replica set, config server, and `mongos` Pods. It fully replaces the built-in configuration, including the `mongos.full.log` rules.
 
