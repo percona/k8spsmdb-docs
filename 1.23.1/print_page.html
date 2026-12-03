@@ -42980,14 +42980,18 @@ the following steps:</p>
 <p>The number of members that must confirm a write before MongoDB reports it as successful. With the <code>majority</code> write concern, a write survives the loss of the primary. Set the cluster-wide default with the <code>defaultRWConcern</code> section of the Custom Resource.</p>
 <p>See <a href="#ha-topology-read-and-write-concerns">About high availability and topology</a>.</p></body></html></section><section class="print-page" id="telemetry" heading-number="11.10"><html><head></head><body><h1 aria-level="2" id="telemetry-telemetry">Telemetry<a class="headerlink" href="#telemetry-telemetry" title="Permanent link">¶</a></h1>
 <p>The Telemetry function enables the Operator to gather and send basic anonymous data to Percona, which helps us to determine where to focus the development and what is the uptake for each release of Operator.</p>
-<p>Telemetry is enabled by default and is sent to the <a href="#update-db">Version Service server</a> when the Operator connects to it at scheduled times to obtain fresh information about version numbers and valid image paths needed for the upgrade.</p>
+<p>Telemetry is enabled by default. The Operator sends it to the <a href="#update-db">Version Service server</a> in two ways:</p>
+<ul>
+<li>With the version check, when the Operator connects to the Version Service on the <code>upgradeOptions.schedule</code> schedule to get fresh version numbers and image paths for <a href="#update-minor-automatic">automatic upgrades</a>.</li>
+<li>With a separate telemetry request. The Operator sends it once an hour at a random minute while the cluster is <code>ready</code>. It also sends the request once when it starts managing the cluster. The request goes to the Percona Version Service even when automatic upgrades are disabled or the cluster uses its own Version Service.</li>
+</ul>
 <p>The landing page for this service, <a href="https://check.percona.com/">check.percona.com  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, explains what this service is.</p>
 <h2 aria-level="3" id="telemetry-cluster-and-software-versions">Cluster and software versions<a class="headerlink" href="#telemetry-cluster-and-software-versions" title="Permanent link">¶</a></h2>
 <p>The Operator reports the following for every cluster:</p>
 <ul>
 <li>Custom Resource ID (<code>metadata.uid</code>)</li>
 <li>Kubernetes version</li>
-<li>Platform (Kubernetes or OpenShift. Starting with Operator version 1.24, the Operator also collects the Kubernetes provider and appends it to the platform name. For example, <code>kubernetes-gke</code> for a Google Kubernetes Engine (GKE) cluster. If the Operator does not detect the provider, the value ends in <code>-unknown</code>)</li>
+<li>Platform and Kubernetes provider, for example <code>kubernetes-gke</code>. See <a href="#telemetry-platform-and-provider">Platform and provider</a></li>
 <li>Operator version</li>
 <li>Percona Server for MongoDB version</li>
 <li>Percona Backup for MongoDB (PBM) version</li>
@@ -42997,6 +43001,65 @@ the following steps:</p>
 <li>Whether <a href="#sidecar">sidecar containers</a> are used</li>
 </ul>
 <p>The Operator does not gather anything that identifies a system. The Custom Resource ID is a unique ID that Kubernetes generates for each Custom Resource.</p>
+<h2 aria-level="3" id="telemetry-platform-and-provider">Platform and provider<a class="headerlink" href="#telemetry-platform-and-provider" title="Permanent link">¶</a></h2>
+<p>The Operator reports the platform, <code>kubernetes</code> or <code>openshift</code>. Starting with version 1.24.0, it appends the Kubernetes provider, for example <code>kubernetes-gke</code> for Google Kubernetes Engine or <code>openshift-unknown</code> for OpenShift on a provider that the Operator doesn’t detect.</p>
+<p>The Operator detects these providers:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Provider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gke</code></td>
+<td>Google Kubernetes Engine (GKE)</td>
+</tr>
+<tr>
+<td><code>eks</code></td>
+<td>Amazon Elastic Kubernetes Service (EKS)</td>
+</tr>
+<tr>
+<td><code>aks</code></td>
+<td>Azure Kubernetes Service (AKS)</td>
+</tr>
+<tr>
+<td><code>doks</code></td>
+<td>DigitalOcean Kubernetes (DOKS)</td>
+</tr>
+<tr>
+<td><code>oke</code></td>
+<td>Oracle Container Engine for Kubernetes (OKE)</td>
+</tr>
+<tr>
+<td><code>ack</code></td>
+<td>Alibaba Cloud Container Service for Kubernetes (ACK)</td>
+</tr>
+<tr>
+<td><code>nkp</code></td>
+<td>Nutanix Kubernetes Platform (NKP)</td>
+</tr>
+<tr>
+<td><code>platform9</code></td>
+<td>Platform9</td>
+</tr>
+<tr>
+<td><code>tanzu</code></td>
+<td>VMware Tanzu</td>
+</tr>
+<tr>
+<td><code>rancher</code></td>
+<td>Rancher</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>None of the providers in this table</td>
+</tr>
+</tbody>
+</table>
+<p>The Operator detects the provider of the Kubernetes cluster it runs in. It does this once at startup. It checks the API groups that the cluster serves and the domain of the Kubernetes API server. For AKS, it also checks the API server certificate. For NKP, it checks the hardware vendor of the node. If several providers match, the cloud providers take precedence over Rancher and Tanzu. A GKE cluster that Rancher manages is reported as <code>gke</code>. The Operator sends only the provider value. It does not send the host names or certificates it checked.</p>
+<p>If you set the <a href="#operator-platform"><code>platform</code></a> option in the Custom Resource, the Operator reports this value instead of the detected platform and still appends the provider.</p>
 <h2 aria-level="3" id="telemetry-features-in-use">Features in use<a class="headerlink" href="#telemetry-features-in-use" title="Permanent link">¶</a></h2>
 <p>The Operator reports what features are in use. The Since column shows the Operator version that added each report.</p>
 <table>
