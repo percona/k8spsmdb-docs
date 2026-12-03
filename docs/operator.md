@@ -4641,7 +4641,17 @@ The point-in-time-recovery chunks compression level ([higher values result in be
 
 ### `backup.configuration.backupOptions.priority`
 
-The list of mongod nodes and their priority for making backups.
+The list of `mongod` members and their priority for making backups. In each replica set, PBM makes the backup on the member with the highest priority. Only members with a running PBM agent count. See [Adjust node priority for backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/backup-priority.html).
+
+The Operator passes your list to PBM unchanged, in every version, and PBM uses it for every backup, incremental ones included. Members you don't list get priority 1.0, the same as secondaries. This includes the primary and hidden members, which then lose their default order.
+
+If you don't set this option, PBM uses its default order: hidden members first, then secondaries, the primary last. Starting with version 1.24.0, the Operator adds no priorities of its own. In earlier versions, it gave priority 0.5 to the primary and to external members, so backups ran on the secondaries of the local cluster.
+
+**External members.** In [cross-site deployments](replication-backups.md), an [external member](replication-main.md) can make backups when a PBM agent runs next to it, for example when the cluster at the other site has backups enabled. Starting with version 1.24.0, these members rank the same as local secondaries, so a backup can run in the other cluster. To keep backups in one cluster, give its members a higher priority. Priorities break incremental backups, so you can't combine the two.
+
+!!! warning
+
+    Don't set this option if you use [physical incremental backups](backups-types.md#physical-incremental-backups). The Operator applies your priorities, and PBM chooses the member for each increment by them. The next increment can then run on another member than the base backup of its chain, and that increment fails. If you have set or changed priorities, remove them and start a new chain with an `incremental-base` backup.
 
 | Value type  | Example    |
 | ----------- | ---------- |

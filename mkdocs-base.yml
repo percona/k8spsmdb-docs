@@ -275,6 +275,7 @@ nav:
             - "Arbiter, non-voting and hidden nodes": arbiter.md
             - "Control Pod scheduling": constraints.md
         - Backup and restore:
+            - "Backup types": backups-types.md
             - backups-configure.md
             - "Configure storage for backups":
                 - backups-storage.md
