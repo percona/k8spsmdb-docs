@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6906,11 +6906,11 @@ window.addEventListener('afterprint', (event) => {
 <li>The <code>VolumeAttributesClass</code> feature gate is enabled for your Kubernetes cluster. </li>
 <li>
 <p>A CSI driver that supports <code>ModifyVolume</code>. The example of such driver on GKE is <code>pd.csi.storage.gke.io</code>. You can check the list of CSI drivers with the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>storageclasses
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>storageclasses
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                     PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                     PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
 premium-rwo              pd.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   5h18m
 standard                 kubernetes.io/gce-pd    Delete          Immediate              true                   5h18m
 standard-rwo (default)   pd.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   5h18m
@@ -6926,7 +6926,7 @@ standard-rwo (default)   pd.csi.storage.gke.io   Delete          WaitForFirstCon
 <ol>
 <li>
 <p>Create a <code>VolumeAttributesClass</code> configuration file. For example, <code>volume-attributes-class.yaml</code>:</p>
-<div class="highlight"><span class="filename">volume-attributes-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage.k8s.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">volume-attributes-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VolumeAttributesClass</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">silver</span>
@@ -6938,23 +6938,23 @@ standard-rwo (default)   pd.csi.storage.gke.io   Delete          WaitForFirstCon
 </li>
 <li>
 <p>Apply the configuration file to create the <code>VolumeAttributesClass</code> resource:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>volume-attributes-class.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>volume-attributes-class.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Check that the <code>VolumeAttributesClass</code> is created:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumeattributesclass<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumeattributesclass<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME     DRIVERNAME              AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME     DRIVERNAME              AGE
 silver   pd.csi.storage.gke.io   9m32s
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Reference the <code>VolumeAttributesClass</code> in the PVC template in your cluster’s Custom Resource (CR). For example, edit the <code>deploy/cr.yaml</code> file and add the following:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="nt">volumeSpec</span><span class="p">:</span>
@@ -6967,7 +6967,7 @@ silver   pd.csi.storage.gke.io   9m32s
 </li>
 <li>
 <p>Apply the changes to your cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Behavior</p>
@@ -6976,11 +6976,11 @@ silver   pd.csi.storage.gke.io   9m32s
 </li>
 <li>
 <p>Verify that the <code>VolumeAttributesClass</code> was applied to the PVC:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>apiVersion: v1
+<div class="language-text no-copy highlight"><pre><span></span><code>apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: my-cluster-name-rs0-0

@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6837,14 +6837,14 @@ window.addEventListener('afterprint', (event) => {
 <p>Data-at-rest encryption using a Kubernetes Secret allows you to securely store the encryption key used by Percona Server for MongoDB directly in your cluster, without relying on an external key management service. This guide explains how to configure the Operator to use a Secret for managing your MongoDB encryption key.</p>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code>
 with your value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 <h2 id="configuration-steps">Configuration steps<a data-markdown-ignore class="headerlink" href="#configuration-steps" title="Permanent link">¶</a></h2>
 <ol>
 <li>
 <p>Set the encryption key Secret name. </p>
 <p>In your Custom Resource file, set <code>secrets.encryptionKey</code> to the name of the Secret that will hold the encryption key. The default Secret name is <code>my-cluster-name-mongodb-encryption-key</code>. If you use your own key and Secret, reference that Secret name here:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">secrets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">encryptionKey</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-mongodb-encryption-key</span>
 </code></pre></div>
@@ -6867,7 +6867,7 @@ with your value:</p>
 <p><code>encryptionCipherMode</code> – Use <code>AES256-CBC</code> (default) or <code>AES256-GCM</code>. </p>
 </li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">  </span><span class="no">...</span>
 <span class="w">  </span><span class="no">security:</span>
@@ -6878,17 +6878,17 @@ with your value:</p>
 </li>
 <li>
 <p>Apply the updated Custom Resource:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The Operator creates or uses the encryption key Secret and rolls out the configuration to the MongoDB pods. This triggers the rolling restart of your database Pods. After the rollout completes, data written by MongoDB will be encrypted at rest.</p>
 </li>
 <li>
 <p>Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (<code>databaseAdmin</code> or <code>clusterAdmin</code>) and run the following command against the <code>admin</code> database:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">serverStatus</span><span class="p">().</span><span class="nx">encryptionAtRest</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">serverStatus</span><span class="p">().</span><span class="nx">encryptionAtRest</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"encryptionEnabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"encryptionCipherMode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AES256-CBC"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"encryptionKeyId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"local"</span>
@@ -6900,7 +6900,7 @@ with your value:</p>
 <h2 id="verify-encryption-is-active">Verify encryption is active<a data-markdown-ignore class="headerlink" href="#verify-encryption-is-active" title="Permanent link">¶</a></h2>
 <p>The encryption key Secret must exist before the cluster starts, and its name must match
 <code>secrets.encryptionKey</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>encryption-key
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>encryption-key
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The cluster must reach the <code>ready</code> state. If <code>mongod</code> cannot read the key, Pods fail to start

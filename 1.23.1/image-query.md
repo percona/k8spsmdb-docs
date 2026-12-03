@@ -2,9 +2,9 @@
 
 # Retrieve Percona certified images
 
-When preparing for the upgrade, you must have the list of compatible images for a specific Operator version and the database version you wish to update to. You can either manually find the images in the [list of certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.html) or you can get this list by querying the **Version Service** server.
+When preparing for the upgrade, you must have the list of compatible images for a specific Operator version and the database version you wish to update to. You can either manually find the images in the [list of certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md) or you can get this list by querying the **Version Service** server.
 
-Security builds use numbered tags that the Version Service does not list. See [Operator security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.html) to find and use those tags.
+Security builds use numbered tags that the Version Service does not list. See [Operator security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.md) to find and use those tags.
 
 ### What is the Version Service?
 
@@ -14,7 +14,7 @@ The **Version Service** is a centralized repository that the Percona Operator fo
 
 You can manually query the Version Service using the `curl` command. The basic syntax is:
 
-```
+```bash
 curl https://check.percona.com/versions/v1/psmdb-operator/<operator-version>/<psmdb-version> | jq -r '.versions[].matrix'
 ```
 
@@ -25,13 +25,13 @@ where:
 
 For example, to retrieve the list of images for the Operator version `1.20.0` and the latest version of Percona Server for MongoDB 8.0, use the following command:
 
-```
+```bash
 curl https://check.percona.com/versions/v1/psmdb-operator/1.20.0/8.0-latest |jq -r '.versions[].matrix'
 ```
 
 Sample output
 
-```
+```text
 {
 "mongod": {
     "8.0.8-3": {
@@ -73,13 +73,13 @@ Sample output
 
 To narrow down the search and check the Percona Server for MySQL images available for a specific Operator version (`1.20.1` in the following example), use the following command:
 
-```
+```bash
 curl -s https://check.percona.com/versions/v1/psmdb-operator/1.20.1 | jq -r '.versions[0].matrix.mongod | to_entries[] | "\(.key)\t\(.value.imagePath)\t\(.value.status)"'
 ```
 
 Sample output
 
-```
+```text
 6.0.15-12   percona/percona-server-mongodb:6.0.15-12    available
 6.0.16-13   percona/percona-server-mongodb:6.0.16-13    available
 6.0.18-15   percona/percona-server-mongodb:6.0.18-15-multi  available

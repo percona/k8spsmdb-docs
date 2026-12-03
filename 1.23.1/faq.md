@@ -28,7 +28,7 @@ Generally, rely on the quickstart guide if you are a beginner user of the specif
 
 Percona Operator for MongoDB works with all active major versions of Percona Server for MongoDB. The exact version is determined by the Docker image in use.
 
-The Operator uses Percona-certified Docker images, which you can find [here](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.html). For example, Percona Server for MongoDB 8.3 is supported with the following recommended version: 8.3.13-4.
+The Operator uses Percona-certified Docker images, which you can find [here](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md). For example, Percona Server for MongoDB 8.3 is supported with the following recommended version: 8.3.13-4.
 
 Check the [Percona Server for MongoDB release notes](https://docs.percona.com/percona-server-for-mongodb/latest/release_notes/index.html) for more details on the exact version of the latest major version. Use the version switcher to check other major versions.
 
@@ -38,7 +38,7 @@ The Operator allows you to deploy additional containers to the Pod. Such contain
 
 You can use sidecar containers to run debugging tools, some specific monitoring solutions, etc. Add such sidecar container to the `deploy/cr.yaml` configuration file, specifying its name and image, and possibly a command to run:
 
-```
+```yaml
 spec:
   replsets:
   - name: rs0
@@ -57,7 +57,7 @@ Note
 
 Custom sidecar containers [can easily access other components of your cluster](https://kubernetes.io/docs/concepts/workloads/pods/#resource-sharing-and-communication) . Therefore they should be used carefully and by experienced users only.
 
-Find more information on sidecar containers in the appropriate [documentation page](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html).
+Find more information on sidecar containers in the appropriate [documentation page](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md).
 
 ## How to provoke the initial sync of a Pod?
 
@@ -72,7 +72,7 @@ In the case of a “regular” MongoDB, wiping the dbpath would trigger such res
 
 1. Delete the appropriate PVC and Pod. For example, wiping out the `my-cluster-name-rs0-2` Pod should look as follows:
 
-   ```
+   ```bash
    kubectl delete pod/my-cluster-name-rs0-2 pvc/mongod-data-my-cluster-name-rs0-2
    ```
 

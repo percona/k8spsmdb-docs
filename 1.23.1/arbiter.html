@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6954,7 +6954,7 @@ window.addEventListener('afterprint', (event) => {
 <p>An Arbiter node participates in replica set elections but stores no data. Its role is to break ties in a replica set with an even number of data-bearing nodes, so a primary can always be elected. Because it holds no data, an Arbiter needs minimal resources and no persistent volume. Use it to reduce costs.</p>
 <p>To add an Arbiter node, add an <code>arbiter</code> section under <code>replsets</code> in your <code>deploy/cr.yaml</code> file and set <code>enabled</code> and <code>size</code>.</p>
 <p>This example creates a cluster with 4 data instances and 1 Arbiter:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">  </span><span class="nt">arbiter</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -6962,16 +6962,16 @@ window.addEventListener('afterprint', (event) => {
 </code></pre></div>
 <p>Find the description of other available options in the <a href="operator.html#replsetsarbiterenabled">replsets.arbiter section</a> of the <a href="operator.html">Custom Resource options reference</a>.</p>
 <p><strong>Verify the Arbiter joined the replica set.</strong> <a href="connection-secrets.html#open-an-interactive-shell-with-mongosh">Connect to the cluster</a>, then check its state:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">status</span><span class="p">().</span><span class="nx">members</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">status</span><span class="p">().</span><span class="nx">members</span>
 </code></pre></div>
 <p>The Arbiter’s entry shows <code>stateStr: 'ARBITER'</code>. To confirm it’s configured as an arbiter (not just currently acting as one), check the replica set configuration instead:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">conf</span><span class="p">().</span><span class="nx">members</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">conf</span><span class="p">().</span><span class="nx">members</span>
 </code></pre></div>
 <p>The same entry shows <code>arbiterOnly: true</code>.</p>
 <h3 id="default-read-and-write-concern-for-replica-sets-with-an-arbiter">Default read and write concern for replica sets with an Arbiter<a data-markdown-ignore class="headerlink" href="#default-read-and-write-concern-for-replica-sets-with-an-arbiter" title="Permanent link">¶</a></h3>
 <p>MongoDB’s <a href="https://www.mongodb.com/docs/manual/reference/write-concern/#implicit-default-write-concern">implicit default write concern  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> falls back to <code>w: 1</code> instead of <code>w: "majority"</code> when a replica set has an Arbiter and the number of data-bearing voting members alone isn’t enough to reach a voting majority — for example, 2 data nodes plus 1 Arbiter, which is exactly the kind of configuration this Operator’s Arbiter feature is meant for. With <code>w: 1</code>, the primary acknowledges a write as soon as it applies it locally. If the primary then fails over before that write replicates to the secondary, the write is silently <a href="https://www.mongodb.com/docs/manual/core/replica-set-rollbacks/">rolled back  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> once the old primary rejoins the set, even though the client already received a success response. To close this gap, the Operator always sets the cluster-wide default read and write concern to <code>majority</code> whenever a replica set has an Arbiter enabled, regardless of the exact node count.</p>
 <p>Note the trade-off: with <code>w: "majority"</code> in a Primary-Secondary-Arbiter (PSA) replica set, the Arbiter holds no data and therefore can never acknowledge a write, so <code>majority</code> effectively requires both the primary and the secondary to be up. If the secondary becomes unavailable, <code>majority</code>-write-concern operations can stall or time out. You can override the Operator’s defaults using the <a href="operator.html#defaultrwconcernreadconcern"><code>defaultRWConcern</code></a> section in your <code>deploy/cr.yaml</code> file if you’d rather favor availability over this durability guarantee:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">defaultRWConcern</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">readConcern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">majority</span>
 <span class="w">    </span><span class="nt">writeConcern</span><span class="p">:</span>
@@ -6981,7 +6981,7 @@ window.addEventListener('afterprint', (event) => {
 <p>Setting <code>defaultRWConcern</code> also applies the specified default read and write concern to replica sets without an Arbiter, and to sharded clusters.</p>
 <h3 id="prevent-arbiter-nodes-on-the-same-kubernetes-hosts-with-data-bearing-replica-set-members">Prevent Arbiter nodes on the same Kubernetes hosts with data-bearing replica set members<a data-markdown-ignore class="headerlink" href="#prevent-arbiter-nodes-on-the-same-kubernetes-hosts-with-data-bearing-replica-set-members" title="Permanent link">¶</a></h3>
 <p>By default, Arbiter nodes can run on the same Kubernetes hosts as your data nodes, which keeps the node count down but raises the odds of a 50/50 vote split if the network partitions. To prevent this, apply an <a href="constraints.html#affinity-and-anti-affinity">anti-affinity</a> constraint that forces Arbiter nodes onto separate nodes:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">arbiter</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">arbiter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
@@ -7003,7 +7003,7 @@ window.addEventListener('afterprint', (event) => {
 <p>A non-voting node is a secondary that holds a full copy of the data but does not vote in primary elections. Use it to scale a replica set beyond the seven-member voting limit, or to place a member in a remote location where network latency would make it a liability as a voter.</p>
 <p>To add non-voting nodes, set <code>replsets.nonvoting.enabled</code> and <code>replsets.nonvoting.size</code> in your <code>deploy/cr.yaml</code> file.</p>
 <p>This example creates a cluster with 3 data instances and 1 non-voting instance:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">  </span><span class="nt">nonvoting</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7012,7 +7012,7 @@ window.addEventListener('afterprint', (event) => {
 <p>Find the description of other available options in the <a href="operator.html#replsetsnonvotingenabled">replsets.nonvoting section</a> of the <a href="operator.html">Custom Resource options reference</a>.</p>
 <p>You can also add a non-voting node or an external arbiter in another location through the <code>externalNodes</code> option. See <a href="replication.html#voting-members-across-sites">Voting members across sites</a> and <a href="replication-multi-dc.html#deploy-primary-secondary-arbiter-across-sites">Deploy Primary-Secondary-Arbiter across sites</a> for details.</p>
 <p><strong>Verify the node is non-voting.</strong> <a href="connection-secrets.html#open-an-interactive-shell-with-mongosh">Connect to the cluster</a>, then run:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">config</span><span class="p">().</span><span class="nx">members</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">config</span><span class="p">().</span><span class="nx">members</span>
 </code></pre></div>
 <p>The non-voting member’s entry shows <code>votes: 0</code>.</p>
 <h2 id="hidden-nodes">Hidden nodes<a data-markdown-ignore class="headerlink" href="#hidden-nodes" title="Permanent link">¶</a></h2>
@@ -7020,7 +7020,7 @@ window.addEventListener('afterprint', (event) => {
 <p>Hidden nodes are useful for backups, reporting, or other workloads that must not affect primary operations.</p>
 <p>To add a hidden node, set <code>replsets.hidden.enabled</code> and <code>replsets.hidden.size</code> in your <code>deploy/cr.yaml</code> file.</p>
 <p>This example creates a cluster with 3 data instances and 2 hidden nodes:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">  </span><span class="nt">hidden</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7028,7 +7028,7 @@ window.addEventListener('afterprint', (event) => {
 </code></pre></div>
 <p>Find the description of other available options in the <a href="operator.html#replsetshiddenenabled">replsets.hidden section</a> of the <a href="operator.html">Custom Resource options reference</a>.</p>
 <p><strong>Verify the node is hidden.</strong> <a href="connection-secrets.html#open-an-interactive-shell-with-mongosh">Connect to the cluster</a>, then run:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">config</span><span class="p">().</span><span class="nx">members</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">config</span><span class="p">().</span><span class="nx">members</span>
 </code></pre></div>
 <p>The hidden member’s entry shows <code>hidden: true</code> and <code>priority: 0</code>.</p>
 <h3 id="manage-voting-members-in-replica-set">Manage voting members in replica set<a data-markdown-ignore class="headerlink" href="#manage-voting-members-in-replica-set" title="Permanent link">¶</a></h3>
@@ -7039,7 +7039,7 @@ window.addEventListener('afterprint', (event) => {
 <li>If the number of voting members exceeds 7, the Operator converts enough nodes to non-voting to stay within MongoDB’s limit of 7 voting members.</li>
 </ul>
 <p>To inspect the current configuration, connect to the cluster with clusterAdmin privileges and run:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">config</span><span class="p">()</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">rs</span><span class="p">.</span><span class="nx">config</span><span class="p">()</span>
 </code></pre></div>
 <hr>
 <div class="md-source-file">

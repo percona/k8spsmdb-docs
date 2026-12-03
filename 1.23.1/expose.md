@@ -4,7 +4,7 @@
 
 The Operator provides entry points for accessing the database by client applications in several scenarios. In all cases, the cluster is exposed using regular Kubernetes [Service objects](https://kubernetes.io/docs/concepts/services-networking/service/) , which the Operator configures.
 
-This document describes how to use [Custom Resource manifest options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html) to expose clusters deployed with the Operator.
+This document describes how to use [Custom Resource manifest options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md) to expose clusters deployed with the Operator.
 
 ## Choose how to expose your cluster
 
@@ -27,43 +27,45 @@ A replica set advertises the hostnames its members were configured with. If clie
 
 ## Using a single entry point in a sharded cluster
 
-By default, the Operator deploys Percona Server for MongoDB as a [sharded cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html). This means the database cluster runs special `mongos` Pods - query routers, which act as entry points for client applications:
+By default, the Operator deploys Percona Server for MongoDB as a [sharded cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md). This means the database cluster runs special `mongos` Pods - query routers, which act as entry points for client applications:
 
-By default, the Operator creates `mongos` Service with a ClusterIP service type Service. The service type is controlled by the [sharding.mongos.expose.type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexposetype) option in the Custom Resource. The Service works in a round-robin fashion between all the `mongos` Pods.
+*Image: image*
+
+By default, the Operator creates `mongos` Service with a ClusterIP service type Service. The service type is controlled by the [sharding.mongos.expose.type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposetype) option in the Custom Resource. The Service works in a round-robin fashion between all the `mongos` Pods.
 
 To view the Service endpoints, run the following command:
 
-```
+```bash
 kubectl get psmdb
 ```
 
 Expected output
 
-```
+```text
 NAME              ENDPOINT                                             STATUS   AGE
 my-cluster-name   my-cluster-name-mongos.<namespace>.svc.cluster.local     ready    85m
 ```
 
-To connect to MongoDB, you need the MongoDB connection string URI. The Operator automatically constructs it for the `databaseAdmin` user and stores it in the connection Secret `<cluster-name>-databaseadmin-conn-str`. To learn more about connection secrets, see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html).
+To connect to MongoDB, you need the MongoDB connection string URI. The Operator automatically constructs it for the `databaseAdmin` user and stores it in the connection Secret `<cluster-name>-databaseadmin-conn-str`. To learn more about connection secrets, see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md).
 
 For a sharded cluster, use the value from the `databaseAdmin_mongos_connectionString` key of the connection Secret.
 
 Run the following command to retrieve the value:
 
-```
+```bash
 kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
   -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
 ```
 
 Sample output
 
-```
+```text
 mongodb://databaseAdmin:databaseAdminPassword@34.118.227.158:27017/admin?authSource=admin
 ```
 
 Alternatively, you can construct the MongoDB connection string URI manually. For the sharded cluster, specify the `mongos` endpoint. This is the example format:
 
-```
+```bash
 mongosh "mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.<namespace>.svc.cluster.local/admin?authSource=admin"
 ```
 
@@ -73,38 +75,40 @@ Make sure every part of the connection string reflects your environment:
 - **my-cluster-name**: use the name of your database cluster. Get the name by running `kubectl get psmdb` command
 - **`<namespace>`**: the Kubernetes namespace where your cluster is deployed
 
-If [TLS is enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html), include the appropriate TLS parameters in the URI or use the connection string Secret, which adds them automatically. Note that a generated connection string has `tls=true` and this also requires a client certificate - see [Connect with a client certificate](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html#connect-with-a-client-certificate) for how to extract and use one.
+If [TLS is enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md), include the appropriate TLS parameters in the URI or use the connection string Secret, which adds them automatically. Note that a generated connection string has `tls=true` and this also requires a client certificate - see [Connect with a client certificate](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#connect-with-a-client-certificate) for how to extract and use one.
 
 Warning
 
-A ClusterIP Service endpoint is only reachable inside Kubernetes. If you need to connect from the outside, you need to expose the mongos Pods by using the NodePort or Load Balancer Service types. See the [Connecting from outside Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#connecting-from-outside-kubernetes) section below for details.
+A ClusterIP Service endpoint is only reachable inside Kubernetes. If you need to connect from the outside, you need to expose the mongos Pods by using the NodePort or Load Balancer Service types. See the [Connecting from outside Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#connecting-from-outside-kubernetes) section below for details.
 
 ## Accessing replica set Pods
 
-If Percona Server for MongoDB [sharding mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html) is turned **off**, the Operator deploys Percona Server for MongoDB as a replica set. In this case, an application needs to connect to all the MongoDB Pods of the replica set:
+If Percona Server for MongoDB [sharding mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md) is turned **off**, the Operator deploys Percona Server for MongoDB as a replica set. In this case, an application needs to connect to all the MongoDB Pods of the replica set:
+
+*Image: image*
 
 When Kubernetes creates Pods, each Pod gets an IP address in the internal virtual network of the cluster. Since Pod creation and destruction is a dynamic process, binding communication to specific IP addresses would cause problems as the cluster scales or undergoes maintenance. For this reason, you should connect to Percona Server for MongoDB using Kubernetes internal DNS names in the connection string URI.
 
-By default, the Operator creates Services for mongod Pods with a ClusterIP service type Service. The service type is controlled by the [replsets.expose.type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsexposetype) option. The Service works in a round-robin fashion between all the mongod Pods of the replica set.
+By default, the Operator creates Services for mongod Pods with a ClusterIP service type Service. The service type is controlled by the [replsets.expose.type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsexposetype) option. The Service works in a round-robin fashion between all the mongod Pods of the replica set.
 
 You can get the actual Service endpoints by running the following command:
 
-```
+```bash
 kubectl get psmdb
 ```
 
 Expected output
 
-```
+```text
 NAME              ENDPOINT                                             STATUS   AGE
 my-cluster-name   my-cluster-name-rs0.<namespace>.svc.cluster.local        ready    2m19s
 ```
 
-To connect to a MongoDB replica set, use the `databaseAdmin_<replset>_connectionString` or `databaseAdmin_<replset>_connectionStringSrv` key from the `<cluster-name>-databaseadmin-conn-str` Secret. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html).
+To connect to a MongoDB replica set, use the `databaseAdmin_<replset>_connectionString` or `databaseAdmin_<replset>_connectionStringSrv` key from the `<cluster-name>-databaseadmin-conn-str` Secret. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md).
 
 Alternatively, construct the URI manually. This is the example format:
 
-```
+```bash
 mongosh "mongodb+srv://databaseAdmin:databaseAdminPassword@my-cluster-name-rs0.<namespace name>.svc.cluster.local/admin?authSource=admin&replicaSet=rs0"
 ```
 
@@ -116,7 +120,7 @@ Make sure every part of the connection string reflects your environment:
 
 Warning
 
-A ClusterIP Service endpoint is only reachable inside Kubernetes. If you need to connect from the outside, you need to expose the mongod Pods by using the NodePort or Load Balancer Service types. See the [Connecting from outside Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#connecting-from-outside-kubernetes) section below for details.
+A ClusterIP Service endpoint is only reachable inside Kubernetes. If you need to connect from the outside, you need to expose the mongod Pods by using the NodePort or Load Balancer Service types. See the [Connecting from outside Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#connecting-from-outside-kubernetes) section below for details.
 
 ## Connecting from outside Kubernetes
 
@@ -134,20 +138,20 @@ To expose Pods externally, configure the following option in the Custom Resource
 
     If the NodePort type is used, the URI looks like this:
 
-    ```
+    ```text
     mongodb://databaseAdmin:databaseAdminPassword@<node1>:<port1>,<node2>:<port2>,<node3>:<port3>/admin?replicaSet=rs0&ssl=false
     ```
 
     All Node addresses should be *directly* reachable by the application.
 
-    The `expose.externalTrafficPolicy` Custom Resource option in [`replsets`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsexposeexternaltrafficpolicy), [`sharding.configsvrReplSet`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingconfigsvrreplsetexposeexternaltrafficpolicy), and [`sharding.mongos`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexternaltrafficpolicy) subsections controls how external traffic is routed:
+    The `expose.externalTrafficPolicy` Custom Resource option in [`replsets`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsexposeexternaltrafficpolicy), [`sharding.configsvrReplSet`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingconfigsvrreplsetexposeexternaltrafficpolicy), and [`sharding.mongos`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexternaltrafficpolicy) subsections controls how external traffic is routed:
 
     - `Local`: Traffic is routed to node-local endpoints. External requests will be dropped if there is no available Pod on the Node.
     - `Cluster`: Traffic can be routed to any Node in the cluster, but this adds extra latency and does not preserve the client IP address.
 
   - **`LoadBalancer`**: Exposes the Pod externally using a cloud provider’s load balancer. Both [ClusterIP and NodePort Services are automatically created](https://kubernetes.io/docs/concepts/services-networking/service/#loadbalancer) in this variant.
 
-When replica sets or `mongos` Pods are exposed, the Operator adds `_connectionStringExposed` keys to the connection Secret. Use them instead of building external URIs manually. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html).
+When replica sets or `mongos` Pods are exposed, the Operator adds `_connectionStringExposed` keys to the connection Secret. Use them instead of building external URIs manually. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md).
 
 ## Automatic DNS records with External DNS
 
@@ -172,7 +176,7 @@ To use External DNS, ensure you have:
 
 **Replica set**
 
-```
+```yaml
 replsets:
   - name: rs0
     size: 3
@@ -195,7 +199,7 @@ After you apply the configuration, the Operator annotates each per-Pod Service f
 
 **Sharded cluster**
 
-```
+```yaml
 replsets:
   - name: rs0
     size: 3
@@ -228,14 +232,14 @@ sharding:
         ttl: 300                        # optional; DNS TTL in seconds
 ```
 
-You can set `expose.externalDNS` under [`sharding.configsvrReplSet`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingconfigsvrreplsetexposeexternaldnsprefix) and [`sharding.mongos`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexposeexternaldnsprefix). Hostname patterns depend on the component:
+You can set `expose.externalDNS` under [`sharding.configsvrReplSet`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingconfigsvrreplsetexposeexternaldnsprefix) and [`sharding.mongos`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposeexternaldnsprefix). Hostname patterns depend on the component:
 
-| Component                                                                                                                                           | Hostname pattern                             |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Replica sets                                                                                                                                        | `{prefix}-{replsetName}-{podIndex}.{domain}` |
-| Config servers                                                                                                                                      | `{prefix}-cfgsvr-{podIndex}.{domain}`        |
-| Mongos with [`servicePerPod`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexposeserviceperpod) enabled | `{prefix}-mongos-{podIndex}.{domain}`        |
-| Mongos with `servicePerPod` disabled                                                                                                                | `{prefix}-mongos.{domain}`                   |
+| Component                                                                                                                                         | Hostname pattern                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Replica sets                                                                                                                                      | `{prefix}-{replsetName}-{podIndex}.{domain}` |
+| Config servers                                                                                                                                    | `{prefix}-cfgsvr-{podIndex}.{domain}`        |
+| Mongos with [`servicePerPod`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposeserviceperpod) enabled | `{prefix}-mongos-{podIndex}.{domain}`        |
+| Mongos with `servicePerPod` disabled                                                                                                              | `{prefix}-mongos.{domain}`                   |
 
 If you omit `prefix`, the Operator uses `metadata.name` from the custom resource instead. With `metadata.name: my-cluster-name` and no `prefix` field, the hostname for the first Pod would be `my-cluster-name-rs0-0.mongo.example.com`.
 
@@ -256,11 +260,11 @@ The Operator owns the External DNS annotations it generates. The rules are:
 
 To make all database Pods accessible, Percona Operator for MongoDB can assign a [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) to each Pod. This Service per Pod option allows your application to handle Cursor tracking instead of relying on a single Service. This solves the problem of `CursorNotFound` errors that occur when a Service transparently cycles between mongos instances while your client is still iterating a cursor on a large collection.
 
-This feature can be enabled for both sharded and non-sharded clusters by setting the [sharding.mongos.expose.servicePerPod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexposeserviceperpod) Custom Resource option to `true` in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file.
+This feature can be enabled for both sharded and non-sharded clusters by setting the [sharding.mongos.expose.servicePerPod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposeserviceperpod) Custom Resource option to `true` in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file.
 
 If this feature is enabled with the `expose.type: NodePort`, the created Services look like this:
 
-```
+```bash
 kubectl get svc
 NAME                       TYPE           CLUSTER-IP      EXTERNAL-IP    PORT(S)                      AGE
 my-cluster-name-mongos-0   NodePort       10.38.158.103   <none>         27017:31689/TCP              12s
@@ -276,7 +280,7 @@ Note
 
 Before v1.14, the Operator used the exposed IP addresses in the replica set configuration in the case of the exposed replica set.
 
-You can still restore the previous behavior. For example, to configure the replica set with external IP addresses for [multi-cluster deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html).
+You can still restore the previous behavior. For example, to configure the replica set with external IP addresses for [multi-cluster deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md).
 
 The `clusterServiceDNSMode` field in the Custom Resource controls which addresses the Operator writes into the replica set configuration. You can set it to one of the following values:
 
@@ -292,11 +296,11 @@ If backups are enabled in your cluster, you need to restart replica set and conf
 
 To make a manual restart, run the `kubectl rollout restart sts <clusterName>-<replsetName>` command for each replica set in the `spec.replsets`. For sharded cluster, also restart config servers with the `kubectl rollout restart sts <clusterName>-cfg`.
 
-Alternatively, you can simply [restart your cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.html).
+Alternatively, you can simply [restart your cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.md).
 
 ### Override hostnames with external domain names
 
-When members must be reachable by externally resolvable DNS names such as through an Ingress, TransportServer, LoadBalancer hostname, or another cross-cluster DNS entry — use [`replsets.replsetOverrides`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsreplsetoverridesmember-namehost) instead of relying on `clusterServiceDNSMode=External` and IP addresses.
+When members must be reachable by externally resolvable DNS names such as through an Ingress, TransportServer, LoadBalancer hostname, or another cross-cluster DNS entry — use [`replsets.replsetOverrides`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsreplsetoverridesmember-namehost) instead of relying on `clusterServiceDNSMode=External` and IP addresses.
 
 With `replsetOverrides`, you replace the default local FQDN of each Pod with a custom host and, optionally, port in the MongoDB replica set configuration. Typical use cases include:
 
@@ -306,13 +310,13 @@ With `replsetOverrides`, you replace the default local FQDN of each Pod with a c
 **Important considerations:**
 
 - The Operator does **not** validate overridden hostnames. **You must ensure DNS resolution and network connectivity from every replica set member to those names**.
-- Include every overridden hostname in your TLS certificates. Operator-generated certificates usually are not enough for external domain names; [generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html) when needed.
+- Include every overridden hostname in your TLS certificates. Operator-generated certificates usually are not enough for external domain names; [generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md) when needed.
 - [Expose the Pods](#connecting-from-outside-kubernetes) so the external name can route to the correct Service.
 - After you set replica set name overrides, the Operator updates replica set hosts one by one (secondaries first, primary last).
 
 Set `replsetOverrides` under the replica set in `deploy/cr.yaml`. Each key must be the **Pod name**. The value of `host` is the external domain name. Also include the port if it is not the default `27017` port:
 
-```
+```yaml
 ...
 replsets:
 - name: rs0
@@ -331,7 +335,7 @@ replsets:
 
 You can also add custom tags to members under the same override:
 
-```
+```yaml
 replsetOverrides:
   my-cluster-name-rs0-0:
     host: rs0-0.example.com:27017
@@ -339,7 +343,7 @@ replsetOverrides:
       team: cloud
 ```
 
-You can use these external domain names when you [split a replica set across multiple data centers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html). Override each local member with `replsetOverrides`, and register remote members with `externalNodes` using the same style of externally reachable hostnames.
+You can use these external domain names when you [split a replica set across multiple data centers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md). Override each local member with `replsetOverrides`, and register remote members with `externalNodes` using the same style of externally reachable hostnames.
 
 ### Application protocol support for service mesh integrations
 
@@ -355,7 +359,7 @@ The `appProtocol` field is set automatically by the Operator and cannot be confi
 
 Split-horizon can be configured via the `replset.splitHorizons` subsection in the Custom Resource options. Set it in the `deploy/cr.yaml` configuration file as follows:
 
-```
+```yaml
     ...
     replsets:
       - name: rs0
@@ -385,9 +389,9 @@ Starting with version 1.24.0, the Operator updates those certificates when you a
 
 The Operator adds DNS names that are missing. It does not remove a DNS name when you delete it from `splitHorizons`. Replica set members stop advertising that horizon. The certificate still lists the old name.
 
-Horizon DNS names that you set only under [`replsets.replsetOverrides.<pod-name>.horizons`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsreplsetoverridesmember-namehorizonshorizon-name) are included starting with version 1.24.0. When the same horizon key is set in both `splitHorizons` and `replsetOverrides`, the certificate uses the override. On versions 1.22 and 1.23, the Operator adds horizon names only when `splitHorizons` is set.
+Horizon DNS names that you set only under [`replsets.replsetOverrides.<pod-name>.horizons`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsreplsetoverridesmember-namehorizonshorizon-name) are included starting with version 1.24.0. When the same horizon key is set in both `splitHorizons` and `replsetOverrides`, the certificate uses the override. On versions 1.22 and 1.23, the Operator adds horizon names only when `splitHorizons` is set.
 
-The Operator does not change certificates that you provide. When you [generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html), or when `tls.certManagementPolicy` is `userProvidedOnly`, add each horizon DNS name to the certificate yourself.
+The Operator does not change certificates that you provide. When you [generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md), or when `tls.certManagementPolicy` is `userProvidedOnly`, add each horizon DNS name to the certificate yourself.
 
 Split horizon has following limitations:
 
@@ -398,11 +402,11 @@ Split horizon has following limitations:
 ## Limitations
 
 - Exposing a cluster with `LoadBalancer` Services creates one cloud load balancer per exposed Pod, which has a direct cost and may hit provider quotas.
-- Multi-cluster and multi-region deployments have their own connectivity rules on top of these - see [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html).
-- `clusterServiceDNSMode: ServiceMesh` cannot be combined with multi-cluster Services. See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.html).
+- Multi-cluster and multi-region deployments have their own connectivity rules on top of these - see [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md).
+- `clusterServiceDNSMode: ServiceMesh` cannot be combined with multi-cluster Services. See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md).
 
 ## See also
 
-- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html)
-- [Transport encryption (TLS/SSL)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html) - external endpoints should require TLS
-- [About security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.html)
+- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md)
+- [Transport encryption (TLS/SSL)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md) - external endpoints should require TLS
+- [About security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.md)

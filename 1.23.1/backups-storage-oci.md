@@ -29,7 +29,7 @@ When you use the user principal authentication method, you need an API signing k
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -41,7 +41,7 @@ Follow these steps:
 
    **in Linux**
 
-   ```
+   ```bash
    echo -n 'ocid1.tenancy.oc1..aaaa...' | base64 --wrap=0
    echo -n 'ocid1.user.oc1..aaaa...' | base64 --wrap=0
    echo -n 'aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99' | base64 --wrap=0
@@ -50,7 +50,7 @@ Follow these steps:
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n 'ocid1.tenancy.oc1..aaaa...' | base64
    echo -n 'ocid1.user.oc1..aaaa...' | base64
    echo -n 'aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99' | base64
@@ -67,7 +67,7 @@ Follow these steps:
 
    oci-secret.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -82,7 +82,7 @@ Follow these steps:
 
 1. Create the Kubernetes Secrets object:
 
-   ```
+   ```bash
    kubectl apply -f oci-secret.yaml -n $NAMESPACE
    ```
 
@@ -93,7 +93,7 @@ Follow these steps:
    - `storages.NAME.oci.credentials.type` - set to `userPrincipal`
    - `storages.NAME.oci.credentials.secretName` - the name of the Secret you created in the previous step
 
-   ```
+   ```yaml
    backup:
      storages:
        oci:
@@ -109,13 +109,13 @@ Follow these steps:
 
    Organizing backups
 
-   You can use the [prefix](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backupstoragesstorage-nameociprefix) option to specify a path (sub-folder) inside the bucket where backups will be stored. If you don’t set a prefix, backups are stored in the root directory.
+   You can use the [prefix](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupstoragesstorage-nameociprefix) option to specify a path (sub-folder) inside the bucket where backups will be stored. If you don’t set a prefix, backups are stored in the root directory.
 
-   These and other options within the `storages.NAME.oci` subsection are further described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   These and other options within the `storages.NAME.oci` subsection are further described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -133,26 +133,26 @@ Follow these steps:
 
 1. Create a namespace for your cluster, for example `psmdb-workload-identity`. Export it as an environment variable:
 
-   ```
+   ```bash
    kubectl create namespace psmdb-workload-identity
    export NAMESPACE=psmdb-workload-identity
    ```
 
 1. Create a Service Account that the database pods will use, for example `backup-service-account`:
 
-   ```
+   ```bash
    kubectl create serviceaccount backup-service-account -n $NAMESPACE
    ```
 
 1. Add this statement to an OCI policy that grants this Service Account access to Object Storage. Replace the namespace, Service Account, and cluster OCID with your own values:
 
-   ```
+   ```text
    Allow any-user to manage objects in tenancy where all {request.principal.type='workload', request.principal.namespace='psmdb-workload-identity', request.principal.service_account='backup-service-account', request.principal.cluster_id='<cluster-ocid>'}
    ```
 
 1. Configure the database pods to use this Service Account by setting the `serviceAccountName` option for your replica set in the `deploy/cr.yaml` Custom Resource:
 
-   ```
+   ```yaml
    replsets:
      - name: rs0
        size: 3
@@ -162,7 +162,7 @@ Follow these steps:
 
 1. Add this statement to the an OCI policy for the `percona-server-mongodb-operator` Service Account. Replace the namespace and cluster OCID with your own values:
 
-   ```
+   ```text
    Allow any-user to manage objects in tenancy where all {request.principal.type='workload', request.principal.namespace='<operator-namespace>', request.principal.service_account='percona-server-mongodb-operator', request.principal.cluster_id='<cluster-ocid>'}
    ```
 
@@ -172,7 +172,7 @@ Follow these steps:
    - `storages.NAME.oci.bucket`, `storages.NAME.oci.namespace`, `storages.NAME.oci.region` - the bucket name, the Object Storage namespace, and the region
    - `storages.NAME.oci.credentials.type` - set to `okeWorkloadIdentity`
 
-   ```
+   ```yaml
    backup:
      storages:
        oci:
@@ -188,13 +188,13 @@ Follow these steps:
 
    Organizing backups
 
-   You can use the [prefix](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backupstoragesstorage-nameociprefix) option to specify a path (sub-folder) inside the bucket where backups will be stored. If you don’t set a prefix, backups are stored in the root directory.
+   You can use the [prefix](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupstoragesstorage-nameociprefix) option to specify a path (sub-folder) inside the bucket where backups will be stored. If you don’t set a prefix, backups are stored in the root directory.
 
-   These and other options within the `storages.NAME.oci` subsection are further described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   These and other options within the `storages.NAME.oci` subsection are further described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -209,7 +209,7 @@ You can encrypt backups at rest with a key from OCI Vault or with your own custo
 - Set `serverSideEncryption.kmsKeyID` to the OCID of your OCI Vault key.
 - To use a customer-provided (SSE-C) key, create a Kubernetes Secret with the `OCI_SSE_CUSTOMER_KEY` key and reference it in `serverSideEncryption.secretName`.
 
-```
+```yaml
 backup:
   storages:
     oci:
@@ -234,7 +234,7 @@ Set `spec.storageName` to the storage name you defined under `backup.storages` (
 
 deploy/backup/backup.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -246,9 +246,9 @@ spec:
 
 Apply it and watch the backup:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).

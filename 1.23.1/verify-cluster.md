@@ -8,7 +8,7 @@ To connect to Percona Server for MongoDB, use the connection string Secret that 
 
 1. List the Secrets objects:
 
-   ```
+   ```bash
    kubectl get secrets -n <namespace>
    ```
 
@@ -18,23 +18,23 @@ To connect to Percona Server for MongoDB, use the connection string Secret that 
 
    **Sharding is on**
 
-   ```
+   ```bash
    kubectl get secret <clusterName>-databaseadmin-conn-str -n <namespace> \
     -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
    ```
 
    **Sharding is off**
 
-   ```
+   ```bash
    kubectl get secret <clusterName>-databaseadmin-conn-str -n <namespace> \
    -o jsonpath='{.data.databaseAdmin_rs0_connectionStringSrv}' | base64 --decode && echo
    ```
 
-   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) for other available keys.
+   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) for other available keys.
 
 1. Run a container with a MongoDB client and connect its console output to your terminal. The following command does this, naming the new Pod `percona-client`:
 
-   ```
+   ```bash
    kubectl run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
    ```
 
@@ -42,7 +42,7 @@ To connect to Percona Server for MongoDB, use the connection string Secret that 
 
 1. Connect using the connection string from step 2:
 
-   ```
+   ```bash
    mongosh "<connection-string>"
    ```
 
@@ -52,7 +52,7 @@ If you need to build a connection URI yourself, retrieve credentials from the us
 
 1. List the Secrets objects:
 
-   ```
+   ```bash
    kubectl get secrets -n <namespace>
    ```
 
@@ -60,14 +60,14 @@ If you need to build a connection URI yourself, retrieve credentials from the us
 
 1. Retrieve the admin username and password:
 
-   ```
+   ```bash
    kubectl get secret <secret-name> -n <namespace> -o jsonpath='{.data.MONGODB_DATABASE_ADMIN_USER}' | base64 --decode && echo
    kubectl get secret <secret-name> -n <namespace> -o jsonpath='{.data.MONGODB_DATABASE_ADMIN_PASSWORD}' | base64 --decode && echo
    ```
 
 1. Run a container with a MongoDB client and connect its console output to your terminal. The following command does this, naming the new Pod `percona-client`:
 
-   ```
+   ```bash
    kubectl -n <namespace> run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
    ```
 
@@ -77,16 +77,16 @@ If you need to build a connection URI yourself, retrieve credentials from the us
 
    **sharding is on**
 
-   ```
+   ```bash
    mongosh "mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.<namespace name>.svc.cluster.local/admin?ssl=false"
    ```
 
    **sharding is off**
 
-   ```
+   ```bash
    mongosh "mongodb+srv://databaseAdmin:databaseAdminPassword@my-cluster-name-rs0.<namespace name>.svc.cluster.local/admin?replicaSet=rs0&ssl=false"
    ```
 
 ## Next steps
 
-[What’s next for operators](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/what-next-operations.html)
+[What’s next for operators](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/what-next-operations.md)

@@ -4,9 +4,9 @@
 
 ## Assumptions
 
-This guide walks you through installing Percona Operator for MongoDB in a [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.html#single-namespace-deployment) with default parameters.
+This guide walks you through installing Percona Operator for MongoDB in a [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.md#single-namespace-deployment) with default parameters.
 
-For how to install Percona Operator for MongoDB in a multi-namespace mode, see [Install in a multi-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html). For how to install Percona Operator for MongoDB with customized parameters, see [Install Percona Operator for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.html).
+For how to install Percona Operator for MongoDB in a multi-namespace mode, see [Install in a multi-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md). For how to install Percona Operator for MongoDB with customized parameters, see [Install Percona Operator for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md).
 
 ## What you will install
 
@@ -18,13 +18,13 @@ For how to install Percona Operator for MongoDB in a multi-namespace mode, see [
 
 - The database cluster - the actual Percona Server for MongoDB cluster that the Operator creates for you when you apply the Custom Resource or install the Helm chart. It includes StatefulSets for mongod/mongos/config servers, Services, Secrets, and optional components like backups and PMM.
 
-The default Percona Server for MongoDB configuration includes three mongod, three mongos, and three config server instances with [enabled sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html).
+The default Percona Server for MongoDB configuration includes three mongod, three mongos, and three config server instances with [enabled sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md).
 
 ## Installation
 
 1. Clone the percona-server-mongodb-operator repository:
 
-   ```
+   ```bash
    git clone -b v1.23.1 https://github.com/percona/percona-server-mongodb-operator
    cd percona-server-mongodb-operator
    ```
@@ -35,7 +35,7 @@ The default Percona Server for MongoDB configuration includes three mongod, thre
 
 1. The Custom Resource Definition for Percona Server for MongoDB should be created from the `deploy/crd.yaml` file. The Custom Resource Definition extends the standard set of resources which Kubernetes “knows” about with the new items, in our case these items are the core of the operator. [Apply it](https://kubernetes.io/docs/reference/using-api/server-side-apply/) as follows:
 
-   ```
+   ```bash
    kubectl apply --server-side -f deploy/crd.yaml
    ```
 
@@ -45,7 +45,7 @@ The default Percona Server for MongoDB configuration includes three mongod, thre
 
    So, create the namespace and save it in the namespace context for subsequent commands as follows (replace the `<namespace name>` placeholder with some descriptive name):
 
-   ```
+   ```bash
    kubectl create namespace <namespace name>
    kubectl config set-context $(kubectl config current-context) --namespace=<namespace name>
    ```
@@ -54,7 +54,7 @@ The default Percona Server for MongoDB configuration includes three mongod, thre
 
 1. The role-based access control (RBAC) for Percona Server for MongoDB is configured with the `deploy/rbac.yaml` file. Role-based access is based on defined roles and the available actions which correspond to each role. The role and actions are defined for Kubernetes resources in the yaml file. Further details about users and roles can be found in [Kubernetes documentation](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#default-roles-and-role-bindings) .
 
-   ```
+   ```bash
    kubectl apply -f deploy/rbac.yaml
    ```
 
@@ -62,13 +62,13 @@ The default Percona Server for MongoDB configuration includes three mongod, thre
 
    Setting RBAC requires your user to have cluster-admin role privileges. For example, those using Google Kubernetes Engine can grant user needed privileges with the following command:
 
-   ```
+   ```bash
    kubectl create clusterrolebinding cluster-admin-binding --clusterrole=cluster-admin --user=$(gcloud config get-value core/account)
    ```
 
 1. Start the operator within Kubernetes:
 
-   ```
+   ```bash
    kubectl apply -f deploy/operator.yaml
    ```
 
@@ -76,29 +76,29 @@ The default Percona Server for MongoDB configuration includes three mongod, thre
 
    After editing the yaml file, MongoDB Users secrets should be created using the following command:
 
-   ```
+   ```bash
    kubectl create -f deploy/secrets.yaml
    ```
 
-   More details about secrets can be found in [Users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/users.html). After the cluster reaches the `ready` status, the Operator also creates [connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) with ready-to-use MongoDB URIs.
+   More details about secrets can be found in [Users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/users.md). After the cluster reaches the `ready` status, the Operator also creates [connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) with ready-to-use MongoDB URIs.
 
-1. Now certificates should be generated. By default, the Operator generates certificates automatically, and no actions are required at this step. Still, you can generate and apply your own certificates as secrets according to the [TLS instructions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html).
+1. Now certificates should be generated. By default, the Operator generates certificates automatically, and no actions are required at this step. Still, you can generate and apply your own certificates as secrets according to the [TLS instructions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md).
 
 1. After the operator is started, Percona Server for MongoDB cluster can be created with the following command:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
    The creation process may take some time. When the process is over your cluster will obtain the `ready` status. You can check it with the following command:
 
-   ```
+   ```bash
    kubectl get psmdb
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME              ENDPOINT                                           STATUS   AGE
    my-cluster-name   my-cluster-name-mongos.default.svc.cluster.local   ready    5m26s
    ```
@@ -111,7 +111,7 @@ To connect to Percona Server for MongoDB, use the connection string Secret that 
 
 1. List the Secrets objects:
 
-   ```
+   ```bash
    kubectl get secrets -n <namespace>
    ```
 
@@ -121,23 +121,23 @@ To connect to Percona Server for MongoDB, use the connection string Secret that 
 
    **Sharding is on**
 
-   ```
+   ```bash
    kubectl get secret <clusterName>-databaseadmin-conn-str -n <namespace> \
     -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
    ```
 
    **Sharding is off**
 
-   ```
+   ```bash
    kubectl get secret <clusterName>-databaseadmin-conn-str -n <namespace> \
    -o jsonpath='{.data.databaseAdmin_rs0_connectionStringSrv}' | base64 --decode && echo
    ```
 
-   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) for other available keys.
+   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) for other available keys.
 
 1. Run a container with a MongoDB client and connect its console output to your terminal. The following command does this, naming the new Pod `percona-client`:
 
-   ```
+   ```bash
    kubectl run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
    ```
 
@@ -145,7 +145,7 @@ To connect to Percona Server for MongoDB, use the connection string Secret that 
 
 1. Connect using the connection string from step 2:
 
-   ```
+   ```bash
    mongosh "<connection-string>"
    ```
 
@@ -155,7 +155,7 @@ If you need to build a connection URI yourself, retrieve credentials from the us
 
 1. List the Secrets objects:
 
-   ```
+   ```bash
    kubectl get secrets -n <namespace>
    ```
 
@@ -163,14 +163,14 @@ If you need to build a connection URI yourself, retrieve credentials from the us
 
 1. Retrieve the admin username and password:
 
-   ```
+   ```bash
    kubectl get secret <secret-name> -n <namespace> -o jsonpath='{.data.MONGODB_DATABASE_ADMIN_USER}' | base64 --decode && echo
    kubectl get secret <secret-name> -n <namespace> -o jsonpath='{.data.MONGODB_DATABASE_ADMIN_PASSWORD}' | base64 --decode && echo
    ```
 
 1. Run a container with a MongoDB client and connect its console output to your terminal. The following command does this, naming the new Pod `percona-client`:
 
-   ```
+   ```bash
    kubectl -n <namespace> run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
    ```
 
@@ -180,12 +180,12 @@ If you need to build a connection URI yourself, retrieve credentials from the us
 
    **sharding is on**
 
-   ```
+   ```bash
    mongosh "mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.<namespace name>.svc.cluster.local/admin?ssl=false"
    ```
 
    **sharding is off**
 
-   ```
+   ```bash
    mongosh "mongodb+srv://databaseAdmin:databaseAdminPassword@my-cluster-name-rs0.<namespace name>.svc.cluster.local/admin?replicaSet=rs0&ssl=false"
    ```

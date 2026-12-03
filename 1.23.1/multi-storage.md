@@ -17,7 +17,7 @@ This applies to Operator version 1.20.0 and later. Earlier versions allowed only
 
 When you configure only one storage, the Operator automatically uses it as the main one until you add more. When you add another storage, you must mark which one is the main using the `main: true` flag in the `deploy/cr.yaml` Custom Resource manifest.
 
-```
+```yaml
 storages:
   s3-us-west:
     main: true
@@ -28,7 +28,7 @@ Note that you can have only one main storage. All other storages are added as pr
 
 To check the list of profiles, connect to the database Pod and run the `pbm profile list` command. For example, for the cluster `cluster1`, the command looks as follows:
 
-```
+```bash
 kubectl exec cluster1-rs0-0 -c backup-agent -- pbm profile list
 ```
 
@@ -80,7 +80,7 @@ You must specify the main storage during the upgrade. If you use a single storag
 
 The following command shows how to set the `s3-us-west` storage as the main one:
 
-```
+```bash
 kubectl patch psmdb my-cluster-name --type=merge --patch '{
     "spec": {
       "crVersion": "1.20.0",
@@ -100,4 +100,4 @@ kubectl patch psmdb my-cluster-name --type=merge --patch '{
   }'
 ```
 
-For more information about the upgrades, see the [Update documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
+For more information about the upgrades, see the [Update documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)

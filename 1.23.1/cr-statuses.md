@@ -14,7 +14,7 @@ To check the status of your Percona custom resources, use the `kubectl get <reso
 
 List your resources and check their high-level STATUS:
 
-```
+```bash
 kubectl get psmdb -n <namespace>
 kubectl get psmdb-backup -n <namespace>
 kubectl get psmdb-restore -n <namespace>
@@ -23,7 +23,7 @@ kubectl get psmdb-clustersync -n <namespace>
 
 Sample output for PerconaServerMongoDB
 
-```
+```text
 NAME        ENDPOINT                  STATUS   AGE
 some-name   some-name-mongos.pitr-physical-backup-source-29217.svc.cluster.local:27017   ready    27m
 ```
@@ -32,7 +32,7 @@ some-name   some-name-mongos.pitr-physical-backup-source-29217.svc.cluster.local
 
 See all status details as well as conditions and events:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o yaml
 kubectl describe psmdb <cluster-name> -n <namespace>
 ```
@@ -45,14 +45,14 @@ You can extract specific status fields using `jsonpath`.
 
 **Example 1. View the status of the PBM configuration:**
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> \
   -o jsonpath='{range .items[0].status.conditions[?(@.type=="PBMReady")]}{.lastTransitionTime}{"\n"}{.reason}{"\n"}{.status}{"\n"}{.type}{"\n"}{end}'
 ```
 
 Sample output
 
-```
+```text
 2026-01-27T11:34:35Z
 PBMConfigurationIsUpToDate
 True
@@ -61,27 +61,27 @@ PBMReady
 
 **Example 2. Get the latest restorable backup time:**
 
-```
+```bash
 kubectl get psmdb-backup <backup-name> -n <namespace> \
   -o jsonpath='{.items[0].status.latestRestorableTime}'
 ```
 
 Sample output
 
-```
+```text
 2026-01-27T12:22:17Z
 ```
 
 **Example 3. View the TLS Secrets readiness condition:**
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> \
   -o jsonpath='{range .status.conditions[?(@.type=="TLSSecretsReady")]}{.lastTransitionTime}{"\n"}{.reason}{"\n"}{.status}{"\n"}{.message}{"\n"}{end}'
 ```
 
 Sample output
 
-```
+```text
 2026-06-10T14:22:01Z
 TLSSecretNotFound
 False
@@ -97,13 +97,13 @@ Common fields:
 - `status.state` – overall cluster state
 - `status.ready` / `status.size` – number of ready pods and the size of the database cluster
 - `status.host` – connection endpoint
-- `status.mongoVersion` / `status.mongoImage` – Percona Server for MongoDB version and image of the cluster. When you change the image in the Custom Resource, the Operator updates these fields after all Pods run the new image and the cluster is `ready`. With [automatic upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-automatic.html), the Operator sets them to the target version as soon as it starts the upgrade, so check `status.state` and the Pod images instead to confirm the upgrade finished
-- `status.backupVersion` / `status.backupImage` – Percona Backup for MongoDB (PBM) version and image. The Operator sets these fields when backups are enabled, after a ready Pod runs `spec.backup.image`. When you change the backup image, the Operator updates these fields after a Pod runs the new image. With [automatic upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-automatic.html), the Operator sets `status.backupVersion` to the target version as soon as it starts the upgrade. `status.backupImage` updates only after a Pod runs the new image, so check the Pod images to confirm the backup image change finished
+- `status.mongoVersion` / `status.mongoImage` – Percona Server for MongoDB version and image of the cluster. When you change the image in the Custom Resource, the Operator updates these fields after all Pods run the new image and the cluster is `ready`. With [automatic upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-automatic.md), the Operator sets them to the target version as soon as it starts the upgrade, so check `status.state` and the Pod images instead to confirm the upgrade finished
+- `status.backupVersion` / `status.backupImage` – Percona Backup for MongoDB (PBM) version and image. The Operator sets these fields when backups are enabled, after a ready Pod runs `spec.backup.image`. When you change the backup image, the Operator updates these fields after a Pod runs the new image. With [automatic upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-automatic.md), the Operator sets `status.backupVersion` to the target version as soon as it starts the upgrade. `status.backupImage` updates only after a Pod runs the new image, so check the Pod images to confirm the backup image change finished
 - `status.conditions` – detailed condition list with reason and message
 - `status.search` – vector search (`mongot`) readiness per replica set or shard. Available when search is enabled.
-- `status.storageAutoscaling` – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the `mongos` log PVCs and the search PVCs. See [Check the resize status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#check-the-resize-status) for more information about this feature.
-- `status.pvcShrink` – progress of a storage shrink, with one entry per StatefulSet: `targetSize`, `startedAt`, `phase`, `processedPods` and `primaryPod`. Present only while a shrink runs. See [Monitor the shrink](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#monitor-the-shrink).
-- `status.vaultLastRequestedAt` – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when [`spec.vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#vaultrequestinterval) is set.
+- `status.storageAutoscaling` – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the `mongos` log PVCs and the search PVCs. See [Check the resize status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#check-the-resize-status) for more information about this feature.
+- `status.pvcShrink` – progress of a storage shrink, with one entry per StatefulSet: `targetSize`, `startedAt`, `phase`, `processedPods` and `primaryPod`. Present only while a shrink runs. See [Monitor the shrink](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#monitor-the-shrink).
+- `status.vaultLastRequestedAt` – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when [`spec.vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#vaultrequestinterval) is set.
 
 ### Cluster state values
 
@@ -128,9 +128,9 @@ The cluster is `ready` only when all of the following are true:
 - Every Pod runs the current revision of its StatefulSet, so no rollout is pending.
 - With backups enabled, every PBM agent reports that it is healthy and can reach the backup storage.
 - The cluster endpoint, `status.host`, is known. For a `LoadBalancer` Service, this means the cloud provider has assigned an address.
-- With [vector search enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#searchenabled), every entry in `status.search` is `ready`.
+- With [vector search enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#searchenabled), every entry in `status.search` is `ready`.
 
-A `ready` cluster goes back to `initializing` as soon as one of these conditions stops being true, for example after a container restart. If the cluster stays in `initializing`, see [Cluster stays in `initializing`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.html#cluster-stays-in-initializing).
+A `ready` cluster goes back to `initializing` as soon as one of these conditions stops being true, for example after a container restart. If the cluster stays in `initializing`, see [Cluster stays in `initializing`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md#cluster-stays-in-initializing).
 
 ### Replica set and mongos status
 
@@ -159,13 +159,13 @@ The `state` and `stateStr` values come from the [`rs.status()`](https://www.mong
 
 **Example. View replica set and mongos status:**
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o yaml
 ```
 
 Sample output for a sharded cluster
 
-```
+```yaml
 status:
   ...
   mongos:
@@ -215,14 +215,14 @@ status:
 
 To find the current primary of a replica set, query the `members` field:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> \
   -o jsonpath='{range .status.replsets.rs0.members.*}{.name}{"\t"}{.stateStr}{"\n"}{end}'
 ```
 
 Sample output
 
-```
+```text
 my-cluster-name-rs0-0.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDARY
 my-cluster-name-rs0-1.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 PRIMARY
 my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDARY
@@ -230,9 +230,9 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 
 ### Vector search status
 
-Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html)
+Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 
-If [`spec.search.enabled`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#searchenabled) is set to `true`, the Operator shows the search status in the `status.search` field. This field lists the status of each replica set or shard in the sharded cluster, except for the config server replica set. If search is turned off, `status.search` is cleared.
+If [`spec.search.enabled`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#searchenabled) is set to `true`, the Operator shows the search status in the `status.search` field. This field lists the status of each replica set or shard in the sharded cluster, except for the config server replica set. If search is turned off, `status.search` is cleared.
 
 Common fields under `status.search.<rs-name>`:
 
@@ -243,14 +243,14 @@ Common fields under `status.search.<rs-name>`:
 
 **Example. View vector search status:**
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> \
   -o jsonpath='{.status.search}' && echo
 ```
 
 Sample output
 
-```
+```json
 {"rs0":{"size":1,"ready":1,"status":"ready"}}
 ```
 
@@ -311,16 +311,16 @@ Common fields:
 
 `status.state` values are:
 
-| Value       | Meaning                                                                                                                                              |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `""`        | Backup is created but not processed yet. You can still [cancel it](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html) |
-| `waiting`   | Backup is queued or waiting for resources.                                                                                                           |
-| `requested` | The Operator sent the backup command to PBM, and PBM is preparing to start the backup.                                                               |
-| `running`   | Backup is in progress.                                                                                                                               |
-| `canceling` | You [canceled the backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html), and the Operator is stopping it.        |
-| `canceled`  | The backup was canceled. You can’t restore from it.                                                                                                  |
-| `ready`     | Backup completed successfully.                                                                                                                       |
-| `error`     | Backup failed.                                                                                                                                       |
+| Value       | Meaning                                                                                                                                            |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `""`        | Backup is created but not processed yet. You can still [cancel it](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md) |
+| `waiting`   | Backup is queued or waiting for resources.                                                                                                         |
+| `requested` | The Operator sent the backup command to PBM, and PBM is preparing to start the backup.                                                             |
+| `running`   | Backup is in progress.                                                                                                                             |
+| `canceling` | You [canceled the backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md), and the Operator is stopping it.        |
+| `canceled`  | The backup was canceled. You can’t restore from it.                                                                                                |
+| `ready`     | Backup completed successfully.                                                                                                                     |
+| `error`     | Backup failed.                                                                                                                                     |
 
 ## PerconaServerMongoDBRestore status
 
@@ -358,7 +358,7 @@ The Restore Custom Resource uses `error`, not `failed`.
 
 When a restore is in `error`, inspect the message:
 
-```
+```bash
 kubectl get psmdb-restore <restore-name> -n <namespace> \
   -o jsonpath='{.status.state}{"\n"}{.status.error}{"\n"}'
 ```
@@ -385,18 +385,18 @@ If `PBMAgentConfiguredForSnapshot` is also unset, PVC recreation has not started
 
 Example: list restore conditions:
 
-```
+```bash
 kubectl get psmdb-restore <restore-name> -n <namespace> \
   -o jsonpath='{range .status.conditions[*]}{.type}{"\t"}{.status}{"\t"}{.reason}{"\n"}{end}'
 ```
 
-For the restore sequence, see [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#from-pvc-snapshot-external-backup).
+For the restore sequence, see [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#from-pvc-snapshot-external-backup).
 
 ## PerconaServerMongoDBClusterSync status
 
 Percona ClusterSync for MongoDB (PCSM) progress and results are on the `PerconaServerMongoDBClusterSync` Custom Resource. Use these fields to track replication intent, runtime state, lag, and failures.
 
-`spec.mode` is your lifecycle intent. `status.state` is what PCSM is doing. For configuration options, see [ClusterSync Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-options.html). For concepts, see [Real-time replication with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html).
+`spec.mode` is your lifecycle intent. `status.state` is what PCSM is doing. For configuration options, see [ClusterSync Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-options.md). For concepts, see [Real-time replication with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md).
 
 Common fields:
 
@@ -407,12 +407,12 @@ Common fields:
 - `status.startedAt` – timestamp of the first time PCSM reported `running`
 - `status.size` – number of PCSM instances requested in `spec.size`
 - `status.readyReplicas` – number of ready PCSM Pods. A value lower than `status.size` means some requested instances are not ready; check `status.state`, `status.activeInstance`, and replication lag to assess whether replication is continuing.
-- `status.activeInstance` – name of the PCSM Pod that holds the lease and replicates. See [High availability in PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#high-availability).
+- `status.activeInstance` – name of the PCSM Pod that holds the lease and replicates. See [High availability in PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#high-availability).
 - `status.conditions` – condition list with reason and message
 
 `kubectl get psmdb-clustersync` shows the main fields as columns:
 
-```
+```text
 NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
 my-cluster-sync   my-target-cluster   running   running   2        2       my-cluster-sync-pcsm-6d9c7b8f5d-x2k8p   39m
 ```
@@ -455,13 +455,13 @@ Conditions show more detail about ClusterSync state changes in `status.condition
 
 When another PCSM instance becomes active, the Operator records a `PCSMFailover` event on the ClusterSync resource with the message `Active PCSM instance changed from "<old-pod>" to "<new-pod>"`. To see the events:
 
-```
+```bash
 kubectl describe psmdb-clustersync <clustersync-name> -n <namespace>
 ```
 
 ### Example status
 
-```
+```yaml
 status:
   mode: running
   state: running
@@ -479,7 +479,7 @@ status:
 
 On failure:
 
-```
+```yaml
 status:
   mode: running
   state: failed

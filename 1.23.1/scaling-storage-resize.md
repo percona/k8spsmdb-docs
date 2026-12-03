@@ -17,13 +17,13 @@ Kubernetes can’t make a PVC smaller. Starting with version 1.24.0, the Operato
 
 Check that the StorageClass of your volumes supports expansion:
 
-```
+```bash
 kubectl describe sc <storage-class-name> | grep AllowVolumeExpansion
 ```
 
 Expected output
 
-```
+```text
 AllowVolumeExpansion: true
 ```
 
@@ -43,18 +43,18 @@ Each replica set and member type has its own size. Within a replica set, volumes
 
 ### `mongos` log volumes
 
-These volumes exist only if you configure them in the `sharding.mongos.logs.persistentVolumeClaim` subsection. Otherwise the logs are on an `emptyDir` volume and there is nothing to resize. To set up the volumes, see [Persistent logging for `mongos` Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html#for-mongos-pods). One size applies to all `mongos` Pods, so when it changes, the log volumes of all `mongos` Pods grow. The database data volumes keep their size.
+These volumes exist only if you configure them in the `sharding.mongos.logs.persistentVolumeClaim` subsection. Otherwise the logs are on an `emptyDir` volume and there is nothing to resize. To set up the volumes, see [Persistent logging for `mongos` Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#for-mongos-pods). One size applies to all `mongos` Pods, so when it changes, the log volumes of all `mongos` Pods grow. The database data volumes keep their size.
 
 ### Search volumes
 
-When [search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html) is enabled, each replica set or shard has one search volume. You can set its size in two places:
+When [search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md) is enabled, each replica set or shard has one search volume. You can set its size in two places:
 
 - `search.storage` sets the default size for all replica sets and shards.
 - `replsets.<replset-name>.search.storage` sets the size for one replica set or shard. It replaces the default for this replica set.
 
 In this example, `rs0` uses the default size of 10Gi and `rs1` has its own size of 20Gi. Both volumes can grow automatically up to 50Gi:
 
-```
+```yaml
 spec:
   storageScaling:
     enableVolumeScaling: true
@@ -92,7 +92,7 @@ You can’t shrink search volumes.
 
    **Replica set**
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -107,7 +107,7 @@ You can’t shrink search volumes.
 
    **Config server**
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -122,7 +122,7 @@ You can’t shrink search volumes.
 
    **mongos logs**
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -139,7 +139,7 @@ You can’t shrink search volumes.
 
    To change the default size for all replica sets and shards:
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -153,7 +153,7 @@ You can’t shrink search volumes.
 
    To change the size of one replica set or shard that has its own size:
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -169,7 +169,7 @@ You can’t shrink search volumes.
 
 1. Apply the Custom Resource:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -179,7 +179,7 @@ The Operator grows the PVCs in place and keeps the data on them. While the resiz
 
 List the PVCs and their size:
 
-```
+```bash
 kubectl get pvc -n <namespace>
 ```
 
@@ -199,7 +199,7 @@ The Operator checks the usage of every volume in [Volumes and their size](#volum
 
 1. In the `deploy/cr.yaml` file, turn on volume expansion and automatic resizing, and make sure each volume has a size. This example covers all three volume types. Keep the parts for the volumes you have:
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeScaling: true
@@ -240,7 +240,7 @@ The Operator checks the usage of every volume in [Volumes and their size](#volum
 
 1. Apply the Custom Resource:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -260,13 +260,13 @@ If you use search, set `triggerThresholdPercent` below 90. Search becomes read-o
 
 The Operator reports each volume in `.status.storageAutoscaling` of the Custom Resource, under the PVC name:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o yaml
 ```
 
 Sample output
 
-```
+```text
 storageAutoscaling:
   mongod-data-my-cluster-name-rs0-0:
     currentSize: 5123744Ki
@@ -287,7 +287,7 @@ Sample output with an error
 
 In this example, an admission policy in the Kubernetes cluster rejected the Operator’s request to increase the storage size:
 
-```
+```text
 storageAutoscaling:
   mongod-data-my-cluster-name-rs0-0:
     currentSize: 3021608Ki
@@ -299,7 +299,7 @@ storageAutoscaling:
 
 The Operator also logs the same error with the `failed to check/resize PVC` message.
 
-When a volume reaches `maxSize`, the Operator stops resizing it and logs `PVC already at maxSize`. This isn’t an error, so `lastError` stays empty. Free up space or raise the limit. For other problems, see [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html).
+When a volume reaches `maxSize`, the Operator stops resizing it and logs `PVC already at maxSize`. This isn’t an error, so `lastError` stays empty. Free up space or raise the limit. For other problems, see [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md).
 
 ### Use automatic resizing with Argo CD
 
@@ -310,7 +310,7 @@ Automatic resizing saves the new size in the Custom Resource. If you manage the 
 
 To avoid this, configure Argo CD to ignore the storage size in the Custom Resource. Add the following to the `Application` that manages the cluster:
 
-```
+```yaml
 spec:
   ignoreDifferences:
   - group: psmdb.percona.com
@@ -370,13 +370,13 @@ Non-voting and hidden members and `mongos` log volumes skip the step-down, becau
 
 The step-down triggers a primary election and briefly interrupts connections to the primary. Write availability during the rest of the shrink depends on the replica set topology: a two-voter replica set loses its voting majority while either member is unavailable, and a primary-secondary-arbiter replica set cannot acknowledge majority writes while a data-bearing member resyncs. For an online shrink, use at least three healthy data-bearing voting members and ensure the remaining members can satisfy your configured write concern.
 
-While the shrink runs, the cluster status is `initializing`. The Operator doesn’t run [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies) and doesn’t resize volumes automatically until the shrink finishes.
+While the shrink runs, the cluster status is `initializing`. The Operator doesn’t run [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies) and doesn’t resize volumes automatically until the shrink finishes.
 
 ### Before you shrink storage
 
 - The size in the Custom Resource matches the actual size of the PVCs. As soon as you turn on shrinking, the Operator shrinks every PVC that is larger than the size in the Custom Resource. The sizes can differ if a GitOps tool reset the size after [automatic resizing](#resize-storage-automatically). Compare them:
 
-  ```
+  ```bash
   kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{range .spec.replsets[*]}{.name}{": "}{.volumeSpec.persistentVolumeClaim.resources.requests.storage}{"\n"}{end}'
   kubectl get pvc -n <namespace> -l app.kubernetes.io/instance=<cluster-name>
   ```
@@ -387,11 +387,11 @@ While the shrink runs, the cluster status is `initializing`. The Operator doesn�
 
 - The replica set has at least two members, three recommended. A single member has no sync source for the initial sync, so the Operator rejects the shrink.
 
-- You have a recent [backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html). While a member resyncs, the replica set has one data-bearing member less. In a three-member replica set, losing one more member during that time leaves it without a primary.
+- You have a recent [backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md). While a member resyncs, the replica set has one data-bearing member less. In a three-member replica set, losing one more member during that time leaves it without a primary.
 
 - No backup or restore is running. The Operator waits until they finish.
 
-- The data on every Pod fits into the new size with headroom. By default, the used space must not exceed 80% of the new size. You can change this threshold with the [`storageScaling.shrinkOpts.maxDiskUsagePercent`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#storagescalingshrinkoptsmaxdiskusagepercent) option in the Custom Resource.
+- The data on every Pod fits into the new size with headroom. By default, the used space must not exceed 80% of the new size. You can change this threshold with the [`storageScaling.shrinkOpts.maxDiskUsagePercent`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#storagescalingshrinkoptsmaxdiskusagepercent) option in the Custom Resource.
 
 - You planned for the time and load. Each member copies all of its data again through an initial sync, so a shrink takes longer and puts more load on the cluster than an expansion. Run it outside peak hours.
 
@@ -407,7 +407,7 @@ While the shrink runs, the cluster status is `initializing`. The Operator doesn�
    - Optionally, set the disk usage threshold in the `storageScaling.shrinkOpts.maxDiskUsagePercent`:
    - Set the smaller size for the component you want to shrink, for example a replica set:
 
-   ```
+   ```yaml
    spec:
      storageScaling:
        enableVolumeShrink: true
@@ -426,7 +426,7 @@ While the shrink runs, the cluster status is `initializing`. The Operator doesn�
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -434,7 +434,7 @@ While the shrink runs, the cluster status is `initializing`. The Operator doesn�
 
 The Operator records the progress in `status.pvcShrink` of the Custom Resource, with an entry for each StatefulSet it shrinks:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.status.pvcShrink}'
 ```
 
@@ -448,7 +448,7 @@ The entry disappears when the shrink for that StatefulSet finishes.
 
 ### Verify the shrink
 
-```
+```bash
 kubectl get psmdb -n <namespace>
 kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.status.pvcShrink}'
 kubectl get pvc -n <namespace>
@@ -471,7 +471,7 @@ The Operator compares the size in the Custom Resource with the current size of t
 
 ### Troubleshoot shrinking
 
-If the shrink doesn’t start, the Operator rejects it, or the size in the Custom Resource changes back, see [Storage shrinking](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html#storage-shrinking) in Troubleshoot storage for the symptom, cause and fix of each case.
+If the shrink doesn’t start, the Operator rejects it, or the size in the Custom Resource changes back, see [Storage shrinking](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md#storage-shrinking) in Troubleshoot storage for the symptom, cause and fix of each case.
 
 ## Resize storage without volume expansion
 
@@ -479,7 +479,7 @@ Use this procedure only for replicated database data volumes if your storage doe
 
 1. Set the new size in the Custom Resource and apply it:
 
-   ```
+   ```yaml
    spec:
      replsets:
      - name: rs0
@@ -490,13 +490,13 @@ Use this procedure only for replicated database data volumes if your storage doe
                storage: <new-size>
    ```
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
 1. Delete the StatefulSet but keep its Pods running. The Operator recreates the StatefulSet with the new size:
 
-   ```
+   ```bash
    kubectl delete sts <statefulset-name> --cascade=orphan -n <namespace>
    kubectl get sts <statefulset-name> -n <namespace>
    ```
@@ -505,7 +505,7 @@ Use this procedure only for replicated database data volumes if your storage doe
 
 1. Replace the old volumes one Pod at a time. Delete the PVC and the Pod, then wait until the new member finishes the data sync before you move to the next Pod:
 
-   ```
+   ```bash
    kubectl delete pvc <pvc-name> -n <namespace>
    kubectl delete pod <pod-name> -n <namespace>
    ```
@@ -518,7 +518,7 @@ To resize volumes with your own autoscaler, set `storageScaling.enableExternalAu
 
 ## See also
 
-- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.html) for an overview of the ways to scale a cluster
-- [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html) if a volume doesn’t grow
-- [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html) to change IOPS or throughput of the volumes
-- [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.html)
+- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md) for an overview of the ways to scale a cluster
+- [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md) if a volume doesn’t grow
+- [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to change IOPS or throughput of the volumes
+- [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)

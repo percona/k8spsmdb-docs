@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6897,10 +6897,10 @@ window.addEventListener('afterprint', (event) => {
 <li>
 <p>First, check the necessary secrets names (<code>my-cluster-name-ssl</code>,
     <code>my-cluster-name-ssl-internal</code> and, when backups are enabled, <code>my-cluster-name-pbm</code> by default):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>certificate
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>certificate
 </code></pre></div>
 <p>You will have the following response:</p>
-<div class="no-copy highlight"><pre><span></span><code>NAME                           READY   SECRET                         AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                           READY   SECRET                         AGE
 my-cluster-name-pbm            True    my-cluster-name-pbm            49m
 my-cluster-name-ssl            True    my-cluster-name-ssl            49m
 my-cluster-name-ssl-internal   True    my-cluster-name-ssl-internal   49m
@@ -6914,10 +6914,10 @@ my-cluster-name-ssl-internal   True    my-cluster-name-ssl-internal   49m
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Namespace-scoped Issuer (default)</label><label for="__tabbed_1_2">ClusterIssuer</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>issuer
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>issuer
 </code></pre></div>
 <p>The response should be as follows:</p>
-<div class="no-copy highlight"><pre><span></span><code>NAME                              READY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                              READY   AGE
 my-cluster-name-psmdb-issuer      True    61m
 my-cluster-name-psmdb-ca-issuer   True    61m
 </code></pre></div>
@@ -6934,7 +6934,7 @@ the <code>my-cluster-name-ca-cert</code> CA certificate.</p>
 <div class="tabbed-block">
 <p>If you configured <a href="tls-cert-manager.html#use-an-existing-clusterissuer"><code>tls.issuerConf.kind: ClusterIssuer</code></a>,
 check cluster-scoped issuers:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>clusterissuer
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>clusterissuer
 </code></pre></div>
 <p>When the Operator manages the CA chain with <code>ClusterIssuer</code>, you see issuers
 such as <code>my-cluster-name-psmdb-ca-issuer</code> and <code>my-cluster-name-psmdb-issuer</code>.
@@ -6953,14 +6953,14 @@ not in the database namespace.</p>
 <li>
 <p>Now use the following command to find out the certificates validity dates,
     substituting Secrets names if necessary:</p>
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">{</span>
 <span class="w">  </span>kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-dates
 <span class="w">  </span>kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-ssl<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-dates
 <span class="w">  </span>kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-pbm<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-dates
 <span class="w">  </span><span class="o">}</span>
 </code></pre></div>
 <p>The resulting output will be self-explanatory:</p>
-<div class="no-copy highlight"><pre><span></span><code>notBefore=Apr 25 12:09:38 2026 GMT
+<div class="language-text no-copy highlight"><pre><span></span><code>notBefore=Apr 25 12:09:38 2026 GMT
 notAfter=Jul 24 12:09:38 2026 GMT
 notBefore=Apr 25 12:09:38 2026 GMT
 notAfter=Jul 24 12:09:38 2026 GMT
@@ -6988,21 +6988,21 @@ as follows.</p>
 <li>
 <p>Get the current CA (<code>ca.pem.old</code>) and TLS (<code>tls.pem.old</code>) certificates
     and the TLS certificate key (<code>tls.key.old</code>):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span>&gt;<span class="w"> </span>ca.pem.old
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span>&gt;<span class="w"> </span>ca.pem.old
 kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span>&gt;<span class="w"> </span>tls.pem.old
 kubectl<span class="w"> </span>get<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span>&gt;<span class="w"> </span>tls.key.old
 </code></pre></div>
 </li>
 <li>
 <p>Combine new and current <code>ca.pem</code> into a <code>ca.pem.combined</code> file:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>ca.pem<span class="w"> </span>ca.pem.old<span class="w"> </span>&gt;&gt;<span class="w"> </span>ca.pem.combined
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>ca.pem<span class="w"> </span>ca.pem.old<span class="w"> </span>&gt;&gt;<span class="w"> </span>ca.pem.combined
 </code></pre></div>
 </li>
 <li>
 <p>Create a new Secrets object with <em>old</em> TLS certificate (<code>tls.pem.old</code>)
     and key (<code>tls.key.old</code>), but a <em>new combined</em> <code>ca.pem</code>
     (<code>ca.pem.combined</code>):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl-internal
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl-internal
 kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>tls.pem.old<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>tls.key.old<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem.combined<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls
 </code></pre></div>
 </li>
@@ -7019,7 +7019,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="
 <p>Create a new Secrets object for the second time: use new TLS certificate
     (<code>server.pem</code> in the example) and its key (<code>server-key.pem</code>), and again
     the combined CA certificate (<code>ca.pem.combined</code>):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl-internal
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl-internal
 kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem.combined<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls
 </code></pre></div>
 </li>
@@ -7033,7 +7033,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="
 <li>
 <p>Create a final Secrets object: use new TLS certificate (<code>server.pmm</code>) and
     its key (<code>server-key.pem</code>), and just the new CA certificate (<code>ca.pem</code>):</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl-internal
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl-internal
 kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls
 </code></pre></div>
 </li>
@@ -7059,7 +7059,7 @@ Operator version prior to 1.9.0), you should move through the
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">Namespace-scoped Issuer (default)</label><label for="__tabbed_2_2">ClusterIssuer</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">{</span>
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>issuer/my-cluster-name-psmdb-ca-issuer<span class="w"> </span>issuer/my-cluster-name-psmdb-issuer<span class="w"> </span>
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>certificate/my-cluster-name-ssl<span class="w"> </span>certificate/my-cluster-name-ssl-internal<span class="w"> </span>certificate/my-cluster-name-pbm<span class="w"> </span>--ignore-not-found
 <span class="w">  </span><span class="o">}</span>
@@ -7067,7 +7067,7 @@ Operator version prior to 1.9.0), you should move through the
 </div>
 <div class="tabbed-block">
 <p>If the Operator manages issuers as <code>ClusterIssuer</code> resources:</p>
-<div class="highlight"><pre><span></span><code><span class="o">{</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">{</span>
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>clusterissuer/my-cluster-name-psmdb-ca-issuer<span class="w"> </span>clusterissuer/my-cluster-name-psmdb-issuer
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>certificate/my-cluster-name-ssl<span class="w"> </span>certificate/my-cluster-name-ssl-internal<span class="w"> </span>certificate/my-cluster-name-pbm<span class="w"> </span>--ignore-not-found
 <span class="w">  </span>kubectl<span class="w"> </span>delete<span class="w"> </span>-n<span class="w"> </span>cert-manager<span class="w"> </span>certificate/my-cluster-name-ca-cert
@@ -7086,7 +7086,7 @@ organization’s issuer.</p>
 </li>
 <li>
 <p>Delete Secrets to force the SSL reconciliation:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>secret/my-cluster-name-pbm<span class="w"> </span>--ignore-not-found
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret/my-cluster-name-ssl<span class="w"> </span>secret/my-cluster-name-ssl-internal<span class="w"> </span>secret/my-cluster-name-pbm<span class="w"> </span>--ignore-not-found
 </code></pre></div>
 <p>The <code>my-cluster-name-pbm</code> Secret and <code>Certificate</code> exist only when backups are enabled, so the commands use <code>--ignore-not-found</code>. If you set <code>secrets.sslPBM</code>, use that Secret name. The <code>Certificate</code> name stays <code>my-cluster-name-pbm</code>. If you created the PBM Secret yourself, recreate it with a certificate signed by the new CA.</p>
 </li>
@@ -7115,7 +7115,7 @@ a cluster named <code>cluster1</code>:</p>
 if you want to preserver Persistent Volumes with the data.</p>
 </div>
 <p>Deletion command should look as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>delete<span class="w"> </span>psmdb<span class="w"> </span>cluster1
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>delete<span class="w"> </span>psmdb<span class="w"> </span>cluster1
 </code></pre></div>
 </li>
 <li>
@@ -7124,11 +7124,11 @@ if you want to preserver Persistent Volumes with the data.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_3_1">Namespace-scoped Issuer (default)</label><label for="__tabbed_3_2">ClusterIssuer</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>delete<span class="w"> </span>issuer.cert-manager.io/cluster1-psmdb-ca-issuer<span class="w"> </span>issuer.cert-manager.io/cluster1-psmdb-issuer<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl-internal<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl<span class="w"> </span>certificate.cert-manager.io/cluster1-pbm<span class="w"> </span>certificate.cert-manager.io/cluster1-ca-cert<span class="w"> </span>secret/cluster1-ca-cert<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>secret/cluster1-ssl-internal<span class="w"> </span>secret/cluster1-pbm<span class="w"> </span>--ignore-not-found
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>delete<span class="w"> </span>issuer.cert-manager.io/cluster1-psmdb-ca-issuer<span class="w"> </span>issuer.cert-manager.io/cluster1-psmdb-issuer<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl-internal<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl<span class="w"> </span>certificate.cert-manager.io/cluster1-pbm<span class="w"> </span>certificate.cert-manager.io/cluster1-ca-cert<span class="w"> </span>secret/cluster1-ca-cert<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>secret/cluster1-ssl-internal<span class="w"> </span>secret/cluster1-pbm<span class="w"> </span>--ignore-not-found
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>delete<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl-internal<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl<span class="w"> </span>certificate.cert-manager.io/cluster1-pbm<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>secret/cluster1-ssl-internal<span class="w"> </span>secret/cluster1-pbm<span class="w"> </span>--ignore-not-found
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>delete<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl-internal<span class="w"> </span>certificate.cert-manager.io/cluster1-ssl<span class="w"> </span>certificate.cert-manager.io/cluster1-pbm<span class="w"> </span>secret/cluster1-ssl<span class="w"> </span>secret/cluster1-ssl-internal<span class="w"> </span>secret/cluster1-pbm<span class="w"> </span>--ignore-not-found
 kubectl<span class="w"> </span>delete<span class="w"> </span>clusterissuer.cert-manager.io/cluster1-psmdb-ca-issuer<span class="w"> </span>clusterissuer.cert-manager.io/cluster1-psmdb-issuer
 kubectl<span class="w"> </span>-n<span class="w"> </span>cert-manager<span class="w"> </span>delete<span class="w"> </span>certificate.cert-manager.io/cluster1-ca-cert<span class="w"> </span>secret/cluster1-ca-cert
 </code></pre></div>
@@ -7142,7 +7142,7 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>cert-manager<span class
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_4_1">Namespace-scoped Issuer (default)</label><label for="__tabbed_4_2">ClusterIssuer</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">my_new_ca.yml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cert-manager.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">my_new_ca.yml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cert-manager.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Issuer</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1-psmdb-ca-issuer</span>
@@ -7168,12 +7168,12 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>cert-manager<span class
 <div class="tabbed-block">
 <p>Configure the Custom Resource to use <code>ClusterIssuer</code> and apply the CA
 resources before recreating the cluster:</p>
-<div class="highlight"><span class="filename">deploy/cr.yaml (fragment)</span><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">deploy/cr.yaml (fragment)</span><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">issuerConf</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterIssuer</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">my_new_ca.yml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cert-manager.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">my_new_ca.yml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cert-manager.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterIssuer</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cluster1-psmdb-ca-issuer</span>
@@ -7204,7 +7204,7 @@ set by <a href="env-vars-operator.html#certmanager_namespace"><code>CERTMANAGER_
 </li>
 <li>
 <p>Recreate the cluster from the original <code>deploy/cr.yaml</code> configuration file:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>&lt;namespace_name&gt;<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 </li>
 <li>

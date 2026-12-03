@@ -12,12 +12,12 @@
 
 ## Release Highlights
 
-- The support for [Point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html) added in this release. Users can now recover to a specific date and time from operations logs stored on S3
-- It is now possible to perform a [major version upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.html) for MongoDB (for example, upgrade 4.2 version to 4.4) with no manual steps
+- The support for [Point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md) added in this release. Users can now recover to a specific date and time from operations logs stored on S3
+- It is now possible to perform a [major version upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.md) for MongoDB (for example, upgrade 4.2 version to 4.4) with no manual steps
 
 ## New Features
 
-- [K8SPSMDB-387](https://jira.percona.com/browse/K8SPSMDB-387): Add support for [point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html) to recover to a specific date and time
+- [K8SPSMDB-387](https://jira.percona.com/browse/K8SPSMDB-387): Add support for [point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md) to recover to a specific date and time
 - [K8SPSMDB-284](https://jira.percona.com/browse/K8SPSMDB-284): Add support for automated major version MongoDB upgrades
 
 ## Improvements

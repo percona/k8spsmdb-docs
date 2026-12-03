@@ -10,9 +10,9 @@ To change PBM configuration, edit the `deploy/cr.yaml` Custom Resource manifest 
 
 ### Node priorities
 
-This example shows how to adjust the node priority for backups. Don’t set priorities if you use incremental backups: see [`backup.configuration.backupOptions.priority`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backupconfigurationbackupoptionspriority).
+This example shows how to adjust the node priority for backups. Don’t set priorities if you use incremental backups: see [`backup.configuration.backupOptions.priority`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupconfigurationbackupoptionspriority).
 
-```
+```yaml
 spec:
   backup:
     ...
@@ -27,7 +27,7 @@ spec:
 
 This example shows how to configure the parallel data download for physical restores:
 
-```
+```yaml
 spec:
   backup:
     ...
@@ -40,8 +40,8 @@ spec:
 
 Apply the manifest to pass your configuration to the Operator:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml
 ```
 
-Refer to the [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html) for the full list of available options.
+Refer to the [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md) for the full list of available options.

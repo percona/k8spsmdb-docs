@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7117,7 +7117,7 @@ window.addEventListener('afterprint', (event) => {
 <li>Know the namespace of the Operator and of the database cluster. They are the same namespace unless you run the Operator in <a href="cluster-wide.html">cluster-wide mode</a>.</li>
 <li>
 <p>Find the name of the Operator Deployment. It is <code>percona-server-mongodb-operator</code> for a <code>kubectl</code> installation, and usually ends with <code>psmdb-operator</code> for Helm:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployments<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'percona-server-mongodb-operator|psmdb-operator'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployments<span class="w"> </span>-A<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'percona-server-mongodb-operator|psmdb-operator'</span>
 </code></pre></div>
 </li>
 </ul>
@@ -7128,18 +7128,18 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Check the connection:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>cluster-info
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>cluster-info
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Kubernetes control plane is running at https://&lt;control-plane-ip&gt;:49475
+<div class="language-text no-copy highlight"><pre><span></span><code>Kubernetes control plane is running at https://&lt;control-plane-ip&gt;:49475
 CoreDNS is running at https://&lt;control-plane-ip&gt;:49475/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>If the output shows the wrong cluster, check the current context and switch to the right one:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>config<span class="w"> </span>current-context
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>config<span class="w"> </span>current-context
 kubectl<span class="w"> </span>config<span class="w"> </span>use-context<span class="w"> </span>&lt;context-name&gt;
 </code></pre></div>
 </li>
@@ -7155,11 +7155,11 @@ kubectl<span class="w"> </span>config<span class="w"> </span>use-context<span cl
 <ol>
 <li>
 <p>Check your privileges with the privileges check script. It reports what’s missing for each Percona Operator:</p>
-<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>&lt;<span class="o">(</span>curl<span class="w"> </span>-s<span class="w"> </span>https://gist.githubusercontent.com/cshiv/6048bdd0174275b48f633549c69d0844/raw/fd547b783a30b827362ee9f9ec03436f9bc79524/check_priviliges.sh<span class="o">)</span>
+<div class="language-bash highlight"><pre><span></span><code>bash<span class="w"> </span>&lt;<span class="o">(</span>curl<span class="w"> </span>-s<span class="w"> </span>https://gist.githubusercontent.com/cshiv/6048bdd0174275b48f633549c69d0844/raw/fd547b783a30b827362ee9f9ec03436f9bc79524/check_priviliges.sh<span class="o">)</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Checking privileges to install Percona Operators in kubernetes cluster...
+<div class="language-text no-copy highlight"><pre><span></span><code>Checking privileges to install Percona Operators in kubernetes cluster...
 Warning: Unable to check the privileges for resource 'issuers', check if the resource 'issuers' is present in the cluster
 Warning: Unable to check the privileges for resource 'certificates', check if the resource 'certificates' is present in the cluster
 
@@ -7176,7 +7176,7 @@ https://docs.percona.com/percona-operator-for-mongodb/index.html
 </code></pre></div>
 </details>
 <p>If your security policy doesn’t allow running a downloaded script, check the privileges with <code>kubectl auth can-i</code> instead. Each command prints <code>yes</code> or <code>no</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>create<span class="w"> </span>customresourcedefinitions
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>create<span class="w"> </span>customresourcedefinitions
 kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>create<span class="w"> </span>serviceaccounts<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>create<span class="w"> </span>roles<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>create<span class="w"> </span>rolebindings<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
@@ -7192,7 +7192,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <p><strong>Symptom:</strong> <code>kubectl apply</code> fails with <code>metadata.annotations: Too long: must have at most 262144 bytes</code> for <code>perconaservermongodbs.psmdb.percona.com</code>.</p>
 <p><strong>Cause:</strong> A client-side <code>kubectl apply</code> stores the whole object in an annotation. The <code>PerconaServerMongoDB</code> CustomResourceDefinition is larger than the annotation limit.</p>
 <p><strong>Fix:</strong> Apply the file with server-side apply, as the <a href="kubectl.html">installation guides</a> do:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <h2 id="the-operator-pod-isnt-running">The Operator Pod isn’t running<a data-markdown-ignore class="headerlink" href="#the-operator-pod-isnt-running" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> The Operator Pod is in <code>ImagePullBackOff</code>, <code>ErrImagePull</code> or <code>CrashLoopBackOff</code>, or its <code>RESTARTS</code> count keeps growing.</p>
@@ -7201,7 +7201,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <ol>
 <li>
 <p>Check the Pod state and events:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>operator<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>operator<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;
 </code></pre></div>
 <p>For a Helm installation, use <code>kubectl get pods -n &lt;operator-namespace&gt;</code> to find the Pod name.</p>
 </li>
@@ -7210,7 +7210,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 </li>
 <li>
 <p>Read the Operator log. For a crash, <code>--previous</code> shows the log of the last run:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deployment/&lt;operator-deployment&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;<span class="w"> </span>--previous
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deployment/&lt;operator-deployment&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;<span class="w"> </span>--previous
 </code></pre></div>
 <ul>
 <li>A <code>no matches for kind</code> error means the CustomResourceDefinitions aren’t installed. Apply them with <code>kubectl apply --server-side -f deploy/crd.yaml</code>.</li>
@@ -7226,7 +7226,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <li>Check that the Operator Pod is running. See <a href="#the-operator-pod-isnt-running">The Operator Pod isn’t running</a>.</li>
 <li>
 <p>Check which namespaces the Operator watches:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span>&lt;operator-deployment&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span>&lt;operator-deployment&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.template.spec.containers[0].env[?(@.name=="WATCH_NAMESPACE")]}'</span>
 </code></pre></div>
 <p>A <code>fieldRef</code> to <code>metadata.namespace</code> means the Operator watches only its own namespace.</p>
@@ -7241,7 +7241,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <p><strong>Fix:</strong> Upgrade the CustomResourceDefinitions to the Operator’s version before you use new options. See <a href="update-operator.html">Upgrade the Operator and CRD</a>.</p>
 <h2 id="cluster-stays-in-initializing">Cluster stays in <code>initializing</code><a data-markdown-ignore class="headerlink" href="#cluster-stays-in-initializing" title="Permanent link">¶</a></h2>
 <p>The cluster reports <code>initializing</code> while any of the conditions in <a href="cr-statuses.html#what-ready-means">What <code>ready</code> means</a> is not met. First find the affected component. Compare <code>ready</code> with <code>size</code> for each replica set and for <code>mongos</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.replsets}{"\n"}{.status.mongos}{"\n"}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.replsets}{"\n"}{.status.mongos}{"\n"}'</span>
 </code></pre></div>
 <p>Then find the matching entry.</p>
 <h3 id="a-rollout-is-pending">A rollout is pending<a data-markdown-ignore class="headerlink" href="#a-rollout-is-pending" title="Permanent link">¶</a></h3>

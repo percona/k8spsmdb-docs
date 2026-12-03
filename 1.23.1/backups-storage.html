@@ -135,7 +135,7 @@ authenticate.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md"></head>
   
   
     
@@ -145,7 +145,7 @@ authenticate.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6802,7 +6802,7 @@ are and when to use each backup type, see <a href="backups.html">Backup and rest
 <h2 id="anatomy-of-a-storage-entry">Anatomy of a storage entry<a data-markdown-ignore class="headerlink" href="#anatomy-of-a-storage-entry" title="Permanent link">¶</a></h2>
 <p>Each entry under <code>backup.storages</code> is a named block. The name is how you refer to the
 storage everywhere else - in a backup task, in an on-demand backup, and in a restore.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storages</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">s3-us-east</span><span class="p">:</span><span class="w">          </span><span class="c1"># the storage name you reference elsewhere</span>
 <span class="w">      </span><span class="nt">main</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">         </span><span class="c1"># the default storage when several are defined</span>
@@ -6944,7 +6944,7 @@ to have no effect.</p>
 <h2 id="verify-the-storage-works">Verify the storage works<a data-markdown-ignore class="headerlink" href="#verify-the-storage-works" title="Permanent link">¶</a></h2>
 <p>Storage problems surface as failed backups, not as errors when you apply the Custom
 Resource. Confirm the configuration by taking a backup and watching it finish:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The backup must reach the <code>ready</code> state. A backup stuck in <code>running</code> or <code>waiting</code>, or one

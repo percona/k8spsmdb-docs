@@ -2,7 +2,7 @@
 
 # Percona Operator for MongoDB 1.21.1 (2025-10-30)
 
-[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html)
+[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md)
 
 ## Release Highlights
 

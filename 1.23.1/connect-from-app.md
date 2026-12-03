@@ -4,13 +4,13 @@
 
 The Operator creates Kubernetes Secrets with ready-to-use MongoDB connection strings. Use those URIs in your application instead of building the connection string by hand. Any [MongoDB driver](https://www.mongodb.com/docs/drivers/) accepts the URI, so your app connects the same way whether it runs inside the cluster or outside it.
 
-For Secret names, key layout, and exposed endpoints, see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html).
+For Secret names, key layout, and exposed endpoints, see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md).
 
 ## Get a connection string
 
 1. List Secrets in your namespace:
 
-   ```
+   ```bash
    kubectl get secrets -n <namespace>
    ```
 
@@ -20,7 +20,7 @@ For Secret names, key layout, and exposed endpoints, see [Connection secrets](ht
 
    Secret: `<cluster-name>-databaseadmin-conn-str`
 
-   ```
+   ```bash
    kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
      -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
    ```
@@ -29,7 +29,7 @@ For Secret names, key layout, and exposed endpoints, see [Connection secrets](ht
 
    Secret: `<cluster-name>-databaseadmin-conn-str`
 
-   ```
+   ```bash
    kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
      -o jsonpath='{.data.databaseAdmin_rs0_connectionStringSrv}' | base64 --decode && echo
    ```
@@ -38,24 +38,24 @@ For Secret names, key layout, and exposed endpoints, see [Connection secrets](ht
 
    For an Operator-managed application user, use that user’s connection string Secret (for example `<cluster-name>-custom-user-secret-conn-str`, or `<passwordSecretRef.name>-conn-str` when you supply the password Secret).
 
-   Keys follow `<username>_mongos_connectionString` on sharded clusters. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#secret-names) for naming details.
+   Keys follow `<username>_mongos_connectionString` on sharded clusters. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#secret-names) for naming details.
 
-   ```
+   ```bash
    kubectl get secret <connection-secret-name> -n <namespace> \
      -o jsonpath='{.data.<username>_mongos_connectionString}' | base64 --decode && echo
    ```
 
-For testing you can use `databaseAdmin`. For production, create a dedicated [application user](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.html) and use its connection string Secret.
+For testing you can use `databaseAdmin`. For production, create a dedicated [application user](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.md) and use its connection string Secret.
 
 ## Verify the connection string
 
 Test the URI before you put it in your application, so a failure later is your code and not the connection. The cluster encrypts connections with TLS by default. `mongosh` needs the CA and a client certificate, not only the URI. These are stored in the `<cluster-name>-ssl` Secret.
 
-This is a one-shot ping. For an interactive `mongosh` session, see [Open an interactive shell with mongosh](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh). If you already created the `percona-client` Pod from that page, skip to step 2.
+This is a one-shot ping. For an interactive `mongosh` session, see [Open an interactive shell with mongosh](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh). If you already created the `percona-client` Pod from that page, skip to step 2.
 
 1. Create a client Pod that mounts the TLS Secret and reads the URI from the connection Secret. Replace the namespace, Secret name and key if you use an application user or a replica set URI:
 
-   ```
+   ```bash
    kubectl apply -n <namespace> -f - <<EOF
    apiVersion: v1
    kind: Pod
@@ -86,7 +86,7 @@ This is a one-shot ping. For an interactive `mongosh` session, see [Open an inte
 
 1. Ping the database:
 
-   ```
+   ```bash
    kubectl exec -n <namespace> percona-client -- bash -lc '
      cat /etc/mongodb-ssl/tls.crt /etc/mongodb-ssl/tls.key > /tmp/client.pem
      mongosh "$MONGODB_URI" \
@@ -98,7 +98,7 @@ This is a one-shot ping. For an interactive `mongosh` session, see [Open an inte
 
 Sample output
 
-```
+```json
 {
   "ok": 1,
   "$clusterTime": {
@@ -123,15 +123,15 @@ Sample output
 If the ping fails:
 
 - Authentication error — the user or password is wrong, or the URI points at the wrong `authSource`.
-- Timeout — the host is not reachable from inside the cluster. If your app runs outside Kubernetes, see [Connect from your laptop or CI](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-outside.html).
+- Timeout — the host is not reachable from inside the cluster. If your app runs outside Kubernetes, see [Connect from your laptop or CI](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-outside.md).
 - `self-signed certificate in certificate chain` — `mongosh` does not trust the Operator CA. Confirm the Pod mounts `<cluster-name>-ssl` and that you pass `--tlsCAFile`.
 - `No certificate provided by peer` — the connection uses TLS but the client did not present a certificate. Pass `--tlsCertificateKeyFile`.
 
-See [Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.html) for other symptoms.
+See [Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.md) for other symptoms.
 
 When you are done, delete the Pod:
 
-```
+```bash
 kubectl delete pod percona-client -n <namespace>
 ```
 
@@ -139,12 +139,12 @@ kubectl delete pod percona-client -n <namespace>
 
 Pass the decoded URI to your MongoDB driver as the connection string. Example shape (values come from the Secret; do not hardcode passwords):
 
-```
+```text
 mongodb://user:password@host:27017/?authSource=admin
 ```
 
-If the cluster has [TLS enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html), the Operator includes the TLS parameters in the generated URI. Use an `_connectionStringExposed` key when your app connects from outside the cluster through an [exposed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html) Service.
+If the cluster has [TLS enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md), the Operator includes the TLS parameters in the generated URI. Use an `_connectionStringExposed` key when your app connects from outside the cluster through an [exposed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md) Service.
 
 ## Next steps
 
-[Get credentials for your app](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.html) [Connection examples (Node, Python, Go)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.html)
+[Get credentials for your app](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.md) [Connection examples (Node, Python, Go)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.md)

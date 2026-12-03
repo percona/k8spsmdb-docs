@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7061,7 +7061,7 @@ window.addEventListener('afterprint', (event) => {
 <li>Permission to create service accounts and manage IAM bindings</li>
 </ul>
 <p>Set environment variables for the commands below. Replace the placeholders with your values:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PROJECT_ID</span><span class="o">=</span>&lt;my-project-id&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PROJECT_ID</span><span class="o">=</span>&lt;my-project-id&gt;
 <span class="nb">export</span><span class="w"> </span><span class="nv">GCS_BUCKET</span><span class="o">=</span>&lt;my-backup-bucket&gt;
 <span class="nb">export</span><span class="w"> </span><span class="nv">GSA_NAME</span><span class="o">=</span>&lt;my-gcs-backup-gsa&gt;
 <span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;my-namespace&gt;
@@ -7072,14 +7072,14 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Create a Google service account (GSA), if you don’t have one already:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>create<span class="w"> </span><span class="nv">$GSA_NAME</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>create<span class="w"> </span><span class="nv">$GSA_NAME</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--project<span class="o">=</span><span class="nv">$PROJECT_ID</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--display-name<span class="o">=</span><span class="s2">"Percona MongoDB GCS backups"</span>
 </code></pre></div>
 </li>
 <li>
 <p>Grant the GSA permissions on the backup bucket. For example, grant object read and write access:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>add-iam-policy-binding<span class="w"> </span>gs://<span class="nv">$GCS_BUCKET</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>storage<span class="w"> </span>buckets<span class="w"> </span>add-iam-policy-binding<span class="w"> </span>gs://<span class="nv">$GCS_BUCKET</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--member<span class="o">=</span><span class="s2">"serviceAccount:</span><span class="si">${</span><span class="nv">GSA_NAME</span><span class="si">}</span><span class="s2">@</span><span class="si">${</span><span class="nv">PROJECT_ID</span><span class="si">}</span><span class="s2">.iam.gserviceaccount.com"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--role<span class="o">=</span><span class="s2">"roles/storage.objectUser"</span>
 </code></pre></div>
@@ -7090,7 +7090,7 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Allow the Kubernetes Service Account to impersonate the Google service account:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>add-iam-policy-binding<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>iam<span class="w"> </span>service-accounts<span class="w"> </span>add-iam-policy-binding<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="si">${</span><span class="nv">GSA_NAME</span><span class="si">}</span>@<span class="si">${</span><span class="nv">PROJECT_ID</span><span class="si">}</span>.iam.gserviceaccount.com<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--role<span class="w"> </span>roles/iam.workloadIdentityUser<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--member<span class="w"> </span><span class="s2">"serviceAccount:</span><span class="si">${</span><span class="nv">PROJECT_ID</span><span class="si">}</span><span class="s2">.svc.id.goog[</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">KSA_NAME</span><span class="si">}</span><span class="s2">]"</span>
@@ -7098,14 +7098,14 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Annotate the Kubernetes Service Account with the Google service account email:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>annotate<span class="w"> </span>serviceaccount<span class="w"> </span><span class="nv">$KSA_NAME</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>annotate<span class="w"> </span>serviceaccount<span class="w"> </span><span class="nv">$KSA_NAME</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>iam.gke.io/gcp-service-account<span class="o">=</span><span class="si">${</span><span class="nv">GSA_NAME</span><span class="si">}</span>@<span class="si">${</span><span class="nv">PROJECT_ID</span><span class="si">}</span>.iam.gserviceaccount.com<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--overwrite
 </code></pre></div>
 </li>
 <li>
 <p>Annotating a Service Account does not restart existing Pods automatically. Restart the database Pods so they pick up the Workload Identity configuration. For a replica set named <code>rs0</code>, run the following:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DBCLUSTER</span><span class="o">=</span>my-cluster-name
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DBCLUSTER</span><span class="o">=</span>my-cluster-name
 kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>sts/<span class="nv">$DBCLUSTER</span>-rs0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
@@ -7125,7 +7125,7 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 <li>Omit <code>gcs.credentialsSecret</code> so that PBM uses Workload Identity / ADC to access the GCS storage.</li>
 </ul>
 <p>Here’s the example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
@@ -7141,12 +7141,12 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 </li>
 <li>
 <p>Apply the configuration and deploy the cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Wait for the cluster to report the Ready status:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7160,19 +7160,19 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 <ul>
 <li>
 <p>Export the cluster name as an environment variable:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DBCLUSTER</span><span class="o">=</span>my-cluster-name
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">DBCLUSTER</span><span class="o">=</span>my-cluster-name
 </code></pre></div>
 </li>
 <li>
 <p>Restart the Pods:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>sts/<span class="nv">$DBCLUSTER</span>-rs0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>sts/<span class="nv">$DBCLUSTER</span>-rs0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ul>
 </li>
 <li>
 <p>Remove the credentials Secret from the Custom Resource. The storage name in the following command is <code>gcs</code>. Replace it with your value if you use another name:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>patch<span class="w"> </span>psmdb<span class="w"> </span><span class="nv">$DBCLUSTER</span><span class="w"> </span>--type<span class="o">=</span>json<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>patch<span class="w"> </span>psmdb<span class="w"> </span><span class="nv">$DBCLUSTER</span><span class="w"> </span>--type<span class="o">=</span>json<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="s1">'[{"op":"remove","path":"/spec/backup/storages/gcs/gcs/credentialsSecret"}]'</span>
 </code></pre></div>
 </li>
@@ -7203,12 +7203,12 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 <li>
 <p>Encode your keys in base64 format. You need to encode the service account email and the private key. You can get these values from the service account key file you downloaded when you created the service account keys.</p>
 <p>The following command shows how to encode a private key. Replace the placeholder with your private key and service account email:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"-----BEGIN PRIVATE KEY-----\nPRIVATE_KEY\n-----END PRIVATE KEY-----\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"-----BEGIN PRIVATE KEY-----\nPRIVATE_KEY\n-----END PRIVATE KEY-----\n"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 </code></pre></div>
 </li>
 <li>
 <p>Create the Kubernetes Secret configuration file and specify the encoded GCS credentials within:</p>
-<div class="highlight"><span class="filename">gcp-cs-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><span class="filename">gcp-cs-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcp-cs-secret-key</span>
@@ -7220,7 +7220,7 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 </li>
 <li>
 <p>Create the Kubernetes Secrets object:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>gcp-cs-secret.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>gcp-cs-secret.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
@@ -7238,7 +7238,7 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 <p>Specify the Secrets object name you created for the <code>storages.NAME.gcs.credentialsSecret</code> option</p>
 </li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storages</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">gcp-cs</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
@@ -7249,7 +7249,7 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7258,7 +7258,7 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class
 Resource. Confirm the configuration by taking a backup and watching it finish.</p>
 <p>Set <code>spec.storageName</code> to the storage name you defined under <code>backup.storages</code> (and
 <code>spec.clusterName</code> to your cluster):</p>
-<div class="highlight"><span class="filename">deploy/backup/backup.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">deploy/backup/backup.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBBackup</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backup1</span>
@@ -7267,7 +7267,7 @@ Resource. Confirm the configuration by taking a backup and watching it finish.</
 <span class="w">  </span><span class="nt">storageName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;storage-name&gt;</span>
 </code></pre></div>
 <p>Apply it and watch the backup:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The backup must reach the <code>ready</code> state. A backup that lands in <code>error</code>, or stays in

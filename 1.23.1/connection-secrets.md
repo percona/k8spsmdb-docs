@@ -2,7 +2,7 @@
 
 # Connection secrets
 
-Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html)
+Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 
 The Operator creates and maintains Kubernetes Secrets that contain ready-to-use MongoDB connection strings your applications need. This gives your developers and administrators a single, reliable source of connection information without manual configuration.
 
@@ -44,13 +44,13 @@ Keys follow the pattern `<user>_<target>_<suffix>`:
 - The `<suffix>` part defines the connection type. Available types are:
 - `_connectionString` - for internal connection using internal replica-set addresses.
 - `_connectionStringSrv` - for connection using the replica set Service hostname
-- `_connectionStringExposed` - for external access when a replica set or `mongos` Service is [exposed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html) and its exposed endpoint differs from its internal URI.
+- `_connectionStringExposed` - for external access when a replica set or `mongos` Service is [exposed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md) and its exposed endpoint differs from its internal URI.
 
 The following is the example of the `data` map for the sharded cluster:
 
 **<cluster-name>-databaseadmin-conn-str Secret**
 
-```
+```yaml
 data:
   databaseAdmin_cfg_connectionString: <base64>           # config server — internal Pod addresses
   databaseAdmin_cfg_connectionStringSrv: <base64>        # config server — via Service DNS (mongodb+srv)
@@ -66,7 +66,7 @@ data:
 
 For custom users on sharded clusters, only `mongos` keys are present.
 
-```
+```yaml
 data:
   <username>_mongos_connectionString: <base64> # mongos router — internal access 
   <username>_mongos_connectionStringExposed: <base64> # mongos router — external endpoints (when service per Pod is enabled)
@@ -79,7 +79,7 @@ Generated URIs include:
 - URL-encoded username and password
 - `authSource` — `admin` for the `databaseAdmin` user, or the user’s database for custom users
 - `replicaSet` — for replica set connection strings
-- `tls=true` — when [TLS is enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html) for the cluster
+- `tls=true` — when [TLS is enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md) for the cluster
 
 When TLS is disabled, the URI does not include TLS parameters.
 
@@ -89,65 +89,65 @@ Replace `<cluster-name>`, `<namespace>`, and the key name with your values.
 
 **Sharded cluster (via mongos)**
 
-```
+```bash
 kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
   -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
 ```
 
 Sample output
 
-```
+```text
 mongodb://databaseAdmin:databaseAdmin123456@my-cluster-name-mongos.<namespace>.svc.cluster.local:27017/?authSource=admin&tls=true
 ```
 
 **Replica set (standard URI)**
 
-```
+```bash
 kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
   -o jsonpath='{.data.databaseAdmin_rs0_connectionString}' | base64 --decode && echo
 ```
 
 Sample output
 
-```
+```text
 mongodb://databaseAdmin:databaseAdmin123456@my-cluster-name-rs0-0.my-cluster-name-rs0.<namespace>.svc.cluster.local:27017,my-cluster-name-rs0-1.my-cluster-name-rs0.<namespace>.svc.cluster.local:27017,my-cluster-name-rs0-2.my-cluster-name-rs0.<namespace>.svc.cluster.local:27017/?authSource=admin&replicaSet=rs0&tls=true
 ```
 
 **Replica set (SRV URI)**
 
-```
+```bash
 kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
   -o jsonpath='{.data.databaseAdmin_rs0_connectionStringSrv}' | base64 --decode && echo
 ```
 
 Sample output
 
-```
+```text
 mongodb+srv://databaseAdmin:databaseAdmin123456@my-cluster-name-rs0.mongodb-operator.svc.cluster.local/?authSource=admin&replicaSet=rs0
 ```
 
 **Exposed replica set**
 
-```
+```bash
 kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
   -o jsonpath='{.data.databaseAdmin_rs0_connectionStringExposed}' | base64 --decode && echo
 ```
 
 Sample output
 
-```
+```text
 mongodb://databaseAdmin:databaseAdmin123456@35.254.99.120:27017,34.132.106.13:27017,136.64.169.49:27017/?authSource=admin&replicaSet=rs0&tls=true
 ```
 
 To inspect all available keys:
 
-```
+```bash
 kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> -o jsonpath='{.data}' | jq 'keys'
 ```
 
 Expected output
 
-```
+```text
 [
   "databaseAdmin_cfg_connectionString",
   "databaseAdmin_cfg_connectionStringExposed",
@@ -163,7 +163,7 @@ Expected output
 
 The database cluster encrypts connections with TLS by default, and MongoDB requires a TLS client to present a certificate - not just a username and password. The Operator already created one for you in the `<cluster-name>-ssl` Secret, so run a container with a MongoDB client that mounts it:
 
-```
+```bash
 kubectl apply -n <namespace> -f - <<EOF
 apiVersion: v1
 kind: Pod
@@ -188,19 +188,19 @@ EOF
 
 Open a shell inside that Pod:
 
-```
+```bash
 kubectl exec -it percona-client -n <namespace> -- bash -il
 ```
 
 The rest of the commands run inside this shell. Combine the mounted certificate and key into the single file `mongosh` expects:
 
-```
+```bash
 cat /etc/mongodb-ssl/tls.crt /etc/mongodb-ssl/tls.key > /tmp/client.pem
 ```
 
 Connect using the connection string and user you retrieved above, the certificate file you just created, and the mounted CA certificate so `mongosh` trusts the server:
 
-```
+```bash
 mongosh "<connection-string>" --tlsCertificateKeyFile /tmp/client.pem --tlsCAFile /etc/mongodb-ssl/ca.crt
 ```
 
@@ -208,7 +208,7 @@ Example
 
 The following example connects to the `admin` database of a Percona Server for MongoDB 8.0 sharded cluster named `my-cluster-name` in the `mongodb-operator` namespace, using the connection string and user you retrieved above:
 
-```
+```bash
 mongosh "mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.mongodb-operator.svc.cluster.local/admin?authSource=admin" --tlsCertificateKeyFile /tmp/client.pem --tlsCAFile /etc/mongodb-ssl/ca.crt
 ```
 
@@ -216,7 +216,7 @@ The exact URI depends on your cluster configuration and user. Use the value retr
 
 When you’re done, exit `mongosh` and the shell (`exit` or Ctrl+D, twice), then delete the Pod:
 
-```
+```bash
 kubectl delete pod percona-client -n <namespace>
 ```
 
@@ -224,7 +224,7 @@ kubectl delete pod percona-client -n <namespace>
 
 Reference the connection string Secret in your application manifest:
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -243,4 +243,4 @@ spec:
               key: my-user_mongos_connectionString
 ```
 
-For the `databaseAdmin` user, use `<cluster-name>-databaseadmin-conn-str` as the Secret name. Prefer [application-level users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html) for application workloads instead of system users.
+For the `databaseAdmin` user, use `<cluster-name>-databaseadmin-conn-str` as the Secret name. Prefer [application-level users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md) for application workloads instead of system users.

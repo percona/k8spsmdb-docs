@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6872,12 +6872,12 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Export your GKE project ID as an environment variable to simplify further configuration</p>
-<div class="highlight"><pre><span></span><code><span class="nv">PROJECT_ID</span><span class="o">=</span>&lt;your-project-id&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">PROJECT_ID</span><span class="o">=</span>&lt;your-project-id&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Enable the MCS, fleet (hub), Resource Manager, Cloud Service Mesh, and Cloud DNS APIs for your account:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>services<span class="w"> </span><span class="nb">enable</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>services<span class="w"> </span><span class="nb">enable</span><span class="w"> </span><span class="se">\</span>
 multiclusterservicediscovery.googleapis.com<span class="w"> </span><span class="se">\</span>
 gkehub.googleapis.com<span class="w"> </span><span class="se">\</span>
 cloudresourcemanager.googleapis.com<span class="w"> </span><span class="se">\</span>
@@ -6888,7 +6888,7 @@ dns.googleapis.com<span class="w"> </span><span class="se">\</span>
 </li>
 <li>
 <p>Enable multi-cluster Services for your project on GKE:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>multi-cluster-services<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--project<span class="w"> </span><span class="nv">$PROJECT_ID</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>multi-cluster-services<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--project<span class="w"> </span><span class="nv">$PROJECT_ID</span>
 </code></pre></div>
 </li>
 <li>
@@ -6896,7 +6896,7 @@ dns.googleapis.com<span class="w"> </span><span class="se">\</span>
 <ul>
 <li>Create the <code>main</code> cluster:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>create<span class="w"> </span>main-cluster<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>create<span class="w"> </span>main-cluster<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--zone<span class="w"> </span>us-central1-a<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--cluster-version<span class="w"> </span><span class="m">1</span>.35<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--machine-type<span class="w"> </span>n1-standard-4<span class="w"> </span><span class="se">\</span>
@@ -6907,7 +6907,7 @@ dns.googleapis.com<span class="w"> </span><span class="se">\</span>
 <ul>
 <li>Create the <code>replica</code> cluster:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>create<span class="w"> </span>replica-cluster<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>create<span class="w"> </span>replica-cluster<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--zone<span class="w"> </span>us-central1-a<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--cluster-version<span class="w"> </span><span class="m">1</span>.35<span class="w"> </span><span class="se">\ </span><span class="w">      </span>
 <span class="w">  </span>--machine-type<span class="w"> </span>n1-standard-4<span class="w"> </span><span class="se">\</span>
@@ -6921,14 +6921,14 @@ dns.googleapis.com<span class="w"> </span><span class="se">\</span>
 <ul>
 <li>Add the main cluster</li>
 </ul>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>memberships<span class="w"> </span>register<span class="w"> </span>main-cluster<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>memberships<span class="w"> </span>register<span class="w"> </span>main-cluster<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--gke-cluster<span class="w"> </span>us-central1-a/main-cluster<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--enable-workload-identity<span class="w"> </span>
 </code></pre></div>
 <ul>
 <li>Add the replica cluster</li>
 </ul>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>memberships<span class="w"> </span>register<span class="w"> </span>replica-cluster<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>memberships<span class="w"> </span>register<span class="w"> </span>replica-cluster<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--gke-cluster<span class="w"> </span>us-central1-a/replica-cluster<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--enable-workload-identity<span class="w"> </span>
 </code></pre></div>
@@ -6938,23 +6938,23 @@ dns.googleapis.com<span class="w"> </span><span class="se">\</span>
 <ul>
 <li>Extract the Project number and set it as the environment variable:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nv">PROJECT_NUMBER</span><span class="o">=</span><span class="k">$(</span>gcloud<span class="w"> </span>projects<span class="w"> </span>describe<span class="w"> </span><span class="nv">$PROJECT_ID</span><span class="w"> </span>--format<span class="o">=</span><span class="s2">"value(projectNumber)"</span><span class="k">)</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">PROJECT_NUMBER</span><span class="o">=</span><span class="k">$(</span>gcloud<span class="w"> </span>projects<span class="w"> </span>describe<span class="w"> </span><span class="nv">$PROJECT_ID</span><span class="w"> </span>--format<span class="o">=</span><span class="s2">"value(projectNumber)"</span><span class="k">)</span>
 </code></pre></div>
 <ul>
 <li>Enable IAM permissions:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>projects<span class="w"> </span>add-iam-policy-binding<span class="w"> </span><span class="nv">$PROJECT_ID</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>projects<span class="w"> </span>add-iam-policy-binding<span class="w"> </span><span class="nv">$PROJECT_ID</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--member<span class="w"> </span><span class="s2">"principal://iam.googleapis.com/projects/</span><span class="nv">$PROJECT_NUMBER</span><span class="s2">/locations/global/workloadIdentityPools/</span><span class="nv">$PROJECT_ID</span><span class="s2">.svc.id.goog/subject/ns/gke-mcs/sa/gke-mcs-importer"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--role<span class="w"> </span><span class="s2">"roles/compute.networkViewer"</span>
 </code></pre></div>
 </li>
 <li>
 <p>Verify that MCS is enabled:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>multi-cluster-services<span class="w"> </span>describe<span class="w"> </span>--project<span class="w"> </span><span class="nv">$PROJECT_ID</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>fleet<span class="w"> </span>multi-cluster-services<span class="w"> </span>describe<span class="w"> </span>--project<span class="w"> </span><span class="nv">$PROJECT_ID</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>createTime: '2021-11-10T09:31:41.578155328Z'
+<div class="language-text no-copy highlight"><pre><span></span><code>createTime: '2021-11-10T09:31:41.578155328Z'
 membershipStates:
   projects/166042509722/locations/us-central1/memberships/main-cluster:
     state:

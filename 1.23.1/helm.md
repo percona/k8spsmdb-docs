@@ -8,9 +8,9 @@ You can find Percona Helm charts in [percona/percona-helm-charts](https://github
 
 ## Assumptions
 
-This guide walks you through installing Percona Operator for MongoDB in a [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.html#single-namespace-deployment) with default parameters.
+This guide walks you through installing Percona Operator for MongoDB in a [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.md#single-namespace-deployment) with default parameters.
 
-For how to install Percona Operator for MongoDB in a multi-namespace mode, see [Install in a multi-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html). For how ton install Percona Operator for MongoDB with customized parameters, see [Install Percona Operator for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.html).
+For how to install Percona Operator for MongoDB in a multi-namespace mode, see [Install in a multi-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md). For how ton install Percona Operator for MongoDB with customized parameters, see [Install Percona Operator for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md).
 
 ## What you will install
 
@@ -22,7 +22,7 @@ For how to install Percona Operator for MongoDB in a multi-namespace mode, see [
 
 - The database cluster - the actual Percona Server for MongoDB cluster that the Operator creates for you when you apply the Custom Resource or install the Helm chart. It includes StatefulSets for mongod/mongos/config servers, Services, Secrets, and optional components like backups and PMM.
 
-The default Percona Server for MongoDB configuration includes three mongod, three mongos, and three config server instances with [enabled sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html).
+The default Percona Server for MongoDB configuration includes three mongod, three mongos, and three config server instances with [enabled sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md).
 
 ## Prerequisites
 
@@ -32,14 +32,14 @@ To install and deploy the Operator, you need the following:
 
 1. [kubectl](https://kubernetes.io/docs/tasks/tools/) command line utility.
 
-1. A Kubernetes environment. You can deploy it locally on [Minikube](https://github.com/kubernetes/minikube) for testing purposes or using any cloud provider of your choice. Check the list of our [officially supported platforms](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html#officially-supported-platforms).
+1. A Kubernetes environment. You can deploy it locally on [Minikube](https://github.com/kubernetes/minikube) for testing purposes or using any cloud provider of your choice. Check the list of our [officially supported platforms](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md#officially-supported-platforms).
 
    See also
 
-   - [Set up Minikube](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.html)
-   - [Create and configure the GKE cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.html#create-a-google-kubernetes-engine-gke-cluster)
-   - [Set up Amazon Elastic Kubernetes Service](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.html#prerequisites)
-   - [Create and configure the AKS cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.html#create-the-aks-cluster)
+   - [Set up Minikube](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.md)
+   - [Create and configure the GKE cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md#create-a-google-kubernetes-engine-gke-cluster)
+   - [Set up Amazon Elastic Kubernetes Service](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.md#prerequisites)
+   - [Create and configure the AKS cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md#create-the-aks-cluster)
 
 ## Installation
 
@@ -47,20 +47,20 @@ Here’s a sequence of steps to follow:
 
 1. Add the Percona’s Helm charts repository and make your Helm client up to date with it:
 
-   ```
+   ```bash
    helm repo add percona https://percona.github.io/percona-helm-charts/
    helm repo update
    ```
 
 1. It is a good practice to isolate workloads in Kubernetes via namespaces. Create a namespace:
 
-   ```
+   ```bash
    kubectl create namespace <namespace>
    ```
 
 1. Install the Percona Server for MongoDB Operator Custom Resource Definitions (CRDs) first. You can later use this chart to manage and upgrade CRDs independently using Helm or GitOps tools.
 
-   ```
+   ```bash
    helm install psmdb-operator-crds percona/psmdb-operator-crds --namespace <namespace>
    ```
 
@@ -70,7 +70,7 @@ Here’s a sequence of steps to follow:
 
 1. Install Percona Operator for MongoDB Deployment. Replace the `namespace` with the name of your namespace:
 
-   ```
+   ```bash
    helm install my-op percona/psmdb-operator --namespace <namespace>
    ```
 
@@ -78,7 +78,7 @@ Here’s a sequence of steps to follow:
 
    Expected output
 
-   ```
+   ```text
    NAME: my-op
    LAST DEPLOYED: Mon Jan 19 11:45:12 2026
    NAMESPACE: <namespace>
@@ -91,7 +91,7 @@ Here’s a sequence of steps to follow:
 
 1. Install Percona Server for MongoDB:
 
-   ```
+   ```bash
    helm install cluster1 percona/psmdb-db --namespace <namespace>
    ```
 
@@ -99,7 +99,7 @@ Here’s a sequence of steps to follow:
 
    Expected output
 
-   ```
+   ```text
    NAME: cluster1
    LAST DEPLOYED: Mon Jan 19 12:19:37 2026
    NAMESPACE: <namespace>
@@ -112,7 +112,7 @@ Here’s a sequence of steps to follow:
 
 1. Check the Operator and the Percona Server for MongoDB Pods status.
 
-   ```
+   ```bash
    kubectl get psmdb -n <namespace>
    ```
 
@@ -120,19 +120,19 @@ Here’s a sequence of steps to follow:
 
    Expected output
 
-   ```
+   ```text
    NAME              ENDPOINT                                           STATUS   AGE
    cluster1-psmdb-db   cluster1-psmdb-db-mongos.<namespace>.svc.cluster.local:27017   ready    5m26s
    ```
 
 You have successfully installed and deployed the Operator with default parameters.
 
-You can find in the documentation for the charts which [Operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator#installing-the-chart) and [database](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db#installing-the-chart) parameters can be customized during installation. Also, you can check the rest of the Operator’s parameters in the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html).
+You can find in the documentation for the charts which [Operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator#installing-the-chart) and [database](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db#installing-the-chart) parameters can be customized during installation. Also, you can check the rest of the Operator’s parameters in the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md).
 
 ## Next steps
 
-[Connect and insert sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect.html)
+[Connect and insert sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect.md)
 
 ## See also
 
-[Install Percona Server for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.html)
+[Install Percona Server for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md)

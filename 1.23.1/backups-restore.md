@@ -8,7 +8,7 @@ You can restore a backup:
 - [into a different Kubernetes environment](#restore-on-a-new-cluster)
 - [into a cluster with different replica set names](#with-different-replica-set-names)
 
-Compare these options in [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#restore-options).
+Compare these options in [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#restore-options).
 
 Every restore is a `PerconaServerMongoDBRestore` object, created from the [`deploy/backup/restore.yaml`](https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/backup/restore.yaml) manifest.
 
@@ -47,27 +47,27 @@ These preconditions are easy to miss:
 
 - The backup you restore from must be in the `ready` state. A backup still in `running`, `waiting`, or `error` cannot be restored.
 
-- Restoring to a point in time additionally requires that [oplog collection](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html) was enabled **before** that backup was taken. Enabling it afterwards does not make earlier moments recoverable.
+- Restoring to a point in time additionally requires that [oplog collection](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md) was enabled **before** that backup was taken. Enabling it afterwards does not make earlier moments recoverable.
 
-- For a physical or snapshot restore, all replica set members must be healthy and schedulable. If a member is down, the Operator still stops the healthy members. The restore then stays in `waiting` with no error and no timeout, and continues by itself once the member is back. See [Restore stays in the `waiting` state](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html#restore-stays-in-the-waiting-state).
+- For a physical or snapshot restore, all replica set members must be healthy and schedulable. If a member is down, the Operator still stops the healthy members. The restore then stays in `waiting` with no error and no timeout, and continues by itself once the member is back. See [Restore stays in the `waiting` state](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#restore-stays-in-the-waiting-state).
 
 - Make sure that the cluster is running.
 
 - Export your namespace as an environment variable. Replace the `<namespace>` placeholder with your value:
 
-  ```
+  ```bash
   export NAMESPACE=<namespace>
   ```
 
 - Get the backup information. List the backups using this command:
 
-  ```
+  ```bash
   kubectl get psmdb-backup -n $NAMESPACE
   ```
 
 - Get cluster information. List available clusters using this command:
 
-  ```
+  ```bash
   kubectl get psmdb -n $NAMESPACE
   ```
 
@@ -84,7 +84,7 @@ Pass this configuration to the Operator:
 
 1. Edit the [deploy/backup/restore.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/backup/restore.yaml) file and specify the following keys:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDBRestore
    metadata:
@@ -96,7 +96,7 @@ Pass this configuration to the Operator:
 
 1. Start the restore with this command:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
    ```
 
@@ -104,7 +104,7 @@ Pass this configuration to the Operator:
 
 Instead of storing restore settings in a separate file, you can pass them directly to the `kubectl apply` command as follows:
 
-```
+```bash
 cat <<EOF | kubectl apply -n $NAMESPACE -f-
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
@@ -120,12 +120,12 @@ EOF
 
 Restore a backup into a **different** Kubernetes environment than the one it was taken in. To restore onto the cluster that made the backup, see [Restore on the same cluster](#restore-on-the-same-cluster).
 
-Check the [restore options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-options.html) for all available options.
+Check the [restore options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-options.md) for all available options.
 
 ### Preconditions for a new environment
 
 1. When restoring to a new Kubernetes-based environment, make sure it has a Secrets object with the same user passwords as in the original cluster.
-1. To restore from a physical backup, set the corresponding encryption key of the target cluster. Find more details about encryption in [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html). The name of the required Secrets object can be found out from the `spec.secrets` key in the `deploy/cr.yaml` (`my-cluster-name-secrets` by default).
+1. To restore from a physical backup, set the corresponding encryption key of the target cluster. Find more details about encryption in [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md). The name of the required Secrets object can be found out from the `spec.secrets` key in the `deploy/cr.yaml` (`my-cluster-name-secrets` by default).
 
 PBM must know where to take the backup from and have access to that storage. You can define it in two ways: within the restore object configuration, or pre-configured on the target cluster’s `cr.yaml` file.
 
@@ -139,11 +139,11 @@ Use this approach if you haven’t defined storage in the target cluster’s `cr
 
    - `spec.backupSource` - the cloud storage where the backup is stored:
 
-     - `type` - the [backup type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types): `logical`, `physical`, `incremental`, or `external`. Defaults to `logical` when you omit it.
+     - `type` - the [backup type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types): `logical`, `physical`, `incremental`, or `external`. Defaults to `logical` when you omit it.
      - `destination` - take it from the output of the `kubectl get psmdb-backup` command.
-     - the [storage configuration keys](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html) you need, same as in the source cluster’s `deploy/cr.yaml` file.
+     - the [storage configuration keys](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md) you need, same as in the source cluster’s `deploy/cr.yaml` file.
 
-     ```
+     ```yaml
      ...
      backupSource:
        type: logical
@@ -158,7 +158,7 @@ Use this approach if you haven’t defined storage in the target cluster’s `cr
 
 1. Apply the configuration to start the restore:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
    ```
 
@@ -172,11 +172,11 @@ Use this approach if you haven’t defined storage in the target cluster’s `cr
    1. Performs the restore operation
    1. Reverts the PBM configuration back to the one defined in the `cr.yaml` file (if any)
 
-1. After the restore, configure the [main storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html#define-the-main-storage) in the target cluster’s `cr.yaml` so you can make subsequent backups.
+1. After the restore, configure the [main storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md#define-the-main-storage) in the target cluster’s `cr.yaml` so you can make subsequent backups.
 
 ### Approach 2: The storage is defined on target
 
-Use this approach if you already [defined](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html) the storage in the `backup.storages` subsection of the target cluster’s `deploy/cr.yaml` file. Reference it by name in the restore configuration.
+Use this approach if you already [defined](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md) the storage in the `backup.storages` subsection of the target cluster’s `deploy/cr.yaml` file. Reference it by name in the restore configuration.
 
 1. Edit the [deploy/backup/restore.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/backup/restore.yaml) file and specify these keys:
 
@@ -186,7 +186,7 @@ Use this approach if you already [defined](https://docs.percona.com/percona-oper
 
    - `spec.backupSource` - the backup destination
 
-     ```
+     ```yaml
      ...
      storageName: s3-us-west
      backupSource:
@@ -195,13 +195,13 @@ Use this approach if you already [defined](https://docs.percona.com/percona-oper
 
 1. Apply the configuration to start the restore:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
    ```
 
 ### With different replica set names
 
-Version added: [1.22.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.html)
+Version added: [1.22.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md)
 
 You can restore from a backup to a cluster that has different replica set names. The number of shards you need on the target cluster depends on the restore type:
 
@@ -212,7 +212,7 @@ Configure the name mapping in the `replsetRemapping` subsection of the Restore o
 
 Here’s the example configuration:
 
-```
+```yaml
 ...
 metadata:
   name: restore1
@@ -226,7 +226,7 @@ spec:
 
 Apply the configuration to start the restore:
 
-```
+```bash
 kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 ```
 
@@ -234,7 +234,7 @@ A restore that violates the shard-count rule above, or maps to a replica set nam
 
 ## Point-in-time recovery
 
-For point-in-time recovery on a new cluster, see [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.html#restore-on-a-new-cluster).
+For point-in-time recovery on a new cluster, see [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md#restore-on-a-new-cluster).
 
 ## Restore from a backup with a prefix in a bucket path
 
@@ -244,7 +244,7 @@ For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-e
 
 **Storage defined in a Restore object**
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -265,7 +265,7 @@ spec:
 
 Make sure the Custom Resource of the target cluster includes the storage configuration and the defined prefix. Then you reference this storage by name in the restore configuration.
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -280,7 +280,7 @@ spec:
 
 Apply the configuration to start a restore:
 
-```
+```bash
 kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 ```
 
@@ -292,7 +292,7 @@ Selective restores have limitations - see the [current selective restore limitat
 
 Control selective restores with the `selective` section in the `PerconaServerMongoDBRestore` Custom Resource. Use it to specify the database or collection you want to restore:
 
-```
+```yaml
 spec:
   selective:
     withUsersAndRoles: true
@@ -319,13 +319,13 @@ If a physical restore fails, the Operator does not roll back the changes it made
 
 To inspect restore logs, exec into the `mongod` container and check the PBM logs. PBM keeps only the latest restore logs, because it cleans up the data directory during the process.
 
-For step-by-step diagnostics, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+For step-by-step diagnostics, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).
 
 ## Verify the restore
 
 Watch the Restore object until it finishes:
 
-```
+```bash
 kubectl get psmdb-restore -n $NAMESPACE
 ```
 
@@ -335,5 +335,5 @@ Then connect to the cluster and confirm the data is there: compare database and 
 
 ## Other restore scenarios
 
-- [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.html) - recover to a specific date and time.
-- [Restore a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.html)
+- [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md) - recover to a specific date and time.
+- [Restore a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md)

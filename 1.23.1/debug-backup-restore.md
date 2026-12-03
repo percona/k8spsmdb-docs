@@ -4,7 +4,7 @@
 
 You can troubleshoot failed backups or restores by checking the status of backup and restore objects, reviewing Percona Backup for MongoDB (PBM) agent logs, and verifying storage and cluster configuration.
 
-Percona Operator for MongoDB uses PBM as a `backup-agent` sidecar in every database Pod. Backup and restore work through PBM control collections. For an overview of the flow, see [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#how-backup-and-restore-work).
+Percona Operator for MongoDB uses PBM as a `backup-agent` sidecar in every database Pod. Backup and restore work through PBM control collections. For an overview of the flow, see [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#how-backup-and-restore-work).
 
 The overall troubleshooting workflow looks like this:
 
@@ -14,11 +14,11 @@ The overall troubleshooting workflow looks like this:
 1. Check PBM logs. View logs from the `backup-agent` container (logical backups and restores) or from the `mongod` container and `/data/db/pbm-restore-logs` (physical restores).
 1. Verify configuration. Ensure storage settings, credentials, and the cluster `PBMReady` condition are correct.
 
-Refer to the following sections for details. For status field reference, see [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html).
+Refer to the following sections for details. For status field reference, see [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md).
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -28,7 +28,7 @@ export NAMESPACE=<namespace>
 
 Start by checking the status of your backup objects:
 
-```
+```bash
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
@@ -36,7 +36,7 @@ This shows you all backup objects with their current state. The `STATUS` column 
 
 Example output
 
-```
+```text
 NAME      CLUSTER           STORAGE      DESTINATION                         TYPE      SIZE       STATUS   COMPLETED   AGE
 backup1   my-cluster-name   s3-us-west   s3://my-bucket/2025-09-23T10:34:59Z logical   105.44MB   ready    43s         43s
 backup2   my-cluster-name   s3-us-west                                       logical              error               2m
@@ -46,11 +46,11 @@ backup2   my-cluster-name   s3-us-west                                       log
 
 When a backup fails, use `kubectl describe` or inspect the full object to get detailed error information:
 
-```
+```bash
 kubectl describe psmdb-backup <backup-name> -n $NAMESPACE
 ```
 
-```
+```bash
 kubectl get psmdb-backup <backup-name> -n $NAMESPACE -o yaml
 ```
 
@@ -58,7 +58,7 @@ The `Status` section contains the `State` and `Error` fields that explain why th
 
 Example error output
 
-```
+```text
 Name:         backup2
 Namespace:    default
 ...
@@ -80,24 +80,24 @@ Common error scenarios include:
 
 Before you start a backup, confirm that PBM is ready on the cluster:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n $NAMESPACE \
   -o jsonpath='{range .status.conditions[?(@.type=="PBMReady")]}{.type}{"\n"}{.status}{"\n"}{.reason}{"\n"}{.message}{"\n"}{end}'
 ```
 
-If `PBMReady` is `False`, resolve the reported reason before retrying the backup. See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#conditions) for condition details.
+If `PBMReady` is `False`, resolve the reported reason before retrying the backup. See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#conditions) for condition details.
 
 ### Find the Pod that ran the backup
 
 Each backup object records which Pod ran PBM for the operation. Retrieve the Pod map as follows:
 
-```
+```bash
 kubectl get psmdb-backup <backup-name> -n $NAMESPACE -o jsonpath='{.status.pbmPods}'
 ```
 
 You can also inspect the full status:
 
-```
+```bash
 kubectl get psmdb-backup <backup-name> -n $NAMESPACE -o yaml
 ```
 
@@ -105,7 +105,7 @@ Look for the `pbmPods` field.
 
 The keys of `pbmPods` are replica set names, and the values are the host and port of the `mongod` node that PBM used. The first part of the hostname is the Pod name:
 
-```
+```text
 {"cfg":"my-cluster-name-cfg-1.my-cluster-name-cfg.<namespace>.svc.cluster.local:27017","rs0":"my-cluster-name-rs0-2.my-cluster-name-rs0.<namespace>.svc.cluster.local:27017"}
 ```
 
@@ -115,21 +115,21 @@ In this example, check the `my-cluster-name-cfg-1` and `my-cluster-name-rs0-2` P
 
 To see detailed logs from the Pod that ran the backup, check the `backup-agent` container:
 
-```
+```bash
 kubectl logs pod/<pod-name> -c backup-agent -n $NAMESPACE
 ```
 
 For example:
 
-```
+```bash
 kubectl logs pod/my-cluster-name-rs0-2 -c backup-agent -n $NAMESPACE
 ```
 
 These logs show PBM backup execution, including storage uploads and any errors that occurred.
 
-Starting with version 1.24.0, the backup agent checks the MongoDB server certificate when [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsallowinvalidcertificates) is `false`. If the log reports `tls: failed to verify certificate`, the certificate is untrusted or the hostname does not match. Fix the certificate, or set the option back to `true`. See [Turn on server certificate checks](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html#turn-on-server-certificate-checks).
+Starting with version 1.24.0, the backup agent checks the MongoDB server certificate when [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsallowinvalidcertificates) is `false`. If the log reports `tls: failed to verify certificate`, the certificate is untrusted or the hostname does not match. Fix the certificate, or set the option back to `true`. See [Turn on server certificate checks](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#turn-on-server-certificate-checks).
 
-You can also run PBM diagnostics inside the container. See [Exec into the container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.html) and the [PBM troubleshooting guide](https://docs.percona.com/percona-backup-mongodb/troubleshoot/troubleshooting.html) .
+You can also run PBM diagnostics inside the container. See [Exec into the container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md) and the [PBM troubleshooting guide](https://docs.percona.com/percona-backup-mongodb/troubleshoot/troubleshooting.html) .
 
 ### Backups or restores fail with an access error with temporary S3 credentials
 
@@ -141,13 +141,13 @@ You can also run PBM diagnostics inside the container. See [Exec into the contai
 
 1. Check that the Secret has the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` keys. The command lists the keys without their values:
 
-   ```
+   ```bash
    kubectl describe secret <secret-name> -n $NAMESPACE
    ```
 
-1. Request new credentials and update the Secret. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials) for how the Operator applies them.
+1. Request new credentials and update the Secret. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md#use-temporary-credentials) for how the Operator applies them.
 
-1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html).
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md).
 
 ### An incremental backup fails with `NoSuchKey`
 
@@ -157,9 +157,9 @@ You can also run PBM diagnostics inside the container. See [Exec into the contai
 
 **Fix:**
 
-1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html) so it no longer generates backup priorities.
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md) so it no longer generates backup priorities.
 1. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
-1. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.html).
+1. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md).
 
 ## Restores
 
@@ -167,7 +167,7 @@ You can also run PBM diagnostics inside the container. See [Exec into the contai
 
 To check the status of restore operations, run:
 
-```
+```bash
 kubectl get psmdb-restore -n $NAMESPACE
 ```
 
@@ -175,7 +175,7 @@ This shows all restore objects with their current state. A successful restore ha
 
 Example output
 
-```
+```text
 NAME       CLUSTER           STATUS    AGE
 restore1   my-cluster-name   error     5m56s
 restore2   my-cluster-name   ready     5m37s
@@ -185,11 +185,11 @@ restore2   my-cluster-name   ready     5m37s
 
 When a restore fails, use the `kubectl describe` command or inspect the full object:
 
-```
+```bash
 kubectl describe psmdb-restore <restore-name> -n $NAMESPACE
 ```
 
-```
+```bash
 kubectl get psmdb-restore <restore-name> -n $NAMESPACE -o yaml
 ```
 
@@ -197,7 +197,7 @@ The `Status` section contains the `State` and `Error` fields that explain why th
 
 Example error output
 
-```
+```text
 Name:         restore1
 Namespace:    default
 ...
@@ -221,7 +221,7 @@ How you view restore logs depends on the restore type.
 
 For a logical restore, PBM runs in the `backup-agent` sidecar. Check logs from a replica set Pod:
 
-```
+```bash
 kubectl logs pod/<pod-name> -c backup-agent -n $NAMESPACE
 ```
 
@@ -229,13 +229,13 @@ kubectl logs pod/<pod-name> -c backup-agent -n $NAMESPACE
 
 For a physical restore, the Operator moves PBM into the `mongod` container and removes the `backup-agent` sidecar for the duration of the restore. Check `mongod` logs:
 
-```
+```bash
 kubectl logs pod/<pod-name> -c mongod -n $NAMESPACE
 ```
 
 PBM also stores logs for the latest restore under `/data/db/pbm-restore-logs` inside the data directory. You can inspect them by executing into the `mongod` container:
 
-```
+```bash
 kubectl exec -it <pod-name> -c mongod -n $NAMESPACE -- ls -la /data/db/pbm-restore-logs
 ```
 
@@ -243,11 +243,11 @@ PBM keeps only the latest restore logs because it cleans up the data directory d
 
 ### All Pods terminate when a physical or snapshot restore starts
 
-Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the `mongos` and arbiter Pods. This is expected, and you don’t need to take any action. See [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#downtime-to-expect).
+Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the `mongos` and arbiter Pods. This is expected, and you don’t need to take any action. See [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#downtime-to-expect).
 
 To watch the restore, run:
 
-```
+```bash
 kubectl get psmdb-restore -n $NAMESPACE
 ```
 
@@ -261,13 +261,13 @@ To recover, bring the missing member back:
 
 1. Check the Operator log for the waiting message:
 
-   ```
+   ```bash
    kubectl logs deploy/<operator-deployment-name> -n $NAMESPACE
    ```
 
 1. Find the Pods that are not ready and check why:
 
-   ```
+   ```bash
    kubectl get pods -n $NAMESPACE
    kubectl describe pod <pod-name> -n $NAMESPACE
    ```
@@ -282,7 +282,7 @@ If a physical restore fails, the Operator does not roll back the changes it made
 
 The Operator cannot guarantee data consistency after a failed restore because it does not know at which stage the failure happened. Data can be lost, corrupted, incomplete, or only partially restored.
 
-See also [If a physical restore fails](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#if-a-physical-restore-fails) in the restore guide.
+See also [If a physical restore fails](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#if-a-physical-restore-fails) in the restore guide.
 
 ### Physical restore finishes with CrashLoopBackOff
 
@@ -292,14 +292,14 @@ To recover the affected Pod, delete its PVC and the Pod so the Operator can recr
 
 1. Identify the affected Pod and its PVC:
 
-   ```
+   ```bash
    kubectl get pods -n $NAMESPACE
    kubectl get pvc -n $NAMESPACE
    ```
 
 1. Delete the PVC and the Pod. For example, for the `my-cluster-name-rs0-2` Pod:
 
-   ```
+   ```bash
    kubectl delete pod/my-cluster-name-rs0-2 pvc/mongod-data-my-cluster-name-rs0-2 -n $NAMESPACE
    ```
 
@@ -307,4 +307,4 @@ The Operator automatically recreates the Pod and PVC after deletion.
 
 ## See also
 
-- [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html)
+- [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md)

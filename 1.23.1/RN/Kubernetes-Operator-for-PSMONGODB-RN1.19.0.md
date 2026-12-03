@@ -8,7 +8,7 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html#installation-guidelines)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
@@ -18,7 +18,7 @@ The new `filesystem` backup storage type was added in this release in addition t
 
 To use NFS-capable remote file server as a backup storage, user needs to mount the remote storage as a sidecar volume in the `replsets` section of the Custom Resource (and also `configsvrReplSet` in case of a sharded cluster):
 
-```
+```yaml
 replsets:
   ...
   sidecarVolumes:
@@ -31,7 +31,7 @@ replsets:
 
 Finally, this new storage needs to be configured in the same Custom Resource as a normal storage for backups:
 
-```
+```yaml
 backup:
   ...
   storages:
@@ -45,13 +45,13 @@ backup:
     name: backup-nfs
 ```
 
-See more in our [documentation about this storage type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.html).
+See more in our [documentation about this storage type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md).
 
 ### Generated passwords for custom MongoDB users
 
-A new improvement for the [declarative management of custom MongoDB users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html) brings the possibility to use automatic generation of users passwords. When you specify a new user in `deploy/cr.yaml` configuration file, you can omit specifying a reference to an already existing Secret with the user’s password, and the Operator will generate it automatically:
+A new improvement for the [declarative management of custom MongoDB users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md) brings the possibility to use automatic generation of users passwords. When you specify a new user in `deploy/cr.yaml` configuration file, you can omit specifying a reference to an already existing Secret with the user’s password, and the Operator will generate it automatically:
 
-```
+```yaml
 ...
 users:
   - name: my-user
@@ -63,32 +63,32 @@ users:
         db: admin
 ```
 
-Find more details on this automatically created Secret [in our documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#custom-mongodb-roles).
+Find more details on this automatically created Secret [in our documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#custom-mongodb-roles).
 
 ### Percona Server for MongoDB 8.0 support
 
-Percona Server for MongoDB 8.0 is now supported by the Operator in addition to 6.0 and 7.0 versions. The appropriate images are now included into the [list of Percona-certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.html). See [this blogpost](https://www.percona.com/blog/percona-server-for-mongodb-8-0-most-performant-ever/) for details about the latest MongoDB 8.0 features with the added reliability and performance improvements.
+Percona Server for MongoDB 8.0 is now supported by the Operator in addition to 6.0 and 7.0 versions. The appropriate images are now included into the [list of Percona-certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md). See [this blogpost](https://www.percona.com/blog/percona-server-for-mongodb-8-0-most-performant-ever/) for details about the latest MongoDB 8.0 features with the added reliability and performance improvements.
 
 ## New Features
 
-- [K8SPSMDB-1109](https://jira.percona.com/browse/K8SPSMDB-1109): Backups can now be [stored on a remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.html)
-- [K8SPSMDB-921](https://jira.percona.com/browse/K8SPSMDB-921): [IAM Roles for Service Accounts (IRSA)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#automate-access-to-amazon-s3-using-iam-instance-profile) allow automating access to AWS S3 buckets based on Identity Access Management with no need to specify the S3 credentials explicitly
-- [K8SPSMDB-1133](https://jira.percona.com/browse/K8SPSMDB-1133): Manual change of Replica Set Member Priority in Percona Server MongoDB Operator [is now possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsreplsetoverridesmember-namepriority) with the new `replsetOverrides.MEMBER-NAME.priority` Custom Resource option
+- [K8SPSMDB-1109](https://jira.percona.com/browse/K8SPSMDB-1109): Backups can now be [stored on a remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md)
+- [K8SPSMDB-921](https://jira.percona.com/browse/K8SPSMDB-921): [IAM Roles for Service Accounts (IRSA)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md#automate-access-to-amazon-s3-using-iam-instance-profile) allow automating access to AWS S3 buckets based on Identity Access Management with no need to specify the S3 credentials explicitly
+- [K8SPSMDB-1133](https://jira.percona.com/browse/K8SPSMDB-1133): Manual change of Replica Set Member Priority in Percona Server MongoDB Operator [is now possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsreplsetoverridesmember-namepriority) with the new `replsetOverrides.MEMBER-NAME.priority` Custom Resource option
 - [K8SPSMDB-1164](https://jira.percona.com/browse/K8SPSMDB-1164): Add the possibility to create users in the `$external` database for external authentication purposes
 
 ## Improvements
 
 - [K8SPSMDB-1123](https://jira.percona.com/browse/K8SPSMDB-1123): Percona Server for MongoDB 8.0 is now supported
-- [K8SPSMDB-1171](https://jira.percona.com/browse/K8SPSMDB-1171): The [declarative user management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#create-users-via-custom-resource) was enchanced with the possibility to automatically generate passwords
-- [K8SPSMDB-1174](https://jira.percona.com/browse/K8SPSMDB-1174): [Telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.html) was improved to to track whether the custom users and roles management, automatic volume expansion, and multi-cluster services features are enabled
-- [K8SPSMDB-1179](https://jira.percona.com/browse/K8SPSMDB-1179): It is now possible to configure externalTrafficPolicy for [mongod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsexposeexternaltrafficpolicy), [configsvr](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingconfigsvrreplsetexposeexternaltrafficpolicy) and [mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexternaltrafficpolicy) instances
-- [K8SPSMDB-1205](https://jira.percona.com/browse/K8SPSMDB-1205): Backups in unmanaged clusters [are now supported](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.html), removing a long-standing limitation of [cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html) that didn’t allow backups on replica clusters
+- [K8SPSMDB-1171](https://jira.percona.com/browse/K8SPSMDB-1171): The [declarative user management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#create-users-via-custom-resource) was enchanced with the possibility to automatically generate passwords
+- [K8SPSMDB-1174](https://jira.percona.com/browse/K8SPSMDB-1174): [Telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md) was improved to to track whether the custom users and roles management, automatic volume expansion, and multi-cluster services features are enabled
+- [K8SPSMDB-1179](https://jira.percona.com/browse/K8SPSMDB-1179): It is now possible to configure externalTrafficPolicy for [mongod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsexposeexternaltrafficpolicy), [configsvr](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingconfigsvrreplsetexposeexternaltrafficpolicy) and [mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexternaltrafficpolicy) instances
+- [K8SPSMDB-1205](https://jira.percona.com/browse/K8SPSMDB-1205): Backups in unmanaged clusters [are now supported](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.md), removing a long-standing limitation of [cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md) that didn’t allow backups on replica clusters
 
 ## Bugs Fixed
 
 - [K8SPSMDB-1215](https://jira.percona.com/browse/K8SPSMDB-1215): Fix a bug where ExternalTrafficPolicy was incorrectly set for LoadBalancer and NodePort services (Thanks to Anton Averianov for contributing)
 - [K8SPSMDB-675](https://jira.percona.com/browse/K8SPSMDB-675): Fix a bug where disabling sharding failed on a running cluster with enabled backups
-- [K8SPSMDB-754](https://jira.percona.com/browse/K8SPSMDB-754): Fix a bug where some error messages had “INFO” log level and therefore were not seen in logs with the “ERROR” log level [turned on](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.html#changing-logs-representation)
+- [K8SPSMDB-754](https://jira.percona.com/browse/K8SPSMDB-754): Fix a bug where some error messages had “INFO” log level and therefore were not seen in logs with the “ERROR” log level [turned on](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md#changing-logs-representation)
 - [K8SPSMDB-1088](https://jira.percona.com/browse/K8SPSMDB-1088): Fix a bug which caused the Operator starting two backup operations if the user patches the backup object while its state is empty or Waiting
 - [K8SPSMDB-1156](https://jira.percona.com/browse/K8SPSMDB-1156): Fix a bug that prevented the Operator with enabled backups to recover from invalid TLS configurations (Thanks to KOS for reporting)
 - [K8SPSMDB-1172](https://jira.percona.com/browse/K8SPSMDB-1172): Fix a bug where backup user’s password username with special characters caused Percona Backup for MongoDB to fail
@@ -96,7 +96,7 @@ Percona Server for MongoDB 8.0 is now supported by the Operator in addition to 6
 
 ## Deprecation, Rename and Removal
 
-- The `psmdbCluster` option from the `deploy/backup/backup.yaml` manifest used for [on-demand backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.html), which was deprecated since the Operator version 1.12.0 in favor of the `clusterName` option, has been removed and is no longer supported.
+- The `psmdbCluster` option from the `deploy/backup/backup.yaml` manifest used for [on-demand backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md), which was deprecated since the Operator version 1.12.0 in favor of the `clusterName` option, has been removed and is no longer supported.
 - Percona Server for MongoDB 5.0 has reached its end of life and in no longer supported by the Operator
 
 ## Supported Platforms

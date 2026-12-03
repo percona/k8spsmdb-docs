@@ -23,11 +23,13 @@ If you are unsure, start with single-namespace. You can install a separate Opera
 The main differences between the two modes are:
 
 1. **RBAC** — In single-namespace mode the Operator uses Kubernetes `Role` and `RoleBinding` resources, which are scoped to one namespace. In multi-namespace mode it uses `ClusterRole` and `ClusterRoleBinding`, which are cluster-scoped. The manifests are in the [percona-server-mongodb-operator](https://github.com/percona/percona-server-mongodb-operator) repository: `deploy/bundle.yaml` (single-namespace) and `deploy/cw-bundle.yaml` (cluster-wide).
-1. **WATCH_NAMESPACE** — In single-namespace mode this environment variable is set to the namespace where the Operator is installed. In multi-namespace mode it is either a comma-separated list of namespaces to watch (for example `psmdb,psmdb-prod`) or an empty string (`""`) to watch all namespaces. See [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.html#watch_namespace) for details.
+1. **WATCH_NAMESPACE** — In single-namespace mode this environment variable is set to the namespace where the Operator is installed. In multi-namespace mode it is either a comma-separated list of namespaces to watch (for example `psmdb,psmdb-prod`) or an empty string (`""`) to watch all namespaces. See [Configure Operator environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md#watch_namespace) for details.
 
 ## Single-namespace deployment
 
 In single-namespace mode, each Operator instance is limited to one Kubernetes namespace.
+
+*Image: image*
 
 **Characteristics:**
 
@@ -37,11 +39,13 @@ In single-namespace mode, each Operator instance is limited to one Kubernetes na
 - Strong isolation and clear security boundaries between namespaces.
 - If something goes wrong with the Operator, the impact is limited to one namespace.
 
-You install in this mode when you use the standard [bundle](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.html) or [Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.html) installation without cluster-wide configuration.
+You install in this mode when you use the standard [bundle](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md) or [Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md) installation without cluster-wide configuration.
 
 ## Multi-namespace (cluster-wide) deployment
 
 In multi-namespace mode, one Operator instance can manage Percona Server for MongoDB clusters in several namespaces.
+
+*Image: image*
 
 **Characteristics:**
 
@@ -58,8 +62,8 @@ If more than one Operator is configured to watch the same namespace, which one w
 
 Use the following guides depending on how you install the Operator:
 
-- **Single-namespace:** [Install with kubectl](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) or [Install with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.html). The default bundle and Helm values use single-namespace mode.
-- **Multi-namespace:** [Install in multi-namespace (cluster-wide) mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html). You use the `deploy/cw-bundle.yaml` (or equivalent Helm/OLM configuration) and set `WATCH_NAMESPACE` and RBAC subjects as described there.
+- **Single-namespace:** [Install with kubectl](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) or [Install with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md). The default bundle and Helm values use single-namespace mode.
+- **Multi-namespace:** [Install in multi-namespace (cluster-wide) mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md). You use the `deploy/cw-bundle.yaml` (or equivalent Helm/OLM configuration) and set `WATCH_NAMESPACE` and RBAC subjects as described there.
 
 ## Important details
 
@@ -70,4 +74,4 @@ Use the following guides depending on how you install the Operator:
 
 ## Next steps
 
-[System requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html)
+[System requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md)

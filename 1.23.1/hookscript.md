@@ -57,7 +57,7 @@ For example, you want to capture the startup time of the container to observe wh
 
 1. Edit the `deploy/cr.yaml` Custom Resource manifest and define the hook script in the `hookScript` field.
 
-   ```
+   ```yaml
    spec:
      replsets:
        - name: rs0
@@ -69,13 +69,13 @@ For example, you want to capture the startup time of the container to observe wh
 
 1. Apply the configuration changes.
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
 1. Check the startup time of the container.
 
-   ```
+   ```bash
    kubectl exec -it <container-name> -n <namespace> -- cat /tmp/date
    ```
 
@@ -83,7 +83,7 @@ For example, you want to capture the startup time of the container to observe wh
 
 1. Create a ConfigMap configuration file with the hook script:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: ConfigMap
    metadata:
@@ -96,13 +96,13 @@ For example, you want to capture the startup time of the container to observe wh
 
 1. Create a ConfigMap object in the Kubernetes cluster.
 
-   ```
+   ```bash
    kubectl create -f hook-script.yaml -n <namespace>
    ```
 
 1. Reference the ConfigMap in the Custom Resource.
 
-   ```
+   ```yaml
    spec:
      replsets:
        - name: rs0
@@ -113,13 +113,13 @@ For example, you want to capture the startup time of the container to observe wh
 
 1. Apply the configuration changes.
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
 1. Check the startup time of the container.
 
-   ```
+   ```bash
    kubectl exec -it <container-name> -n <namespace> -- cat /tmp/date
    ```
 
@@ -127,7 +127,7 @@ For example, you want to capture the startup time of the container to observe wh
 
 You can also run a hook script before the `pbm-agent` container starts, using `spec.backup.hookScript`. For example, to register the start of the backup agent in an external audit system:
 
-```
+```yaml
 spec:
   backup:
     enabled: true
@@ -139,13 +139,13 @@ spec:
 
 Apply the configuration changes the same way as for a replica set hook script:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
 A `configMapRef` also works here, the same way it does for `replsets.hookScript`:
 
-```
+```yaml
 spec:
   backup:
     enabled: true

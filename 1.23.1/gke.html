@@ -134,7 +134,7 @@ For more information on the GKE, see the Kubernetes Engine Quickstart .">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md"></head>
   
   
     
@@ -144,7 +144,7 @@ For more information on the GKE, see the Kubernetes Engine Quickstart .">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6862,7 +6862,7 @@ For more information on the GKE, see the <a href="https://cloud.google.com/kuber
 <li><strong><a href="https://cloud.google.com/sdk/docs/quickstarts">gcloud <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></strong> — Google Cloud SDK. Select your OS on the <a href="https://cloud.google.com/sdk/docs">Google Cloud SDK page  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and follow the instructions.</li>
 <li>
 <p><strong>kubectl</strong> — Kubernetes command-line tool. After installing gcloud, run:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>auth<span class="w"> </span>login
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>auth<span class="w"> </span>login
 gcloud<span class="w"> </span>components<span class="w"> </span>install<span class="w"> </span>kubectl
 </code></pre></div>
 </li>
@@ -6871,7 +6871,7 @@ gcloud<span class="w"> </span>components<span class="w"> </span>install<span cla
 <ol>
 <li>
 <p>Create the cluster with <code>gcloud</code>. Replace <code>&lt;project ID&gt;</code> with your Google Cloud project ID (use <code>gcloud projects list</code> to see projects). You can change the zone (for example <code>us-central1-a</code>) and other parameters as needed:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>create<span class="w"> </span>my-cluster-name<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>create<span class="w"> </span>my-cluster-name<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--project<span class="w"> </span>&lt;project<span class="w"> </span>ID&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--zone<span class="w"> </span>us-central1-a<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--cluster-version<span class="w"> </span><span class="m">1</span>.35<span class="w"> </span><span class="se">\</span>
@@ -6882,19 +6882,19 @@ gcloud<span class="w"> </span>components<span class="w"> </span>install<span cla
 </li>
 <li>
 <p>Configure <code>kubectl</code> to use the new cluster:</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>get-credentials<span class="w"> </span>my-cluster-name<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>get-credentials<span class="w"> </span>my-cluster-name<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--zone<span class="w"> </span>us-central1-a<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--project<span class="w"> </span>&lt;project<span class="w"> </span>ID&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Grant your user permission to create RBAC resources (required for installing the Operator). Use <a href="https://cloud.google.com/iam">Cloud IAM  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> as needed; the following creates a cluster-admin binding for the current user:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>clusterrolebinding<span class="w"> </span>cluster-admin-binding<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>clusterrolebinding<span class="w"> </span>cluster-admin-binding<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--clusterrole<span class="w"> </span>cluster-admin<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--user<span class="w"> </span><span class="k">$(</span>gcloud<span class="w"> </span>config<span class="w"> </span>get-value<span class="w"> </span>core/account<span class="k">)</span>
 </code></pre></div>
 <p>??? example “Expected output”</p>
-<div class="highlight"><pre><span></span><code> ``` {.text .no-copy}
+<div class="language-text highlight"><pre><span></span><code> ``` {.text .no-copy}
  clusterrolebinding.rbac.authorization.k8s.io/cluster-admin-binding created
  ```
 </code></pre></div>

@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6862,13 +6862,13 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Start Minikube with enough resources for the Operator and MongoDB (adjust memory, CPUs, and disk as needed):</p>
-<div class="highlight"><pre><span></span><code>minikube<span class="w"> </span>start<span class="w"> </span>--memory<span class="o">=</span><span class="m">5120</span><span class="w"> </span>--cpus<span class="o">=</span><span class="m">4</span><span class="w"> </span>--disk-size<span class="o">=</span>30g
+<div class="language-bash highlight"><pre><span></span><code>minikube<span class="w"> </span>start<span class="w"> </span>--memory<span class="o">=</span><span class="m">5120</span><span class="w"> </span>--cpus<span class="o">=</span><span class="m">4</span><span class="w"> </span>--disk-size<span class="o">=</span>30g
 </code></pre></div>
 <p>This downloads images, initializes the cluster, and starts it.   Optionally run <code>minikube dashboard</code> to open the Kubernetes dashboard in your browser.</p>
 </li>
 <li>
 <p>Verify the cluster is up:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
 </code></pre></div>
 </li>
 </ol>

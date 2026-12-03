@@ -25,15 +25,15 @@ RHEL 10 / UBI 10 enforces a minimum CPU microarchitecture of **x86-64-v3** on `a
 
 ## Resource Limits
 
-A cluster running an officially supported platform contains at least 3 Nodes and the following resources (if [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html) is turned off):
+A cluster running an officially supported platform contains at least 3 Nodes and the following resources (if [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md) is turned off):
 
 - 2GB of RAM,
 - 2 CPU threads per Node for Pods provisioning,
 - at least 60GB of available storage for Private Volumes provisioning.
 
-Consider using 4 CPU and 6 GB of RAM if [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html) is turned on (the default behavior).
+Consider using 4 CPU and 6 GB of RAM if [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md) is turned on (the default behavior).
 
-Also, the number of Replica Set Nodes should not be odd if [Arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html) is not enabled.
+Also, the number of Replica Set Nodes should not be odd if [Arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md) is not enabled.
 
 Note
 
@@ -43,4 +43,4 @@ Use Storage Class with XFS as the default filesystem if possible [to achieve bet
 
 Choose how you wish to install the Operator:
 
-[With Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.html) [Using manifests with kubectl](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html)
+[With Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md) [Using manifests with kubectl](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md)

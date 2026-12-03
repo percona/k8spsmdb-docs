@@ -10,7 +10,7 @@ You can generate TLS certificates manually instead of using the Operator’s aut
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -63,7 +63,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Set your cluster variables
 
-   ```
+   ```bash
    CLUSTER_NAME=my-cluster-name
    NAMESPACE=my-namespace
    ```
@@ -72,7 +72,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
    This command creates a root Certificate Authority that will sign all your certificates:
 
-   ```
+   ```bash
    cat <<EOF | cfssl gencert -initca - | cfssljson -bare ca
      {
        "CN": "Root CA",
@@ -91,7 +91,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Create CA configuration file that defines how the CA will sign certificates:
 
-   ```
+   ```bash
    cat <<EOF > ca-config.json
      {
        "signing": {
@@ -106,7 +106,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Generate the certificate for internal MongoDB node communication, including all shard components:
 
-   ```
+   ```bash
    cat <<EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare server
      {
        "hosts": [
@@ -146,19 +146,19 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Bundle the server certificate with the CA certificate:
 
-   ```
+   ```bash
    cfssl bundle -ca-bundle=ca.pem -cert=server.pem | cfssljson -bare server
    ```
 
 1. Create a Kubernetes Secret for internal cluster communication:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-ssl-internal --from-file=tls.crt=server.pem --from-file=tls.key=server-key.pem --from-file=ca.crt=ca.pem --type=kubernetes.io/tls -n $NAMESPACE
    ```
 
 1. Generate the certificate for external client connections, including all shard components:
 
-   ```
+   ```bash
    cat <<EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare client
      {
        "hosts": [
@@ -197,13 +197,13 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Create a Kubernetes Secret for external client connections:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-ssl --from-file=tls.crt=client.pem --from-file=tls.key=client-key.pem --from-file=ca.crt=ca.pem --type=kubernetes.io/tls -n $NAMESPACE
    ```
 
 1. If backups are enabled, generate the PBM client certificate. It has no hostnames and is valid only for client authentication:
 
-   ```
+   ```bash
    cat <<EOF > pbm-config.json
      {
        "signing": {
@@ -234,7 +234,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Create a Kubernetes Secret for the PBM client certificate:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-pbm --from-file=tls.crt=pbm.pem --from-file=tls.key=pbm-key.pem --type=kubernetes.io/tls -n $NAMESPACE
    ```
 
@@ -244,7 +244,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Set your cluster variables
 
-   ```
+   ```bash
    CLUSTER_NAME=my-cluster-name
    NAMESPACE=my-namespace
    ```
@@ -253,7 +253,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
    This command creates a root Certificate Authority that will sign all your certificates:
 
-   ```
+   ```bash
    cat <<EOF | cfssl gencert -initca - | cfssljson -bare ca
      {
        "CN": "Root CA",
@@ -272,7 +272,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Create a CA configuration file that defines how the CA will sign certificates:
 
-   ```
+   ```bash
    cat <<EOF > ca-config.json
      {
        "signing": {
@@ -287,7 +287,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Generate the certificate for internal MongoDB node communication:
 
-   ```
+   ```bash
    cat <<EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare server
      {
        "hosts": [
@@ -315,19 +315,19 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Bundle the server certificate with the CA certificate:
 
-   ```
+   ```bash
    cfssl bundle -ca-bundle=ca.pem -cert=server.pem | cfssljson -bare server
    ```
 
 1. Create a Kubernetes Secret for internal cluster communication:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-ssl-internal --from-file=tls.crt=server.pem --from-file=tls.key=server-key.pem --from-file=ca.crt=ca.pem --type=kubernetes.io/tls -n $NAMESPACE
    ```
 
 1. Generate the certificate for external client connections:
 
-   ```
+   ```bash
    cat <<EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare client
      {
        "hosts": [
@@ -354,13 +354,13 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Create a Kubernetes Secret for external client connections:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-ssl --from-file=tls.crt=client.pem --from-file=tls.key=client-key.pem --from-file=ca.crt=ca.pem --type=kubernetes.io/tls -n $NAMESPACE
    ```
 
 1. If backups are enabled, generate the PBM client certificate. It has no hostnames and is valid only for client authentication:
 
-   ```
+   ```bash
    cat <<EOF > pbm-config.json
      {
        "signing": {
@@ -391,7 +391,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 1. Create a Kubernetes Secret for the PBM client certificate:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-pbm --from-file=tls.crt=pbm.pem --from-file=tls.key=pbm-key.pem --type=kubernetes.io/tls -n $NAMESPACE
    ```
 
@@ -401,7 +401,7 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
 
 After creating the Secrets, add them to your cluster configuration in the `deploy/cr.yaml` file:
 
-```
+```yaml
 spec:
   secrets:
     ssl: my-cluster-name-ssl          # External certificate secret
@@ -426,29 +426,29 @@ If you name the PBM Secret `<cluster-name>-pbm`, you can omit `secrets.sslPBM`: 
 
 Confirm the Secrets exist and carry the three expected keys:
 
-```
+```bash
 kubectl get secret my-cluster-name-ssl -n $NAMESPACE -o jsonpath='{.data}' | tr ',' '\n'
 ```
 
 You should see `ca.crt`, `tls.crt`, and `tls.key`. Check the certificate is valid for the names the cluster uses:
 
-```
+```bash
 kubectl get secret my-cluster-name-ssl -n $NAMESPACE -o jsonpath='{.data.tls\.crt}' \
   | base64 -d | openssl x509 -noout -text | grep -A1 'Subject Alternative Name'
 ```
 
 The Subject Alternative Name (SAN) list must cover the Pod and Service DNS names of your cluster. A certificate that is otherwise valid but missing those names produces connection failures that look like TLS misconfiguration rather than a naming problem.
 
-If the cluster uses [split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns), include each horizon hostname in that list. Do not include the port. The Operator does not add these names to a certificate you created. If backups are enabled, check that the PBM certificate is a client certificate with its own subject:
+If the cluster uses [split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns), include each horizon hostname in that list. Do not include the port. The Operator does not add these names to a certificate you created. If backups are enabled, check that the PBM certificate is a client certificate with its own subject:
 
-```
+```bash
 kubectl get secret my-cluster-name-pbm -n $NAMESPACE -o jsonpath='{.data.tls\.crt}' \
   | base64 -d | openssl x509 -noout -subject -ext extendedKeyUsage
 ```
 
 Sample output
 
-```
+```text
 subject=O=PBM, CN=my-cluster-name-pbm
 X509v3 Extended Key Usage:
     TLS Web Client Authentication
@@ -462,7 +462,7 @@ The subject shows `O=PBM`, and the extended key usage is `TLS Web Client Authent
 
 **Symptom:** the cluster is in the `error` state. The status message and the Operator log report:
 
-```
+```text
 TLS secrets handler: "PBM client TLS secret my-cluster-name-pbm is required when custom SSL secret my-cluster-name-ssl is provided and backups are enabled". Please create your TLS secret my-cluster-name-ssl manually or setup cert-manager correctly
 ```
 

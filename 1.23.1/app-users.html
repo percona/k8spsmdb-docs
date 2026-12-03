@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6928,7 +6928,7 @@ window.addEventListener('afterprint', (event) => {
 <li>Roles on databases in MongoDB that you want to grant to this user</li>
 </ul>
 <p>Here’s the example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">users</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-user</span>
 <span class="w">    </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
@@ -6948,7 +6948,7 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Create a Secret configuration file: </p>
-<div class="highlight"><span class="filename">my-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><span class="filename">my-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-user-password</span>
@@ -6959,12 +6959,12 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Create a Secret object:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>my-secret.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>my-secret.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Reference this Secret in the Custom Resource</p>
-<div class="highlight"><span class="filename">deploy/cr.yaml</span><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><span class="filename">deploy/cr.yaml</span><pre><span></span><code><span class="nn">...</span>
 <span class="nt">users</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-user</span>
 <span class="w">    </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
@@ -6980,7 +6980,7 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Apply the configuration to create users:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -7007,7 +7007,7 @@ window.addEventListener('afterprint', (event) => {
 <li>You can apply authentication restrictions for your custom role based on IP address ranges for the client and server. </li>
 </ul>
 <p>The following example shows how the <code>roles</code> subsection may look:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">roles</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">roles</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-role</span>
 <span class="w">      </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
 <span class="w">      </span><span class="nt">privileges</span><span class="p">:</span>
@@ -7040,17 +7040,17 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Connect to Percona Server for MongoDB:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>mongodb@percona-client:/$
+<div class="language-text no-copy highlight"><pre><span></span><code>mongodb@percona-client:/$
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Start the <code>mongosh</code> session and create a user:</p>
-<div class="highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb://userAdmin:userAdmin123456@my-cluster-name--mongos.&lt;namespace name&gt;.svc.cluster.local/admin?ssl=false"</span>
+<div class="language-bash highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb://userAdmin:userAdmin123456@my-cluster-name--mongos.&lt;namespace name&gt;.svc.cluster.local/admin?ssl=false"</span>
 rs0:PRIMARY&gt;<span class="w"> </span>db.createUser<span class="o">({</span>
 <span class="w">    </span>user:<span class="w"> </span><span class="s2">"myApp"</span>,
 <span class="w">    </span>pwd:<span class="w"> </span><span class="s2">"myAppPassword"</span>,
@@ -7065,7 +7065,7 @@ rs0:PRIMARY&gt;<span class="w"> </span>db.createUser<span class="o">({</span>
 </li>
 <li>
 <p>Test the newly created user:</p>
-<div class="highlight"><pre><span></span><code>rs0:PRIMARY&gt; use myApp
+<div class="language-text highlight"><pre><span></span><code>rs0:PRIMARY&gt; use myApp
 rs0:PRIMARY&gt; db.test.insert({ x: 1 })
 rs0:PRIMARY&gt; db.test.findOne()
 </code></pre></div>
@@ -7076,17 +7076,17 @@ rs0:PRIMARY&gt; db.test.findOne()
 <ol>
 <li>
 <p>Connect to Percona Server for MongoDB:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>-i<span class="w"> </span>--rm<span class="w"> </span>--tty<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>mongodb@percona-client:/$
+<div class="language-text no-copy highlight"><pre><span></span><code>mongodb@percona-client:/$
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Start the <code>mongosh</code> session and create a user:</p>
-<div class="highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb+srv://userAdmin:userAdmin123456@my-cluster-name-rs0.&lt;namespace name&gt;.svc.cluster.local/admin?replicaSet=rs0&amp;ssl=false"</span>
+<div class="language-bash highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb+srv://userAdmin:userAdmin123456@my-cluster-name-rs0.&lt;namespace name&gt;.svc.cluster.local/admin?replicaSet=rs0&amp;ssl=false"</span>
 rs0:PRIMARY&gt;<span class="w"> </span>db.createUser<span class="o">({</span>
 <span class="w">    </span>user:<span class="w"> </span><span class="s2">"myApp"</span>,
 <span class="w">    </span>pwd:<span class="w"> </span><span class="s2">"myAppPassword"</span>,
@@ -7101,7 +7101,7 @@ rs0:PRIMARY&gt;<span class="w"> </span>db.createUser<span class="o">({</span>
 </li>
 <li>
 <p>Test the newly created user:</p>
-<div class="highlight"><pre><span></span><code>rs0:PRIMARY&gt; use myApp
+<div class="language-text highlight"><pre><span></span><code>rs0:PRIMARY&gt; use myApp
 rs0:PRIMARY&gt; db.test.insert({ x: 1 })
 rs0:PRIMARY&gt; db.test.findOne()
 </code></pre></div>

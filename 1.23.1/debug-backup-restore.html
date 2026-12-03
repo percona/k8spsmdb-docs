@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7201,31 +7201,31 @@ window.addEventListener('afterprint', (event) => {
 <p>Refer to the following sections for details. For status field reference, see <a href="cr-statuses.html">Custom resource statuses</a>.</p>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code>
 with your value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 <h2 id="backups">Backups<a data-markdown-ignore class="headerlink" href="#backups" title="Permanent link">¶</a></h2>
 <h3 id="check-backup-status">Check backup status<a data-markdown-ignore class="headerlink" href="#check-backup-status" title="Permanent link">¶</a></h3>
 <p>Start by checking the status of your backup objects:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>This shows you all backup objects with their current state. The <code>STATUS</code> column indicates whether a backup succeeded, failed, or is in progress. A successful backup has the <code>ready</code> status.</p>
 <details class="example">
 <summary>Example output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                         TYPE      SIZE       STATUS   COMPLETED   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                         TYPE      SIZE       STATUS   COMPLETED   AGE
 backup1   my-cluster-name   s3-us-west   s3://my-bucket/2025-09-23T10:34:59Z logical   105.44MB   ready    43s         43s
 backup2   my-cluster-name   s3-us-west                                       logical              error               2m
 </code></pre></div>
 </details>
 <h3 id="check-backup-error-details">Check backup error details<a data-markdown-ignore class="headerlink" href="#check-backup-error-details" title="Permanent link">¶</a></h3>
 <p>When a backup fails, use <code>kubectl describe</code> or inspect the full object to get detailed error information:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <p>The <code>Status</code> section contains the <code>State</code> and <code>Error</code> fields that explain why the backup failed.</p>
 <details class="example">
 <summary>Example error output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Name:         backup2
+<div class="language-text no-copy highlight"><pre><span></span><code>Name:         backup2
 Namespace:    default
 ...
 Status:
@@ -7244,28 +7244,28 @@ Status:
 </ul>
 <h3 id="check-pbm-readiness-on-the-cluster">Check PBM readiness on the cluster<a data-markdown-ignore class="headerlink" href="#check-pbm-readiness-on-the-cluster" title="Permanent link">¶</a></h3>
 <p>Before you start a backup, confirm that PBM is ready on the cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.conditions[?(@.type=="PBMReady")]}{.type}{"\n"}{.status}{"\n"}{.reason}{"\n"}{.message}{"\n"}{end}'</span>
 </code></pre></div>
 <p>If <code>PBMReady</code> is <code>False</code>, resolve the reported reason before retrying the backup. See <a href="cr-statuses.html#conditions">Custom resource statuses</a> for condition details.</p>
 <h3 id="find-the-pod-that-ran-the-backup">Find the Pod that ran the backup<a data-markdown-ignore class="headerlink" href="#find-the-pod-that-ran-the-backup" title="Permanent link">¶</a></h3>
 <p>Each backup object records which Pod ran PBM for the operation. Retrieve the Pod map as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.pbmPods}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.pbmPods}'</span>
 </code></pre></div>
 <p>You can also inspect the full status:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <p>Look for the <code>pbmPods</code> field.</p>
 <p>The keys of <code>pbmPods</code> are replica set names, and the values are the host and port of the <code>mongod</code> node that PBM used. The first part of the hostname is the Pod name:</p>
-<div class="no-copy highlight"><pre><span></span><code>{"cfg":"my-cluster-name-cfg-1.my-cluster-name-cfg.&lt;namespace&gt;.svc.cluster.local:27017","rs0":"my-cluster-name-rs0-2.my-cluster-name-rs0.&lt;namespace&gt;.svc.cluster.local:27017"}
+<div class="language-text no-copy highlight"><pre><span></span><code>{"cfg":"my-cluster-name-cfg-1.my-cluster-name-cfg.&lt;namespace&gt;.svc.cluster.local:27017","rs0":"my-cluster-name-rs0-2.my-cluster-name-rs0.&lt;namespace&gt;.svc.cluster.local:27017"}
 </code></pre></div>
 <p>In this example, check the <code>my-cluster-name-cfg-1</code> and <code>my-cluster-name-rs0-2</code> Pods.</p>
 <h3 id="view-backup-agent-logs">View backup-agent logs<a data-markdown-ignore class="headerlink" href="#view-backup-agent-logs" title="Permanent link">¶</a></h3>
 <p>To see detailed logs from the Pod that ran the backup, check the <code>backup-agent</code> container:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>For example:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>These logs show PBM backup execution, including storage uploads and any errors that occurred.</p>
 <p>Starting with version 1.24.0, the backup agent checks the MongoDB server certificate when <a href="operator.html#tlsallowinvalidcertificates"><code>tls.allowInvalidCertificates</code></a> is <code>false</code>. If the log reports <code>tls: failed to verify certificate</code>, the certificate is untrusted or the hostname does not match. Fix the certificate, or set the option back to <code>true</code>. See <a href="TLS.html#turn-on-server-certificate-checks">Turn on server certificate checks</a>.</p>
@@ -7277,7 +7277,7 @@ Status:
 <ol>
 <li>
 <p>Check that the Secret has the <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code> and <code>AWS_SESSION_TOKEN</code> keys. The command lists the keys without their values:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>secret<span class="w"> </span>&lt;secret-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>secret<span class="w"> </span>&lt;secret-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
@@ -7297,26 +7297,26 @@ Status:
 <h2 id="restores">Restores<a data-markdown-ignore class="headerlink" href="#restores" title="Permanent link">¶</a></h2>
 <h3 id="check-restore-status">Check restore status<a data-markdown-ignore class="headerlink" href="#check-restore-status" title="Permanent link">¶</a></h3>
 <p>To check the status of restore operations, run:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>This shows all restore objects with their current state. A successful restore has the <code>ready</code> status.</p>
 <details class="example">
 <summary>Example output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME       CLUSTER           STATUS    AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME       CLUSTER           STATUS    AGE
 restore1   my-cluster-name   error     5m56s
 restore2   my-cluster-name   ready     5m37s
 </code></pre></div>
 </details>
 <h3 id="check-restore-error-details">Check restore error details<a data-markdown-ignore class="headerlink" href="#check-restore-error-details" title="Permanent link">¶</a></h3>
 <p>When a restore fails, use the <code>kubectl describe</code> command or inspect the full object:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <p>The <code>Status</code> section contains the <code>State</code> and <code>Error</code> fields that explain why the restore failed.</p>
 <details class="example">
 <summary>Example error output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Name:         restore1
+<div class="language-text no-copy highlight"><pre><span></span><code>Name:         restore1
 Namespace:    default
 ...
 Status:
@@ -7335,20 +7335,20 @@ Status:
 <p>How you view restore logs depends on the restore type.</p>
 <h4 id="logical-restore">Logical restore<a data-markdown-ignore class="headerlink" href="#logical-restore" title="Permanent link">¶</a></h4>
 <p>For a logical restore, PBM runs in the <code>backup-agent</code> sidecar. Check logs from a replica set Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <h4 id="physical-restore">Physical restore<a data-markdown-ignore class="headerlink" href="#physical-restore" title="Permanent link">¶</a></h4>
 <p>For a physical restore, the Operator moves PBM into the <code>mongod</code> container and removes the <code>backup-agent</code> sidecar for the duration of the restore. Check <code>mongod</code> logs:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>PBM also stores logs for the latest restore under <code>/data/db/pbm-restore-logs</code> inside the data directory. You can inspect them by executing into the <code>mongod</code> container:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/data/db/pbm-restore-logs
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/data/db/pbm-restore-logs
 </code></pre></div>
 <p>PBM keeps only the latest restore logs because it cleans up the data directory during the process.</p>
 <h3 id="all-pods-terminate-when-a-physical-or-snapshot-restore-starts">All Pods terminate when a physical or snapshot restore starts<a data-markdown-ignore class="headerlink" href="#all-pods-terminate-when-a-physical-or-snapshot-restore-starts" title="Permanent link">¶</a></h3>
 <p>Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the <code>mongos</code> and arbiter Pods. This is expected, and you don’t need to take any action. See <a href="backups-restore.html#downtime-to-expect">Downtime to expect</a>.</p>
 <p>To watch the restore, run:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <h3 id="restore-stays-in-the-waiting-state">Restore stays in the <code>waiting</code> state<a data-markdown-ignore class="headerlink" href="#restore-stays-in-the-waiting-state" title="Permanent link">¶</a></h3>
 <p>A physical or PVC snapshot restore can stay in the <code>waiting</code> state while <code>status.error</code> remains empty. This happens when at least one replica set member is not ready, for example because its Pod can’t be scheduled. The Operator has no timeout for this wait. If only one member is down, the Operator has already stopped the healthy members.</p>
@@ -7357,12 +7357,12 @@ Status:
 <ol>
 <li>
 <p>Check the Operator log for the waiting message:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/&lt;operator-deployment-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/&lt;operator-deployment-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Find the Pods that are not ready and check why:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
@@ -7381,13 +7381,13 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w
 <ol>
 <li>
 <p>Identify the affected Pod and its PVC:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Delete the PVC and the Pod. For example, for the <code>my-cluster-name-rs0-2</code> Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>

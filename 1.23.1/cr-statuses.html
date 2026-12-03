@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7292,53 +7292,53 @@ window.addEventListener('afterprint', (event) => {
 <p>To check the status of your Percona custom resources, use the <code>kubectl get &lt;resource-name&gt;</code> or <code>kubectl describe &lt;resource-name&gt;</code> commands. See how to use them to get the quick overview, in-depth details and targeted queries.</p>
 <h3 id="get-a-quick-overview">Get a quick overview<a data-markdown-ignore class="headerlink" href="#get-a-quick-overview" title="Permanent link">¶</a></h3>
 <p>List your resources and check their high-level STATUS:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output for PerconaServerMongoDB</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME        ENDPOINT                  STATUS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME        ENDPOINT                  STATUS   AGE
 some-name   some-name-mongos.pitr-physical-backup-source-29217.svc.cluster.local:27017   ready    27m
 </code></pre></div>
 </details>
 <h3 id="view-full-details">View full details<a data-markdown-ignore class="headerlink" href="#view-full-details" title="Permanent link">¶</a></h3>
 <p>See all status details as well as conditions and events:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
 kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>Check for the <code>.status</code> field in the output to find the current state, readiness, messages, and conditions.</p>
 <h3 id="query-a-status-field-directly">Query a status field directly<a data-markdown-ignore class="headerlink" href="#query-a-status-field-directly" title="Permanent link">¶</a></h3>
 <p>You can extract specific status fields using <code>jsonpath</code>.</p>
 <p><strong>Example 1. View the status of the PBM configuration:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[0].status.conditions[?(@.type=="PBMReady")]}{.lastTransitionTime}{"\n"}{.reason}{"\n"}{.status}{"\n"}{.type}{"\n"}{end}'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>2026-01-27T11:34:35Z
+<div class="language-text no-copy highlight"><pre><span></span><code>2026-01-27T11:34:35Z
 PBMConfigurationIsUpToDate
 True
 PBMReady
 </code></pre></div>
 </details>
 <p><strong>Example 2. Get the latest restorable backup time:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.items[0].status.latestRestorableTime}'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>2026-01-27T12:22:17Z
+<div class="language-text no-copy highlight"><pre><span></span><code>2026-01-27T12:22:17Z
 </code></pre></div>
 </details>
 <p><strong>Example 3. View the TLS Secrets readiness condition:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.conditions[?(@.type=="TLSSecretsReady")]}{.lastTransitionTime}{"\n"}{.reason}{"\n"}{.status}{"\n"}{.message}{"\n"}{end}'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>2026-06-10T14:22:01Z
+<div class="language-text no-copy highlight"><pre><span></span><code>2026-06-10T14:22:01Z
 TLSSecretNotFound
 False
 TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedOnly
@@ -7431,11 +7431,11 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 </ul>
 <p>The <code>state</code> and <code>stateStr</code> values come from the <a href="https://www.mongodb.com/docs/manual/reference/command/replSetGetStatus/"><code>rs.status()</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> output of MongoDB. See <a href="https://www.mongodb.com/docs/manual/reference/replica-states/">Replica set member states <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> in MongoDB documentation for the full list. The Operator refreshes <code>members</code> during reconciliation, so after a failover the new primary appears in the status within a few seconds.</p>
 <p><strong>Example. View replica set and mongos status:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <details class="example">
 <summary>Sample output for a sharded cluster</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
+<div class="language-yaml no-copy highlight"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">mongos</span><span class="p p-Indicator">:</span>
 <span class="w">    </span><span class="nt">ready</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
@@ -7483,12 +7483,12 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 </code></pre></div>
 </details>
 <p>To find the current primary of a replica set, query the <code>members</code> field:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.replsets.rs0.members.*}{.name}{"\t"}{.stateStr}{"\n"}{end}'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>my-cluster-name-rs0-0.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDARY
+<div class="language-text no-copy highlight"><pre><span></span><code>my-cluster-name-rs0-0.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDARY
 my-cluster-name-rs0-1.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 PRIMARY
 my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDARY
 </code></pre></div>
@@ -7506,12 +7506,12 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <li><code>message</code> – optional human-readable details</li>
 </ul>
 <p><strong>Example. View vector search status:</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.search}'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"size"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"ready"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ready"</span><span class="p">}}</span>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"size"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"ready"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ready"</span><span class="p">}}</span>
 </code></pre></div>
 </details>
 <h3 id="conditions">Conditions<a data-markdown-ignore class="headerlink" href="#conditions" title="Permanent link">¶</a></h3>
@@ -7711,7 +7711,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <li><strong><code>failed</code></strong> – Not used for restores. On other resources (for example, <a href="#perconaservermongodbclustersync-status">PerconaServerMongoDBClusterSync</a>), <code>failed</code> is a terminal failure: the Operator does not treat it as a fix-and-retry path, and you typically need a new object or an explicit recovery action.</li>
 </ul>
 <p>When a restore is in <code>error</code>, inspect the message:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}{"\n"}{.status.error}{"\n"}'</span>
 </code></pre></div>
 <p>Fix the Restore CR (for example, add the missing field or correct <code>backupSource</code>), then confirm that <code>status.state</code> moves out of <code>error</code> after the next reconcile.</p>
@@ -7751,7 +7751,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <p>While <code>PBMAgentConfiguredForSnapshot</code> is <code>True</code> and <code>ReplsetPVCsRestoredFromSnapshot</code> is unset, the restore is recreating PVCs. On a sharded cluster, one PVC per shard and one PVC on the config server replica set can be changing together. The next member of the same replica set starts after the Operator has created the previous member’s PVC. The volume can still be provisioning. On a single replica set, one PVC changes at a time.</p>
 <p>If <code>PBMAgentConfiguredForSnapshot</code> is also unset, PVC recreation has not started. The restore is still preparing the cluster or waiting for PBM to reach <code>copyReady</code>.</p>
 <p>Example: list restore conditions:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.conditions[*]}{.type}{"\t"}{.status}{"\t"}{.reason}{"\n"}{end}'</span>
 </code></pre></div>
 <p>For the restore sequence, see <a href="backups.html#from-pvc-snapshot-external-backup">How backup and restore work</a>.</p>
@@ -7771,7 +7771,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <li><code>status.conditions</code> – condition list with reason and message</li>
 </ul>
 <p><code>kubectl get psmdb-clustersync</code> shows the main fields as columns:</p>
-<div class="no-copy highlight"><pre><span></span><code>NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
 my-cluster-sync   my-target-cluster   running   running   2        2       my-cluster-sync-pcsm-6d9c7b8f5d-x2k8p   39m
 </code></pre></div>
 <h3 id="clustersync-mode-values">ClusterSync mode values<a data-markdown-ignore class="headerlink" href="#clustersync-mode-values" title="Permanent link">¶</a></h3>
@@ -7857,10 +7857,10 @@ my-cluster-sync   my-target-cluster   running   running   2        2       my-cl
 </table>
 <h3 id="events">Events<a data-markdown-ignore class="headerlink" href="#events" title="Permanent link">¶</a></h3>
 <p>When another PCSM instance becomes active, the Operator records a <code>PCSMFailover</code> event on the ClusterSync resource with the message <code>Active PCSM instance changed from "&lt;old-pod&gt;" to "&lt;new-pod&gt;"</code>. To see the events:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-clustersync<span class="w"> </span>&lt;clustersync-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-clustersync<span class="w"> </span>&lt;clustersync-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <h3 id="example-status">Example status<a data-markdown-ignore class="headerlink" href="#example-status" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">running</span>
 <span class="w">  </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">running</span>
 <span class="w">  </span><span class="nt">lagTimeSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">72</span>
@@ -7875,7 +7875,7 @@ my-cluster-sync   my-target-cluster   running   running   2        2       my-cl
 <span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PCSM is replicating from source to target</span>
 </code></pre></div>
 <p>On failure:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">running</span>
 <span class="w">  </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">failed</span>
 <span class="w">  </span><span class="nt">error</span><span class="p">:</span><span class="w"> </span><span class="s">"clone:</span><span class="nv"> </span><span class="s">copy:</span><span class="nv"> </span><span class="s">mydb.mycoll:</span><span class="nv"> </span><span class="s">connection</span><span class="nv"> </span><span class="s">refused"</span>

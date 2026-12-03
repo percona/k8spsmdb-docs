@@ -2,9 +2,9 @@
 
 # Backup and restore
 
-The Operator uses [Percona Backup for MongoDB (PBM)](https://github.com/percona/percona-backup-mongodb) to back up and restore Percona Server for MongoDB. PBM runs as a [sidecar](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) in your database Pods.
+The Operator uses [Percona Backup for MongoDB (PBM)](https://github.com/percona/percona-backup-mongodb) to back up and restore Percona Server for MongoDB. PBM runs as a [sidecar](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) in your database Pods.
 
-Use this page to choose a backup type, storage, restore method, and whether you need point-in-time recovery. When you know what you need, go to [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.html).
+Use this page to choose a backup type, storage, restore method, and whether you need point-in-time recovery. When you know what you need, go to [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md).
 
 ## How backup and restore work
 
@@ -12,7 +12,7 @@ The Operator does not copy data itself. It writes a document into the Percona Ba
 
 Show the backup and restore flows
 
-The Operator configures PBM when it creates a cluster that already has [backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html), when you add storage later, or when you [restore on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-a-new-cluster) and pass storage in `backupSource`.
+The Operator configures PBM when it creates a cluster that already has [backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md), when you add storage later, or when you [restore on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster) and pass storage in `backupSource`.
 
 `pbm-agent` processes in every database Pod watch PBM [control collections](https://docs.percona.com/percona-backup-mongodb/details/control-collections.html) . When a new document appears, one agent is elected among secondaries and starts the backup or restore. See the [PBM agent documentation](https://docs.percona.com/percona-backup-mongodb/details/pbm-agent.html) for the election process.
 
@@ -64,7 +64,7 @@ Snapshot restores use PBM’s [external restore](https://docs.percona.com/percon
 
 1. After success, it cleans up temporary restore configuration and returns the cluster to normal operation.
 
-For steps, see [Restore from a PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.html#make-an-in-place-restore-from-a-pvc-snapshot-backup).
+For steps, see [Restore from a PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md#make-an-in-place-restore-from-a-pvc-snapshot-backup).
 
 **Point-in-time recovery from a physical backup**
 
@@ -73,82 +73,84 @@ For steps, see [Restore from a PVC snapshot](https://docs.percona.com/percona-op
 1. PBM restores the backup, then applies oplog to the target time.
 1. After success, the Operator recreates the StatefulSet with its regular configuration.
 
-For steps, see [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.html).
+For steps, see [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md).
 
 ## Choose a path
 
-| Goal                                   | Use                                                                                                                                                                                                                                         | Next step                                                                                                                                                                                                                   |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nightly or scheduled protection        | Scheduled [logical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#logical-backups) or [physical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-backups) backup | [Configure storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html), then [schedule backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html)         |
-| A one-off copy before a change         | On-demand backup                                                                                                                                                                                                                            | [Configure storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html), then make an [on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.html) |
-| Large dataset, fast backup and restore | [PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#pvc-snapshot-backups) (`external`)                                                                                                           | [Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.html)                                                                                                              |
-| Undo a bad write to a specific time    | Point-in-time recovery (PITR) (logical or physical only)                                                                                                                                                                                    | [Enable PITR](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html), then [restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.html)    |
-| Clone data to another environment      | Restore to a new cluster                                                                                                                                                                                                                    | [Restore on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-a-new-cluster)                                                                                      |
-| Restore one database or collection     | Selective restore from a [logical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#logical-backups)                                                                                                  | [Restore on the same cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#selective-restore)                                                                                          |
+| Goal                                   | Use                                                                                                                                                                                                                                     | Next step                                                                                                                                                                                                               |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nightly or scheduled protection        | Scheduled [logical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#logical-backups) or [physical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-backups) backup | [Configure storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md), then [schedule backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md)         |
+| A one-off copy before a change         | On-demand backup                                                                                                                                                                                                                        | [Configure storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md), then make an [on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md) |
+| Large dataset, fast backup and restore | [PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#pvc-snapshot-backups) (`external`)                                                                                                         | [Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md)                                                                                                            |
+| Undo a bad write to a specific time    | Point-in-time recovery (PITR) (logical or physical only)                                                                                                                                                                                | [Enable PITR](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md), then [restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md)    |
+| Clone data to another environment      | Restore to a new cluster                                                                                                                                                                                                                | [Restore on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster)                                                                                    |
+| Restore one database or collection     | Selective restore from a [logical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#logical-backups)                                                                                                | [Restore on the same cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#selective-restore)                                                                                        |
 
 ## Backup types
 
 You can run backups on a schedule or on demand, in one of four types:
 
-- [Logical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#logical-backups) backups copy the documents and support selective restore.
-- [Physical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-backups) backups copy the data files and suit large datasets.
-- [Physical incremental](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-incremental-backups) backups copy only the data changed since the previous backup.
-- [PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#pvc-snapshot-backups) backups use Kubernetes volume snapshots instead of backup storage.
+- [Logical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#logical-backups) backups copy the documents and support selective restore.
+- [Physical](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-backups) backups copy the data files and suit large datasets.
+- [Physical incremental](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-incremental-backups) backups copy only the data changed since the previous backup.
+- [PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#pvc-snapshot-backups) backups use Kubernetes volume snapshots instead of backup storage.
 
-See [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html) to compare them and choose one.
+See [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md) to compare them and choose one.
 
-[Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.html)
+[Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md)
 
 ## Backup storage
 
 Store backups outside the Kubernetes cluster on one of these remote storages:
 
-- [Amazon S3](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html)
-- [Google Cloud Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html)
-- [MinIO and S3-compatible storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.html)
-- [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.html)
-- [Alibaba Cloud OSS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html)
-- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.html)
-- [Remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.html)
+- [Amazon S3](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md)
+- [Google Cloud Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md)
+- [MinIO and S3-compatible storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md)
+- [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.md)
+- [Alibaba Cloud OSS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md)
+- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.md)
+- [Remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md)
+
+*Image: image*
 
 PVC snapshots keep the data on the storage backend. You still need at least one entry in `backup.storages` so PBM can save **backup metadata** (including encryption-related information). Snapshot backups do not upload database files to that storage.
 
-Starting with version 1.20.0, you can define [multiple backup storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html). You can take a backup or restore from any configured storage without waiting for the Operator to reconfigure the cluster. Point-in-time recovery from any storage is supported because PBM keeps oplog on the main storage.
+Starting with version 1.20.0, you can define [multiple backup storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md). You can take a backup or restore from any configured storage without waiting for the Operator to reconfigure the cluster. Point-in-time recovery from any storage is supported because PBM keeps oplog on the main storage.
 
-[Configure storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html)
+[Configure storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md)
 
 ## Restore options
 
 You can restore:
 
-- On the [same cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-the-same-cluster)
-- On a [new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-a-new-cluster)
-- On a [new cluster with different replica set names](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#with-different-replica-set-names)
-- A [collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.html) (logical backups, replica set only)
-- Selected namespaces from a full logical backup ([selective restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#selective-restore))
+- On the [same cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-the-same-cluster)
+- On a [new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster)
+- On a [new cluster with different replica set names](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#with-different-replica-set-names)
+- A [collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md) (logical backups, replica set only)
+- Selected namespaces from a full logical backup ([selective restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#selective-restore))
 
 Use `backupName` when the Backup object still exists in the cluster. Use `backupSource` when it does not — for example, when you restore to a new cluster.
 
-[Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html)
+[Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md)
 
 ## Point-in-time recovery
 
 Point-in-time recovery rolls the cluster back to a specific date and time. The Operator restores a full backup, then replays the operations log (oplog) up to that moment.
 
-PITR works with logical backups, and with physical backups starting with Operator [1.15.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.html). PVC snapshot (`external`) backups do **not** support PITR. See [Compare the backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#compare-the-backup-types) for all types.
+PITR works with logical backups, and with physical backups starting with Operator [1.15.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.md). PVC snapshot (`external`) backups do **not** support PITR. See [Compare the backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#compare-the-backup-types) for all types.
 
 You need:
 
 - PITR enabled so the Operator saves oplog (`backup.pitr.enabled`)
 - A full backup. Without one, PBM does not upload oplog. Take a full backup for a new cluster and after every restore.
 
-PBM writes oplog to remote storage. With [multiple storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html), oplog goes only to the **main** storage so you can still recover to a point in time from a backup on any storage. For Operator version 1.19.1 and earlier, PITR requires a single storage.
+PBM writes oplog to remote storage. With [multiple storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md), oplog goes only to the **main** storage so you can still recover to a point in time from a backup on any storage. For Operator version 1.19.1 and earlier, PITR requires a single storage.
 
-[Enable point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html)
+[Enable point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md)
 
 ## Limits you should know
 
-See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.html#backups-and-restores) for the full list. The ones that change the backup design are:
+See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md#backups-and-restores) for the full list. The ones that change the backup design are:
 
 - No PITR and no selective restore for PVC snapshots.
 - Deleting an incremental **base** backup also deletes its increments from storage.
@@ -157,12 +159,12 @@ See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.
 
 ## Backup lifecycle
 
-Starting with version 1.24.0, you can [cancel a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html) while it’s still running. Deleting a running Backup object cancels the backup first.
+Starting with version 1.24.0, you can [cancel a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md) while it’s still running. Deleting a running Backup object cancels the backup first.
 
-To remove a finished backup, delete its Backup object. For a `ready` or canceled backup, the `delete-backup` finalizer also removes the backup files from storage. For a failed backup, the Operator deletes only the Backup object. See [Clean up a canceled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html#clean-up-a-canceled-backup).
+To remove a finished backup, delete its Backup object. For a `ready` or canceled backup, the `delete-backup` finalizer also removes the backup files from storage. For a failed backup, the Operator deletes only the Backup object. See [Clean up a canceled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md#clean-up-a-canceled-backup).
 
-To have the Operator delete old backups for you, set how many to keep with [backup.tasks.retention](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backuptasksretentioncount). See [Configure retention policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.html#configure-backup-retention).
+To have the Operator delete old backups for you, set how many to keep with [backup.tasks.retention](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backuptasksretentioncount). See [Configure retention policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md#configure-backup-retention).
 
 ## Next steps
 
-[Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.html)
+[Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md)

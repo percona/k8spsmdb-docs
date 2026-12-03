@@ -8,8 +8,8 @@ Among the wide rage of volume types, supported by Kubernetes, there are two volu
 
 This page covers node-local volume types - `emptyDir` and `hostPath` - for the special cases described below. For most data-bearing members, you instead want a cluster-provisioned `PersistentVolumeClaim`, configured through `replsets.volumeSpec.persistentVolumeClaim`. If that’s what you’re after:
 
-- To grow an existing volume’s size, see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html).
-- For snapshot-based backup support, see [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html).
+- To grow an existing volume’s size, see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
+- For snapshot-based backup support, see [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md).
 
 ## emptyDir
 
@@ -25,7 +25,7 @@ A [hostPath volume](https://kubernetes.io/docs/concepts/storage/volumes/#hostpat
 
 The `volumeSpec.hostPath` subsection in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file may include `path` and `type` keys to set the node’s filesystem object path and to specify whether it is a file, a directory, or something else (e.g. a socket):
 
-```
+```yaml
 volumeSpec:
   hostPath:
     path: /data
@@ -44,6 +44,6 @@ More details can be found in the [official hostPath Kubernetes documentation](ht
 
 ## See also
 
-- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html)
-- [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html)
-- [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html)
+- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
+- [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md)
+- [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md)

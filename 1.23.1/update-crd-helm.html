@@ -133,7 +133,7 @@ Operator with the helm upgrade command.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md"></head>
   
   
     
@@ -143,7 +143,7 @@ Operator with the helm upgrade command.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6888,12 +6888,12 @@ problematic version combinations.</li>
 <ol>
 <li>
 <p>You must have the compatible version of the Custom Resource Definition (CRD) in all namespaces that the Operator manages. Starting with version 1.21.0, you can check it using the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbs.psmdb.percona.com<span class="w"> </span>--show-labels
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbs.psmdb.percona.com<span class="w"> </span>--show-labels
 </code></pre></div>
 </li>
 <li>
 <p>Export the namespace where the Operator deployment is running as an environment variable:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -6906,7 +6906,7 @@ problematic version combinations.</li>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Install the <code>psmdb-operator-crds</code> Helm chart that contains the CRDs</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--take-ownership
@@ -6918,7 +6918,7 @@ problematic version combinations.</li>
 <ol>
 <li>
 <p>Export the CRDs as environment variable and then label and annotate them:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">CRDS</span><span class="o">=(</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">CRDS</span><span class="o">=(</span>
 <span class="w">  </span>perconaservermongodbs.psmdb.percona.com
 <span class="w">  </span>perconaservermongodbbackups.psmdb.percona.com
 <span class="w">  </span>perconaservermongodbrestores.psmdb.percona.com
@@ -6931,7 +6931,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 </li>
 <li>
 <p>Install the CRD chart:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
 --namespace<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 --version<span class="w"> </span><span class="m">1</span>.23.1
 </code></pre></div>
@@ -6948,7 +6948,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <div class="tabbed-block">
 <p>Update the Custom Resource Definition for the Operator, taking it from the official repository on Github.</p>
 <p>Refer to the <a href="update-operator.html#considerations">compatibility between CRD and the Operator</a> and how you can update the CRD if it is too old. Use the following command and replace the version to the required one until you are safe to update to the latest CRD version.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/crd.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/crd.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>If you already have the latest CRD version in one of namespaces, don’t re-run intermediate upgrades for it.</p>
 </div>
@@ -6961,7 +6961,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>To upgrade the Operator installed with default parameters, use the following command: </p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -6969,12 +6969,12 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <ol>
 <li>
 <p>Get the list of used options in YAML format :</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>my-op<span class="w"> </span>-a<span class="w"> </span>&gt;<span class="w"> </span>my-values.yaml
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>my-op<span class="w"> </span>-a<span class="w"> </span>&gt;<span class="w"> </span>my-values.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Pass these options to the upgrade command as follows:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
 </code></pre></div>
 </li>
 </ol>

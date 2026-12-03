@@ -13,8 +13,8 @@
 ## Release Highlights
 
 - Starting from this release, the Operator changes its official name to **Percona Distribution for MongoDB Operator**. This new name emphasizes graduate changes which incorporated a collection of Percona’s solutions to run and operate MongoDB Server, available separately as [Percona Distribution for MongoDB](https://www.percona.com/doc/percona-distribution-for-mongodb/4.2/index.html).
-- It is now possible to restore backups from S3-compatible storage [to a new Kubernetes-based environment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html) with no existing Backup Custom Resources
-- You can now customize Percona Server for MongoDB by [storing custom configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.html) for Replica Set, mongos, and Config Server instances in ConfigMaps or in Secrets
+- It is now possible to restore backups from S3-compatible storage [to a new Kubernetes-based environment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md) with no existing Backup Custom Resources
+- You can now customize Percona Server for MongoDB by [storing custom configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md) for Replica Set, mongos, and Config Server instances in ConfigMaps or in Secrets
 
 ## New Features
 
@@ -45,7 +45,7 @@
 
 ## Deprecation and Removal
 
-- We are simplifying the way the user can customize MongoDB components such as mongod and mongos. [It is now possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.html) to set custom configuration through ConfigMaps and Secrets Kubernetes resources. The following options will be deprecated in Percona Distribution for MongoDB Operator v1.9.0+, and completely removed in v1.12.0+:
+- We are simplifying the way the user can customize MongoDB components such as mongod and mongos. [It is now possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md) to set custom configuration through ConfigMaps and Secrets Kubernetes resources. The following options will be deprecated in Percona Distribution for MongoDB Operator v1.9.0+, and completely removed in v1.12.0+:
 
   - `sharding.mongos.auditLog.\*`
   - `mongod.security.redactClientLogData`

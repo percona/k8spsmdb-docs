@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7037,7 +7037,7 @@ window.addEventListener('afterprint', (event) => {
 <ul>
 <li>if you <a href="helm.html">install the Operator with helm</a>, use the following installation command:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>--set<span class="w"> </span><span class="nv">disable_telemetry</span><span class="o">=</span><span class="s2">"true"</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>--set<span class="w"> </span><span class="nv">disable_telemetry</span><span class="o">=</span><span class="s2">"true"</span>
 </code></pre></div>
 <ul>
 <li>if you don’t use helm for installation, you have to edit the <code>operator.yaml</code>
@@ -7045,7 +7045,7 @@ window.addEventListener('afterprint', (event) => {
   Open the <code>operator.yaml</code> file with your text editor, find the value of the
   <code>DISABLE_TELEMETRY</code> environment variable and set it to <code>true</code>:</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">- name</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DISABLE_TELEMETRY</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">value</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">"true"</span>

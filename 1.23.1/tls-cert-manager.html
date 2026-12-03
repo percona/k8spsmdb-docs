@@ -133,7 +133,7 @@ with your value:">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md"></head>
   
   
     
@@ -143,7 +143,7 @@ with your value:">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7091,7 +7091,7 @@ window.addEventListener('afterprint', (event) => {
 <h1 id="configure-tls-using-cert-manager">Configure TLS using cert-manager<a data-markdown-ignore class="headerlink" href="#configure-tls-using-cert-manager" title="Permanent link">¶</a></h1>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code>
 with your value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 <h2 id="about-the-cert-manager">About the <em>cert-manager</em><a data-markdown-ignore class="headerlink" href="#about-the-cert-manager" title="Permanent link">¶</a></h2>
 <p>The <a href="https://cert-manager.io/docs/">cert-manager <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> is a Kubernetes certificate
@@ -7116,17 +7116,17 @@ with manual certificate generation.</p>
 <ol>
 <li>
 <p>Run the following command to install cert-manager:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>https://github.com/jetstack/cert-manager/releases/download/v1.21.0/cert-manager.yaml<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>https://github.com/jetstack/cert-manager/releases/download/v1.21.0/cert-manager.yaml<span class="w"> </span>
 </code></pre></div>
 <p>This creates the dedicated namespace cert-manager and installs cert-manager Deployments, Pods and Services in this namespace. It also creates cluster-wide resources such as Custom Resource Definitions and RBAC to enable the use of cert-manager in any namespace in the Kubernetes cluster.</p>
 </li>
 <li>
 <p>Verify the cert-manager by running the
 following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>cert-manager
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>cert-manager
 </code></pre></div>
 <p>The result should display the cert-manager and webhook active and running:</p>
-<div class="no-copy highlight"><pre><span></span><code>NAME                                       READY   STATUS    RESTARTS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                                       READY   STATUS    RESTARTS   AGE
 cert-manager-7d59dd4888-tmjqq              1/1     Running   0          3m8s
 cert-manager-cainjector-85899d45d9-8ncw9   1/1     Running   0          3m8s
 cert-manager-webhook-84fcdcd5d-697k4       1/1     Running   0          3m8s
@@ -7163,13 +7163,13 @@ with default duration of 90 days.</p>
 <h3 id="configuration">Configuration<a data-markdown-ignore class="headerlink" href="#configuration" title="Permanent link">¶</a></h3>
 <p>To set the custom duration, specify the <code>.spec.tls.certValidityDuration</code> option in the Custom Resource. This option defines the validity period for TLS certificates</p>
 <p>Here’s the example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferTLS</span>
 <span class="w">    </span><span class="nt">certValidityDuration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2160h</span>
 <span class="w">    </span><span class="nt">allowInvalidCertificates</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <p>Create a new cluster with this configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>To verify the duration, you can <a href="tls-update.html#check-your-certificates-for-expiration">check certificates for expiration</a> at any time. This ensures your certificates are valid and helps you plan for renewals before they expire.</p>
 <h2 id="operator-managed-namespace-scoped-issuers-default">Operator-managed namespace-scoped issuers (default)<a data-markdown-ignore class="headerlink" href="#operator-managed-namespace-scoped-issuers-default" title="Permanent link">¶</a></h2>
@@ -7210,7 +7210,7 @@ names. cert-manager reissues the certificates. You do not edit <code>dnsNames</c
 <ol>
 <li>
 <p>Create a ClusterRole and ClusterRoleBinding. Replace the <code>&lt;operator-namespace&gt;</code> placeholder with the namespace where the Operator is deployed:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>clusterrole<span class="w"> </span>psmdb-clusterissuer-manager<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>clusterrole<span class="w"> </span>psmdb-clusterissuer-manager<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--verb<span class="o">=</span>get,list,watch,create,update,patch<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--resource<span class="o">=</span>clusterissuers.cert-manager.io
 
@@ -7221,7 +7221,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>clusterrolebinding<
 </li>
 <li>
 <p>Configure the Custom Resource. Set the <code>tls.issuerConf.kind</code> option to <code>ClusterIssuer</code> without pre-creating issuers yourself:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">allowInvalidCertificates</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">issuerConf</span><span class="p">:</span>
@@ -7231,7 +7231,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>clusterrolebinding<
 </li>
 <li>
 <p>Apply the configuration. Replace the <code>&lt;namespace&gt;</code> placeholder with the namespace where your cluster is deployed:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The Operator creates the CA <code>Certificate</code> and the <code>ClusterIssuer</code> resource in the cert-manager namespace (<code>cert-manager</code> by default). The cert-manager generates signed certificates using the <code>ClusterIssuer</code>.</p>
 </li>
@@ -7245,7 +7245,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>clusterrolebinding<
 Smallstep, Let’s Encrypt, or an internal CA, you can configure the Operator to
 request Percona Server for MongoDB certificates from that issuer instead of creating its own CA chain.</p>
 <p>Configure the Custom Resource as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">allowInvalidCertificates</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">issuerConf</span><span class="p">:</span>
@@ -7274,7 +7274,7 @@ permissions to use an existing <code>ClusterIssuer</code>.</p>
 <p>To use a cert-manager <code>Issuer</code> that already exists in the database namespace,
 set <a href="operator.html#tlsissuerconfname"><code>tls.issuerConf.name</code></a> to that issuer’s name.
 You can leave <code>kind</code> at the default value (<code>Issuer</code>).</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">allowInvalidCertificates</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">issuerConf</span><span class="p">:</span>
@@ -7319,7 +7319,7 @@ Operator spec reference.</p>
 <h2 id="verify-the-certificates">Verify the certificates<a data-markdown-ignore class="headerlink" href="#verify-the-certificates" title="Permanent link">¶</a></h2>
 <p>Confirm cert-manager issued the Secrets and that they are populated. The
 <code>my-cluster-name-pbm</code> Secret exists only when backups are enabled:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>certificate<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>Each <code>Certificate</code> must report <code>READY=True</code>. A certificate stuck in <code>False</code> usually means the

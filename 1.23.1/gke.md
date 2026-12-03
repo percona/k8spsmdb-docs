@@ -14,7 +14,7 @@ For the local shell, install:
 
 1. **kubectl** — Kubernetes command-line tool. After installing gcloud, run:
 
-   ```
+   ```bash
    gcloud auth login
    gcloud components install kubectl
    ```
@@ -23,7 +23,7 @@ For the local shell, install:
 
 1. Create the cluster with `gcloud`. Replace `<project ID>` with your Google Cloud project ID (use `gcloud projects list` to see projects). You can change the zone (for example `us-central1-a`) and other parameters as needed:
 
-   ```
+   ```bash
    gcloud container clusters create my-cluster-name \
      --project <project ID> \
      --zone us-central1-a \
@@ -36,7 +36,7 @@ For the local shell, install:
 
 1. Configure `kubectl` to use the new cluster:
 
-   ```
+   ```bash
    gcloud container clusters get-credentials my-cluster-name \
      --zone us-central1-a \
      --project <project ID>
@@ -44,7 +44,7 @@ For the local shell, install:
 
 1. Grant your user permission to create RBAC resources (required for installing the Operator). Use [Cloud IAM](https://cloud.google.com/iam) as needed; the following creates a cluster-admin binding for the current user:
 
-   ```
+   ```bash
    kubectl create clusterrolebinding cluster-admin-binding \
      --clusterrole cluster-admin \
      --user $(gcloud config get-value core/account)
@@ -52,7 +52,7 @@ For the local shell, install:
 
    ??? example “Expected output”
 
-   ````
+   ````text
     ``` {.text .no-copy}
     clusterrolebinding.rbac.authorization.k8s.io/cluster-admin-binding created
    ````
@@ -63,10 +63,10 @@ For the local shell, install:
 
 ## Delete the GKE cluster
 
-To remove the Kubernetes cluster and all resources, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.html#delete-the-kubernetes-cluster-platform-specific).
+To remove the Kubernetes cluster and all resources, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md#delete-the-kubernetes-cluster-platform-specific).
 
 ## Next steps
 
 Deploy the Operator and Percona Server for MongoDB.
 
-[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html)
+[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md)

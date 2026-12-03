@@ -6,17 +6,17 @@ Use this page to understand what the Operator does with each `crVersion` value b
 
 ## What `crVersion` does
 
-The `spec.crVersion` option in the Custom Resource sets the behavior level of a cluster. The Operator compares it against its own feature thresholds to decide which features, defaults, and StatefulSet settings to apply. That is why `crVersion` is more than a label: changing it in either direction can update the StatefulSet Pod templates. Pod restarts follow the configured [update strategy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies).
+The `spec.crVersion` option in the Custom Resource sets the behavior level of a cluster. The Operator compares it against its own feature thresholds to decide which features, defaults, and StatefulSet settings to apply. That is why `crVersion` is more than a label: changing it in either direction can update the StatefulSet Pod templates. Pod restarts follow the configured [update strategy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies).
 
 Check the value of a running cluster:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.crVersion}'
 ```
 
 Sample output
 
-```
+```text
 1.23.1
 ```
 
@@ -26,7 +26,7 @@ Sample output
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A released Operator version, for example `1.23.1`                              | The Operator manages the cluster with the behavior of that version.                                                                                                                                                                                                                                                                                                                                                          |
 | Omitted                                                                        | On the first reconcile, the Operator writes its own version into the Custom Resource and logs `Set CR version`. The value then stays fixed: a later Operator upgrade does not change it and does not roll the Pods.                                                                                                                                                                                                          |
-| Older than the Operator                                                        | The Operator reconciles the cluster normally and does not reject the value, even outside the [supported version window](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#why-the-stages-can-be-separated). The Operator uses the [init image](#init-image) that matches `crVersion`.                                                                                                                 |
+| Older than the Operator                                                        | The Operator reconciles the cluster normally and does not reject the value, even outside the [supported version window](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#why-the-stages-can-be-separated). The Operator uses the [init image](#init-image) that matches `crVersion`.                                                                                                                   |
 | Newer than the Operator or a pre-release, for example `9.9.9` or `1.24.0-beta` | The Operator accepts the value without a warning. Unless you set `initImage`, it derives the [init image](#init-image) using that value as the tag. If the tag is unavailable in your registry, the Pods cannot start and report `Init:ErrImagePull` or `Init:ImagePullBackOff`.                                                                                                                                             |
 | A two-part string, for example `"1.2"`                                         | The Operator accepts it and treats it as `1.2.0`, a very old behavior level. Always use the full `major.minor.patch` version.                                                                                                                                                                                                                                                                                                |
 | An unquoted two-part number, for example `1.24`                                | YAML reads it as a number, and the Kubernetes API server rejects the Custom Resource with `spec.crVersion in body must be of type string`.                                                                                                                                                                                                                                                                                   |
@@ -67,7 +67,7 @@ To avoid this, use one of these options:
 
 1. Tell Argo CD to ignore the field. Add the following to your Argo CD `Application`:
 
-   ```
+   ```yaml
    spec:
      ignoreDifferences:
        - group: psmdb.percona.com
@@ -85,13 +85,13 @@ With this option, Argo CD preserves the live `crVersion` when it pre-patches the
 
 ### Init image
 
-The `mongo-init` init container copies the entrypoint scripts and helper binaries from the Operator image into the database Pods. If you don’t set [`initImage`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#initimage) and `crVersion` differs from the Operator version, the Operator builds the init image name from its own image and replaces the tag with `crVersion`. For example, Operator `1.23.1` running a cluster with `crVersion: 1.22.0` uses `percona/percona-server-mongodb-operator:1.22.0`.
+The `mongo-init` init container copies the entrypoint scripts and helper binaries from the Operator image into the database Pods. If you don’t set [`initImage`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#initimage) and `crVersion` differs from the Operator version, the Operator builds the init image name from its own image and replaces the tag with `crVersion`. For example, Operator `1.23.1` running a cluster with `crVersion: 1.22.0` uses `percona/percona-server-mongodb-operator:1.22.0`.
 
-That image tag must exist in the registry you pull from. If you use a [custom registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.html), mirror the Operator image tags that match the `crVersion` of your clusters, or set `initImage` explicitly.
+That image tag must exist in the registry you pull from. If you use a [custom registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md), mirror the Operator image tags that match the `crVersion` of your clusters, or set `initImage` explicitly.
 
 ## See also
 
-- [Update Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
-- [Upgrade the Operator and CRD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html)
-- [`crVersion` option reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#crversion)
-- [Troubleshoot upgrades and `crVersion` problems](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.html)
+- [Update Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)
+- [Upgrade the Operator and CRD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md)
+- [`crVersion` option reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#crversion)
+- [Troubleshoot upgrades and `crVersion` problems](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.md)

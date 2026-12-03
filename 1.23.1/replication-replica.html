@@ -134,7 +134,7 @@ should not happen on the Replica site. Therefore, you deploy the Replica site in
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-replica.md"></head>
   
   
     
@@ -144,7 +144,7 @@ should not happen on the Replica site. Therefore, you deploy the Replica site in
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-replica.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-replica.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6819,7 +6819,7 @@ generating certificates and users credentials for new clusters.</p>
 <ol>
 <li>
 <p>Ensure you have created the same namespace as on the main site and set the context to it so that subsequent commands are executed in that namespace.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>namespaces
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>namespaces
 kubectl<span class="w"> </span>config<span class="w"> </span>get-contexts
 </code></pre></div>
 <details class="example">
@@ -6831,14 +6831,14 @@ CURRENT   NAME                                                 CLUSTER          
 </li>
 <li>
 <p>Create the Secrets from the secrets files you prepared from the main cluster. </p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>my-cluster-secrets-replica.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>my-cluster-secrets-replica.yaml
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica-cluster-ssl.yml
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica-cluster-ssl-internal.yml
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>my-cluster-name-mongodb-encryption-key2.yml
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>secret/my-cluster-name-secrets created
+<div class="language-text no-copy highlight"><pre><span></span><code>secret/my-cluster-name-secrets created
 secret/replica-cluster-ssl created
 secret/replica-cluster-ssl-internal created
 secret/my-cluster-name-mongodb-encryption-key created
@@ -6858,7 +6858,7 @@ secret/my-cluster-name-mongodb-encryption-key created
 </ul>
 <p>Also, the Operator versions prior to 1.19.0 did not support <a href="backups.html">backups</a> on unmanaged clusters, so set <code>backup.enabled</code> to <code>false</code> for the Operator 1.18.0 and older.</p>
 <p>Here is an example:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">replica-cluster</span>
@@ -6909,7 +6909,7 @@ secret/my-cluster-name-mongodb-encryption-key created
 </li>
 <li>
 <p>Apply the configuration to deploy the Replica site</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 </li>
 </ol>

@@ -2,7 +2,7 @@
 
 # Percona Operator for MongoDB 1.22.0 (2026-02-25)
 
-[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html) [Upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
+[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md) [Upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)
 
 ## What’s new at a glance
 
@@ -44,7 +44,7 @@ You can now make physical and logical restores to clusters with different replic
 
 To make a restore, define source and target replica set mappings directly in your `PerconaServerMongoDBRestore` object:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -58,7 +58,7 @@ spec:
     csReplSet: cfg
 ```
 
-Define mappings as key-value pairs where the key is the source replica set name and the value is the target replica set name. Read more about how to set it up in the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#with-different-replica-set-names).
+Define mappings as key-value pairs where the key is the source replica set name and the value is the target replica set name. Read more about how to set it up in the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#with-different-replica-set-names).
 
 This enhancement expands the number of environments where restores are possible, making recovery more flexible and reliable.
 
@@ -71,7 +71,7 @@ You can now disable authentication in Percona Server for MongoDB clusters manage
 - Debug authentication issues without credential complexity
 - Connect applications that don’t support MongoDB authentication
 
-Disable authentication by adding `security.authorization: disabled` to your MongoDB component configuration in the Custom Resource. For sharded clusters, set this for each replica set, the config server replica set, and `mongos`. See the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-disable.html) for preconditions and step-by-step guidance.
+Disable authentication by adding `security.authorization: disabled` to your MongoDB component configuration in the Custom Resource. For sharded clusters, set this for each replica set, the config server replica set, and `mongos`. See the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-disable.md) for preconditions and step-by-step guidance.
 
 Note that disabling authentication poses security risk, that’s why use this feature with caution.
 
@@ -93,7 +93,7 @@ You can set environment variables for `mongod`, `mongos`, and `logcollector` con
 
 Custom environment variables make deployments flexible, reproducible, and environment-aware. Instead of maintaining separate manifests for each environment, you inject variables dynamically.
 
-See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-cluster.html) on how to define custom environment variables.
+See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-cluster.md) on how to define custom environment variables.
 
 ### Separate CRD chart for Helm installations
 
@@ -105,7 +105,7 @@ Starting with version 1.22.0, the Operator has a separate `psmdb-operator-crds` 
 - Ensure compatibility with GitOps tools like ArgoCD and FluxCD that expect Helm to manage all resources
 - Take advantage of Helm’s version control and rollback capabilities
 
-You can use the CRD chart on new installs and add it to your upgrade workflow. See the [upgrade documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.html) for step-by-step instructions.
+You can use the CRD chart on new installs and add it to your upgrade workflow. See the [upgrade documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md) for step-by-step instructions.
 
 This change is fully compatible with the previous behavior, where CRDs are installed from the `crds/` folder of the main Helm chart. We keep this behavior as default for the next three releases to give you more time to adjust your workflows and update.
 
@@ -119,7 +119,7 @@ You can configure log rotation in these ways:
 - Define additional configuration via a ConfigMap or a Secret. In this case, the Operator adds your options to the default configuration
 - Set a new rotation schedule
 
-See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.html) for step-by-step instructions for each option.
+See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) for step-by-step instructions for each option.
 
 ### Configurable timeout for PBM to start backups
 
@@ -142,7 +142,7 @@ If your S3-compatible storage shows connectivity issues or depends on older sign
 
 Adjust your Custom Resource configuration as follows:
 
-```
+```yaml
 minio:
   type: minio
   minio:
@@ -167,7 +167,7 @@ Note that you must use the `minio` storage type for your S3-compatible storage s
 
 Here’s the example configuration:
 
-```
+```yaml
 backup:
   storages:
     minio:
@@ -186,11 +186,11 @@ With this improvement, you ensure the following:
 - Alignment with your internal standards – use the CA your company already trusts.
 - Confidence in backup and restore flows – every S3 interaction is properly verified.
 
-Read more about the use of private CA certificates in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.html#configure-tls-verification-with-custom-certificates-for-s3-storage).
+Read more about the use of private CA certificates in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md#configure-tls-verification-with-custom-certificates-for-s3-storage).
 
 ### Hook Script support
 
-A new `hookScript` option lets you run a custom shell script before `mongod`, `mongos`, or a `pbm-agent` starts, without maintaining custom images or modifying the Operator code. You can define the script inline or provide it via a ConfigMap. The script runs inside the container and can block startup if it exits with a non-zero status. See the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/hookscript.html) for setup details.
+A new `hookScript` option lets you run a custom shell script before `mongod`, `mongos`, or a `pbm-agent` starts, without maintaining custom images or modifying the Operator code. You can define the script inline or provide it via a ConfigMap. The script runs inside the container and can block startup if it exits with a non-zero status. See the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/hookscript.md) for setup details.
 
 `hookScript` is supported across all major components: replica set members, hidden, arbiter, and non-voting nodes, the config server replica set, `mongos` Pods, and `pbm-agent` containers.
 
@@ -208,7 +208,7 @@ Starting with version 1.22.0, the Operator can automatically resize Persistent V
 
 To enable automatic storage resizing, edit the Custom Resource manifest as follows:
 
-```
+```yaml
 spec:
   storageScaling:
     enableVolumeScaling: true
@@ -219,7 +219,7 @@ spec:
       maxSize: "10Gi"
 ```
 
-Learn more about the workflow and troubleshooting tips in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-automatically).
+Learn more about the workflow and troubleshooting tips in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-automatically).
 
 ### Cluster readiness now reflects PBM state
 
@@ -229,7 +229,7 @@ To check the status, use either the `kubectl describe psmdb <cluster-name>` or `
 
 During initialization or configuration changes, the `PBMReady` condition is `false` and you clearly see the reason.
 
-```
+```yaml
 - type: PBMReady
   status: "False"
   reason: PBMConfigurationIsChanged
@@ -238,7 +238,7 @@ During initialization or configuration changes, the `PBMReady` condition is `fal
 
 Once PBM is fully configured and any required resync is complete, the condition changes to `true`:
 
-```
+```yaml
 - type: PBMReady
   status: "True"
   reason: PBMConfigurationIsUpToDate
@@ -261,7 +261,7 @@ Organizations benefit from this integration when they need:
 
 Vault becomes the single source of truth, while the Operator ensures Percona Server for MongoDB always uses the correct credentials.
 
-Learn more about the workflow and the setup in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.html).
+Learn more about the workflow and the setup in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md).
 
 ## Deprecation, rename and removal
 

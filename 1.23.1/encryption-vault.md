@@ -2,9 +2,9 @@
 
 # Configure data-at-rest encryption using HashiCorp Vault without TLS
 
-This guide walks you through deploying and configuring HashiCorp Vault to work with Percona Operator for MongoDB to enable [data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html) using HTTP protocol.
+This guide walks you through deploying and configuring HashiCorp Vault to work with Percona Operator for MongoDB to enable [data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md) using HTTP protocol.
 
-If you want to add an extra layer of security for communication between Percona Server for MongoDB and the Vault server, you can also set up HashiCorp Vault with TLS enabled. For details, see the [guide for configuring Vault with TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault-tls.html).
+If you want to add an extra layer of security for communication between Percona Server for MongoDB and the Vault server, you can also set up HashiCorp Vault with TLS enabled. For details, see the [guide for configuring Vault with TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault-tls.md).
 
 Important
 
@@ -28,7 +28,7 @@ Before you begin, ensure you have the following tools installed:
 
 1. Export the namespace and other variables as environment variables to simplify further configuration:
 
-   ```
+   ```bash
    export NAMESPACE="vault" 
    export CLUSTER_NAMESPACE="psmdb" # The namespace where the database cluster will be deployed
    export VAULT_HELM_VERSION="0.30.0"
@@ -39,7 +39,7 @@ Before you begin, ensure you have the following tools installed:
 
 1. Create a working directory for configuration files:
 
-   ```
+   ```bash
    mkdir -p $WORKDIR
    ```
 
@@ -47,13 +47,13 @@ Before you begin, ensure you have the following tools installed:
 
    - For Vault server:
 
-   ```
+   ```bash
    kubectl create namespace vault
    ```
 
    - For Percona Server for MongoDB cluster:
 
-   ```
+   ```bash
    kubectl create namespace psmdb
    ```
 
@@ -63,14 +63,14 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Add and update the Vault Helm repository:
 
-   ```
+   ```bash
    helm repo add hashicorp https://helm.releases.hashicorp.com
    helm repo update
    ```
 
 1. Install Vault in HA mode:
 
-   ```
+   ```bash
    helm upgrade --install ${SERVICE} hashicorp/vault \
      --disable-openapi-validation \
      --version ${VAULT_HELM_VERSION} \
@@ -102,7 +102,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
    - Sets up Raft as the backend storage with three replicas for fault tolerance
    - Configures the Vault TCP listener for HTTP communication (port 8200) Sample output
 
-   ```
+   ```text
    NAME: vault
    LAST DEPLOYED: Wed Feb 11 17:06:00 2026
    NAMESPACE: vault
@@ -124,20 +124,20 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Wait for all Vault pods to be running:
 
-   ```
+   ```bash
    kubectl wait --for=jsonpath='{.status.phase}'=Running pod \
    -l app.kubernetes.io/name=${SERVICE} -n $NAMESPACE --timeout=300s
    ```
 
 1. Retrieve the Pod names where Vault is running:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE get pod -l app.kubernetes.io/name=${SERVICE} -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'
    ```
 
    Sample output
 
-   ```
+   ```text
    vault-0
    vault-1
    vault-2
@@ -147,7 +147,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. After Vault is installed, you need to initialize it. Run the following command to initialize the first pod:
 
-   ```
+   ```bash
    kubectl exec -it pod/vault-0 -n $NAMESPACE -- vault operator init -key-shares=1 -key-threshold=1 -format=json > ${WORKDIR}/vault-init
    ```
 
@@ -162,19 +162,19 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Retrieve the unseal key from the file:
 
-   ```
+   ```bash
    unsealKey=$(jq -r ".unseal_keys_b64[]" < ${WORKDIR}/vault-init)
    ```
 
    Now, unseal the first Vault pod:
 
-   ```
+   ```bash
    kubectl exec -it pod/vault-0 -n $NAMESPACE -- vault operator unseal "$unsealKey"
    ```
 
    Sample output
 
-   ```
+   ```text
    Key             Value
    ---             -----
    Seal Type       shamir
@@ -192,7 +192,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Add the remaining Pods to the Vault cluster. Run the following for loop:
 
-   ```
+   ```bash
    for POD in vault-1 vault-2; do
      kubectl -n "$NAMESPACE" exec $POD -- sh -c '
        vault operator raft join http://vault-0.vault-internal:8200
@@ -206,7 +206,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
    - Connects to the cluster leader (`vault-0`) over HTTP
    - Ensures all nodes participate in the Raft consensus and share storage responsibilities Sample output
 
-   ```
+   ```text
    Key                     Value
    ---                     -----
    Joined Raft cluster     true
@@ -215,7 +215,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Unseal the remaining Pods. Use this for loop:
 
-   ```
+   ```bash
    for POD in vault-1 vault-2; do
        kubectl -n "$NAMESPACE" exec $POD -- sh -c "
            vault operator unseal \"$unsealKey\"
@@ -225,7 +225,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Expected output
 
-   ```
+   ```text
    Key                Value
    ---                -----
    Seal Type          shamir
@@ -249,55 +249,55 @@ Run the following command on a leader node. The remaining ones will synchronize 
 
 1. Extract the Vault root token from the file where you saved the init response output:
 
-   ```
+   ```bash
    cat ${WORKDIR}/vault-init | jq -r ".root_token"
    ```
 
    Sample output
 
-   ```
+   ```text
    hvs.*************Jg9r
    ```
 
 1. Connect to Vault Pod:
 
-   ```
+   ```bash
    kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh
    ```
 
 1. Authenticate in Vault with this token:
 
-   ```
+   ```bash
    vault login hvs.*************Jg9r
    ```
 
 1. Enable the secrets engine at the mount path. The following command enables KV secrets engine v2 at the `secret` mount-path:
 
-   ```
+   ```bash
    vault secrets enable --version=2 -path=secret kv
    ```
 
    Sample output
 
-   ```
+   ```text
    Success! Enabled the kv secrets engine at: secret/
    ```
 
 1. (Optional) You can also enable audit. This is not mandatory, but useful:
 
-   ```
+   ```bash
    vault audit enable file file_path=/vault/vault-audit.log
    ```
 
    Expected output
 
-   ```
+   ```text
    Success! Enabled the file audit device at: file/
    ```
 
 1. Exit the Vault Pod:
 
-   ```
+   ```bash
    exit
    ```
 
@@ -307,7 +307,7 @@ Using the root token for authentication is not recommended, as it poses signific
 
 1. Create a policy for accessing the kv engine path and define the required permissions in the `capabilities` parameter:
 
-   ```
+   ```bash
    kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "
      vault policy write $POLICY_NAME - <<EOF
    path \"secret/data/*\" {
@@ -325,19 +325,19 @@ Using the root token for authentication is not recommended, as it poses signific
 
 1. Now create a token with a policy.
 
-   ```
+   ```bash
    kubectl -n "${NAMESPACE}" exec pod/vault-0 -- vault token create -policy="${POLICY_NAME}" -format=json > "${WORKDIR}/vault-token.json"
    ```
 
 1. Export the non-root token as an environment variable:
 
-   ```
+   ```bash
    export NEW_TOKEN=$(jq -r '.auth.client_token' "${WORKDIR}/vault-token.json") && echo "$NEW_TOKEN"
    ```
 
    Sample output
 
-   ```
+   ```text
    hvs.CAESINO******************************************T2Y
    ```
 
@@ -347,29 +347,29 @@ To enable Vault for the Operator, create a Secret object for it using the Vault 
 
 Run the following command:
 
-```
+```bash
 kubectl create secret generic my-cluster-name-vault --from-literal=token=$NEW_TOKEN -n $CLUSTER_NAMESPACE
 ```
 
 Check that the Secret is created:
 
-```
+```bash
 kubectl get secret -n $CLUSTER_NAMESPACE
 ```
 
 ## Deploy the Operator
 
-Follow the [Quickstart](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html) guide to install the Operator Deployment.
+Follow the [Quickstart](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md) guide to install the Operator Deployment.
 
 Check that it is up and running with this command:
 
-```
+```bash
 kubectl get deploy -n $CLUSTER_NAMESPACE
 ```
 
 Sample output
 
-```
+```text
 NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
 percona-server-mongodb-operator   1/1     1            1           162m
 ```
@@ -397,7 +397,7 @@ In a sharded cluster, you must specify the Vault configuration in both `replsets
 
    1. Add Vault-specific options to the `replsets.configuration`, `replsets.nonvoting.configuration`, and `sharding.configsvrReplSet.configuration` keys:
 
-      ```
+      ```yaml
       ...
       secrets:
         vault: my-cluster-name-vault
@@ -433,7 +433,7 @@ In a sharded cluster, you must specify the Vault configuration in both `replsets
 
 1. Apply your modified `cr.yaml` file:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $CLUSTER_NAMESPACE
    ```
 
@@ -441,13 +441,13 @@ In a sharded cluster, you must specify the Vault configuration in both `replsets
 
 Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
-```
+```javascript
 db.serverStatus().encryptionAtRest
 ```
 
 Expected output
 
-```
+```json
 {
   encryptionEnabled: true,
   encryptionCipherMode: 'AES256-CBC',

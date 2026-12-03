@@ -18,7 +18,7 @@ Also, note that S3 has an upload limit of 10,000 parts per file. If your backup 
 1. Be aware of the 10,000 part limit for S3 uploads.
 1. Adjust your backup chunk size and memory settings in the Custom Resource if necessary for large backups.
 
-To encrypt backups at rest on S3, see [Enable server-side encryption for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html).
+To encrypt backups at rest on S3, see [Enable server-side encryption for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md).
 
 ## Choose the authentication method
 
@@ -39,7 +39,7 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
 
 1. Export the namespace as an environment variable:
 
-   ```
+   ```bash
    export NAMESPACE=<namespace>
    ```
 
@@ -47,13 +47,13 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
 
    **in Linux**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64
    ```
 
@@ -66,7 +66,7 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
 
    deploy/backup-s3.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -83,7 +83,7 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
 
 1. Create the Kubernetes Secret object with this file:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup-s3.yaml -n $NAMESPACE
    ```
 
@@ -97,7 +97,7 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
 
    Here’s the example:
 
-   ```
+   ```yaml
    ...
    backup:
      ...
@@ -112,11 +112,11 @@ Follow these steps to authenticate using an AWS S3 access key and secret key. Th
      ...
    ```
 
-   For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   For more configuration options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -128,7 +128,7 @@ Temporary credentials from AWS Security Token Service (STS) include a session to
 
 deploy/backup-s3.yaml
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -150,7 +150,7 @@ Temporary credentials expire, so you must keep them valid:
 
 On Amazon EKS, consider [IRSA](#authenticate-with-irsa) instead. With IRSA, AWS refreshes the credentials for you.
 
-If backups or restores fail with an access error, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials).
+If backups or restores fail with an access error, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#backups-or-restores-fail-with-an-access-error-with-temporary-s3-credentials).
 
 ## Authenticate with IRSA
 
@@ -160,7 +160,7 @@ If backups or restores fail with an access error, see [Troubleshoot backups and 
 
 Before you start, make sure you have the following:
 
-- An [EKS cluster with the Operator and database deployed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.html)
+- An [EKS cluster with the Operator and database deployed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.md)
 
 - An S3 bucket for backups
 
@@ -168,13 +168,13 @@ Before you start, make sure you have the following:
 
 - Your AWS account ID. You can get it with:
 
-  ```
+  ```bash
   aws sts get-caller-identity --query Account --output text
   ```
 
 Set environment variables for the commands below. Replace the placeholders with your values:
 
-```
+```bash
 export cluster_name=<my-cluster>
 export aws_region=<aws-region>
 export s3_bucket=<my-backup-bucket>
@@ -188,20 +188,20 @@ export namespace=<my-namespace>
 
 1. Check whether your EKS cluster has an [OIDC issuer URL](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html) enabled:
 
-   ```
+   ```bash
    aws eks describe-cluster --name $cluster_name --region $aws_region \
      --query "cluster.identity.oidc.issuer" --output text
    ```
 
    Sample output
 
-   ```
+   ```text
    https://oidc.eks.us-west-2.amazonaws.com/id/4B2D5F8C1A2B3C4D5E6F7A8B9C0D1E2F
    ```
 
    Save the OIDC ID from the URL (the part after `/id/`) and export it as an environment variable:
 
-   ```
+   ```bash
    export oidc_id=<oidc-id>
    ```
 
@@ -209,7 +209,7 @@ export namespace=<my-namespace>
 
    If the command returns no issuer URL, create the OIDC provider:
 
-   ```
+   ```bash
    eksctl utils associate-iam-oidc-provider \
      --region $aws_region --cluster $cluster_name --approve
    ```
@@ -218,7 +218,7 @@ export namespace=<my-namespace>
 
    s3-bucket-policy.json
 
-   ```
+   ```json
    {
      "Version": "2012-10-17",
      "Statement": [
@@ -242,7 +242,7 @@ export namespace=<my-namespace>
 
 1. Create the IAM policy and save its Amazon Resource Name (ARN):
 
-   ```
+   ```bash
    aws iam create-policy \
      --policy-name $policy_name \
      --policy-document file://s3-bucket-policy.json
@@ -250,7 +250,7 @@ export namespace=<my-namespace>
 
    Sample output
 
-   ```
+   ```json
    {
        "Policy": {
            "PolicyName": "s3-access",
@@ -273,7 +273,7 @@ export namespace=<my-namespace>
 
    role-trust-policy.json
 
-   ```
+   ```json
    {
      "Version": "2012-10-17",
      "Statement": [
@@ -295,7 +295,7 @@ export namespace=<my-namespace>
 
 1. Create the IAM role:
 
-   ```
+   ```bash
    aws iam create-role \
      --role-name $role_name \
      --assume-role-policy-document file://role-trust-policy.json \
@@ -304,7 +304,7 @@ export namespace=<my-namespace>
 
    Sample output
 
-   ```
+   ```json
    {
        "Role": {
            "Path": "/",
@@ -335,7 +335,7 @@ export namespace=<my-namespace>
 
 1. Attach the S3 policy to the role. Replace `<policy-name>` with the policy name from step 3 if you did not export `$policy_name`:
 
-   ```
+   ```bash
    aws iam attach-role-policy \
      --role-name $role_name \
      --policy-arn arn:aws:iam::${account_id}:policy/${policy_name}
@@ -343,7 +343,7 @@ export namespace=<my-namespace>
 
    Sample output
 
-   ```
+   ```json
    {
        "AttachedPolicies": [
            {
@@ -356,7 +356,7 @@ export namespace=<my-namespace>
 
 1. Get the IAM role ARN. You will use it when you annotate the Kubernetes Service Accounts:
 
-   ```
+   ```bash
    role_arn=$(aws iam get-role --role-name $role_name --query "Role.Arn" --output text)
    ```
 
@@ -364,19 +364,19 @@ export namespace=<my-namespace>
 
 1. Deploy the Operator if you haven’t done so yet:
 
-   ```
+   ```bash
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/bundle.yaml -n $namespace
    ```
 
 1. Find service accounts used by the Operator and the database cluster:
 
-   ```
+   ```bash
    kubectl get serviceaccounts -n $namespace
    ```
 
    Expected output
 
-   ```
+   ```text
    default                           0         15m
    percona-server-mongodb-operator   0         15m
    ```
@@ -385,7 +385,7 @@ export namespace=<my-namespace>
 
 1. Annotate both service accounts with the needed IAM role ARN:
 
-   ````
+   ````text
    ```bash
    kubectl -n $NAMESPACE annotate serviceaccount default eks.amazonaws.com/role-arn=$role_arn --overwrite
    kubectl -n $NAMESPACE annotate serviceaccount percona-server-mongodb-operator eks.amazonaws.com/role-arn=$role_arn --overwrite
@@ -396,7 +396,7 @@ export namespace=<my-namespace>
 
 1. Annotating a Service Account does not restart existing Pods automatically. Restart the Operator and database Pods so they pick up the new `AWS_ROLE_ARN` environment variable:
 
-   ```
+   ```bash
    kubectl rollout restart deployment/percona-server-mongodb-operator -n $namespace
    kubectl rollout status deployment/percona-server-mongodb-operator -n $namespace
    ```
@@ -405,20 +405,20 @@ export namespace=<my-namespace>
 
    - Check the annotation on both Service Accounts:
 
-     ```
+     ```bash
      kubectl -n $NAMESPACE get sa default -o yaml
      kubectl -n $NAMESPACE get sa percona-server-mongodb-operator -o yaml
      ```
 
    - Confirm that `AWS_ROLE_ARN` is set inside the Operator Pods:
 
-     ```
+     ```bash
      kubectl -n $NAMESPACE exec -it deploy/percona-server-mongodb-operator -- printenv | grep AWS_ROLE_ARN
      ```
 
      Sample output
 
-     ```
+     ```text
      AWS_ROLE_ARN=arn:aws:iam::<account-id>:role/s3-access-role
      ```
 
@@ -438,7 +438,7 @@ Now you are ready to configure Percona Server for MongoDB to use IRSA for backup
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    ...
    backup:
      enabled: true
@@ -453,29 +453,29 @@ Now you are ready to configure Percona Server for MongoDB to use IRSA for backup
    ...
    ```
 
-   For more storage options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   For more storage options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
 1. Apply the configuration and deploy the cluster:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $namespace
    ```
 
 1. Wait for the cluster to report the “Ready” status:
 
-   ```
+   ```bash
    kubectl get psmdb -n $namespace
    ```
 
 1. Confirm that `AWS_ROLE_ARN` is set inside the database Pods. Replace the `<cluster-name>` with the name of your cluster (corresponds to the `metadata.name` value in your Custom Resource):
 
-   ```
+   ```bash
    kubectl exec -it <cluster-name>-rs0-1 -- printenv | grep AWS_ROLE_ARN
    ```
 
    Sample output
 
-   ```
+   ```text
    AWS_ROLE_ARN=arn:aws:iam::<account-id>:role/s3-access-role
    ```
 
@@ -489,38 +489,38 @@ If your running Percona Server for MongoDB cluster is currently using a Kubernet
 
    - Export the cluster name as an environment variable:
 
-     ```
+     ```bash
      export DBCLUSTER=my-cluster-name
      ```
 
    - Use the following command:
 
-     ```
+     ```bash
      kubectl rollout restart sts/$DBCLUSTER-rs0 -n $NAMESPACE
      ```
 
 1. Restart the Operator Deployment:
 
-   ```
+   ```bash
    kubectl rollout restart deployment percona-server-mongodb-operator -n $namespace
    ```
 
 1. Confirm that AWS_ROLE_ARN is set inside the Operator and database Pods:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE exec -it deploy/percona-server-mongodb-operator -- printenv | grep AWS_ROLE_ARN
    kubectl exec -it $DBCLUSTER-rs0-0 -- printenv | grep AWS_ROLE_ARN
    ```
 
    Sample output
 
-   ```
+   ```text
    AWS_ROLE_ARN=arn:aws:iam::<account-id>:role/s3-access-role
    ```
 
 1. Remove the credentials Secret by patching the cluster. The storage name in the following command is `aws-s3`. Replace it with your value if you use another name:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE patch psmdb $DBCLUSTER --type=json \
    -p '[{"op":"remove","path":"/spec/backup/storages/aws-s3/s3/credentialsSecret"}]'
    sleep 30
@@ -530,7 +530,7 @@ If your running Percona Server for MongoDB cluster is currently using a Kubernet
 
 1. Run an on-demand backup to confirm that the cluster can write to the S3 bucket. Here’s the example of the backup object configuration:
 
-   ````
+   ````text
    ```yaml title="deploy/backup/backup.yaml"
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDBBackup
@@ -548,13 +548,13 @@ If your running Percona Server for MongoDB cluster is currently using a Kubernet
 
 1. Apply the configuration to start the backup:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/backup.yaml -n $namespace
    ```
 
 1. Check the backup progress:
 
-   ```
+   ```bash
    kubectl get psmdb-backup -n $namespace
    ```
 
@@ -572,7 +572,7 @@ This error usually indicates a problem with your IRSA (IAM Roles for Service Acc
 
    Confirm that your EKS cluster has the correct OIDC provider set up. In your trust policy, the URL must exactly match your cluster’s OIDC provider URL and should follow the format:
 
-   ```
+   ```text
    https://oidc.eks.<aws-region>.amazonaws.com/id/<oidc-id>
    ```
 
@@ -606,7 +606,7 @@ Set `spec.storageName` to the storage name you defined under `backup.storages` (
 
 deploy/backup/backup.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -618,9 +618,9 @@ spec:
 
 Apply it and watch the backup:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).

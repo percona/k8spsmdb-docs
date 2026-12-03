@@ -8,15 +8,15 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html#installation-guidelines)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 ### Declarative user management (technical preview)
 
-Before the Operator version 1.17.0 custom MongoDB users had to be created manually. Now the declarative creation of custom MongoDB users [is supported](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html) via the `users` subsection in the Custom Resource. You can specify a new user in `deploy/cr.yaml` manifest, setting the user’s login name and database, PasswordSecretRef (a reference to a key in a Secret resource containing user’s password) and as well as MongoDB roles on various databases which should be assigned to this user:
+Before the Operator version 1.17.0 custom MongoDB users had to be created manually. Now the declarative creation of custom MongoDB users [is supported](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md) via the `users` subsection in the Custom Resource. You can specify a new user in `deploy/cr.yaml` manifest, setting the user’s login name and database, PasswordSecretRef (a reference to a key in a Secret resource containing user’s password) and as well as MongoDB roles on various databases which should be assigned to this user:
 
-```
+```yaml
 ...
 users:
 - name: my-user
@@ -31,13 +31,13 @@ users:
       db: admin
 ```
 
-See [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html) to find more details about this feature with additional explanations and the list of current limitations.
+See [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md) to find more details about this feature with additional explanations and the list of current limitations.
 
 ### Liveness check improvements
 
 Several improvements in logging were made related to the liveness checks, to allow getting more information for debugging, and to make these logs persist on failures to allow further examination.
 
-Liveness check logs are stored in the `/data/db/mongod-data/logs/mongodb-healthcheck.log` file, which can be [accessed in the corresponding Pod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.html) if needed. Starting from now, Liveness check generates more log messages, and the default log level is set to `DEBUG`.
+Liveness check logs are stored in the `/data/db/mongod-data/logs/mongodb-healthcheck.log` file, which can be [accessed in the corresponding Pod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md) if needed. Starting from now, Liveness check generates more log messages, and the default log level is set to `DEBUG`.
 
 Each time the health check fails, the current log is saved to a gzip compressed file named `mongodb-healthcheck-<timestamp>.log.gz`, and the `mongodb-healthcheck.log` log file is reset. Logs older than 24 hours are automatically deleted.
 
@@ -74,7 +74,7 @@ Finalizers were renamed to contain fully qualified domain names to comply with t
 - `PerconaServerMongoDBBackup` Custom Resource:
   - `delete-backup` finalizer renamed to `percona.com/delete-backup`
 
-Key change in [`psmdb-db` Helm chart](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db): the parameter for defining [system users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.html) is renamed from `users` to `systemUsers`. The `users` parameter now handles the new [Declarative user management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#create-users-via-custom-resource) feature. This change impacts users upgrading to this version via Helm: make sure that values manifests are changed accordingly.
+Key change in [`psmdb-db` Helm chart](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db): the parameter for defining [system users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.md) is renamed from `users` to `systemUsers`. The `users` parameter now handles the new [Declarative user management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#create-users-via-custom-resource) feature. This change impacts users upgrading to this version via Helm: make sure that values manifests are changed accordingly.
 
 ## Supported Platforms
 

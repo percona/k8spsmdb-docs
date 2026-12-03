@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6995,11 +6995,11 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>List the Pods. A killed container shows <code>OOMKilled</code> in the <code>STATUS</code> column for a moment, <code>READY</code> is lower than the number of containers, and <code>RESTARTS</code> grows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                    READY   STATUS      RESTARTS      AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                    READY   STATUS      RESTARTS      AGE
 my-cluster-name-rs0-0   3/3     Running     0             2m54s
 my-cluster-name-rs0-1   2/3     OOMKilled   1 (9s ago)    2m23s
 my-cluster-name-rs0-2   3/3     Running     1 (76s ago)   3m24s
@@ -7008,11 +7008,11 @@ my-cluster-name-rs0-2   3/3     Running     1 (76s ago)   3m24s
 </li>
 <li>
 <p>Show the reason for the last restart of every container in the Pod. The columns are the container name, the restart count, the reason and the exit code:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.containerStatuses[*]}{.name}{"\t"}{.restartCount}{"\t"}{.lastState.terminated.reason}{"\t"}{.lastState.terminated.exitCode}{"\n"}{end}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.containerStatuses[*]}{.name}{"\t"}{.restartCount}{"\t"}{.lastState.terminated.reason}{"\t"}{.lastState.terminated.exitCode}{"\n"}{end}'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>logrotate   0
+<div class="language-text no-copy highlight"><pre><span></span><code>logrotate   0
 logs        0
 mongod      2   OOMKilled   137
 </code></pre></div>
@@ -7021,11 +7021,11 @@ mongod      2   OOMKilled   137
 </li>
 <li>
 <p>To see the same information with more detail, describe the Pod and look at <code>Last State</code> under the container:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Last State:     Terminated
+<div class="language-text no-copy highlight"><pre><span></span><code>Last State:     Terminated
   Reason:       OOMKilled
   Exit Code:    137
 </code></pre></div>
@@ -7079,16 +7079,16 @@ mongod      2   OOMKilled   137
 <h2 id="mongod-is-killed">mongod is killed<a data-markdown-ignore class="headerlink" href="#mongod-is-killed" title="Permanent link">¶</a></h2>
 <p><strong>Meaning.</strong> The memory limit of the <code>mongod</code> container has to hold two things: the WiredTiger cache, and everything else. The cache has a fixed size that the Operator calculates from the limit. Everything else is connections, query and aggregation memory, index builds, and memory that the allocator hasn’t returned to the system. It isn’t capped by the cache size, and it is what usually pushes the container over its limit.</p>
 <p>After the restart, the log of the new <code>mongod</code> process shows that the previous one didn’t shut down cleanly. The killed process writes nothing, because a kernel kill can’t be logged. With the log collector enabled (the default), <code>mongod</code> writes its log to a file, and the log of the <code>mongod</code> container is almost empty. Read the log from the <code>logs</code> container instead. See <a href="debug-logs.html">Check logs</a> for more.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-c<span class="w"> </span>logs<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"Detected unclean shutdown"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-c<span class="w"> </span>logs<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"Detected unclean shutdown"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>"msg":"Detected unclean shutdown - Lock file is not empty
+<div class="language-text no-copy highlight"><pre><span></span><code>"msg":"Detected unclean shutdown - Lock file is not empty
 </code></pre></div>
 </details>
 <h3 id="check-the-memory-settings">Check the memory settings<a data-markdown-ignore class="headerlink" href="#check-the-memory-settings" title="Permanent link">¶</a></h3>
 <p>Connect directly to the affected <code>mongod</code> member with <a href="connection-secrets.html#open-an-interactive-shell-with-mongosh">mongosh</a>. Use a <code>mongodb://</code> URI with that Pod’s hostname and port as the only host, and add <code>directConnection=true</code>, retaining the authentication and TLS settings from the connection guide. Check how much memory <code>mongod</code> sees and how large its cache is:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">hostInfo</span><span class="p">().</span><span class="nx">system</span><span class="p">.</span><span class="nx">memLimitMB</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">hostInfo</span><span class="p">().</span><span class="nx">system</span><span class="p">.</span><span class="nx">memLimitMB</span>
 <span class="nx">db</span><span class="p">.</span><span class="nx">serverStatus</span><span class="p">().</span><span class="nx">wiredTiger</span><span class="p">.</span><span class="nx">cache</span><span class="p">[</span><span class="s2">"maximum bytes configured"</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1024</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1024</span>
 </code></pre></div>
 <p><code>memLimitMB</code> must match the <code>resources.limits.memory</code> of the container. If it shows the memory of the node, the component has no memory limit. In that case, the Operator doesn’t set the cache size, and <code>mongod</code> sizes the cache from the memory of the whole node, which is more than the Pod’s share of it. Set <code>resources.limits.memory</code> for the component.</p>
@@ -7140,7 +7140,7 @@ mongod      2   OOMKilled   137
 <p>The in-memory engine is different. Its size is <code>memory limit ×</code><a href="operator.html#replsetsstorageinmemoryengineconfiginmemorysizeratio"><code>inMemorySizeRatio</code></a>, which defaults to <code>0.9</code>, and the Operator doesn’t subtract 1 GiB. The data lives in that memory, and with a 1Gi limit only about 100 MiB is left for everything else.</p>
 <h3 id="find-what-uses-the-memory">Find what uses the memory<a data-markdown-ignore class="headerlink" href="#find-what-uses-the-memory" title="Permanent link">¶</a></h3>
 <p>The configured cache size does not cap the total memory used by <code>mongod</code>. An OOM kill alone does not tell you whether cache or non-cache memory grew. Compare the two in <code>mongosh</code>, ideally several times while the memory rises:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">serverStatus</span><span class="p">();</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">serverStatus</span><span class="p">();</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">GiB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nb">Number</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1073741824</span><span class="p">).</span><span class="nx">toFixed</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
 <span class="nx">print</span><span class="p">(</span><span class="s2">"allocated     "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">GiB</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">tcmalloc</span><span class="p">.</span><span class="nx">generic</span><span class="p">.</span><span class="nx">current_allocated_bytes</span><span class="p">));</span>
 <span class="nx">print</span><span class="p">(</span><span class="s2">"wt cache      "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">GiB</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">wiredTiger</span><span class="p">.</span><span class="nx">cache</span><span class="p">[</span><span class="s2">"bytes currently in the cache"</span><span class="p">]));</span>
@@ -7151,7 +7151,7 @@ mongod      2   OOMKilled   137
 <ul>
 <li>
 <p><strong>Abandoned cursors.</strong> A client reads one batch and never iterates or closes the cursor. If the query needed an in-memory sort, the cursor holds the sorted result outside the cache. List the idle cursors with:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">aggregate</span><span class="p">([</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">aggregate</span><span class="p">([</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">$currentOp</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">allUsers</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">idleCursors</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">$match</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"idleCursor"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
 <span class="p">])</span>
@@ -7178,7 +7178,7 @@ mongod      2   OOMKilled   137
 </li>
 <li>
 <p>Give <code>mongod</code> more room outside the cache. Raise the limit, lower <code>cacheSizeRatio</code>, or both. Keep <code>requests.memory</code> equal to <code>limits.memory</code>, so the scheduler places the Pod only on a node that has that memory:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
@@ -7194,7 +7194,7 @@ mongod      2   OOMKilled   137
 </li>
 <li>
 <p>Apply the change:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>With the default <code>SmartUpdate</code> strategy, the Operator restarts the members one at a time: the secondaries first and the primary last, after a step-down. <code>RollingUpdate</code> uses the StatefulSet controller’s update order; <code>OnDelete</code> requires you to delete and recreate each Pod manually. See <a href="update.html#update-strategies">Update strategies</a> and <a href="update-manually.html">Upgrade manually</a>. Once a member has restarted with the new settings, its cache size follows the new limit. Check the new values with the <code>mongosh</code> commands from <a href="#check-the-memory-settings">Check the memory settings</a>.</p>
 </li>
@@ -7210,7 +7210,7 @@ mongod      2   OOMKilled   137
 <ol>
 <li>
 <p>Raise the limit of the component that was killed:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">sharding</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">mongos</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">resources</span><span class="p">:</span>
@@ -7264,11 +7264,11 @@ mongod      2   OOMKilled   137
 </tbody>
 </table>
 <p>A restore needs much more memory in <code>backup-agent</code> than a backup does. To find the peak that a sidecar reaches, read the memory counters of its cgroup while a backup or a restore runs. This example is for nodes that use cgroup v2:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.max; grep oom_kill /sys/fs/cgroup/memory.events'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.max; grep oom_kill /sys/fs/cgroup/memory.events'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>17555456
+<div class="language-text no-copy highlight"><pre><span></span><code>17555456
 17887232
 25165824
 oom_kill 0
@@ -7288,7 +7288,7 @@ oom_kill 0
 <ol>
 <li>
 <p>Check the Operator Pod for restarts and for <code>OOMKilled</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>percona-server-mongodb-operator
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>percona-server-mongodb-operator
 kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>&lt;operator-pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
@@ -7300,12 +7300,12 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w
 <ol>
 <li>
 <p>Check that the Pods are running and that the restart count stops growing while the workload runs:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Check the cluster state. The <code>STATUS</code> returns to <code>ready</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -7313,7 +7313,7 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w
 </li>
 <li>
 <p>If the metrics server is installed, watch the memory use of the containers and confirm that it stays below the limit:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>top<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--containers
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>top<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--containers
 </code></pre></div>
 </li>
 </ol>

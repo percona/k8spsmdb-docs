@@ -30,11 +30,11 @@ You control TLS usage with the `tls.mode` option in the Custom Resource. This se
 - `allowTLS`: The cluster accepts both TLS and non-TLS incoming connections, but does not use TLS for internal communication.
 - `preferTLS` (default): The cluster uses TLS for internal communication and accepts both TLS and non-TLS external connections.
 - `requireTLS`: The cluster enforces TLS encryption for all connections and accepts only TLS connections.
-- `disabled`: The cluster completely [disables TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.html) for all connections.
+- `disabled`: The cluster completely [disables TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.md) for all connections.
 
 Example configuration:
 
-```
+```yaml
 ...
 spec:
   ...
@@ -55,11 +55,11 @@ You can configure TLS security in several ways:
 
 - By default, the Operator generates long-term certificates automatically during the cluster creation if there are no certificate secrets available and no cert-manager is installed. When generating certificates, the Operator creates the Secrets `<cluster-name>-ssl` and `<cluster-name>-ssl-internal`. When backups are enabled, it also creates `<cluster-name>-pbm`. These Secrets are referenced in the `secrets.ssl`, `secrets.sslInternal` and `secrets.sslPBM` options in the Custom Resource.
 
-  Operator-generated certificates are not renewed automatically. You must renew them manually if you need new certificates. If you add or change [split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) names, the Operator version 1.24.0 and above updates those names on Operator-generated certificates and on cert-manager Certificate resources. It does this only when the [certificate management policy](#certificate-management-policy) is `auto`. Add those names yourself to certificates you generate manually.
+  Operator-generated certificates are not renewed automatically. You must renew them manually if you need new certificates. If you add or change [split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) names, the Operator version 1.24.0 and above updates those names on Operator-generated certificates and on cert-manager Certificate resources. It does this only when the [certificate management policy](#certificate-management-policy) is `auto`. Add those names yourself to certificates you generate manually.
 
-- The Operator can use an installed *cert-manager* to automatically generate and renew short-term TLS certificates. By default it creates namespace-scoped issuers in the database namespace. Starting with Operator 1.23.0, you can also point it at an existing cluster-wide [`ClusterIssuer`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html#use-an-existing-clusterissuer) so MongoDB certificates are signed by your organization’s CA.
+- The Operator can use an installed *cert-manager* to automatically generate and renew short-term TLS certificates. By default it creates namespace-scoped issuers in the database namespace. Starting with Operator 1.23.0, you can also point it at an existing cluster-wide [`ClusterIssuer`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md#use-an-existing-clusterissuer) so MongoDB certificates are signed by your organization’s CA.
 
-- You can [generate TLS certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html) and pass them to the Operator as Kubernetes Secrets.
+- You can [generate TLS certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md) and pass them to the Operator as Kubernetes Secrets.
 
 **For testing purposes**, you can use pre-generated certificates available in the `deploy/ssl-secrets.yaml` file. But we strongly recommend **to not use them on any production system**!
 
@@ -67,9 +67,9 @@ You can configure TLS security in several ways:
 
 Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
 
-With `crVersion` 1.24.0 or later, setting [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsallowinvalidcertificates) to `false` makes the Operator and the backup agent check the MongoDB server certificate. They check it against the CA in the `ca.crt` key of the `<cluster-name>-ssl` Secret. The certificate has to list every hostname they use to connect. With an earlier `crVersion`, they don’t check the server certificate, whatever the option says.
+With `crVersion` 1.24.0 or later, setting [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsallowinvalidcertificates) to `false` makes the Operator and the backup agent check the MongoDB server certificate. They check it against the CA in the `ca.crt` key of the `<cluster-name>-ssl` Secret. The certificate has to list every hostname they use to connect. With an earlier `crVersion`, they don’t check the server certificate, whatever the option says.
 
-Some setups need the option set to `true`, such as external nodes or host overrides. See [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsallowinvalidcertificates) for the full list and for when to use `false`.
+Some setups need the option set to `true`, such as external nodes or host overrides. See [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsallowinvalidcertificates) for the full list and for when to use `false`.
 
 If the check fails, the Operator stops reconciling the cluster and backups fail. The log reports `tls: failed to verify certificate`.
 
@@ -91,7 +91,7 @@ Starting with Operator version 1.23.0, you can control what happens when TLS Sec
 
 Example:
 
-```
+```yaml
 spec:
   tls:
     mode: preferTLS
@@ -101,11 +101,11 @@ spec:
     sslInternal: my-cluster-name-ssl-internal
 ```
 
-See [Configure the TLS certificate management policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-management-policy.html) for setup steps, monitoring, recovery, and policy switching.
+See [Configure the TLS certificate management policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-management-policy.md) for setup steps, monitoring, recovery, and policy switching.
 
 ### Connect with a client certificate
 
-`mongod` and `mongos` require a client certificate on every TLS connection. They check that the cluster CA signed it only when [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsallowinvalidcertificates) is `false`. Give each client application its own client certificate. Don’t reuse the external server certificate: MongoDB logs a warning for every connection that presents the server’s own certificate.
+`mongod` and `mongos` require a client certificate on every TLS connection. They check that the cluster CA signed it only when [`tls.allowInvalidCertificates`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsallowinvalidcertificates) is `false`. Give each client application its own client certificate. Don’t reuse the external server certificate: MongoDB logs a warning for every connection that presents the server’s own certificate.
 
 To issue a client certificate with the CA that the Operator created, use one of the following ways:
 
@@ -113,7 +113,7 @@ To issue a client certificate with the CA that the Operator created, use one of 
 
 Create a `Certificate` that the Operator’s issuer signs. Save the following manifest as `my-app-client.yaml`. Replace `my-cluster-name` with your cluster name and `my-app` with a name for your application:
 
-```
+```yaml
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
@@ -133,9 +133,9 @@ spec:
     kind: Issuer
 ```
 
-`my-cluster-name-psmdb-issuer` of kind `Issuer` is the default issuer that the Operator creates. If you use [another issuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html#use-an-existing-clusterissuer), set its name and kind.
+`my-cluster-name-psmdb-issuer` of kind `Issuer` is the default issuer that the Operator creates. If you use [another issuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md#use-an-existing-clusterissuer), set its name and kind.
 
-```
+```bash
 kubectl apply -f my-app-client.yaml -n <namespace>
 kubectl get secret my-app-client -n <namespace> -o jsonpath='{.data.tls\.crt}' | base64 -d > tls.crt
 kubectl get secret my-app-client -n <namespace> -o jsonpath='{.data.tls\.key}' | base64 -d > tls.key
@@ -146,7 +146,7 @@ kubectl get secret my-app-client -n <namespace> -o jsonpath='{.data.ca\.crt}' | 
 
 Sign a client certificate with the CA from the `<cluster-name>-ca-cert` Secret:
 
-```
+```bash
 kubectl get secret my-cluster-name-ca-cert -n <namespace> -o jsonpath='{.data.ca\.crt}' | base64 -d > ca.crt
 kubectl get secret my-cluster-name-ca-cert -n <namespace> -o jsonpath='{.data.ca\.key}' | base64 -d > ca.key
 openssl req -new -newkey rsa:2048 -nodes -keyout tls.key -subj "/O=my-app/CN=my-app" -out client.csr
@@ -158,12 +158,12 @@ Keep `ca.key` safe, and delete it from your workstation when you’re done.
 
 Combine the certificate and the key into one file, then pass it and `ca.crt` to your client. For `mongosh`:
 
-```
+```bash
 cat tls.crt tls.key > client.pem
 mongosh "<connection-string>" --tls --tlsCertificateKeyFile client.pem --tlsCAFile ca.crt
 ```
 
-Run this wherever your client actually runs - on your own machine if you [exposed the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html), or inside a Pod if you’re connecting from within Kubernetes. For a guided walkthrough that does this inside a throwaway Pod, see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh).
+Run this wherever your client actually runs - on your own machine if you [exposed the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md), or inside a Pod if you’re connecting from within Kubernetes. For a guided walkthrough that does this inside a throwaway Pod, see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh).
 
 If you use your own CA, sign the client certificate with a CA that the `ca.crt` key of the `<cluster-name>-ssl-internal` Secret contains. If you don’t use a separate internal Secret, use the CA from `<cluster-name>-ssl`.
 
@@ -171,12 +171,12 @@ If you use your own CA, sign the client certificate with a CA that the `ca.crt` 
 
 The following sections provide guidelines how to:
 
-- [Configure TLS security with the Operator using cert-manager](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html)
-- [Generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html)
-- [Update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.html)
-- [Configure the TLS certificate management policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-management-policy.html)
-- [Disable TLS temporarily](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.html)
+- [Configure TLS security with the Operator using cert-manager](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md)
+- [Generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md)
+- [Update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md)
+- [Configure the TLS certificate management policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-management-policy.md)
+- [Disable TLS temporarily](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.md)
 
 To use TLS for external traffic, you need to additionally configure your client application. See [this blog post](https://www.percona.com/blog/authenticating-your-clients-to-mongodb-on-kubernetes-using-x509-certificates/) for detailed instruction with examples. Also, you can check the [official MongoDB documentation](https://www.mongodb.com/docs/manual/tutorial/configure-ssl-clients/) .
 
-For clients outside of your Kubernetes-based environment, you must also [expose your cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html).
+For clients outside of your Kubernetes-based environment, you must also [expose your cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md).

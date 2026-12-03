@@ -81,4 +81,4 @@ Finally, let’s compare various features that are not a good fit for other cate
 
 ## Next steps
 
-[Get started](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html) [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.html)
+[Get started](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md) [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md)

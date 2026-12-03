@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7141,7 +7141,7 @@ window.addEventListener('afterprint', (event) => {
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LOG_STRUCTURED</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
 </code></pre></div>
@@ -7171,7 +7171,7 @@ window.addEventListener('afterprint', (event) => {
 <li>“ERROR” - Error messages only</li>
 </ul>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LOG_LEVEL</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"DEBUG"</span>
 </code></pre></div>
@@ -7199,7 +7199,7 @@ window.addEventListener('afterprint', (event) => {
 <li>An empty string (<code>""</code>) enables cluster-wide mode (watch all namespaces).</li>
 </ul>
 <p><strong>Example configuration for multi-namespace mode:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WATCH_NAMESPACE</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"psmdb,psmdb-prod"</span>
 </code></pre></div>
@@ -7222,7 +7222,7 @@ window.addEventListener('afterprint', (event) => {
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DISABLE_TELEMETRY</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span>
 </code></pre></div>
@@ -7251,7 +7251,7 @@ window.addEventListener('afterprint', (event) => {
 <li>Increasing the interval reduces the number of Kubernetes API requests the Operator generates. The default of <code>5s</code> can produce a high request rate in large deployments.</li>
 </ul>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RECONCILE_INTERVAL</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"30s"</span>
 </code></pre></div>
@@ -7279,7 +7279,7 @@ window.addEventListener('afterprint', (event) => {
 <li>A longer interval reduces the Kubernetes API and PBM status requests for running backups. The Backup status then updates later, up to one interval after the change.</li>
 </ul>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">BACKUP_RECONCILE_INTERVAL</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"30s"</span>
 </code></pre></div>
@@ -7307,7 +7307,7 @@ window.addEventListener('afterprint', (event) => {
 <li>A restore goes through several steps, and the Operator moves to the next one only on a recheck. A longer interval can make restores take noticeably longer.</li>
 </ul>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RESTORE_RECONCILE_INTERVAL</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"30s"</span>
 </code></pre></div>
@@ -7330,7 +7330,7 @@ window.addEventListener('afterprint', (event) => {
 </tbody>
 </table>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MAX_CONCURRENT_RECONCILES</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"3"</span>
 </code></pre></div>
@@ -7365,7 +7365,7 @@ window.addEventListener('afterprint', (event) => {
   <a href="tls-cert-manager.html#use-an-existing-clusterissuer">Use an existing ClusterIssuer</a>.</li>
 </ul>
 <p><strong>Example configuration:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CERTMANAGER_NAMESPACE</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"cert-manager"</span>
 </code></pre></div>
@@ -7378,7 +7378,7 @@ window.addEventListener('afterprint', (event) => {
 <h2 id="update-environment-variables">Update environment variables<a data-markdown-ignore class="headerlink" href="#update-environment-variables" title="Permanent link">¶</a></h2>
 <h3 id="using-kubectl-patch">Using <code>kubectl patch</code><a data-markdown-ignore class="headerlink" href="#using-kubectl-patch" title="Permanent link">¶</a></h3>
 <p>To update environment variables and keep the existing ones, use the full <code>env</code> list in your patch:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-server-mongodb-operator<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>deployment<span class="w"> </span>percona-server-mongodb-operator<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="s1">'{"spec":{"template":{"spec":{"containers":[{"name":"percona-server-mongodb-operator","env":[</span>
 <span class="s1">    {"name":"POD_NAME","valueFrom":{"fieldRef":{"fieldPath":"metadata.name"}}},</span>
 <span class="s1">    {"name":"OPERATOR_NAME","value":"percona-server-mongodb-operator"},</span>
@@ -7386,7 +7386,7 @@ window.addEventListener('afterprint', (event) => {
 <span class="s1">  ]}}]}}}'</span>
 </code></pre></div>
 <h3 id="using-kubectl-edit">Using <code>kubectl edit</code><a data-markdown-ignore class="headerlink" href="#using-kubectl-edit" title="Permanent link">¶</a></h3>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>edit<span class="w"> </span>deployment<span class="w"> </span>percona-server-mongodb-operator
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>edit<span class="w"> </span>deployment<span class="w"> </span>percona-server-mongodb-operator
 </code></pre></div>
 <p>Then update the <code>env</code> section in the container specification.</p>
 <hr>

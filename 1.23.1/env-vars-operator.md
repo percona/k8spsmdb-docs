@@ -22,7 +22,7 @@ Controls whether Operator logs are structured (JSON) or plain text.
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: LOG_STRUCTURED
     value: "true"
@@ -45,7 +45,7 @@ Valid values are:
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: LOG_LEVEL
     value: "DEBUG"
@@ -66,7 +66,7 @@ Specifies which namespaces the Operator watches for Custom Resources.
 
 **Example configuration for multi-namespace mode:**
 
-```
+```yaml
 env:
   - name: WATCH_NAMESPACE
     value: "psmdb,psmdb-prod"
@@ -82,7 +82,7 @@ Disables telemetry data collection.
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: DISABLE_TELEMETRY
     value: "true"
@@ -104,7 +104,7 @@ Controls how long the Operator waits before re-queuing reconciliation for a clus
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: RECONCILE_INTERVAL
     value: "30s"
@@ -125,7 +125,7 @@ Controls how often the Operator rechecks a backup that is still in progress: wai
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: BACKUP_RECONCILE_INTERVAL
     value: "30s"
@@ -146,7 +146,7 @@ Controls how often the Operator rechecks a restore that is still in progress. Fi
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: RESTORE_RECONCILE_INTERVAL
     value: "30s"
@@ -162,7 +162,7 @@ Controls the maximum number of concurrent reconciliation operations.
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: MAX_CONCURRENT_RECONCILES
     value: "3"
@@ -170,7 +170,7 @@ env:
 
 ### `CERTMANAGER_NAMESPACE`
 
-Specifies the namespace where the Operator creates the intermediate CA `Certificate` when [`tls.issuerConf.kind`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsissuerconfkind) is `ClusterIssuer` and the Operator manages the CA chain.
+Specifies the namespace where the Operator creates the intermediate CA `Certificate` when [`tls.issuerConf.kind`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsissuerconfkind) is `ClusterIssuer` and the Operator manages the CA chain.
 
 | Value type | Default        | Example           |
 | ---------- | -------------- | ----------------- |
@@ -180,11 +180,11 @@ Specifies the namespace where the Operator creates the intermediate CA `Certific
 
 - This variable applies only when the Operator creates cert-manager resources for a `ClusterIssuer`-based CA chain. It does not affect database Pods or TLS Secrets, which remain in the database namespace.
 - Change this value only if cert-manager is installed in a non-default namespace.
-- When you use an existing organizational `ClusterIssuer`, you typically do not need to change this variable. See [Use an existing ClusterIssuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html#use-an-existing-clusterissuer).
+- When you use an existing organizational `ClusterIssuer`, you typically do not need to change this variable. See [Use an existing ClusterIssuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md#use-an-existing-clusterissuer).
 
 **Example configuration:**
 
-```
+```yaml
 env:
   - name: CERTMANAGER_NAMESPACE
     value: "cert-manager"
@@ -203,7 +203,7 @@ The following values are set by Kubernetes or the deployment manifest and should
 
 To update environment variables and keep the existing ones, use the full `env` list in your patch:
 
-```
+```bash
 kubectl patch deployment percona-server-mongodb-operator \
   -p '{"spec":{"template":{"spec":{"containers":[{"name":"percona-server-mongodb-operator","env":[
     {"name":"POD_NAME","valueFrom":{"fieldRef":{"fieldPath":"metadata.name"}}},
@@ -214,7 +214,7 @@ kubectl patch deployment percona-server-mongodb-operator \
 
 ### Using `kubectl edit`
 
-```
+```bash
 kubectl edit deployment percona-server-mongodb-operator
 ```
 

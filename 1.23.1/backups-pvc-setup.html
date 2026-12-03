@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6943,22 +6943,22 @@ window.addEventListener('afterprint', (event) => {
 <li>Azure Kubernetes Service (AKS): <code>disk.csi.azure.com</code></li>
 </ul>
 <p>Check what driver you have:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>csidriver
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>csidriver
 </code></pre></div>
 </li>
 <li>
 <p>Your Kubernetes cluster must have VolumeSnapshot CRDs installed. Most managed Kubernetes providers include these by default. Verify by running:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>volumesnapshot
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>volumesnapshot
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>volumesnapshotclasses.snapshot.storage.k8s.io
+<div class="language-text highlight"><pre><span></span><code>volumesnapshotclasses.snapshot.storage.k8s.io
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>At least one VolumeSnapshotClass must exist and be compatible with the storage class used by your MongoDB data volumes. Check it with:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
 </code></pre></div>
 <p>If you don’t have one, you can add it yourself. Refer to the <a href="#add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a> section.</p>
 </li>
@@ -6970,13 +6970,13 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Clone the Operator repository to be able to edit manifests:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
 <span class="nb">cd</span><span class="w"> </span>percona-server-mongodb-operator
 </code></pre></div>
 </li>
 <li>
 <p>Export your cluster namespace:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -6988,7 +6988,7 @@ window.addEventListener('afterprint', (event) => {
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Google Kubernetes Engine (GKE)</label><label for="__tabbed_1_2">Azure Kubernetes Service (AKS)</label><label for="__tabbed_1_3">OpenShift</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">volume-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">volume-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VolumeSnapshotClass</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gke-snapshot-class</span>
@@ -6997,7 +6997,7 @@ window.addEventListener('afterprint', (event) => {
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">volume-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">volume-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VolumeSnapshotClass</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aks-snapshot-class</span>
@@ -7006,7 +7006,7 @@ window.addEventListener('afterprint', (event) => {
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><span class="filename">volume-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">volume-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VolumeSnapshotClass</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openshift-snapshot-class</span>
@@ -7019,16 +7019,16 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Create the VolumeSnapshotClass resource:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>volume-snapshot-class.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>volume-snapshot-class.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Verify that the VolumeSnapshotClass resource is created:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                 DRIVER                  DELETIONPOLICY   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                 DRIVER                  DELETIONPOLICY   AGE
 gke-snapshot-class   pd.csi.storage.gke.io   Delete           42s
 </code></pre></div>
 </details>
@@ -7050,7 +7050,7 @@ gke-snapshot-class   pd.csi.storage.gke.io   Delete           42s
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>If you deploy the cluster with <code>eksctl</code> or a similar tool, include these addons in your cluster configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">addons</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">addons</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">aws-ebs-csi-driver</span>
 <span class="w">    </span><span class="nt">wellKnownPolicies</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">ebsCSIController</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7064,7 +7064,7 @@ gke-snapshot-class   pd.csi.storage.gke.io   Delete           42s
 </div>
 <div class="tabbed-block">
 <p>If your cluster already exists, enable the addons with the AWS CLI. Replace <cluster_name> with the name of your EKS cluster in the following commands:</cluster_name></p>
-<div class="highlight"><pre><span></span><code>aws<span class="w"> </span>eks<span class="w"> </span>create-addon<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>aws<span class="w"> </span>eks<span class="w"> </span>create-addon<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--cluster-name<span class="w"> </span>&lt;CLUSTER_NAME&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--addon-name<span class="w"> </span>aws-ebs-csi-driver<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--resolve-conflicts<span class="w"> </span>OVERWRITE
@@ -7082,7 +7082,7 @@ aws<span class="w"> </span>eks<span class="w"> </span>create-addon<span class="w
 <ul>
 <li>
 <p>Create the storage class configuration file:</p>
-<div class="highlight"><span class="filename">ebs-gp3-storage-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage.k8s.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">ebs-gp3-storage-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StorageClass</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ebs-csi-gp3</span>
@@ -7097,13 +7097,13 @@ aws<span class="w"> </span>eks<span class="w"> </span>create-addon<span class="w
 <p>Apply the configuration to create the StorageClass:</p>
 </li>
 </ul>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>ebs-gp3-storage-class.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>ebs-gp3-storage-class.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Now you are ready to create the VolumeSnapshotClass. </p>
 <p>Here’s the example configuration file:</p>
-<div class="highlight"><span class="filename">ebs-gp3-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
+<div class="language-yaml highlight"><span class="filename">ebs-gp3-snapshot-class.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">snapshot.storage.k8s.io/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VolumeSnapshotClass</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ebs-csi-gp3</span>
@@ -7111,21 +7111,21 @@ aws<span class="w"> </span>eks<span class="w"> </span>create-addon<span class="w
 <span class="nt">deletionPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Delete</span>
 </code></pre></div>
 <p>Apply it with:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>ebs-gp3-snapshot-class.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>ebs-gp3-snapshot-class.yaml
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>volumesnapshotclass.snapshot.storage.k8s.io/ebs-csi-gp3 created
+<div class="language-text no-copy highlight"><pre><span></span><code>volumesnapshotclass.snapshot.storage.k8s.io/ebs-csi-gp3 created
 </code></pre></div>
 </details>
 </li>
 </ol>
 <h2 id="verify-the-setup">Verify the setup<a data-markdown-ignore class="headerlink" href="#verify-the-setup" title="Permanent link">¶</a></h2>
 <p>Confirm the <code>VolumeSnapshotClass</code> exists and names the CSI driver your storage class uses:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclass
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclass
 </code></pre></div>
 <p>Then take a PVC snapshot backup and confirm it completes:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The backup must reach the <code>ready</code> state. A backup that fails here usually means the
 <code>VolumeSnapshotClass</code> name in the task does not match one returned above, or the driver does

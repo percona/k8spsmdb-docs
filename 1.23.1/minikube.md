@@ -16,7 +16,7 @@ Install Minikube using the [official install guide](https://kubernetes.io/docs/t
 
 1. Start Minikube with enough resources for the Operator and MongoDB (adjust memory, CPUs, and disk as needed):
 
-   ```
+   ```bash
    minikube start --memory=5120 --cpus=4 --disk-size=30g
    ```
 
@@ -24,16 +24,16 @@ Install Minikube using the [official install guide](https://kubernetes.io/docs/t
 
 1. Verify the cluster is up:
 
-   ```
+   ```bash
    kubectl get nodes
    ```
 
 ## Delete Minikube
 
-To stop or remove the Minikube cluster, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.html#delete-the-kubernetes-cluster-platform-specific).
+To stop or remove the Minikube cluster, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md#delete-the-kubernetes-cluster-platform-specific).
 
 ## Next steps
 
 Deploy the Operator and Percona Server for MongoDB. For a minimal local deployment, use `deploy/cr-minimal.yaml` from the Operator repository instead of the default `deploy/cr.yaml`.
 
-[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html)
+[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md)

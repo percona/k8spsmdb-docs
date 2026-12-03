@@ -14,7 +14,7 @@ Use OIDC authentication only for application level users. The Operator’s syste
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -46,7 +46,7 @@ Each provider tutorial below explains the details for your identity provider.
 
 To apply the configuration, run:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
@@ -68,7 +68,7 @@ Once the IdP is configured, add the following to the `configuration` field.
 
 This example shows the configuration for database Pods. For instructions on how to configure a sharded cluster, refer to the [Where to add OIDC configuration](#where-to-add-oidc-configuration) section above.
 
-```
+```yaml
 spec:
   replsets:
     - name: rs0
@@ -110,7 +110,7 @@ Key points to consider:
 
 This example shows the configuration for database Pods. For instructions on how to configure a sharded cluster, refer to the [Where to add OIDC configuration](#where-to-add-oidc-configuration) section above.
 
-```
+```yaml
 security:
   authorization: "enabled"
 setParameter:
@@ -144,7 +144,7 @@ Once you configured the IdP, add the following Percona Server for MongoDB config
 
 This example shows the configuration for database Pods. For instructions on how to configure a sharded cluster, refer to the [Where to add OIDC configuration](#where-to-add-oidc-configuration) section above.
 
-```
+```yaml
 security:
   authorization: "enabled"
 setParameter:
@@ -182,7 +182,7 @@ Once it is configured, add the following Percona Server for MongoDB configuratio
 
 This example shows the configuration for database Pods. For instructions on how to configure a sharded cluster, refer to the [Where to add OIDC configuration](#where-to-add-oidc-configuration) section above.
 
-```
+```yaml
 security:
   authorization: "enabled"
 setParameter:
@@ -210,7 +210,7 @@ Declare the role in the `roles` subsection of `deploy/cr.yaml`, so the Operator 
 
 This configuration example shows the role for Okta group `mongodb-users`:
 
-```
+```yaml
 spec:
   roles:
     - role: okta/mongodb-users
@@ -221,13 +221,13 @@ spec:
           db: admin
 ```
 
-Apply the change with `kubectl apply -f deploy/cr.yaml`. See [Custom MongoDB roles](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#custom-mongodb-roles) for the full `roles` reference.
+Apply the change with `kubectl apply -f deploy/cr.yaml`. See [Custom MongoDB roles](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#custom-mongodb-roles) for the full `roles` reference.
 
 ## Log in
 
 OIDC uses an interactive (human) flow: with `--oidcFlows auth-code` `mongosh` opens a browser, with `--oidcFlows device-auth` it prints a URL and a code to enter from any browser:
 
-```
+```bash
 mongosh "mongodb://<your_cluster_name>-rs0.<your_namespace>.svc.cluster.local/admin?replicaSet=rs0&ssl=false" --authenticationMechanism MONGODB-OIDC --oidcFlows auth-code
 ```
 
@@ -237,13 +237,13 @@ Ping Identity additionally requires the `--oidcIdTokenAsAccessToken` flag for `m
 
 Verify that the user and roles are recognized:
 
-```
+```json
 db.runCommand({connectionStatus:1})
 ```
 
 The output should be like the following:
 
-```
+```json
 {
   authInfo: {
     authenticatedUsers: [
@@ -264,7 +264,7 @@ You can configure more than one provider on a single cluster — `oidcIdentityPr
 
 The example below routes `@example.com` users to Okta and `@corp.com` users to Microsoft Entra:
 
-```
+```yaml
 security:
   authorization: "enabled"
 setParameter:
@@ -308,7 +308,7 @@ The `issuer` must present a **publicly trusted TLS certificate**. To validate a 
 
 A self-hosted identity provider with a **private or self-signed certificate** (for example a Keycloak running inside your network) is therefore **not supported yet** — mongod cannot fetch the JWKS and OIDC logins fail with:
 
-```
+```text
 Failed to load JWKs from issuer ... SSL peer certificate or SSH remote key was not OK
 ```
 
@@ -318,14 +318,14 @@ As a workaround, front the identity provider with a publicly trusted certificate
 
 Confirm that the cluster accepts the OIDC mechanism and that your identity provider’s claims map to MongoDB roles:
 
-```
+```bash
 kubectl exec -it my-cluster-name-rs0-0 -n $NAMESPACE -- mongosh \
   --authenticationMechanism=MONGODB-OIDC --authenticationDatabase='$external'
 ```
 
 Then check what roles the token produced:
 
-```
+```javascript
 db.runCommand({connectionStatus: 1})
 ```
 

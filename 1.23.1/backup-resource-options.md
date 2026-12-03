@@ -26,7 +26,7 @@ The metadata part of the `deploy/backup/backup.yaml` contains metadata about the
 
 - `annotations` - The Operator reads the following annotations:
 
-  - `percona.com/cancel-backup: "true"` - cancels the backup if it is still running. Available starting with version 1.24.0. See [Cancel a running backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html).
+  - `percona.com/cancel-backup: "true"` - cancels the backup if it is still running. Available starting with version 1.24.0. See [Cancel a running backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md).
 
 ## `spec`
 
@@ -52,12 +52,12 @@ Not required when `type` is `external` (PVC snapshot backups). PBM still uses th
 
 ### `type`
 
-Specifies the [backup type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html):
+Specifies the [backup type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md):
 
-- `logical` for a [logical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#logical-backups). The default if you leave `type` empty.
-- `physical` for a [physical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-backups).
-- `incremental-base` and `incremental` for [physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-incremental-backups).
-- `external` for a [PVC snapshot backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#pvc-snapshot-backups).
+- `logical` for a [logical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#logical-backups). The default if you leave `type` empty.
+- `physical` for a [physical backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-backups).
+- `incremental-base` and `incremental` for [physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-incremental-backups).
+- `external` for a [PVC snapshot backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#pvc-snapshot-backups).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -65,7 +65,7 @@ Specifies the [backup type](https://docs.percona.com/percona-operator-for-mongod
 
 ### `volumeSnapshotClass`
 
-The name of the Kubernetes `VolumeSnapshotClass` to use when creating [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html). **Required** when the `type` is `external`.
+The name of the Kubernetes `VolumeSnapshotClass` to use when creating [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md). **Required** when the `type` is `external`.
 
 | Value type | Example              |
 | ---------- | -------------------- |

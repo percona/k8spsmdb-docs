@@ -2,7 +2,7 @@
 
 # Enable multi-cluster Services on GKE
 
-This document provides instructions how to enable multi-cluster Services on GKE. To learn more about multi-cluster services concept, see [Multi-cluster Services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.html).
+This document provides instructions how to enable multi-cluster Services on GKE. To learn more about multi-cluster services concept, see [Multi-cluster Services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.md).
 
 The recommended approach is to use [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) . Workload Identity Federation allows Kubernetes service accounts to impersonate Google Cloud IAM service accounts. This means:
 
@@ -23,13 +23,13 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
 1. Export your GKE project ID as an environment variable to simplify further configuration
 
-   ```
+   ```bash
    PROJECT_ID=<your-project-id>
    ```
 
 1. Enable the MCS, fleet (hub), Resource Manager, Cloud Service Mesh, and Cloud DNS APIs for your account:
 
-   ```
+   ```bash
    gcloud services enable \
    multiclusterservicediscovery.googleapis.com \
    gkehub.googleapis.com \
@@ -41,7 +41,7 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
 1. Enable multi-cluster Services for your project on GKE:
 
-   ```
+   ```bash
    gcloud container fleet multi-cluster-services enable --project $PROJECT_ID
    ```
 
@@ -49,7 +49,7 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
    - Create the `main` cluster:
 
-   ```
+   ```bash
    gcloud container clusters create main-cluster \
      --zone us-central1-a \
      --cluster-version 1.35 \
@@ -61,7 +61,7 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
    - Create the `replica` cluster:
 
-   ```
+   ```bash
    gcloud container clusters create replica-cluster \
      --zone us-central1-a \
      --cluster-version 1.35 \       
@@ -75,7 +75,7 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
    - Add the main cluster
 
-   ```
+   ```bash
    gcloud container fleet memberships register main-cluster \
      --gke-cluster us-central1-a/main-cluster \
      --enable-workload-identity
@@ -83,7 +83,7 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
    - Add the replica cluster
 
-   ```
+   ```bash
    gcloud container fleet memberships register replica-cluster \
      --gke-cluster us-central1-a/replica-cluster \
      --enable-workload-identity
@@ -93,13 +93,13 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
    - Extract the Project number and set it as the environment variable:
 
-   ```
+   ```bash
    PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format="value(projectNumber)")
    ```
 
    - Enable IAM permissions:
 
-   ```
+   ```bash
    gcloud projects add-iam-policy-binding $PROJECT_ID \
      --member "principal://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$PROJECT_ID.svc.id.goog/subject/ns/gke-mcs/sa/gke-mcs-importer" \
      --role "roles/compute.networkViewer"
@@ -107,13 +107,13 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
 1. Verify that MCS is enabled:
 
-   ```
+   ```bash
    gcloud container fleet multi-cluster-services describe --project $PROJECT_ID
    ```
 
    Sample output
 
-   ```
+   ```text
    createTime: '2021-11-10T09:31:41.578155328Z'
    membershipStates:
      projects/166042509722/locations/us-central1/memberships/main-cluster:
@@ -135,4 +135,4 @@ The recommended approach is to use [Workload Identity Federation](https://cloud.
 
 ## Next steps
 
-[Deploy the Main site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html)
+[Deploy the Main site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md)

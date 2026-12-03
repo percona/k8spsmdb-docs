@@ -2,14 +2,14 @@
 
 # Upgrade the Operator and CRD with Helm
 
-If you have [installed the Operator using Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.html), you can upgrade the Operator with the `helm upgrade` command.
+If you have [installed the Operator using Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md), you can upgrade the Operator with the `helm upgrade` command.
 
-The `helm upgrade` command updates only the Operator deployment. The [update flow for the database management system](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.html) is the same for all installation methods, whether it was installed via Helm or `kubectl`.
+The `helm upgrade` command updates only the Operator deployment. The [update flow for the database management system](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md) is the same for all installation methods, whether it was installed via Helm or `kubectl`.
 
 ## Before you begin
 
-- Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
-- Check [Considerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html#considerations) for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.
+- Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
+- Check [Considerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md#considerations) for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.
 
 ## CRD management by Helm
 
@@ -17,7 +17,7 @@ If you installed the Operator deployment from the main `psmdb-operator` chart, H
 
 Helm v3 doesn’t update the CRDs by default to prevent accidental CRD upgrades that could break existing resources. Starting with version 1.22.0, a dedicated CRD chart `psmdb-operator-crds` was added that enables Helm to handle automatic CRD updates. The use of the separate CRD chart also provides better compatibility with GitOPs tools such as ArgoCD and FluxCD and ensures version control and rollback capability for CRDs.
 
-[Learn more about the dedicated CRD chart](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.html).
+[Learn more about the dedicated CRD chart](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md).
 
 To update the CRDs you have the following options:
 
@@ -28,13 +28,13 @@ To update the CRDs you have the following options:
 
 1. You must have the compatible version of the Custom Resource Definition (CRD) in all namespaces that the Operator manages. Starting with version 1.21.0, you can check it using the following command:
 
-   ```
+   ```bash
    kubectl get crd perconaservermongodbs.psmdb.percona.com --show-labels
    ```
 
 1. Export the namespace where the Operator deployment is running as an environment variable:
 
-   ```
+   ```bash
    export NAMESPACE=<namespace>
    ```
 
@@ -48,7 +48,7 @@ To update the CRDs you have the following options:
 
    Install the `psmdb-operator-crds` Helm chart that contains the CRDs
 
-   ```
+   ```bash
    helm upgrade --install psmdb-operator-crds percona/psmdb-operator-crds \
      --namespace $NAMESPACE \
      --version 1.23.1 \
@@ -63,7 +63,7 @@ To update the CRDs you have the following options:
 
    1. Export the CRDs as environment variable and then label and annotate them:
 
-      ```
+      ```bash
       CRDS=(
         perconaservermongodbs.psmdb.percona.com
         perconaservermongodbbackups.psmdb.percona.com
@@ -77,7 +77,7 @@ To update the CRDs you have the following options:
 
    1. Install the CRD chart:
 
-      ```
+      ```bash
       helm install psmdb-operator-crds percona/psmdb-operator-crds \
       --namespace $NAMESPACE \
       --version 1.23.1
@@ -91,9 +91,9 @@ To update the CRDs you have the following options:
 
    Update the Custom Resource Definition for the Operator, taking it from the official repository on Github.
 
-   Refer to the [compatibility between CRD and the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html#considerations) and how you can update the CRD if it is too old. Use the following command and replace the version to the required one until you are safe to update to the latest CRD version.
+   Refer to the [compatibility between CRD and the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md#considerations) and how you can update the CRD if it is too old. Use the following command and replace the version to the required one until you are safe to update to the latest CRD version.
 
-   ```
+   ```bash
    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/crd.yaml -n $NAMESPACE
    ```
 
@@ -105,7 +105,7 @@ To update the CRDs you have the following options:
 
    To upgrade the Operator installed with default parameters, use the following command:
 
-   ```
+   ```bash
    helm upgrade my-op percona/psmdb-operator --version 1.23.1
    ```
 
@@ -115,13 +115,13 @@ To update the CRDs you have the following options:
 
    1. Get the list of used options in YAML format :
 
-      ```
+      ```bash
       helm get values my-op -a > my-values.yaml
       ```
 
    1. Pass these options to the upgrade command as follows:
 
-      ```
+      ```bash
       helm upgrade my-op percona/psmdb-operator --version 1.23.1 -f my-values.yaml
       ```
 
@@ -137,4 +137,4 @@ This happens when existing CRDs were installed from `crds/` and Helm does not ow
 
 ## Next steps
 
-[Upgrade the database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.html)
+[Upgrade the database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md)

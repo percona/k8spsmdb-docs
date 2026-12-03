@@ -29,19 +29,19 @@ Also review the [selective restore limitations](https://docs.percona.com/percona
 
 1. Export your namespace as an environment variable. Replace the `<namespace>` placeholder with your value:
 
-   ```
+   ```bash
    export NAMESPACE=<namespace>
    ```
 
 1. Get the backup information. List the backups using this command:
 
-   ```
+   ```bash
    kubectl get psmdb-backup -n $NAMESPACE
    ```
 
 1. Get cluster information. List available clusters using this command:
 
-   ```
+   ```bash
    kubectl get psmdb -n $NAMESPACE
    ```
 
@@ -49,7 +49,7 @@ Also review the [selective restore limitations](https://docs.percona.com/percona
 
 To restore a collection with a new name in the same database, set `nsFrom` to the source namespace and `nsTo` to the new one:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -66,7 +66,7 @@ In this example, PBM restores `myApp.test` from the backup as `myApp.test_remapp
 
 Start the restore:
 
-```
+```bash
 kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 ```
 
@@ -74,7 +74,7 @@ kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 
 To place the restored collection in another database, change the database part of `nsTo`:
 
-```
+```yaml
 spec:
   clusterName: my-cluster-name
   backupName: backup1
@@ -87,9 +87,9 @@ Here, data from `myApp.test` in the backup is restored as `analytics.test_copy`.
 
 ## Point-in-time recovery with namespace remapping
 
-You can combine remapping with point-in-time recovery. A precondition is to [enable saving oplog operations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html).
+You can combine remapping with point-in-time recovery. A precondition is to [enable saving oplog operations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md).
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -114,11 +114,11 @@ You can remap a collection onto another Percona Server for MongoDB cluster manag
 - The **target** cluster must be a **replica set** (not sharded).
 - The backup must be a **logical** backup available to the target cluster.
 - The target namespace (`nsTo`) must not already exist on the target cluster.
-- When restoring to a new Kubernetes environment, follow the [preconditions for restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#preconditions-for-a-new-environment).
+- When restoring to a new Kubernetes environment, follow the [preconditions for restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#preconditions-for-a-new-environment).
 
 On the target cluster, point `spec.clusterName` at that cluster and use `backupSource` when Backup objects from the source cluster are not present:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -137,7 +137,7 @@ spec:
     nsTo: "myApp.test_remapped"
 ```
 
-You can also define storage on the target cluster’s `cr.yaml` and reference it with `storageName` instead of embedding credentials in `backupSource`. See [Restore to a new Kubernetes-based environment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-a-new-cluster) for storage configuration details.
+You can also define storage on the target cluster’s `cr.yaml` and reference it with `storageName` instead of embedding credentials in `backupSource`. See [Restore to a new Kubernetes-based environment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster) for storage configuration details.
 
 This restore adds one collection to the target cluster. It does not replace the whole cluster data.
 
@@ -145,7 +145,7 @@ This restore adds one collection to the target cluster. It does not replace the 
 
 Watch the Restore object until it finishes:
 
-```
+```bash
 kubectl get psmdb-restore -n $NAMESPACE
 ```
 

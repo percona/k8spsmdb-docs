@@ -12,7 +12,7 @@ For the Main and Replica sites to communicate, they must have the same the user 
 
 1. Ensure you have created the same namespace as on the main site and set the context to it so that subsequent commands are executed in that namespace.
 
-   ```
+   ```bash
    kubectl get namespaces
    kubectl config get-contexts
    ```
@@ -26,7 +26,7 @@ For the Main and Replica sites to communicate, they must have the same the user 
 
 1. Create the Secrets from the secrets files you prepared from the main cluster.
 
-   ```
+   ```bash
    kubectl apply -f my-cluster-secrets-replica.yaml
    kubectl apply -f replica-cluster-ssl.yml
    kubectl apply -f replica-cluster-ssl-internal.yml
@@ -35,7 +35,7 @@ For the Main and Replica sites to communicate, they must have the same the user 
 
    Sample output
 
-   ```
+   ```text
    secret/my-cluster-name-secrets created
    secret/replica-cluster-ssl created
    secret/replica-cluster-ssl-internal created
@@ -49,15 +49,15 @@ For the Main and Replica sites to communicate, they must have the same the user 
    - Name your cluster. The name must match the names of the Secrets objects you created. For example, `replica-site`
    - Set the `spec.unmanaged` to `true`
    - Enable multi-cluster services in the `spec.multiCluster` subsection.
-   - Set the `updateStrategy` key to `RollingUpdate`, because [Smart Updates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies) are not allowed on unmanaged clusters.
+   - Set the `updateStrategy` key to `RollingUpdate`, because [Smart Updates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies) are not allowed on unmanaged clusters.
    - Reference the Secrets you created in the `spec.Secrets` section
    - Expose the Replica set, config server replica set and mongos Pods with the `ClusterIP` type.
 
-   Also, the Operator versions prior to 1.19.0 did not support [backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html) on unmanaged clusters, so set `backup.enabled` to `false` for the Operator 1.18.0 and older.
+   Also, the Operator versions prior to 1.19.0 did not support [backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md) on unmanaged clusters, so set `backup.enabled` to `false` for the Operator 1.18.0 and older.
 
    Here is an example:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDB
    metadata:
@@ -109,10 +109,10 @@ For the Main and Replica sites to communicate, they must have the same the user 
 
 1. Apply the configuration to deploy the Replica site
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
 ## Next steps
 
-[Interconnect sites for replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.html)
+[Interconnect sites for replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.md)

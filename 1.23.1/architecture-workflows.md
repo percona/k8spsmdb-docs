@@ -29,20 +29,20 @@ sequenceDiagram
 
 **What happens:**
 
-1. **Initialization.** The Operator waits until every Pod of the replica set exists. A Pod in `CrashLoopBackOff` puts the cluster in the `error` state. Then it runs `rs.initiate()` on one member and creates the [system users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.html). In a sharded cluster, it initializes the config server replica set and each shard the same way.
+1. **Initialization.** The Operator waits until every Pod of the replica set exists. A Pod in `CrashLoopBackOff` puts the cluster in the `error` state. Then it runs `rs.initiate()` on one member and creates the [system users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.md). In a sharded cluster, it initializes the config server replica set and each shard the same way.
 1. **Shards.** In a sharded cluster, once `mongos` runs, the Operator adds each replica set as a shard through `mongos`. It also sets the default read and write concern from the `defaultRWConcern` section, if you set it.
-1. **Members.** On every pass, the Operator builds the list of members it wants from the Pods and from the `externalNodes` you listed, and compares it with the replica set configuration. When they differ, it writes a new configuration. It fixes member host names, stepping the primary down first if its own host name changes. It updates member settings, removes members whose Pods are gone, and adds members for new Pods. A new member starts with an empty volume and copies the data with an [initial sync](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.html#initial-sync).
+1. **Members.** On every pass, the Operator builds the list of members it wants from the Pods and from the `externalNodes` you listed, and compares it with the replica set configuration. When they differ, it writes a new configuration. It fixes member host names, stepping the primary down first if its own host name changes. It updates member settings, removes members whose Pods are gone, and adds members for new Pods. A new member starts with an empty volume and copies the data with an [initial sync](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md#initial-sync).
 1. **Votes.** At most 7 members vote. If the number of voting members would be even, the Operator takes a vote away, starting with hidden members, so that elections always have a clear majority. It changes the vote of only one member per configuration change and never takes the vote from the primary, so that the replica set keeps its fault tolerance while votes move.
 1. **Priorities.** Members get the default priority. Members you match with `primaryPreferTagSelector` get a higher priority, and you can set a priority for one Pod with `replsetOverrides`. Arbiter, non-voting and hidden members have priority 0 and never become primary.
 
-With `unmanaged: true`, the Operator skips all of this. It creates the Pods, but you or a managed cluster on another site own the replica set configuration. See [Multi-cluster deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator-boundaries.html#multi-cluster-deployments).
+With `unmanaged: true`, the Operator skips all of this. It creates the Pods, but you or a managed cluster on another site own the replica set configuration. See [Multi-cluster deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator-boundaries.md#multi-cluster-deployments).
 
 **Where to look if it fails:**
 
 - `kubectl get psmdb my-cluster-name -o yaml`: `status.replsets.<name>.initialized`, the `ready` and `size` counts, and the member list.
 - Operator logs: `Adding new nodes`, `Removing old nodes`, `Fixing hostname of member` and `Configuring member votes and priorities` show each change to the configuration.
-- `rs.status()` and `rs.conf()` in `mongosh` as the `clusterAdmin` user show what MongoDB sees. See [Exec into the containers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.html).
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- `rs.status()` and `rs.conf()` in `mongosh` as the `clusterAdmin` user show what MongoDB sees. See [Exec into the containers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Shards and the balancer
 
@@ -65,7 +65,7 @@ This section applies to sharded clusters only.
 - `kubectl get psmdb my-cluster-name -o yaml`: `status.message` for the `non system db found` error.
 - Operator logs: the `removeShard` progress messages, and the balancer changes.
 - `sh.status()` in `mongosh` through `mongos`: the shards, the balancer state and the chunk distribution.
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Primary failover
 
@@ -100,8 +100,8 @@ sequenceDiagram
 
 - `kubectl get pods`: a member that stays not ready, and its restart count.
 - `kubectl logs my-cluster-name-rs0-0 -c mongod`: election and rollback messages.
-- [Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.html) for drivers that don’t find the new primary.
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- [Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.md) for drivers that don’t find the new primary.
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Replica set without a primary
 
@@ -125,7 +125,7 @@ A forced reconfiguration lets the remaining members elect a primary without the 
 - Operator logs: `FULL CLUSTER CRASH` and the errors that follow.
 - `kubectl get pods`: whether any `mongod` Pod of the replica set is ready.
 - `rs.status()` on a remaining member: its state and the members it sees.
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## On-demand backup
 
@@ -152,40 +152,40 @@ sequenceDiagram
 
 **What happens:**
 
-1. You create a `PerconaServerMongoDBBackup` object. See [Make on-demand backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.html).
+1. You create a `PerconaServerMongoDBBackup` object. See [Make on-demand backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md).
 1. The Operator waits until the cluster is `ready`. To back up a cluster that isn’t `ready`, set `unsafeFlags.backupIfUnhealthy`. Even then, every replica set needs at least one ready member.
 1. If another backup or a restore is running, or a ClusterSync replicates into the cluster, the backup goes to the `waiting` state.
-1. The Operator takes the `psmdb-my-cluster-name-backup-lock` [Lease](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.html#lease), so that only one backup runs at a time. Backups that don’t get the lock stay `waiting`.
-1. It sends the backup command to PBM. A PBM agent on one member of each replica set copies the data and uploads it to the storage. PBM chooses the member by priority: by default, hidden members first, then secondaries, and the primary last. Before version 1.24.0, the Operator also wrote PBM priorities that kept backups off the primary and off external members. Starting with version 1.24.0, it leaves the choice to PBM. See [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#how-backup-and-restore-work) for what each backup type copies.
+1. The Operator takes the `psmdb-my-cluster-name-backup-lock` [Lease](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md#lease), so that only one backup runs at a time. Backups that don’t get the lock stay `waiting`.
+1. It sends the backup command to PBM. A PBM agent on one member of each replica set copies the data and uploads it to the storage. PBM chooses the member by priority: by default, hidden members first, then secondaries, and the primary last. Before version 1.24.0, the Operator also wrote PBM priorities that kept backups off the primary and off external members. Starting with version 1.24.0, it leaves the choice to PBM. See [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#how-backup-and-restore-work) for what each backup type copies.
 1. The Operator follows the progress in PBM, sets the state to `ready` or `error`, and releases the lock.
 
-The backup goes through these states: empty while the Operator hasn’t processed it, `waiting`, `requested`, `running`, and `ready` or `error`. See [Backup state values](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#backup-state-values).
+The backup goes through these states: empty while the Operator hasn’t processed it, `waiting`, `requested`, `running`, and `ready` or `error`. See [Backup state values](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#backup-state-values).
 
 `startingDeadlineSeconds` limits how long a new backup may wait before it starts. If it is omitted from the backup resource, the Operator uses `backup.startingDeadlineSeconds` from the cluster Custom Resource, or defaults to 120 seconds. When the deadline is exceeded, the backup fails.
 
-When you delete a backup object, the `percona.com/delete-backup` [finalizer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.html#finalizer) removes the backup files from the storage first.
+When you delete a backup object, the `percona.com/delete-backup` [finalizer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md#finalizer) removes the backup files from the storage first.
 
 **Where to look if it fails:**
 
 - `kubectl get psmdb-backup backup1 -o yaml`: the state, `status.error`, and `status.pbmPods`, which names the member that made the backup.
 - `kubectl logs <pod> -c backup-agent` on that member: errors from PBM, such as wrong storage credentials or an unreachable endpoint.
 - Operator logs: `Cluster is not ready for backup`, `Waiting to finish another backup/restore` and `Another backup is holding the lock` show why a backup waits.
-- See [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- See [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Scheduled backups
 
 Scheduled backups are not Kubernetes CronJobs. The Operator keeps the schedules from `backup.tasks` in its own memory and, when a run is due, creates a regular backup object named `cron-<cluster-name>-<timestamp>-<suffix>`, with the cluster name cut to 16 characters. The `percona.com/backup-ancestor` label holds the task name. From there, the backup follows the [on-demand workflow](#on-demand-backup).
 
 - **The Operator creates the backup object even if the cluster isn’t `ready`.** The backup then waits until the cluster is `ready`, or until its `startingDeadlineSeconds` runs out.
-- **The schedule runs only while the Operator runs.** Starting with version 1.24.0, when the Operator starts and finds that a task missed a run, it creates one catch-up backup right away. See [Making scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html).
-- **Retention.** With `retention` set, the Operator deletes the oldest backups of the task beyond the configured count. Retention doesn’t apply to incremental backups. See [Delete the unneeded backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.html).
+- **The schedule runs only while the Operator runs.** Starting with version 1.24.0, when the Operator starts and finds that a task missed a run, it creates one catch-up backup right away. See [Making scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md).
+- **Retention.** With `retention` set, the Operator deletes the oldest backups of the task beyond the configured count. Retention doesn’t apply to incremental backups. See [Delete the unneeded backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md).
 
 **Where to look if it fails:**
 
 - `kubectl get psmdb-backup -l percona.com/backup-ancestor=<task-name>`: the backups of one task and their states.
 - Operator logs: errors creating backups and the backups deleted for retention.
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Point-in-time recovery
 
@@ -204,17 +204,17 @@ flowchart LR
 - The `status.latestRestorableTime` field of a backup shows the latest point you can restore to.
 - The Operator turns oplog slicing off right before a restore. PVC snapshot backups don’t support point-in-time recovery.
 
-See [Enable point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html).
+See [Enable point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md).
 
 **Where to look if it fails:**
 
 - `kubectl get psmdb-backup <backup> -o yaml`: `latestRestorableTime`.
 - `kubectl logs <pod> -c backup-agent`: oplog upload errors, such as storage access problems.
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Restore
 
-A restore replaces the data of the whole cluster, or of selected namespaces for a selective restore. You start it by creating a `PerconaServerMongoDBRestore` object. See [Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html).
+A restore replaces the data of the whole cluster, or of selected namespaces for a selective restore. You start it by creating a `PerconaServerMongoDBRestore` object. See [Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md).
 
 ```
 stateDiagram-v2
@@ -235,11 +235,11 @@ stateDiagram-v2
 **What happens:**
 
 1. **Checks.** The Operator checks the backup: with `backupName`, the backup object must be `ready`. It also checks that no backup, restore or ClusterSync holds the cluster, and that the PBM agents are up. If PBM doesn’t know the backup, the Operator asks PBM to resync the storage first. The restore stays `waiting` meanwhile.
-1. **Preparation.** What the Operator does depends on the topology and the restore type. In a sharded cluster, it stops `mongos` for every restore type, so clients can’t connect. For a physical, incremental or PVC snapshot restore, it also stops the arbiters, runs PBM inside the `mongod` containers and restarts the members. A logical restore of a replica set leaves the members running, and clients stay connected, so stop your applications first. Oplog slicing for point-in-time recovery is turned off. For the downtime of each restore type, see [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#downtime-to-expect).
+1. **Preparation.** What the Operator does depends on the topology and the restore type. In a sharded cluster, it stops `mongos` for every restore type, so clients can’t connect. For a physical, incremental or PVC snapshot restore, it also stops the arbiters, runs PBM inside the `mongod` containers and restarts the members. A logical restore of a replica set leaves the members running, and clients stay connected, so stop your applications first. Oplog slicing for point-in-time recovery is turned off. For the downtime of each restore type, see [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#downtime-to-expect).
 1. **Restore.** PBM restores the data, and for point-in-time recovery, replays the oplog up to the target.
 1. **Return to normal.** The Operator brings back `mongos`, the arbiters and the regular StatefulSet configuration, and sets the state to `ready`. A restore that fails sets the state to `error`, with the reason in `status.error`.
 
-The step-by-step flows for each backup type are in [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#how-backup-and-restore-work).
+The step-by-step flows for each backup type are in [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#how-backup-and-restore-work).
 
 A restore overwrites data
 
@@ -248,16 +248,16 @@ The data written after the backup or the point-in-time target is lost. A sharded
 **Where to look if it fails:**
 
 - `kubectl get psmdb-restore <restore> -o yaml`: the `state`, the waiting reason, and the error in `status.error`.
-- `kubectl logs <pod> -c backup-agent` for a logical restore, or the `mongod` container logs for a physical restore. See [View restore logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html#view-restore-logs).
+- `kubectl logs <pod> -c backup-agent` for a logical restore, or the `mongod` container logs for a physical restore. See [View restore logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#view-restore-logs).
 - Operator logs.
-- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#where-to-look-first).
+- More symptoms and the layer that owns each: [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#where-to-look-first).
 
 ## Next steps
 
-[Health checks and probes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.html)
+[Health checks and probes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md)
 
 ## See also
 
-- [About high availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.html)
-- [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html)
-- [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html)
+- [About high availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md)
+- [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md)
+- [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md)

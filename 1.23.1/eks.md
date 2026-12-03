@@ -29,10 +29,10 @@ Configure the AWS CLI with your credentials using the [official guide](https://d
 
 ## Delete EKS cluster
 
-To remove the Kubernetes cluster and all resources, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.html#delete-the-kubernetes-cluster-platform-specific).
+To remove the Kubernetes cluster and all resources, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md#delete-the-kubernetes-cluster-platform-specific).
 
 ## Next steps
 
 Deploy the Operator and Percona Server for MongoDB.
 
-[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html)
+[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md)

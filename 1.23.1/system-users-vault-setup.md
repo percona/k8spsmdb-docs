@@ -22,7 +22,7 @@ Ensure you have the following tools installed:
 
 1. Export the namespaces and other variables as environment variables to simplify further configuration:
 
-   ```
+   ```bash
    export NAMESPACE="vault"
    export CLUSTER_NAMESPACE="psmdb"
    export VAULT_HELM_VERSION="0.30.0"
@@ -35,7 +35,7 @@ Ensure you have the following tools installed:
 
 1. Create a working directory for certificate and configuration files:
 
-   ```
+   ```bash
    mkdir -p /tmp/vault
    ```
 
@@ -43,13 +43,13 @@ Ensure you have the following tools installed:
 
    - For Vault server:
 
-   ```
+   ```bash
    kubectl create namespace vault
    ```
 
    - For Percona Server for MongoDB cluster:
 
-   ```
+   ```bash
    kubectl create namespace psmdb
    ```
 
@@ -67,7 +67,7 @@ These files store sensitive information. Make sure to keep them in a secure loca
 
 Generate a private key for the Vault server:
 
-```
+```bash
 openssl genrsa -out ${WORKDIR}/vault.key 2048
 ```
 
@@ -83,7 +83,7 @@ A Certificate Signing Request (CSR) is a file that contains information about yo
    - **Certificate extensions** (`[v3_req]`): Defines how the certificate can be used. `serverAuth` allows the certificate for server authentication, while `keyUsage` specifies the cryptographic operations the certificate supports (non-repudiation, digital signature, and key encipherment).
    - **Subject Alternative Names** (`[alt_names]`): Lists all DNS names and IP addresses where your Vault service can be accessed. This includes the service name, fully qualified domain names (FQDNs) for different Kubernetes DNS contexts (namespace-scoped, cluster-scoped with `.svc`, and fully qualified with `.svc.cluster.local`), and the localhost IP address.
 
-   ```
+   ```bash
    cat > "${WORKDIR}/csr.conf" <<'EOF'
    [req]
    default_bits = 2048
@@ -115,7 +115,7 @@ A Certificate Signing Request (CSR) is a file that contains information about yo
 
    The `-subj` parameter specifies the distinguished name directly: the Common Name (CN) identifies your Vault service using the Kubernetes node naming convention (`system:node:${SERVICE}.${NAMESPACE}.svc`), and the Organization (O) field is set to `system:nodes`, which Kubernetes requires to recognize and sign the certificate. The command combines these subject fields with the certificate extensions defined in the configuration file to produce the complete CSR.
 
-   ```
+   ```bash
    openssl req -new -key $WORKDIR/vault.key \
      -subj "/CN=system:node:${SERVICE}.${NAMESPACE}.svc;/O=system:nodes" \
      -out $WORKDIR/server.csr -config $WORKDIR/csr.conf
@@ -133,7 +133,7 @@ To get your certificate signed by Kubernetes, you need to submit the CSR through
    - The groups field (`system:authenticated`) that identifies who can approve this CSR
    - The certificate usages that define how the certificate can be used (digital signature, key encipherment, and server authentication)
 
-   ```
+   ```bash
    cat > $WORKDIR/csr.yaml <<EOF
    apiVersion: certificates.k8s.io/v1
    kind: CertificateSigningRequest
@@ -153,25 +153,25 @@ To get your certificate signed by Kubernetes, you need to submit the CSR through
 
 1. Create the CertificateSigningRequest (CSR) object:
 
-   ```
+   ```bash
    kubectl create -f ${WORKDIR}/csr.yaml
    ```
 
 1. Approve the CSR in Kubernetes:
 
-   ```
+   ```bash
    kubectl certificate approve ${CSR_NAME}
    ```
 
 1. Confirm the certificate was issued:
 
-   ```
+   ```bash
    kubectl get csr ${CSR_NAME}
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME        AGE   SIGNERNAME                      REQUESTOR       REQUESTEDDURATION   CONDITION
    vault-csr   16s   kubernetes.io/kubelet-serving   minikube-user   <none>              Approved,Issued
    ```
@@ -182,7 +182,7 @@ After Kubernetes approves and signs your CSR, you need to retrieve the signed ce
 
 1. Retrieve the signed certificate from the CertificateSigningRequest object. The certificate is base64-encoded in Kubernetes, so you decode it and save it to a file.
 
-   ```
+   ```bash
    kubectl get csr ${CSR_NAME} -o jsonpath='{.status.certificate}' | base64 -d > $WORKDIR/vault.crt
    ```
 
@@ -190,7 +190,7 @@ After Kubernetes approves and signs your CSR, you need to retrieve the signed ce
 
    This command retrieves the Kubernetes cluster’s Certificate Authority (CA) certificate from your `kubeconfig` file. The CA certificate is needed to verify that the signed certificate is valid and was issued by the Kubernetes CA. The command uses `kubectl config view` with flags to get the raw, flattened configuration and extract the CA certificate data, which is also base64-encoded.
 
-   ```
+   ```bash
    kubectl config view \
      --raw \
      --minify \
@@ -203,7 +203,7 @@ After Kubernetes approves and signs your CSR, you need to retrieve the signed ce
 
 Create a TLS secret in Kubernetes to store the certificates and key:
 
-```
+```bash
 kubectl create secret generic ${SECRET_NAME_VAULT} \
   --namespace ${NAMESPACE} \
   --from-file=vault.key=$WORKDIR/vault.key \
@@ -217,14 +217,14 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Add and update the Vault Helm repository:
 
-   ```
+   ```bash
    helm repo add hashicorp https://helm.releases.hashicorp.com
    helm repo update
    ```
 
 1. Install Vault with TLS enabled:
 
-   ```
+   ```bash
    helm upgrade --install ${SERVICE} hashicorp/vault \
      --disable-openapi-validation \
      --version ${VAULT_HELM_VERSION} \
@@ -268,7 +268,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
    - Configures Vault pods to use certificates from a Kubernetes Secret via volume mounts for secure HTTPS communication between Vault and clients.
    - Sets up Raft as the backend storage with three replicas for fault tolerance, and configures the Vault TCP listener to enforce TLS with your specified certificate files. Sample output
 
-   ```
+   ```text
    NAME: vault
    LAST DEPLOYED: Wed Aug 20 12:55:38 2025
    NAMESPACE: vault
@@ -285,13 +285,13 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Retrieve the Pod name where Vault is running:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE get pod -l app.kubernetes.io/name=${SERVICE} -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}'
    ```
 
    Sample output
 
-   ```
+   ```text
    vault-0
    vault-1
    vault-2
@@ -301,7 +301,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. After Vault is installed, you need to initialize it. Run the following command to initialize the first pod:
 
-   ```
+   ```bash
    kubectl exec -it pod/vault-0 -n $NAMESPACE -- vault operator init -key-shares=1 -key-threshold=1 -format=json > ${WORKDIR}/vault-init
    ```
 
@@ -316,19 +316,19 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Retrieve the unseal key from the file:
 
-   ```
+   ```bash
    unsealKey=$(jq -r ".unseal_keys_b64[]" < ${WORKDIR}/vault-init)
    ```
 
    Now, unseal Vault. Run the following command:
 
-   ```
+   ```bash
    kubectl exec -it pod/vault-0 -n $NAMESPACE -- vault operator unseal "$unsealKey"
    ```
 
    Sample output
 
-   ```
+   ```text
    Key                     Value
    ---                     -----
    Seal Type               shamir
@@ -352,7 +352,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Add the remaining Pods to the Vault cluster. If you have another secret name, replace the `vault-secret` with your value in the following for loop:
 
-   ```
+   ```bash
    for POD in vault-1 vault-2; do
      kubectl -n "$NAMESPACE" exec $POD -- sh -c '
        vault operator raft join -address=https://${HOSTNAME}.vault-internal:8200 \
@@ -368,7 +368,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Sample output
 
-   ```
+   ```text
    Key       Value
    ---       -----
    Joined    true
@@ -376,7 +376,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
 1. Unseal the remaining Pods. Use this for loop:
 
-   ```
+   ```bash
    for POD in vault-1 vault-2; do
        kubectl -n "$NAMESPACE" exec $POD -- sh -c "
            vault operator unseal \"$unsealKey\"
@@ -386,7 +386,7 @@ For this setup, we install Vault in Kubernetes using the [Helm 3 package manager
 
    Expected output
 
-   ```
+   ```text
    Key                     Value
    ---                     -----
    Seal Type               shamir
@@ -415,43 +415,43 @@ Run the following command on a leader node. The remaining ones will synchronize 
 
 1. Extract the Vault root token from the file where you saved the init response output:
 
-   ```
+   ```bash
    cat ${WORKDIR}/vault-init | jq -r ".root_token"
    ```
 
    Sample output
 
-   ```
+   ```text
    hvs.*************Jg9r
    ```
 
 1. Connect to Vault Pod:
 
-   ```
+   ```bash
    kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh
    ```
 
 1. Authenticate in Vault with this token:
 
-   ```
+   ```bash
    vault login hvs.*************Jg9r
    ```
 
 1. Enable the secrets engine at the mount path. The following command enables KV secrets engine v2 at the `secret` mount-path:
 
-   ```
+   ```bash
    vault secrets enable --version=2 -path=secret kv
    ```
 
    Sample output
 
-   ```
+   ```text
    Success! Enabled the kv secrets engine at: secret/
    ```
 
 1. Exit the Vault pod:
 
-   ```
+   ```bash
    exit
    ```
 
@@ -459,7 +459,7 @@ Run the following command on a leader node. The remaining ones will synchronize 
 
 Create a policy for accessing the kv engine path and define the required permissions in the `capabilities` parameter:
 
-```
+```bash
 kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "vault policy write $POLICY_NAME - << 'EOF'
 path \"secret/psmdb/operator/*\" {
   capabilities = [\"read\"]
@@ -491,44 +491,44 @@ The following steps guide you through the setup.
 
 1. Enable the Kubernetes authentication method in Vault:
 
-   ```
+   ```bash
    kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "vault auth enable kubernetes"
    ```
 
    Expected output
 
-   ```
+   ```text
    Success! Enabled kubernetes auth method at: kubernetes/
    ```
 
 1. Configure the Kubernetes endpoint in Vault:
 
-   ```
+   ```bash
    kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "vault write auth/kubernetes/config kubernetes_host=https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT"
    ```
 
    Expected output
 
-   ```
+   ```text
    Success! Data written to: auth/kubernetes/config
    ```
 
 1. Discover the service account issuer and export it as an environment variable:
 
-   ```
+   ```bash
    export ISSUER="$(kubectl get --raw /.well-known/openid-configuration | jq -r '.issuer')"
    ```
 
    Sample output for GKE
 
-   ```
+   ```text
    echo $ISSUER
    https://container.googleapis.com/v1/projects/<project-ID>/locations/<region>/clusters/<kubernetes-cluster-name>
    ```
 
 1. Create a Vault role bound to the Operator Service Account:
 
-   ```
+   ```bash
    kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "vault write auth/kubernetes/role/operator \
     bound_service_account_names=percona-server-mongodb-operator \
     bound_service_account_namespaces=$CLUSTER_NAMESPACE \
@@ -539,13 +539,13 @@ The following steps guide you through the setup.
 
    Expected output
 
-   ```
+   ```text
    Success! Data written to: auth/kubernetes/role/operator
    ```
 
 1. Create a RoleBinding resource for your cluster. This grants Vault permission to call the Kubernetes TokenReview API (`system:auth-delegator`), which is required to validate the Operator service account JWT during login. The default service account name is `percona-server-mongodb-operator`.
 
-   ```
+   ```bash
    kubectl apply -f - <<EOF
    apiVersion: rbac.authorization.k8s.io/v1
    kind: RoleBinding
@@ -565,13 +565,13 @@ The following steps guide you through the setup.
 
 1. Check that a RoleBinding is created:
 
-   ```
+   ```bash
    kubectl get rolebindings -n $CLUSTER_NAMESPACE
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME                                              ROLE                                   AGE
    role-tokenreview-binding                          ClusterRole/system:auth-delegator      16s
    service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-operator   4m39s
@@ -581,26 +581,26 @@ The following steps guide you through the setup.
 
 1. Create a non-root token in Vault using the [access policy](#create-the-access-policy-for-the-operator) you created before:
 
-   ```
+   ```bash
    kubectl -n "${NAMESPACE}" exec pod/vault-0 -- sh -c "vault token create -policy="operator" -format=json" > "${WORKDIR}/vault-token.json"
    ```
 
 1. Export a token as an environment variable:
 
-   ```
+   ```bash
    export NEW_TOKEN=$(jq -r '.auth.client_token' "${WORKDIR}/vault-token.json")
    ```
 
 1. Create a Kubernetes Secret with the token for the namespace where Percona Server for MongoDB is deployed
 
-   ```
+   ```bash
    kubectl create secret generic vault-sync-secret \
     --from-literal=token="$NEW_TOKEN" -n $CLUSTER_NAMESPACE
    ```
 
    Sample output
 
-   ```
+   ```text
    secret/vault-sync-secret created
    ```
 
@@ -616,7 +616,7 @@ For testing purposes, let’s insert the credentials from the sample `deploy/sec
 
 1. Create a file in JSON format:
 
-   ```
+   ```bash
    cat <<EOF | tee $WORKDIR/passwords.json
    {
        "MONGODB_USER_ADMIN_USER": "userAdmin",
@@ -635,19 +635,19 @@ For testing purposes, let’s insert the credentials from the sample `deploy/sec
 
 1. Copy the file to a folder inside the Vault Pod:
 
-   ```
+   ```bash
    kubectl cp $WORKDIR/passwords.json $NAMESPACE/vault-0:/tmp/passwords.json
    ```
 
 1. Upload the file in Vault:
 
-   ```
+   ```bash
    kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh -c "vault kv put -mount=secret psmdb/operator/$CLUSTER_NAMESPACE/my-cluster-name/users/ @/tmp/passwords.json"
    ```
 
    Sample output
 
-   ```
+   ```text
    =========================== Secret Path ===========================
    secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
    ======= Metadata =======
@@ -662,13 +662,13 @@ For testing purposes, let’s insert the credentials from the sample `deploy/sec
 
 1. Verify the insertion:
 
-   ```
+   ```bash
    kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh -c "vault kv get -mount=secret psmdb/operator/$CLUSTER_NAMESPACE/my-cluster-name/users"
    ```
 
    Sample output
 
-   ```
+   ```text
    =========================== Secret Path ===========================
    secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
    ======= Metadata =======
@@ -709,7 +709,7 @@ If you don’t set the `tlsSecret`, the Operator authenticates to Vault over an 
 
 Create the Secret with the following command. Specify the path to your TLS certificate:
 
-```
+```bash
 kubectl create secret generic my-tls-vault-secret --from-file=ca.crt=$WORKDIR/vault.ca -n $CLUSTER_NAMESPACE
 ```
 
@@ -723,9 +723,9 @@ Specify the following information:
 
 - `tlsSecret` (optional): The Secret name that contains TLS certificates for accessing Vault via TLS. This is the Secret object that you created at the previous step
 
-- `reinitInterval` (optional): How often the Operator creates a new Vault client. The default is 30 minutes. See [Control how often the Operator contacts Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.html#control-how-often-the-operator-contacts-vault).
+- `reinitInterval` (optional): How often the Operator creates a new Vault client. The default is 30 minutes. See [Control how often the Operator contacts Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md#control-how-often-the-operator-contacts-vault).
 
-- `requestInterval` (optional): How often the Operator reads user passwords from Vault. Leave it unset to read Vault on every reconciliation. See [Control how often the Operator contacts Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.html#control-how-often-the-operator-contacts-vault).
+- `requestInterval` (optional): How often the Operator reads user passwords from Vault. Leave it unset to read Vault on every reconciliation. See [Control how often the Operator contacts Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md#control-how-often-the-operator-contacts-vault).
 
 - Specify the Vault-related information for the `syncUsers` subsection:
 
@@ -741,7 +741,7 @@ Specify the following information:
 
   **Kubernetes authentication**
 
-  ```
+  ```yaml
   spec:
     vault:
       endpointURL: https://vault.vault.svc.cluster.local:8200
@@ -754,7 +754,7 @@ Specify the following information:
 
   **Authentication with Vault token**
 
-  ```
+  ```yaml
   spec:
     vault:
       endpointURL: https://vault.vault.svc.cluster.local:8200
@@ -781,23 +781,23 @@ Here’s how to do it:
 
    **sharding is on**
 
-   ```
+   ```bash
    kubectl get secret my-cluster-name-databaseadmin-conn-str -n $CLUSTER_NAMESPACE \
      -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
    ```
 
    **sharding is off**
 
-   ```
+   ```bash
    kubectl get secret my-cluster-name-databaseadmin-conn-str -n $CLUSTER_NAMESPACE \
      -o jsonpath='{.data.databaseAdmin_rs0_connectionString}' | base64 --decode && echo
    ```
 
-   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) for other key names.
+   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) for other key names.
 
 1. Your cluster uses TLS by default, and MongoDB requires a client certificate for any TLS connection. Retrieve the certificate, key, and CA certificate from the `<cluster-name>-ssl` Secret:
 
-   ```
+   ```bash
    kubectl get secret my-cluster-name-ssl -n $CLUSTER_NAMESPACE -o jsonpath='{.data.tls\.crt}' | base64 -d > tls.crt
    kubectl get secret my-cluster-name-ssl -n $CLUSTER_NAMESPACE -o jsonpath='{.data.tls\.key}' | base64 -d > tls.key
    kubectl get secret my-cluster-name-ssl -n $CLUSTER_NAMESPACE -o jsonpath='{.data.ca\.crt}' | base64 -d > ca.crt
@@ -806,7 +806,7 @@ Here’s how to do it:
 
 1. Spin up a `mongo` client Pod and copy the certificate files into it:
 
-   ```
+   ```bash
    kubectl -n $CLUSTER_NAMESPACE run percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- sleep 3600
    kubectl -n $CLUSTER_NAMESPACE cp client.pem percona-client:/tmp/client.pem
    kubectl -n $CLUSTER_NAMESPACE cp ca.crt percona-client:/tmp/ca.crt
@@ -814,19 +814,19 @@ Here’s how to do it:
 
 1. Open a shell inside the Pod:
 
-   ```
+   ```bash
    kubectl -n $CLUSTER_NAMESPACE exec -it percona-client -- bash -il
    ```
 
 1. Inside the Pod, connect using the connection string from step 1 and the certificate files you copied in:
 
-   ```
+   ```bash
    mongosh "<connection-string>" --tlsCertificateKeyFile /tmp/client.pem --tlsCAFile /tmp/ca.crt
    ```
 
    Expected output
 
-   ```
+   ```text
    .....
    [direct: mongos] admin>
    ```
@@ -835,7 +835,7 @@ Here’s how to do it:
 
 1. Update the password for the `MONGODB_DATABASE_ADMIN_PASSWORD` user:
 
-   ```
+   ```bash
    kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh -c "vault kv patch -mount=secret psmdb/operator/$CLUSTER_NAMESPACE/my-cluster-name/users MONGODB_DATABASE_ADMIN_PASSWORD="newStrongPass""
    ```
 
@@ -843,6 +843,6 @@ Here’s how to do it:
 
 1. When you’re done, delete the client Pod:
 
-   ```
+   ```bash
    kubectl delete pod percona-client -n $CLUSTER_NAMESPACE
    ```

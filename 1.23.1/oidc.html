@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7008,7 +7008,7 @@ identity provider with Percona Server for MongoDB managed by the Operator. </p>
 <p>Use OIDC authentication only for application level users. The Operator’s system users (<code>clusterAdmin</code>, <code>clusterMonitor</code>, the backup user, and others) authenticate with SCRAM. Therefore, keep <code>SCRAM-SHA-256</code> together with <code>MONGODB-OIDC</code> authentication mechanisms in Percona Server for MongoDB configuration. Removing the SCRAM authentication mechanism locks the Operator out of the cluster.</p>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code>
 with your value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 <h2 id="version-availability">Version availability<a data-markdown-ignore class="headerlink" href="#version-availability" title="Permanent link">¶</a></h2>
 <p>OIDC authentication is available with the following software versions:</p>
@@ -7034,7 +7034,7 @@ with your value:</p>
 </ul>
 <p>Each provider tutorial below explains the details for your identity provider.</p>
 <p>To apply the configuration, run:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <h3 id="set-up-an-identity-provider-and-configure-authentication-in-the-operator">Set up an Identity Provider and configure authentication in the Operator<a data-markdown-ignore class="headerlink" href="#set-up-an-identity-provider-and-configure-authentication-in-the-operator" title="Permanent link">¶</a></h3>
 <p>Pick your identity provider:</p>
@@ -7051,7 +7051,7 @@ with your value:</p>
 <p>Once the IdP is configured, add the following to the <code>configuration</code> field. </p>
 <p>This example shows the configuration for database Pods. 
 For instructions on how to configure a sharded cluster, refer to the <a href="#where-to-add-oidc-configuration">Where to add OIDC configuration</a> section above.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">      </span><span class="nt">configuration</span><span class="p">:</span>
@@ -7088,7 +7088,7 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 </ul>
 <p>This example shows the configuration for database Pods. 
 For instructions on how to configure a sharded cluster, refer to the <a href="#where-to-add-oidc-configuration">Where to add OIDC configuration</a> section above.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"enabled"</span>
 <span class="nt">setParameter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authenticationMechanisms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SCRAM-SHA-256,MONGODB-OIDC</span>
@@ -7118,7 +7118,7 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 <p>Once you configured the IdP, add the following Percona Server for MongoDB configuration to the <code>configuration</code> field of the Custom Resource. </p>
 <p>This example shows the configuration for database Pods. 
 For instructions on how to configure a sharded cluster, refer to the <a href="#where-to-add-oidc-configuration">Where to add OIDC configuration</a> section above.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"enabled"</span>
 <span class="nt">setParameter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authenticationMechanisms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SCRAM-SHA-256,MONGODB-OIDC</span>
@@ -7150,7 +7150,7 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 <p>For detailed, step-by-step instructions, follow the <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/oidc-keycloak.html">Configure OIDC authentication with Keycloak  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> tutorial.</p>
 <p>Once it is configured, add the following Percona Server for MongoDB configuration to the <code>configuration</code> field of the Custom Resource.</p>
 <p>This example shows the configuration for database Pods. For instructions on how to configure a sharded cluster, refer to the <a href="#where-to-add-oidc-configuration">Where to add OIDC configuration</a> section above.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"enabled"</span>
 <span class="nt">setParameter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authenticationMechanisms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SCRAM-SHA-256,MONGODB-OIDC</span>
@@ -7174,7 +7174,7 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 <p>The role name must match the identity provider group name and must have the prefix that matches the <code>authNamePrefix</code> in Percona Server for MongoDB configuration. The role name format is therefore <code>&lt;authNamePrefix&gt;/&lt;group&gt;</code>, where <code>&lt;group&gt;</code> is the value the provider puts into the authorization claim.</p>
 <p>Declare the role in the <code>roles</code> subsection of <code>deploy/cr.yaml</code>, so the Operator creates and reconciles it.</p>
 <p>This configuration example shows the role for Okta group <code>mongodb-users</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">roles</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">okta/mongodb-users</span>
 <span class="w">      </span><span class="nt">db</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin</span>
@@ -7186,17 +7186,17 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 <p>Apply the change with <code>kubectl apply -f deploy/cr.yaml</code>. See <a href="app-users.html#custom-mongodb-roles">Custom MongoDB roles</a> for the full <code>roles</code> reference.</p>
 <h2 id="log-in">Log in<a data-markdown-ignore class="headerlink" href="#log-in" title="Permanent link">¶</a></h2>
 <p>OIDC uses an interactive (human) flow: with <code>--oidcFlows auth-code</code> <code>mongosh</code> opens a browser, with <code>--oidcFlows device-auth</code> it prints a URL and a code to enter from any browser:</p>
-<div class="highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb://&lt;your_cluster_name&gt;-rs0.&lt;your_namespace&gt;.svc.cluster.local/admin?replicaSet=rs0&amp;ssl=false"</span><span class="w"> </span>--authenticationMechanism<span class="w"> </span>MONGODB-OIDC<span class="w"> </span>--oidcFlows<span class="w"> </span>auth-code
+<div class="language-bash highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb://&lt;your_cluster_name&gt;-rs0.&lt;your_namespace&gt;.svc.cluster.local/admin?replicaSet=rs0&amp;ssl=false"</span><span class="w"> </span>--authenticationMechanism<span class="w"> </span>MONGODB-OIDC<span class="w"> </span>--oidcFlows<span class="w"> </span>auth-code
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Ping Identity additionally requires the <code>--oidcIdTokenAsAccessToken</code> flag for <code>mongosh</code>.</p>
 </div>
 <p>Verify that the user and roles are recognized:</p>
-<div class="highlight"><pre><span></span><code><span class="err">db.ru</span><span class="kc">n</span><span class="err">Comma</span><span class="kc">n</span><span class="err">d(</span><span class="p">{</span><span class="err">co</span><span class="kc">nne</span><span class="err">c</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="err">S</span><span class="kc">tatus</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span><span class="err">)</span>
+<div class="language-json highlight"><pre><span></span><code><span class="err">db.ru</span><span class="kc">n</span><span class="err">Comma</span><span class="kc">n</span><span class="err">d(</span><span class="p">{</span><span class="err">co</span><span class="kc">nne</span><span class="err">c</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="err">S</span><span class="kc">tatus</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span><span class="err">)</span>
 </code></pre></div>
 <p>The output should be like the following:</p>
-<div class="highlight" data-prompt="&gt;"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight" data-prompt="&gt;"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="err">au</span><span class="kc">t</span><span class="err">hI</span><span class="kc">nf</span><span class="err">o</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="err">au</span><span class="kc">t</span><span class="err">he</span><span class="kc">nt</span><span class="err">ica</span><span class="kc">te</span><span class="err">dUsers</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="err">user</span><span class="p">:</span><span class="w"> </span><span class="err">'ok</span><span class="kc">ta</span><span class="err">/user@example.com'</span><span class="p">,</span><span class="w"> </span><span class="err">db</span><span class="p">:</span><span class="w"> </span><span class="err">'$ex</span><span class="kc">ternal</span><span class="err">'</span><span class="w"> </span><span class="p">}</span>
@@ -7212,7 +7212,7 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 <h2 id="multiple-identity-providers">Multiple identity providers<a data-markdown-ignore class="headerlink" href="#multiple-identity-providers" title="Permanent link">¶</a></h2>
 <p>You can configure more than one provider on a single cluster — <code>oidcIdentityProviders</code> is a JSON array. MongoDB routes a login to a provider by matching the supplied user name against each provider’s <code>matchPattern</code> (a regular expression); the order of the array sets the priority (the first match wins).</p>
 <p>The example below routes <code>@example.com</code> users to Okta and <code>@corp.com</code> users to Microsoft Entra:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"enabled"</span>
 <span class="nt">setParameter</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authenticationMechanisms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SCRAM-SHA-256,MONGODB-OIDC</span>
@@ -7250,17 +7250,17 @@ For instructions on how to configure a sharded cluster, refer to the <a href="#w
 <h2 id="limitations">Limitations<a data-markdown-ignore class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <p>The <code>issuer</code> must present a <strong>publicly trusted TLS certificate</strong>. To validate a token, mongod fetches the provider’s keys (JWKS) from the <code>issuer</code> over HTTPS and must trust that certificate; the Operator currently provides no way to add a custom CA to the database nodes. Public identity providers (Okta, Microsoft Entra, Ping, and a Keycloak fronted by a publicly trusted certificate) work out of the box.</p>
 <p>A self-hosted identity provider with a <strong>private or self-signed certificate</strong> (for example a Keycloak running inside your network) is therefore <strong>not supported yet</strong> — mongod cannot fetch the JWKS and OIDC logins fail with:</p>
-<div class="highlight"><pre><span></span><code>Failed to load JWKs from issuer ... SSL peer certificate or SSH remote key was not OK
+<div class="language-text highlight"><pre><span></span><code>Failed to load JWKs from issuer ... SSL peer certificate or SSH remote key was not OK
 </code></pre></div>
 <p>As a workaround, front the identity provider with a publicly trusted certificate.</p>
 <h2 id="verify-oidc-authentication">Verify OIDC authentication<a data-markdown-ignore class="headerlink" href="#verify-oidc-authentication" title="Permanent link">¶</a></h2>
 <p>Confirm that the cluster accepts the OIDC mechanism and that your identity provider’s claims
 map to MongoDB roles:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--authenticationMechanism<span class="o">=</span>MONGODB-OIDC<span class="w"> </span>--authenticationDatabase<span class="o">=</span><span class="s1">'$external'</span>
 </code></pre></div>
 <p>Then check what roles the token produced:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">})</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">})</span>
 </code></pre></div>
 <p>An empty <code>authInfo.authenticatedUserRoles</code> means the token was accepted but no role matched -
 check the claim your roles are read from and the role names in MongoDB. A failure before

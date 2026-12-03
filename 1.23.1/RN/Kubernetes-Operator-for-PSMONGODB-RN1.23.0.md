@@ -2,7 +2,7 @@
 
 # Percona Operator for MongoDB 1.23.0 (2026-07-23)
 
-[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html) [Upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
+[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md) [Upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)
 
 ## What’s new at a glance
 
@@ -44,7 +44,7 @@ With Percona ClusterSync for MongoDB available in the Operator you can:
 - Keep a continuous replica of production data for non-production or disaster recovery workloads
 - Run hybrid-cloud sync between external MongoDB and Kubernetes without a separate PCSM stack to maintain
 
-See the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html) for setup and day-2 operations.
+See the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md) for setup and day-2 operations.
 
 ### Run AI and semantic search workloads with vector search available in Percona Operator for MongoDB (tech preview)
 
@@ -56,7 +56,7 @@ Full-text and vector search require Percona Server for MongoDB 8.3 or later. You
 
 This feature is available as a tech preview and is not recommended for production use yet. Try it in staging or testing environments and share your feedback to help us shape its future.
 
-Learn more in the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html) and [setup tutorial](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.html).
+Learn more in the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md) and [setup tutorial](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.md).
 
 ### Boost backup and restore performance with PVC snapshot support (tech preview)
 
@@ -73,7 +73,7 @@ Using PVC snapshots, you benefit from:
 
 The Operator uses the PBM workflow for external backups and restores, automating all required steps. You only need to create the `VolumeSnapshotClass`, reference it in the backup object for on demand backups or in the Custom Resource for scheduled backups, and specify the backup type as `external`.
 
-You can find details about the workflow, requirements, and limitations in the [PVC snapshot support documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html). For setup and usage instructions, refer to our [tutorial](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.html).
+You can find details about the workflow, requirements, and limitations in the [PVC snapshot support documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md). For setup and usage instructions, refer to our [tutorial](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md).
 
 ### Connect applications using operator-generated connection string Secrets
 
@@ -87,7 +87,7 @@ The use of connection secrets helps you:
 - Stay correct as the cluster changes — when you scale a replica set or expose services, the Operator updates the connection strings for you.
 - Support GitOps and platform workflows — platform teams can standardize on a predictable Secret naming pattern instead of documenting hand-built connection strings for every cluster.
 
-For details about connection Secrets, see [connection Secrets documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html).
+For details about connection Secrets, see [connection Secrets documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md).
 
 ### Workload Identity authentication support for GCS backups
 
@@ -101,7 +101,7 @@ To use it:
 
 Then configure GCS storage in the Custom Resource and omit `gcs.credentialsSecret`. The Operator configures Percona Backup for MongoDB to use Application Default Credentials (ADC), so Pods authenticate with short-lived tokens instead of long-lived keys.
 
-```
+```yaml
 backup:
   storages:
     gcs-wi:
@@ -112,7 +112,7 @@ backup:
         # credentialsSecret omitted — PBM uses Workload Identity / ADC
 ```
 
-This improvement makes keyless GCS backups a first-class option in the Operator. For configuration guidelines, refer to [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html#automate-access-to-google-cloud-storage-using-workload-identity).
+This improvement makes keyless GCS backups a first-class option in the Operator. For configuration guidelines, refer to [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md#automate-access-to-google-cloud-storage-using-workload-identity).
 
 ### Native backups to Oracle Cloud Infrastructure Object Storage
 
@@ -127,9 +127,9 @@ Configure storage in the Custom Resource with the `type: oci`, and choose how to
 
 You can also encrypt backups at rest with OCI Vault or a customer-provided key.
 
-With the support of OCI Object Storage, you get the same Operator-managed backup and restore experience on Oracle Cloud as with the other [supported storage services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html). When you use workload identity, you also benefit from less credential handling.
+With the support of OCI Object Storage, you get the same Operator-managed backup and restore experience on Oracle Cloud as with the other [supported storage services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md). When you use workload identity, you also benefit from less credential handling.
 
-Read more about OCI support in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.html).
+Read more about OCI support in our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.md).
 
 ### Support of Alibaba Cloud OSS for backups
 
@@ -137,7 +137,7 @@ You can now store backups made through the Operator in [Alibaba Cloud Object Sto
 
 With the new `oss` storage type, configure backups the same way as for other cloud storages: create a Secret with Alibaba credentials, point the Custom Resource at your OSS bucket and endpoint, then run on-demand or scheduled backups and restores as usual.
 
-```
+```yaml
 backup:
   storages:
     alibaba-oss:
@@ -152,7 +152,7 @@ backup:
 
 The Secret must include `ALIBABA_ACCESS_KEY_ID` and `ALIBABA_ACCESS_KEY_SECRET`. Optional settings cover upload retries, multipart upload size, and server-side encryption (SSE-OSS or SSE-KMS) via a per-storage SSE Secret.
 
-See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html) for configuration and examples.
+See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md) for configuration and examples.
 
 With this integration, you no longer need a workaround or a second cloud for backups, since logical, physical, and incremental backups now go straight to OSS.
 
@@ -164,7 +164,7 @@ The Operator automates the full flow through the Restore Custom Resource, so you
 
 Set the source and target namespaces in the `PerconaServerMongoDBRestore` Custom Resource:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -177,7 +177,7 @@ spec:
     nsTo: "myApp.test_remapped"
 ```
 
-The feature is supported for replica sets and unsharded collections. Refer to our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.html) for configuration examples and workflows.
+The feature is supported for replica sets and unsharded collections. Refer to our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md) for configuration examples and workflows.
 
 ### Configure external nodes as arbiters
 
@@ -185,7 +185,7 @@ You can now declare an external node as an arbiter in your Custom Resource by se
 
 Here’s the example configuration:
 
-```
+```yaml
 replsets:
   - name: rs0
     externalNodes:
@@ -208,7 +208,7 @@ Starting with version 1.23.0, you can control the Operator’s behavior with the
 - `auto` (default) — Keeps the existing behavior. If TLS Secrets are missing, the Operator creates new certificates automatically.
 - `userProvidedOnly` — Certificate lifecycle stays entirely under your control. The Operator does not create or replace TLS certificates, if a TLS Secret is temporarily unavailable. In this way, your applications can keep using the existing certificates while you restore access to the Secret.
 
-```
+```yaml
 spec:
   tls:
     mode: preferTLS
@@ -239,13 +239,13 @@ You can now tune the reconciliation behavior to match your environment. Set the 
 
 Set the value as a Go duration string (for example, `30s` or `1m`):
 
-```
+```yaml
 env:
   - name: RECONCILE_INTERVAL
     value: "30s"
 ```
 
-To learn more, see the documentation for [Operator environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.html) and [Configure concurrent reconciliation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/reconciliation-concurrency.html).
+To learn more, see the documentation for [Operator environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md) and [Configure concurrent reconciliation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/reconciliation-concurrency.md).
 
 ### Control StatefulSet revision history from your Custom Resource
 
@@ -253,7 +253,7 @@ Every configuration change creates a new revision in the StatefulSet history. Wi
 
 With this release, you can configure how many past revisions Kubernetes keeps for your database StatefulSets. Set the value for the `spec.revisionHistoryLimit` option in the `PerconaServerMongoDB` Custom Resource:
 
-```
+```yaml
 spec:
   updateStrategy: SmartUpdate
   revisionHistoryLimit: 10
@@ -274,12 +274,12 @@ The `profiler` remains the default query analytics source, so existing monitorin
 To switch to `mongolog`, set the value for the `spec.pmm.querySource` Custom Resource option. Also, ensure your cluster meets these prerequisites:
 
 - PMM Server and PMM Client version 3.3.0 or newer
-- [Log collector enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html) so `mongod` logs are written to `/data/db/logs/`
+- [Log collector enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md) so `mongod` logs are written to `/data/db/logs/`
 - Percona Server for MongoDB configured to log slow operations to the diagnostic log (for example, `operationProfiling.mode: off` with a `slowOpThresholdMs` value)
 
 Example configuration:
 
-```
+```yaml
 spec:
   pmm:
     enabled: true
@@ -323,7 +323,7 @@ All Operator images are now available for ARM64, giving you native support on AR
 ## CRD Changes
 
 - A new CRD `PerconaServerMongoDBClusterSync` is added
-- The `backup.storages.gcs.secret` option is now optional if you use Workload Identity Federation. See [Google Cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html) to learn more.
+- The `backup.storages.gcs.secret` option is now optional if you use Workload Identity Federation. See [Google Cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md) to learn more.
 - The `.spec.type` option has a new value `external`
 
 ## Changelog

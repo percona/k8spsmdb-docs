@@ -2,7 +2,7 @@
 
 # Alibaba Cloud Object Storage Service (OSS)
 
-Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html)
+Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 
 If you operate in the Asia-Pacific or China region, or already run workloads on Alibaba Cloud, you can use Alibaba Cloud Object Storage Service (OSS) as the remote backup storage. This way you can keep backup traffic in the same cloud, which helps reduce latency and simplifies compliance.
 
@@ -14,7 +14,7 @@ To use [Alibaba Cloud Object Storage Service (OSS)](https://www.alibabacloud.com
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -28,13 +28,13 @@ export NAMESPACE=<namespace>
 
    **in Linux**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n 'plain-text-string' | base64
    ```
 
@@ -42,7 +42,7 @@ export NAMESPACE=<namespace>
 
    backup-oss-secret.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -55,7 +55,7 @@ export NAMESPACE=<namespace>
 
 1. Create the Secret in your cluster:
 
-   ```
+   ```bash
    kubectl apply -f backup-oss-secret.yaml -n $NAMESPACE
    ```
 
@@ -68,7 +68,7 @@ export NAMESPACE=<namespace>
    - Specify the bucket region for the `storages.NAME.oss.region` option
    - Optionally, set `storages.NAME.oss.prefix` to store backups in a sub-folder. If you don’t set a prefix, backups are stored in the root of the bucket
 
-   ```
+   ```yaml
    backup:
      storages:
        alibaba-oss:
@@ -81,11 +81,11 @@ export NAMESPACE=<namespace>
            region: eu-central-1
    ```
 
-   These and other options within the `storages.NAME.oss` subsection are further described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   These and other options within the `storages.NAME.oss` subsection are further described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -97,7 +97,7 @@ You can fine-tune OSS uploads and encryption in the same `oss` block.
 
 Use these options to improve reliability on unstable networks and to control multipart uploads:
 
-```
+```yaml
 backup:
   storages:
     alibaba-oss:
@@ -130,7 +130,7 @@ To keep the key out of the Custom Resource, create a Kubernetes Secret that incl
 
    oss-sse-key.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -142,13 +142,13 @@ To keep the key out of the Custom Resource, create a Kubernetes Secret that incl
 
 1. Create the Secret object:
 
-   ```
+   ```bash
    kubectl apply -f oss-sse-key.yaml -n $NAMESPACE
    ```
 
 1. Reference this Secret in your storage configuration:
 
-   ```
+   ```yaml
    backup:
      storages:
        alibaba-oss:
@@ -168,7 +168,7 @@ To keep the key out of the Custom Resource, create a Kubernetes Secret that incl
 
 Provide the encryption key directly in the Custom Resource with `encryptionKeyId`:
 
-```
+```yaml
 backup:
   storages:
     alibaba-oss:
@@ -194,7 +194,7 @@ Set `spec.storageName` to the storage name you defined under `backup.storages` (
 
 deploy/backup/backup.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -206,9 +206,9 @@ spec:
 
 Apply it and watch the backup:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).

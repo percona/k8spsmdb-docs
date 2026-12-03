@@ -133,7 +133,7 @@ Node.js, Python, and Go.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.md"></head>
   
   
     
@@ -143,7 +143,7 @@ Node.js, Python, and Go.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6873,17 +6873,17 @@ Node.js, Python, and Go.</p>
 code works with the connection string the Operator generated for you - whatever the cluster
 name, namespace, replica set name, or TLS setting happens to be. Take the URI from
 <a href="connect-from-app.html">Connect your application</a> and put it in the environment first:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MONGODB_URI</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;connection-secret-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MONGODB_URI</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;connection-secret-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.&lt;username&gt;_mongos_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span>
 </code></pre></div>
 <p>On a replica set cluster the key is <code>&lt;username&gt;_rs0_connectionString</code> instead. See
 <a href="connection-secrets.html#secret-names">Connection secrets</a> for the full key layout.</p>
 <h2 id="nodejs">Node.js<a data-markdown-ignore class="headerlink" href="#nodejs" title="Permanent link">¶</a></h2>
 <p>Use the <a href="https://www.mongodb.com/docs/drivers/node/current/">MongoDB Node.js driver</a>. Install it with:</p>
-<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>mongodb
+<div class="language-bash highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>mongodb
 </code></pre></div>
 <p>Example: connect and insert one document.</p>
-<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MongoClient</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"mongodb"</span><span class="p">);</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">MongoClient</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"mongodb"</span><span class="p">);</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">MONGODB_URI</span><span class="p">;</span>
 
@@ -6904,10 +6904,10 @@ name, namespace, replica set name, or TLS setting happens to be. Take the URI fr
 <p>The Operator’s replica set connection string already carries <code>replicaSet=rs0</code>, so the driver handles failover and reconnection without any extra code.</p>
 <h2 id="python">Python<a data-markdown-ignore class="headerlink" href="#python" title="Permanent link">¶</a></h2>
 <p>Use <a href="https://pymongo.readthedocs.io/">PyMongo</a>. Install it with:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pymongo
+<div class="language-bash highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pymongo
 </code></pre></div>
 <p>Example: connect and insert one document.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pymongo</span><span class="w"> </span><span class="kn">import</span> <span class="n">MongoClient</span>
 
 <span class="n">uri</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MONGODB_URI"</span><span class="p">]</span>
@@ -6923,10 +6923,10 @@ name, namespace, replica set name, or TLS setting happens to be. Take the URI fr
 <p>Use the same URI format as in <a href="connect-from-app.html">Connect your application</a>. For replica set, include <code>replicaSet=rs0</code> in the URI; PyMongo will discover members and handle failover.</p>
 <h2 id="go">Go<a data-markdown-ignore class="headerlink" href="#go" title="Permanent link">¶</a></h2>
 <p>Use the <a href="https://www.mongodb.com/docs/drivers/go/current/">MongoDB Go driver</a>. Add the module:</p>
-<div class="highlight"><pre><span></span><code>go<span class="w"> </span>get<span class="w"> </span>go.mongodb.org/mongo-driver/mongo
+<div class="language-bash highlight"><pre><span></span><code>go<span class="w"> </span>get<span class="w"> </span>go.mongodb.org/mongo-driver/mongo
 </code></pre></div>
 <p>Example: connect and insert one document.</p>
-<div class="highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+<div class="language-go highlight"><pre><span></span><code><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="s">"context"</span>
@@ -6960,7 +6960,7 @@ name, namespace, replica set name, or TLS setting happens to be. Take the URI fr
 <h2 id="keep-the-uri-in-an-environment-variable-for-the-connection-string">Keep the URI in an environment variable for the connection string<a data-markdown-ignore class="headerlink" href="#keep-the-uri-in-an-environment-variable-for-the-connection-string" title="Permanent link">¶</a></h2>
 <p>Do not hardcode the MongoDB URI or credentials in your code. Use environment variables (for example <code>MONGODB_URI</code> or <code>MONGODB_USER</code> and <code>MONGODB_PASSWORD</code>) so you can change them per environment (local, staging, production) without changing code.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MONGODB_URI</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;connection-secret-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MONGODB_URI</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;connection-secret-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.&lt;username&gt;_mongos_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span>
 </code></pre></div>
 <p>Taking the value from the Secret rather than typing a URI keeps the host, the replica set name, and the TLS settings correct without you tracking them. Your app reads the variable at startup. In Kubernetes, you can inject it from a <a href="app-credentials.html#use-the-connection-string-in-your-app">Secret</a> or ConfigMap.</p>

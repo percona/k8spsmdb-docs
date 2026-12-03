@@ -12,8 +12,8 @@
 
 ## Release Highlights
 
-- In addition to S3-compatible storage, you can now configure backups [to use Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.html). This feature makes the Operator fully compatible with Azure Cloud.
-- [Custom sidecar containers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) allow users to customize Percona Distribution for MongoDB and other Operator components without changing the container images. In this release, we enable even more customization, by allowing users to mount volumes into the sidecar containers.
+- In addition to S3-compatible storage, you can now configure backups [to use Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.md). This feature makes the Operator fully compatible with Azure Cloud.
+- [Custom sidecar containers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) allow users to customize Percona Distribution for MongoDB and other Operator components without changing the container images. In this release, we enable even more customization, by allowing users to mount volumes into the sidecar containers.
 
 ## New Features
 

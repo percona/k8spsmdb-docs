@@ -69,21 +69,21 @@ Use **Annotations** when:
 
 ### Annotations
 
-| Name                                                            | Associated resources                  | Description                                                                                                                                                                                                                                                                                                                                                                                      | Example values                                 |
-| --------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
-| `iam.amazonaws.com/role`                                        | Pod, PVC, Service                     | Assigns an AWS IAM role to the resource for permissions.                                                                                                                                                                                                                                                                                                                                         | `role-arn`                                     |
-| `service.beta.kubernetes.io/aws-load-balancer-backend-protocol` | Service                               | Specifies protocol for AWS load balancer backend.                                                                                                                                                                                                                                                                                                                                                | `http`                                         |
-| `percona.com/last-applied-tls`                                  | Services                              | Stores the hash of the last applied TLS configuration for the service                                                                                                                                                                                                                                                                                                                            |                                                |
-| `percona.com/last-applied-secret`                               | Secrets                               | Stores the hash of the last applied user Secret configuration                                                                                                                                                                                                                                                                                                                                    |                                                |
-| `percona.com/configuration-hash`                                | Services                              | Used to track and validate configuration changes in the MySQL cluster components                                                                                                                                                                                                                                                                                                                 | `percona.com/last-applied-secret: "hashvalue"` |
-| `percona.com/last-config-hash`                                  | Services                              | Stores the hash of the most recent configuration                                                                                                                                                                                                                                                                                                                                                 |                                                |
-| `percona.com/ssl-hash`                                          | Pods                                  | Stores the hash of the most recent TLS configuration                                                                                                                                                                                                                                                                                                                                             |                                                |
-| `percona.com/pbm-tls-hash`                                      | Pods                                  | Stores the hash of the PBM client TLS Secret. When the Secret changes, the Pods restart to load the new certificate. It’s also set on `mongos` Pods, so they restart too. Available starting with version 1.24.0.                                                                                                                                                                                |                                                |
-| `percona.com/ssl-internal-hash`                                 | Pods                                  | Stores the hash of the most recent TLS configuration for internal communication                                                                                                                                                                                                                                                                                                                  |                                                |
-| `percona.com/passwords-updated`                                 | Secrets                               | Indicates when passwords were last updated in the Secret                                                                                                                                                                                                                                                                                                                                         |                                                |
-| `percona.com/cancel-backup`                                     | Backup (`PerconaServerMongoDBBackup`) | You set it to cancel a backup that is still running. The Operator reads only the value `"true"`, which is case-sensitive. It doesn’t remove the annotation after the cancellation. Available starting with version 1.24.0. See [Cancel a running backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html).                                                      | `"true"`                                       |
-| `percona.com/external-dns-managed`                              | Services                              | Set by the Operator when External DNS `/hostname` and `/ttl` annotations are generated from values defined in `expose.externalDNS`. Marks ownership of those annotations. Do not set or remove it manually. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#how-the-operator-manages-external-dns-annotations). | `"true"`                                       |
-| `kubectl.kubernetes.io/restartedAt`                             | PVC                                   | Records the most recent timestamp when the associated resource was intentionally restarted. This annotation is typically used to trigger rolling restarts of StatefulSets, ensuring Pods or PVCs are refreshed according to Kubernetes best practices.                                                                                                                                           | `2026-02-01T12:34:56Z`                         |
+| Name                                                            | Associated resources                  | Description                                                                                                                                                                                                                                                                                                                                                                                    | Example values                                 |
+| --------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `iam.amazonaws.com/role`                                        | Pod, PVC, Service                     | Assigns an AWS IAM role to the resource for permissions.                                                                                                                                                                                                                                                                                                                                       | `role-arn`                                     |
+| `service.beta.kubernetes.io/aws-load-balancer-backend-protocol` | Service                               | Specifies protocol for AWS load balancer backend.                                                                                                                                                                                                                                                                                                                                              | `http`                                         |
+| `percona.com/last-applied-tls`                                  | Services                              | Stores the hash of the last applied TLS configuration for the service                                                                                                                                                                                                                                                                                                                          |                                                |
+| `percona.com/last-applied-secret`                               | Secrets                               | Stores the hash of the last applied user Secret configuration                                                                                                                                                                                                                                                                                                                                  |                                                |
+| `percona.com/configuration-hash`                                | Services                              | Used to track and validate configuration changes in the MySQL cluster components                                                                                                                                                                                                                                                                                                               | `percona.com/last-applied-secret: "hashvalue"` |
+| `percona.com/last-config-hash`                                  | Services                              | Stores the hash of the most recent configuration                                                                                                                                                                                                                                                                                                                                               |                                                |
+| `percona.com/ssl-hash`                                          | Pods                                  | Stores the hash of the most recent TLS configuration                                                                                                                                                                                                                                                                                                                                           |                                                |
+| `percona.com/pbm-tls-hash`                                      | Pods                                  | Stores the hash of the PBM client TLS Secret. When the Secret changes, the Pods restart to load the new certificate. It’s also set on `mongos` Pods, so they restart too. Available starting with version 1.24.0.                                                                                                                                                                              |                                                |
+| `percona.com/ssl-internal-hash`                                 | Pods                                  | Stores the hash of the most recent TLS configuration for internal communication                                                                                                                                                                                                                                                                                                                |                                                |
+| `percona.com/passwords-updated`                                 | Secrets                               | Indicates when passwords were last updated in the Secret                                                                                                                                                                                                                                                                                                                                       |                                                |
+| `percona.com/cancel-backup`                                     | Backup (`PerconaServerMongoDBBackup`) | You set it to cancel a backup that is still running. The Operator reads only the value `"true"`, which is case-sensitive. It doesn’t remove the annotation after the cancellation. Available starting with version 1.24.0. See [Cancel a running backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md).                                                      | `"true"`                                       |
+| `percona.com/external-dns-managed`                              | Services                              | Set by the Operator when External DNS `/hostname` and `/ttl` annotations are generated from values defined in `expose.externalDNS`. Marks ownership of those annotations. Do not set or remove it manually. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#how-the-operator-manages-external-dns-annotations). | `"true"`                                       |
+| `kubectl.kubernetes.io/restartedAt`                             | PVC                                   | Records the most recent timestamp when the associated resource was intentionally restarted. This annotation is typically used to trigger rolling restarts of StatefulSets, ensuring Pods or PVCs are refreshed according to Kubernetes best practices.                                                                                                                                         | `2026-02-01T12:34:56Z`                         |
 
 ## Setting labels and annotations in the Custom Resource
 
@@ -93,7 +93,7 @@ You can define both Labels and Annotations as `key-value` pairs in the metadata 
 
 To specify labels and annotations for Percona Server for MongoDB Pods, use the `replsets.<name>.annotations` /`replsets.<name>.labels`, `sharding.configsvrReplSet.annotations` / `sharding.configsvrReplSet.labels` and `sharding.mongos.annotations` / `sharding.mongos.labels` options in the `deploy/cr.yaml` Custom Resource. The example configuration for Percona Server for MongoDB database instances looks as follows:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDB
 spec:
@@ -110,7 +110,7 @@ spec:
 
 To annotate Services, use the `replsets.<name>.expose.annotations` / `replsets.<name>.expose.labels`, `sharding.configsvrReplSet.expose.annotations` / `sharding.configsvrReplSet.expose.labels` and `sharding.mongos.expose.annotations` / `sharding.mongos.expose.labels` options in the `deploy/cr.yaml` Custom Resource. The example configuration for `mongos` is:
 
-```
+```yaml
 spec:
   sharding:
     mongos:
@@ -127,26 +127,26 @@ To check which **labels** are attached to a specific object, use the additional 
 
 For example, to see the Operator version associated with a Custom Resource Definition, use the following command:
 
-```
+```bash
 kubectl get crd perconaservermongodbs.psmdb.percona.com --show-labels
 ```
 
 Sample output
 
-```
+```text
 NAME                                      CREATED AT             LABELS
 perconaservermongodbs.psmdb.percona.com   2025-09-18T08:27:53Z   app.kubernetes.io/component=crd,app.kubernetes.io/name=percona-server-mongodb,app.kubernetes.io/part-of=percona-server-mongodb-operator,app.kubernetes.io/version=v1.23.1
 ```
 
 To check **annotations** associated with an object, use the following command:
 
-```
+```bash
 kubectl get <resource> <resource-name> -o jsonpath='{.metadata.annotations}'
 ```
 
 For example:
 
-```
+```bash
 kubectl get pod my-cluster-name-rs0-0 -o jsonpath='{.metadata.annotations}'
 ```
 
@@ -158,15 +158,15 @@ The Operator keeps track of all changes to its objects and can remove annotation
 
 If there are no annotations or labels in the Custom Resource `expose.*` subsections, the Operator does nothing if a new label or annotation is added to the Service object.
 
-If the [Service per Pod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#service-per-pod) mode is not used, the Operator **won’t remove any annotations and labels** from any Services related to *this expose subsection*. Though, it is still possible to add annotations and labels via the Custom Resource in this case. Use the appropriate `expose.serviceAnnotations` and `expose.serviceLabels` fields.
+If the [Service per Pod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#service-per-pod) mode is not used, the Operator **won’t remove any annotations and labels** from any Services related to *this expose subsection*. Though, it is still possible to add annotations and labels via the Custom Resource in this case. Use the appropriate `expose.serviceAnnotations` and `expose.serviceLabels` fields.
 
-Else, if the [Service per Pod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#service-per-pod) mode is active, the Operator removes unknown annotations and labels from Services *created by the Operator for Pods*.
+Else, if the [Service per Pod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#service-per-pod) mode is active, the Operator removes unknown annotations and labels from Services *created by the Operator for Pods*.
 
 Yet it is still possible to specify which annotations and labels the Operator should keep. It is useful if a cloud provider adds own labels and annotations. Or you may have custom automation tools that add own labels or annotations and you need to keep them.
 
 List these labels and annotations in the `spec.ignoreAnnotations` or `spec.ignoreLabels` fields of the `deploy/cr.yaml`, as follows:
 
-```
+```yaml
 spec:
   ignoreAnnotations:
     - some.custom.cloud.annotation/smth
@@ -177,4 +177,4 @@ spec:
 
 The label and annotation values must exactly match the ones defined for the Service to be kept.
 
-External DNS annotations follow separate ownership rules. The Operator manages `external-dns.alpha.kubernetes.io/hostname` and `/ttl` only on Services marked with `percona.com/external-dns-managed`. Manual External DNS annotations on unmarked Services, and other External DNS keys such as `/target` or `/alias`, are preserved and do not need to be listed in `ignoreAnnotations`. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#how-the-operator-manages-external-dns-annotations) for details.
+External DNS annotations follow separate ownership rules. The Operator manages `external-dns.alpha.kubernetes.io/hostname` and `/ttl` only on Services marked with `percona.com/external-dns-managed`. Manual External DNS annotations on unmarked Services, and other External DNS keys such as `/target` or `/alias`, are preserved and do not need to be listed in `ignoreAnnotations`. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#how-the-operator-manages-external-dns-annotations) for details.

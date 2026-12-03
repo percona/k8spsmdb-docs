@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7150,27 +7150,27 @@ connection fails after the Service is created.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/mongos_espose.png" data-desc-position="bottom"><img alt="image" src="assets/images/mongos_espose.png"></a></p>
 <p>By default, the Operator creates <code>mongos</code> Service with a ClusterIP service type Service. The service type is controlled by the <a href="operator.html#shardingmongosexposetype">sharding.mongos.expose.type</a> option in the Custom Resource. The Service works in a round-robin fashion between all the <code>mongos</code> Pods.</p>
 <p>To view the Service endpoints, run the following command: </p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>NAME              ENDPOINT                                             STATUS   AGE
+<div class="language-text highlight"><pre><span></span><code>NAME              ENDPOINT                                             STATUS   AGE
 my-cluster-name   my-cluster-name-mongos.&lt;namespace&gt;.svc.cluster.local     ready    85m
 </code></pre></div>
 </details>
 <p>To connect to MongoDB, you need the MongoDB connection string URI. The Operator automatically constructs it for the <code>databaseAdmin</code> user and stores it in the connection Secret <code>&lt;cluster-name&gt;-databaseadmin-conn-str</code>. To learn more about connection secrets, see <a href="connection-secrets.html">Connection secrets</a>.</p>
 <p>For a sharded cluster, use the value from the <code>databaseAdmin_mongos_connectionString</code> key of the connection Secret. </p>
 <p>Run the following command to retrieve the value:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;cluster-name&gt;-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;cluster-name&gt;-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.databaseAdmin_mongos_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>mongodb://databaseAdmin:databaseAdminPassword@34.118.227.158:27017/admin?authSource=admin
+<div class="language-text no-copy highlight"><pre><span></span><code>mongodb://databaseAdmin:databaseAdminPassword@34.118.227.158:27017/admin?authSource=admin
 </code></pre></div>
 </details>
 <p>Alternatively, you can construct the MongoDB connection string URI manually. For the sharded cluster, specify the <code>mongos</code> endpoint. This is the example format:</p>
-<div class="highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.&lt;namespace&gt;.svc.cluster.local/admin?authSource=admin"</span>
+<div class="language-bash highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.&lt;namespace&gt;.svc.cluster.local/admin?authSource=admin"</span>
 </code></pre></div>
 <p>Make sure every part of the connection string reflects your environment:</p>
 <ul>
@@ -7190,17 +7190,17 @@ See the <a href="expose.html#connecting-from-outside-kubernetes">Connecting from
 <p>When Kubernetes creates Pods, each Pod gets an IP address in the internal virtual network of the cluster. Since Pod creation and destruction is a dynamic process, binding communication to specific IP addresses would cause problems as the cluster scales or undergoes maintenance. For this reason, you should connect to Percona Server for MongoDB using Kubernetes internal DNS names in the connection string URI.</p>
 <p>By default, the Operator creates Services for mongod Pods with a ClusterIP service type Service. The service type is controlled by the <a href="operator.html#replsetsexposetype">replsets.expose.type</a> option. The Service works in a round-robin fashion between all the mongod Pods of the replica set.</p>
 <p>You can get the actual Service endpoints by running the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>NAME              ENDPOINT                                             STATUS   AGE
+<div class="language-text highlight"><pre><span></span><code>NAME              ENDPOINT                                             STATUS   AGE
 my-cluster-name   my-cluster-name-rs0.&lt;namespace&gt;.svc.cluster.local        ready    2m19s
 </code></pre></div>
 </details>
 <p>To connect to a MongoDB replica set, use the <code>databaseAdmin_&lt;replset&gt;_connectionString</code> or <code>databaseAdmin_&lt;replset&gt;_connectionStringSrv</code> key from the <code>&lt;cluster-name&gt;-databaseadmin-conn-str</code> Secret. See <a href="connection-secrets.html">Connection secrets</a>.</p>
 <p>Alternatively, construct the URI manually. This is the example format:</p>
-<div class="highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb+srv://databaseAdmin:databaseAdminPassword@my-cluster-name-rs0.&lt;namespace name&gt;.svc.cluster.local/admin?authSource=admin&amp;replicaSet=rs0"</span>
+<div class="language-bash highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"mongodb+srv://databaseAdmin:databaseAdminPassword@my-cluster-name-rs0.&lt;namespace name&gt;.svc.cluster.local/admin?authSource=admin&amp;replicaSet=rs0"</span>
 </code></pre></div>
 <p>Make sure every part of the connection string reflects your environment:</p>
 <ul>
@@ -7225,7 +7225,7 @@ See the <a href="expose.html#connecting-from-outside-kubernetes">Connecting from
 <li>
 <p><strong><code>NodePort</code></strong>: Exposes the Pod on each Kubernetes Node’s IP address at a static port.  A ClusterIP Service is automatically created, and the Node port routes traffic to it. The Service is reachable from outside the cluster using the Node address and port number, but the address is bound to a specific Kubernetes Node.</p>
 <p>If the NodePort type is used, the URI looks like this:</p>
-<div class="highlight"><pre><span></span><code>mongodb://databaseAdmin:databaseAdminPassword@&lt;node1&gt;:&lt;port1&gt;,&lt;node2&gt;:&lt;port2&gt;,&lt;node3&gt;:&lt;port3&gt;/admin?replicaSet=rs0&amp;ssl=false
+<div class="language-text highlight"><pre><span></span><code>mongodb://databaseAdmin:databaseAdminPassword@&lt;node1&gt;:&lt;port1&gt;,&lt;node2&gt;:&lt;port2&gt;,&lt;node3&gt;:&lt;port3&gt;/admin?replicaSet=rs0&amp;ssl=false
 </code></pre></div>
 <p>All Node addresses should be <em>directly</em> reachable by the application.</p>
 <p>The <code>expose.externalTrafficPolicy</code> Custom Resource option in <a href="operator.html#replsetsexposeexternaltrafficpolicy"><code>replsets</code></a>, <a href="operator.html#shardingconfigsvrreplsetexposeexternaltrafficpolicy"><code>sharding.configsvrReplSet</code></a>, and <a href="operator.html#shardingmongosexternaltrafficpolicy"><code>sharding.mongos</code></a> subsections controls how external traffic is routed:</p>
@@ -7257,7 +7257,7 @@ See the <a href="expose.html#connecting-from-outside-kubernetes">Connecting from
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Replica set</label><label for="__tabbed_1_2">Sharded cluster</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">    </span><span class="nt">expose</span><span class="p">:</span>
@@ -7293,7 +7293,7 @@ See the <a href="expose.html#connecting-from-outside-kubernetes">Connecting from
 </table>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">    </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">    </span><span class="nt">expose</span><span class="p">:</span>
@@ -7370,7 +7370,7 @@ See the <a href="expose.html#connecting-from-outside-kubernetes">Connecting from
 <p>To make all database Pods accessible, Percona Operator for MongoDB can assign a <a href="https://kubernetes.io/docs/concepts/services-networking/service/">Kubernetes Service  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> to each Pod. This Service per Pod option allows your application to handle Cursor tracking instead of relying on a single Service. This solves the problem of <code>CursorNotFound</code> errors that occur when a Service transparently cycles between mongos instances while your client is still iterating a cursor on a large collection.</p>
 <p>This feature can be enabled for both sharded and non-sharded clusters by setting the <a href="operator.html#shardingmongosexposeserviceperpod">sharding.mongos.expose.servicePerPod</a> Custom Resource option to <code>true</code> in the <a href="https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml">deploy/cr.yaml  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> file.</p>
 <p>If this feature is enabled with the <code>expose.type: NodePort</code>, the created Services look like this:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc
 NAME<span class="w">                       </span>TYPE<span class="w">           </span>CLUSTER-IP<span class="w">      </span>EXTERNAL-IP<span class="w">    </span>PORT<span class="o">(</span>S<span class="o">)</span><span class="w">                      </span>AGE
 my-cluster-name-mongos-0<span class="w">   </span>NodePort<span class="w">       </span><span class="m">10</span>.38.158.103<span class="w">   </span>&lt;none&gt;<span class="w">         </span><span class="m">27017</span>:31689/TCP<span class="w">              </span>12s
 my-cluster-name-mongos-1<span class="w">   </span>NodePort<span class="w">       </span><span class="m">10</span>.38.155.250<span class="w">   </span>&lt;none&gt;<span class="w">         </span><span class="m">27017</span>:31389/TCP<span class="w">              </span>12s
@@ -7421,7 +7421,7 @@ my-cluster-name-mongos-1<span class="w">   </span>NodePort<span class="w">      
 <li>After you set replica set name overrides, the Operator updates replica set hosts one by one (secondaries first, primary last).</li>
 </ul>
 <p>Set <code>replsetOverrides</code> under the replica set in <code>deploy/cr.yaml</code>. Each key must be the <strong>Pod name</strong>. The value of <code>host</code> is the external domain name. Also include the port if it is not the default <code>27017</code> port:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">replsets</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
@@ -7437,7 +7437,7 @@ my-cluster-name-mongos-1<span class="w">   </span>NodePort<span class="w">      
 <span class="w">      </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0-2.example.com:27017</span>
 </code></pre></div>
 <p>You can also add custom tags to members under the same override:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">replsetOverrides</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsetOverrides</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">my-cluster-name-rs0-0</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0-0.example.com:27017</span>
 <span class="w">    </span><span class="nt">tags</span><span class="p">:</span>
@@ -7453,7 +7453,7 @@ my-cluster-name-mongos-1<span class="w">   </span>NodePort<span class="w">      
 <p>Split-horizon can be configured via the <code>replset.splitHorizons</code> subsection in the
 Custom Resource options. Set it in the <code>deploy/cr.yaml</code> configuration file as
 follows:</p>
-<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">replsets</span><span class="p p-Indicator">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">        </span><span class="nt">expose</span><span class="p">:</span>

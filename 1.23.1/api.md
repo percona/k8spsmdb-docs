@@ -18,27 +18,27 @@ This page shows common `kubectl` and `curl` examples for these Custom Resources:
 
 For every field and option, see:
 
-- [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html)
-- [Backup Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-resource-options.html)
-- [Restore options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-options.html)
-- [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html)
+- [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md)
+- [Backup Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-resource-options.md)
+- [Restore options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-options.md)
+- [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md)
 
 For general Kubernetes API access and authentication, see the [official Kubernetes API documentation](https://kubernetes.io/docs/reference/) .
 
 ## Prerequisites
 
-1. Deploy the Operator and install the CRDs in your cluster. See [Install on Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html).
+1. Deploy the Operator and install the CRDs in your cluster. See [Install on Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md).
 
 1. Create a namespace (or use an existing one) and export it:
 
-   ```
+   ```bash
    export NAMESPACE=my-namespace-name
    kubectl create namespace $NAMESPACE
    ```
 
 1. Set the API server address:
 
-   ```
+   ```bash
    # set correct API address
    KUBE_CLUSTER=$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')
    API_SERVER=$(kubectl config view -o jsonpath="{.clusters[?(@.name==\"$KUBE_CLUSTER\")].cluster.server}" | sed -e 's#https://##')
@@ -46,7 +46,7 @@ For general Kubernetes API access and authentication, see the [official Kubernet
 
 1. Get the token:
 
-   ```
+   ```bash
    export KUBE_TOKEN=$(kubectl create token percona-server-mongodb-operator -n $NAMESPACE)
    ```
 
@@ -64,13 +64,13 @@ Create a `PerconaServerMongoDB` object. The usual path is to maintain `deploy/cr
 
 **kubectl**
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n $NAMESPACE
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XPOST \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -79,9 +79,9 @@ curl -k -XPOST \
   -d @cluster.json
 ```
 
-Minimal `cluster.json` shape (expand with the options you need from [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html)). Update the `"namespace"` field with your value:
+Minimal `cluster.json` shape (expand with the options you need from [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md)). Update the `"namespace"` field with your value:
 
-```
+```json
 {
   "apiVersion": "psmdb.percona.com/v1",
   "kind": "PerconaServerMongoDB",
@@ -136,13 +136,13 @@ Minimal `cluster.json` shape (expand with the options you need from [Custom Reso
 
 **kubectl**
 
-```
+```bash
 kubectl get psmdb -n $NAMESPACE
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XGET \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs?limit=100" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -151,7 +151,7 @@ curl -k -XGET \
 
 Kubernetes list responses can include a `metadata.continue` token when more results remain. Pass it on the next request:
 
-```
+```bash
 curl -k -XGET \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs?limit=100&continue=$CONTINUE_TOKEN" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -164,14 +164,14 @@ See [Kubernetes paginated lists](https://kubernetes.io/docs/reference/using-api/
 
 **kubectl**
 
-```
+```bash
 kubectl get psmdb my-cluster-name -n $NAMESPACE -o json
 kubectl get psmdb my-cluster-name -n $NAMESPACE -o jsonpath='{.status.state}{"\n"}{.status.host}{"\n"}'
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XGET \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs/my-cluster-name" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -185,7 +185,7 @@ Useful fields in the response:
 - `status.ready` / `status.size` — ready Pods versus desired size
 - `status.replsets` — per replica set status
 
-Full state values and conditions are documented in [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html).
+Full state values and conditions are documented in [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md).
 
 ### Scale a replica set
 
@@ -193,7 +193,7 @@ Prefer a JSON Patch that changes only `size`, so you do not overwrite the rest o
 
 **kubectl**
 
-```
+```bash
 kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
   {"op": "replace", "path": "/spec/replsets/0/size", "value": 5}
 ]'
@@ -201,7 +201,7 @@ kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
 
 **curl**
 
-```
+```bash
 curl -k -XPATCH \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs/my-cluster-name" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -218,7 +218,7 @@ Replace `/spec/replsets/0` with the index of the replica set you want to change.
 
 Setting `replsets[].size` to `0` scales that replica set down. It does **not** delete the `PerconaServerMongoDB` object, and data on Persistent Volume Claims remains unless you delete those volumes separately.
 
-To use a size below the Operator’s safe defaults (including `0`), enable the corresponding unsafe flag, for example `spec.unsafeFlags.replsetSize: true`. See [unsafeFlags](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-unsafeflags-section).
+To use a size below the Operator’s safe defaults (including `0`), enable the corresponding unsafe flag, for example `spec.unsafeFlags.replsetSize: true`. See [unsafeFlags](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-unsafeflags-section).
 
 To remove the cluster itself, [delete the Custom Resource](#delete-a-cluster).
 
@@ -228,7 +228,7 @@ The following command adds a new shard (deployed as the replica set) to the shar
 
 **kubectl**
 
-```
+```bash
 kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
   {
     "op": "add",
@@ -252,7 +252,7 @@ kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
 
 **curl**
 
-```
+```bash
 curl -k -XPATCH \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs/my-cluster-name" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -290,7 +290,7 @@ Remove by array index (check the current order with `kubectl get psmdb my-cluste
 
 **kubectl**
 
-```
+```bash
 kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
   {"op": "remove", "path": "/spec/replsets/1"}
 ]'
@@ -298,7 +298,7 @@ kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
 
 **curl**
 
-```
+```bash
 curl -k -XPATCH \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs/my-cluster-name" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -313,7 +313,7 @@ curl -k -XPATCH \
 
 **kubectl**
 
-```
+```bash
 kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
   {"op": "replace", "path": "/spec/image", "value": "percona/percona-server-mongodb:8.3.13-4"}
 ]'
@@ -321,7 +321,7 @@ kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=json -p='[
 
 **curl**
 
-```
+```bash
 curl -k -XPATCH \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs/my-cluster-name" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -334,17 +334,17 @@ curl -k -XPATCH \
 
 ### Delete a cluster
 
-Deleting the `PerconaServerMongoDB` Custom Resource deletes the cluster. Finalizers control whether PVCs and related objects are removed. By default, PVCs are kept so you can recreate the cluster without losing data. See [Delete the database cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.html#delete-the-database-cluster).
+Deleting the `PerconaServerMongoDB` Custom Resource deletes the cluster. Finalizers control whether PVCs and related objects are removed. By default, PVCs are kept so you can recreate the cluster without losing data. See [Delete the database cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md#delete-the-database-cluster).
 
 **kubectl**
 
-```
+```bash
 kubectl delete psmdb my-cluster-name -n $NAMESPACE
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XDELETE \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbs/my-cluster-name" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -359,14 +359,14 @@ Example for a sharded cluster:
 
 **kubectl**
 
-```
+```bash
 kubectl get secret my-cluster-name-databaseadmin-conn-str -n $NAMESPACE \
   -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XGET \
   "https://$API_SERVER/api/v1/namespaces/$NAMESPACE/secrets/my-cluster-name-databaseadmin-conn-str" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -376,19 +376,19 @@ curl -k -XGET \
   | base64 --decode && echo
 ```
 
-For a non-sharded replica set, use the `databaseAdmin_rs0_connectionStringSrv` key instead. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) for all available keys.
+For a non-sharded replica set, use the `databaseAdmin_rs0_connectionStringSrv` key instead. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) for all available keys.
 
 ## Backup lifecycle
 
-Backup storage, schedules, and retention live on the cluster Custom Resource under `spec.backup`. On-demand backups are separate `PerconaServerMongoDBBackup` objects. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html) and [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.html).
+Backup storage, schedules, and retention live on the cluster Custom Resource under `spec.backup`. On-demand backups are separate `PerconaServerMongoDBBackup` objects. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md) and [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md).
 
-To manage backups, you must configure the backup storage. See [Configure storage for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html) for details.
+To manage backups, you must configure the backup storage. See [Configure storage for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md) for details.
 
 ### Configure backup settings and retention
 
 Patch `spec.backup` on the cluster. Example: enable backups, set a schedule, and keep the last 3 successful backups:
 
-```
+```bash
 kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=merge -p '{
   "spec": {
     "backup": {
@@ -421,7 +421,7 @@ kubectl patch psmdb my-cluster-name -n $NAMESPACE --type=merge -p '{
 }'
 ```
 
-For every backup option, see [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section) and [Make scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html).
+For every backup option, see [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section) and [Make scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md).
 
 Note
 
@@ -431,13 +431,13 @@ A merge patch that replaces `storages` or `tasks` overwrites those objects/array
 
 **kubectl**
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 ```
 
 Example Backup object:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -452,7 +452,7 @@ spec:
 
 **curl**
 
-```
+```bash
 curl -k -XPOST \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbbackups" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -463,7 +463,7 @@ curl -k -XPOST \
 
 `backup.json`:
 
-```
+```json
 {
   "apiVersion": "psmdb.percona.com/v1",
   "kind": "PerconaServerMongoDBBackup",
@@ -485,41 +485,41 @@ curl -k -XPOST \
 
 **kubectl**
 
-```
+```bash
 kubectl get psmdb-backup -n $NAMESPACE
 kubectl get psmdb-backup backup1 -n $NAMESPACE -o jsonpath='{.status.state}{"\n"}{.status.size}{"\n"}{.status.destination}{"\n"}'
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XGET \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbbackups/backup1" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
   -H "Accept: application/json"
 ```
 
-Useful status fields: `status.state` (`waiting`, `running`, `ready`, `error`, …), `status.size`, `status.destination`, `status.type`, `status.completed`. See [Backup status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#perconaservermongodbbackup-status).
+Useful status fields: `status.state` (`waiting`, `running`, `ready`, `error`, …), `status.size`, `status.destination`, `status.type`, `status.completed`. See [Backup status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#perconaservermongodbbackup-status).
 
 ## Restore lifecycle
 
 Restores are `PerconaServerMongoDBRestore` objects. You can restore onto the same cluster, onto a new cluster, run point-in-time recovery, or restore selected namespaces (databases/collections). Details and limitations:
 
-- [Restore on the same cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-the-same-cluster)
-- [Restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-a-new-cluster)
-- [Selective restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#selective-restore)
+- [Restore on the same cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-the-same-cluster)
+- [Restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster)
+- [Selective restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#selective-restore)
 
 ### Restore to the same cluster
 
 **kubectl**
 
-```
+```bash
 kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
 ```
 
 Example Restore object:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -531,7 +531,7 @@ spec:
 
 **curl**
 
-```
+```bash
 curl -k -XPOST \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbrestores" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
@@ -542,7 +542,7 @@ curl -k -XPOST \
 
 `restore.json`:
 
-```
+```json
 {
   "apiVersion": "psmdb.percona.com/v1",
   "kind": "PerconaServerMongoDBRestore",
@@ -561,13 +561,13 @@ curl -k -XPOST \
 1. Create the target `PerconaServerMongoDB` cluster (create flow above).
 1. Create a `PerconaServerMongoDBRestore` that points at that cluster and at the backup source (often via `spec.backupSource` when the backup object does not exist in the new environment).
 
-See [Restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#restore-on-a-new-cluster) for storage, Secrets, and `backupSource` examples.
+See [Restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster) for storage, Secrets, and `backupSource` examples.
 
 ### Selective (partial) restore
 
 For a logical backup, you can restore specific databases or collections with `spec.selective`:
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBRestore
 metadata:
@@ -586,18 +586,18 @@ spec:
 
 **kubectl**
 
-```
+```bash
 kubectl get psmdb-restore -n $NAMESPACE
 kubectl get psmdb-restore restore1 -n $NAMESPACE -o jsonpath='{.status.state}{"\n"}'
 ```
 
 **curl**
 
-```
+```bash
 curl -k -XGET \
   "https://$API_SERVER/apis/psmdb.percona.com/v1/namespaces/$NAMESPACE/perconaservermongodbrestores/restore1" \
   -H "Authorization: Bearer $KUBE_TOKEN" \
   -H "Accept: application/json"
 ```
 
-See [Restore status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#perconaservermongodbrestore-status).
+See [Restore status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#perconaservermongodbrestore-status).

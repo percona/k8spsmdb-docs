@@ -134,7 +134,7 @@ Logical backups need to be encrypted on the cloud.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md"></head>
   
   
     
@@ -144,7 +144,7 @@ Logical backups need to be encrypted on the cloud.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6864,7 +6864,7 @@ Starting from the version 1.15.0, the Operator supports Server Side Encryption e
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Set the following Custom Resource options in the <code>deploy/cr.yaml</code> configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">storages</span><span class="p p-Indicator">:</span>
 <span class="w">    </span><span class="nt">my-s3</span><span class="p">:</span>
@@ -6882,7 +6882,7 @@ stored in the AWS KMS. It should look similar to the following example value:
 <div class="tabbed-block">
 <p>You can avoid storing your <code>kmsKeyID</code> in Custom Resource, and put it into a
 dedicated Secrets object. Define your secret in YAML as follows:</p>
-<div class="highlight"><span class="filename">deploy/sse-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><span class="filename">deploy/sse-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-sse</span>
@@ -6894,10 +6894,10 @@ dedicated Secrets object. Define your secret in YAML as follows:</p>
 stored in the AWS KMS. It should look similar to the following example value:
 <code>128887dd-d583-43f2-b3f9-d12036d32b12</code>.</p>
 <p>When the YAML file is ready, apply it to create the Secret:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/sse-secret.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/sse-secret.yaml
 </code></pre></div>
 <p>After creating the Secret, set the following Custom Resource options in the <code>deploy/cr.yaml</code> configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">secrets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">sse</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-sse</span>
 <span class="nn">...</span>
@@ -6928,7 +6928,7 @@ encryption key and other needed options:</p>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Set the following Custom Resource options in the <code>deploy/cr.yaml</code> configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">storages</span><span class="p p-Indicator">:</span>
 <span class="w">    </span><span class="nt">my-s3</span><span class="p">:</span>
@@ -6946,7 +6946,7 @@ encryption key encoded in base64.</p>
 <div class="tabbed-block">
 <p>You can avoid storing your encryption key in Custom Resource, and put it
 into a dedicated Secrets object. Define your secret in YAML as follows:</p>
-<div class="highlight"><span class="filename">deploy/sse-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><span class="filename">deploy/sse-secret.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-sse</span>
@@ -6957,10 +6957,10 @@ into a dedicated Secrets object. Define your secret in YAML as follows:</p>
 <p>Here <code>&lt;your_encryption_key_in_base64&gt;</code> should be substituted with the actual
 encryption key encoded in base64.</p>
 <p>When the YAML file is ready, apply it to create the Secret:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/sse-secret.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/sse-secret.yaml
 </code></pre></div>
 <p>After creating the Secret, set the following Custom Resource options in the <code>deploy/cr.yaml</code> configuration file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">secrets</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">sse</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-sse</span>
 <span class="nn">...</span>
@@ -6984,19 +6984,19 @@ encryption key encoded in base64.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_3_1">in Linux</label><label for="__tabbed_3_2">in macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'plain-text-string'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'plain-text-string'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block"></div>
 </div>
 </div>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'plain-text-string'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'plain-text-string'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 </code></pre></div>
 </div>
 <h2 id="verify-that-encryption-is-applied">Verify that encryption is applied<a data-markdown-ignore class="headerlink" href="#verify-that-encryption-is-applied" title="Permanent link">¶</a></h2>
 <p>Encryption failures are silent from the cluster’s side: an unencrypted backup completes
 exactly like an encrypted one. Take a backup and confirm it succeeds:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>

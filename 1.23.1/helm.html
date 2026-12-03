@@ -133,7 +133,7 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md"></head>
   
   
     
@@ -143,7 +143,7 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6940,18 +6940,18 @@ A Helm <a href="https://helm.sh/docs/topics/charts/">chart  <span class="twemoji
 <li>
 <p>Add the Percona’s Helm charts repository and make your Helm client up to
     date with it:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>percona<span class="w"> </span>https://percona.github.io/percona-helm-charts/
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>percona<span class="w"> </span>https://percona.github.io/percona-helm-charts/
 helm<span class="w"> </span>repo<span class="w"> </span>update
 </code></pre></div>
 </li>
 <li>
 <p>It is a good practice to isolate workloads in Kubernetes via namespaces. Create a namespace:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Install the Percona Server for MongoDB Operator Custom Resource Definitions (CRDs) first. You can later use this chart to manage and upgrade CRDs independently using Helm or GitOps tools.</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
 </code></pre></div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -6960,14 +6960,14 @@ helm<span class="w"> </span>repo<span class="w"> </span>update
 </li>
 <li>
 <p>Install Percona Operator for MongoDB Deployment. Replace the <code>namespace</code> with the name of your namespace:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
 </code></pre></div>
 <p>The <code>my-op</code> parameter in the above example is the name of <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">a new release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 which is created for the Operator when you install its Helm chart (use any
 name you like).</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>NAME: my-op
+<div class="language-text highlight"><pre><span></span><code>NAME: my-op
 LAST DEPLOYED: Mon Jan 19 11:45:12 2026
 NAMESPACE: &lt;namespace&gt;
 STATUS: deployed
@@ -6980,14 +6980,14 @@ NOTES:
 </li>
 <li>
 <p>Install Percona Server for MongoDB:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The <code>cluster1</code> parameter is the name of <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">a new release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 which is created for the Percona Server for MongoDB when you install its Helm
 chart (use any name you like).</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>NAME: cluster1
+<div class="language-text highlight"><pre><span></span><code>NAME: cluster1
 LAST DEPLOYED: Mon Jan 19 12:19:37 2026
 NAMESPACE: &lt;namespace&gt;
 STATUS: deployed
@@ -7000,13 +7000,13 @@ NOTES:
 </li>
 <li>
 <p>Check the Operator and the Percona Server for MongoDB Pods status.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The creation process may take some time. When the process is over your
 cluster obtains the <code>ready</code> status. </p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME              ENDPOINT                                           STATUS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME              ENDPOINT                                           STATUS   AGE
 cluster1-psmdb-db   cluster1-psmdb-db-mongos.&lt;namespace&gt;.svc.cluster.local:27017   ready    5m26s
 </code></pre></div>
 </details>

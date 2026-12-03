@@ -8,56 +8,56 @@ In the following examples we will access the container `mongod` of the `my-clust
 
 - Run `date` command:
 
-  ```
+  ```bash
   kubectl exec -ti my-cluster-name-rs0-0 -c mongod -- date
   ```
 
   Expected output
 
-  ```
+  ```text
   Thu Nov 24 10:01:17 UTC 2022
   ```
 
   You will see an error if the command is not present in a container. For example, trying to run the `time` command, which is not present in the container, by executing `kubectl exec -ti my-cluster-name-rs0-0 -c mongod -- time` would show the following result:
 
-  ```
+  ```text
   OCI runtime exec failed: exec failed: unable to start container process: exec: "time": executable file not found in $PATH: unknown command terminated with exit code 126
   ```
 
 - Print `/var/log/mongo/mongod.log` file to a terminal:
 
-  ```
+  ```bash
   kubectl exec -ti my-cluster-name-rs0-0 -c mongod -- cat /var/log/mongo/mongod.log
   ```
 
 - Similarly, you can open an Interactive terminal, execute a pair of commands in the container, and exit:
 
-  ```
+  ```bash
   kubectl exec -ti my-cluster-name-rs0-0 -c mongod -- bash
   ```
 
   Expected output
 
-  ```
+  ```text
   [mongodb@my-cluster-name-rs0-0 db]$
   ```
 
-  ```
+  ```bash
   cat /etc/hostname
   ```
 
   Expected output
 
-  ```
+  ```text
   my-cluster-name-rs0-0
   ```
 
-  ```
+  ```bash
   ls /var/log/mongo/mongod.log 
   ls /var/log/mongo/mongod.log
   ```
 
-  ```
+  ```bash
   exit
   ```
 
@@ -69,13 +69,13 @@ You can prevent such infinite boot loop by putting the Percona Server for MongoD
 
 For example, you can do it for the `mongod` container of an appropriate Percona Server for MongoDB Pod as follows:
 
-```
+```bash
 kubectl exec -it my-cluster-name-cfg-0 -c mongod -- sh -c 'touch /data/db/sleep-forever'
 ```
 
 If `mongod` container can’t start, you can use `backup-agent` container instead:
 
-```
+```bash
 kubectl exec -it my-cluster-name-cfg-0 -c backup-agent -- sh -c 'touch /data/db/sleep-forever'
 ```
 

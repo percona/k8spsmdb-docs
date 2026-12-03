@@ -34,7 +34,7 @@ Specifies the name of the MongoDB cluster to restore.
 
 ### `storageName`
 
-Specifies the name of the storage where a backup is located. The storage name must match the name in the `backup.storages` subsection of the `deploy/cr.yaml` file. Use this option together with the `backupSource` option. For more information on the flow and restore steps, see [Restore from a backup on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#approach-2-the-storage-is-defined-on-target)
+Specifies the name of the storage where a backup is located. The storage name must match the name in the `backup.storages` subsection of the `deploy/cr.yaml` file. Use this option together with the `backupSource` option. For more information on the flow and restore steps, see [Restore from a backup on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#approach-2-the-storage-is-defined-on-target)
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -70,7 +70,7 @@ Specifies the list of namespaces to restore. The namespace has the format `<db.c
 
 ### `selective.nsFrom`
 
-Specifies the source namespace to restore from when remapping a namespace during a selective restore. The namespace has the format `<db.collection>`. Use it together with the `selective.nsTo` option: both must be set, and they must not be the same. Read more about [restoring a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.html).
+Specifies the source namespace to restore from when remapping a namespace during a selective restore. The namespace has the format `<db.collection>`. Use it together with the `selective.nsTo` option: both must be set, and they must not be the same. Read more about [restoring a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md).
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -78,7 +78,7 @@ Specifies the source namespace to restore from when remapping a namespace during
 
 ### `selective.nsTo`
 
-Specifies the target namespace to restore to when remapping a namespace during a selective restore. The collection from `selective.nsFrom` is restored under this name. The namespace has the format `<db.collection>`. Use it together with the `selective.nsFrom` option: both must be set, and they must not be the same. Read more about [restoring a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.html).
+Specifies the target namespace to restore to when remapping a namespace during a selective restore. The collection from `selective.nsFrom` is restored under this name. The namespace has the format `<db.collection>`. Use it together with the `selective.nsFrom` option: both must be set, and they must not be the same. Read more about [restoring a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md).
 
 | Value type | Example               |
 | ---------- | --------------------- |
@@ -86,7 +86,7 @@ Specifies the target namespace to restore to when remapping a namespace during a
 
 ## `replsetRemapping`
 
-Defines mapping between source and target replica set names during a restore. This should be a dictionary where each key is the replica set name from the source cluster, and the corresponding value is the desired replica set name in the target cluster. Read more about [restores to the cluster with different replica set names](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#with-different-replica-set-names).
+Defines mapping between source and target replica set names during a restore. This should be a dictionary where each key is the replica set name from the source cluster, and the corresponding value is the desired replica set name in the target cluster. Read more about [restores to the cluster with different replica set names](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#with-different-replica-set-names).
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -94,7 +94,7 @@ Defines mapping between source and target replica set names during a restore. Th
 
 ## The `pitr` subsection
 
-Controls how to make a point-in-time restore. Read more about [restoring to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.html).
+Controls how to make a point-in-time restore. Read more about [restoring to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md).
 
 ### `pitr.type`
 
@@ -125,7 +125,7 @@ Contains the configuration options to restore from a backup made in a different 
 
 Specifies the backup type. Available options: `logical`, `physical`, `incremental`, `external`.
 
-Use `external` when restoring from [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.html#make-a-restore-to-a-new-cluster).
+Use `external` when restoring from [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md#make-a-restore-to-a-new-cluster).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -144,7 +144,7 @@ Each item includes:
 
 Example:
 
-```
+```yaml
 backupSource:
   type: external
   snapshots:

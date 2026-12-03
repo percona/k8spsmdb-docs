@@ -134,7 +134,7 @@ logs with the kubectl logs command:">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md"></head>
   
   
     
@@ -144,7 +144,7 @@ logs with the kubectl logs command:">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6799,33 +6799,33 @@ logs with the <code>kubectl logs</code> command:</p>
 <ul>
 <li>
 <p>Check logs of the <code>mongod</code> container:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod
 </code></pre></div>
 </li>
 <li>
 <p>Check logs of the <code>pmm-client</code> container:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>pmm-client
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>pmm-client
 </code></pre></div>
 </li>
 <li>
 <p>Filter logs of the <code>mongod</code> container which are not older than 600 seconds:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--since<span class="o">=</span>600s
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--since<span class="o">=</span>600s
 </code></pre></div>
 </li>
 <li>
 <p>Check logs of a previous instantiation of the <code>mongod</code> container, if any:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--previous
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--previous
 </code></pre></div>
 </li>
 <li>
 <p>Check logs of the <code>mongod</code> container, parsing the output with <a href="https://stedolan.github.io/jq/">jq JSON processor  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-f<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-R<span class="w"> </span><span class="s1">'fromjson?'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-f<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-R<span class="w"> </span><span class="s1">'fromjson?'</span>
 </code></pre></div>
 </li>
 </ul>
 <h2 id="changing-logs-representation">Changing logs representation<a data-markdown-ignore class="headerlink" href="#changing-logs-representation" title="Permanent link">¶</a></h2>
 <p>You can also change the representation of logs: either use structured representation, which produces a parsing-friendly JSON, or use traditional console-friendly logging with specific level. Changing representation of logs is possible by editing the <code>deploy/operator.yml</code> file, which sets the following environment variables with self-speaking names and values:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">name</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">LOG_STRUCTURED</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">'false'</span>

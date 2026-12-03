@@ -134,7 +134,7 @@ monitoring solutions, etc.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md"></head>
   
   
     
@@ -144,7 +144,7 @@ monitoring solutions, etc.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6922,7 +6922,7 @@ Config Servers, and mongos Pods. Just use <code>sidecars</code> subsection in th
 <code>replsets</code>, <code>sharding.configsvrReplSet</code>, and <code>sharding.mongos</code> of the
 <code>deploy/cr.yaml</code> configuration file. In this subsection, you should specify
 the name and image of your container and possibly a command to run:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">....</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">sidecars</span><span class="p p-Indicator">:</span>
@@ -6933,15 +6933,15 @@ the name and image of your container and possibly a command to run:</p>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">....</span>
 </code></pre></div>
 <p>Apply your modifications as usual:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 <p>Running <code>kubectl describe</code> command for the appropriate Pod can bring you the
 information about the newly created container:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>my-cluster-name-rs0-0
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>my-cluster-name-rs0-0
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>....
+<div class="language-text no-copy highlight"><pre><span></span><code>....
 Containers:
 ....
 rs-sidecar-0:
@@ -6967,7 +6967,7 @@ rs-sidecar-0:
 </details>
 <h2 id="getting-shell-access-to-a-sidecar-container">Getting shell access to a sidecar container<a data-markdown-ignore class="headerlink" href="#getting-shell-access-to-a-sidecar-container" title="Permanent link">¶</a></h2>
 <p>You can login to your sidecar container as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>rs-sidecar-0<span class="w"> </span>--<span class="w"> </span>sh
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>rs-sidecar-0<span class="w"> </span>--<span class="w"> </span>sh
 /<span class="w"> </span><span class="c1">#</span>
 </code></pre></div>
 <h2 id="mount-volumes-into-sidecar-containers">Mount volumes into sidecar containers<a data-markdown-ignore class="headerlink" href="#mount-volumes-into-sidecar-containers" title="Permanent link">¶</a></h2>
@@ -6983,7 +6983,7 @@ without specifying any non-important details.</p>
 <p>The following example requests 1G storage with <code>sidecar-volume-claim</code>
 PersistentVolumeClaim, and mounts the correspondent Persistent Volume to the
 <code>rs-sidecar-0</code> container’s filesystem under the <code>/volume0</code> directory:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">sidecars</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">busybox</span>
 <span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"/bin/sh"</span><span class="p p-Indicator">]</span>
@@ -7018,7 +7018,7 @@ to pass the information which needs additional protection (e.g. passwords), to
 the container. Secrets are stored with the Kubernetes API and mounted to the
 container as RAM-stored files.</p>
 <p>You can mount a secret volume via the <code>sidecarVolumes</code> subsection as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">sidecars</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">busybox</span>
 <span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"/bin/sh"</span><span class="p p-Indicator">]</span>
@@ -7045,7 +7045,7 @@ and mounts it to the <code>rs-sidecar-0</code> container’s filesystem under th
 to pass some configuration data to the container. Secrets are stored with the
 Kubernetes API and mounted to the container as RAM-stored files.</p>
 <p>You can mount a configMap volume via the <code>sidecarVolumes</code> subsection as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">sidecars</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">busybox</span>
 <span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"/bin/sh"</span><span class="p p-Indicator">]</span>

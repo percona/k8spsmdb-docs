@@ -135,7 +135,7 @@ the same thing you’d do to recover from real data loss.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.md"></head>
   
   
     
@@ -145,7 +145,7 @@ the same thing you’d do to recover from real data loss.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6912,37 +6912,37 @@ the same thing you’d do to recover from real data loss.</p>
 <h2 id="delete-the-test-data">Delete the test data<a data-markdown-ignore class="headerlink" href="#delete-the-test-data" title="Permanent link">¶</a></h2>
 <p>To confirm the restore actually recovers your data rather than just running the mechanics,
 remove the <code>test</code> collection you created in <a href="connect.html#insert-sample-data">Insert sample data</a>:</p>
-<div class="highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">drop</span><span class="p">()</span>
+<div class="language-javascript highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">drop</span><span class="p">()</span>
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="no-copy highlight"><pre><span></span><code>true
+<div class="language-text no-copy highlight"><pre><span></span><code>true
 </code></pre></div>
 </details>
 <p>Confirm the collection is gone:</p>
-<div class="highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">()</span>
+<div class="language-javascript highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">()</span>
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="no-copy highlight"><pre><span></span><code>0
+<div class="language-text no-copy highlight"><pre><span></span><code>0
 </code></pre></div>
 </details>
 <h2 class="power-number" id="restore-from-the-backup">Restore from the backup<a data-markdown-ignore class="headerlink" href="#restore-from-the-backup" title="Permanent link">¶</a></h2>
 <ol>
 <li>
 <p>Verify the backup is ready:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                           TYPE      SIZE       STATUS   COMPLETED   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                           TYPE      SIZE       STATUS   COMPLETED   AGE
 backup1   my-cluster-name   s3-us-west   s3://my-bucket/2025-09-23T10:34:59Z   logical   105.44MB   ready    5m          5m
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Edit the <a href="https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/backup/restore.yaml"><code>deploy/backup/restore.yaml</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> file and specify the following keys:</p>
-<div class="highlight"><span class="filename">deploy/backup/restore.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">deploy/backup/restore.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBRestore</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restore1</span>
@@ -6953,16 +6953,16 @@ backup1   my-cluster-name   s3-us-west   s3://my-bucket/2025-09-23T10:34:59Z   l
 </li>
 <li>
 <p>Apply the configuration. This instructs the Operator to start the restore. Specify your namespace instead of the <code>&lt;namespace&gt;</code> placeholder:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/restore.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/restore.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Track the restore progress:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME       CLUSTER           STATUS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME       CLUSTER           STATUS   AGE
 restore1   my-cluster-name   ready    47s
 </code></pre></div>
 </details>
@@ -6973,11 +6973,11 @@ restore1   my-cluster-name   ready    47s
 <p>Connect to the database the same way you did in <a href="connect.html">Connect and insert sample
 data</a>, and confirm the sample data from <a href="connect.html#insert-sample-data">Insert sample
 data</a> is back:</p>
-<div class="highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">()</span>
+<div class="language-javascript highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">()</span>
 </code></pre></div>
 <details class="example">
 <summary>Output</summary>
-<div class="no-copy highlight"><pre><span></span><code>50
+<div class="language-text no-copy highlight"><pre><span></span><code>50
 </code></pre></div>
 </details>
 <h2 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>

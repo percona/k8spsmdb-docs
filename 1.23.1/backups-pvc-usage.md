@@ -2,15 +2,15 @@
 
 # Use PVC snapshots for backups and restores
 
-Once you [configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.html), you can use them for backups and restores.
+Once you [configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md), you can use them for backups and restores.
 
 ## Configure remote backup storage in the cluster
 
-PBM requires access to remote backup storage to store backup metadata and oplog files. Therefore, you must configure at least one backup storage and define it in your cluster resource. Refer to the [storage setup guides](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html#storage-setup-guides) to find the corresponding tutorial for your storage service.
+PBM requires access to remote backup storage to store backup metadata and oplog files. Therefore, you must configure at least one backup storage and define it in your cluster resource. Refer to the [storage setup guides](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md#storage-setup-guides) to find the corresponding tutorial for your storage service.
 
 Here’s the example configuration for the S3 storage:
 
-```
+```yaml
 spec:
   backup:
     enabled: true
@@ -29,11 +29,11 @@ spec:
    - `metadata.name` - the name of the backup
    - `spec.clusterName` - the name of your cluster. Run `kubectl get psmdb -n $NAMESPACE` to find out the cluster name.
    - `spec.type` - is the type. Set it to `external`
-   - `spec.volumeSnapshotClass` - Specify the name of the `VolumeSnapshotClass` resource that your cluster has or [you have configured](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.html)
+   - `spec.volumeSnapshotClass` - Specify the name of the `VolumeSnapshotClass` resource that your cluster has or [you have configured](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md)
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDBBackup
    metadata:
@@ -46,27 +46,27 @@ spec:
 
 1. Start the backup:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
    ```
 
 1. Monitor the backup progress:
 
-   ```
+   ```bash
    kubectl get psmdb-backup -n $NAMESPACE
    kubectl describe psmdb-backup my-snapshot-backup -n $NAMESPACE
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME                 CLUSTER           STORAGE   DESTINATION   TYPE       SIZE   STATUS   COMPLETED   AGE
    my-snapshot-backup   my-cluster-name             external             ready    5m          5m
    ```
 
    The Backup `status.snapshots` field lists each replica set and snapshot name:
 
-   ```
+   ```yaml
    status:
      type: external
      state: ready
@@ -82,13 +82,13 @@ spec:
 
 1. List created snapshots:
 
-   ```
+   ```bash
    kubectl get volumesnapshot -n $NAMESPACE
    ```
 
    Sample output
 
-   ```
+   ```text
    backup-snapshot-rs0             true         mongod-data-my-cluster-name-rs0-1                           3Gi           gke-snapshot-class   snapcontent-405dfe0c-c90c-4030-9c9a-c2040f8aca4a   4h58m          4h58m
    ```
 
@@ -99,9 +99,9 @@ spec:
    - Set the schedule,
    - Specify the `type` as `external`
    - Reference the VolumeSnapshot Class for the `volumeSnapshotClass`
-   - Configure the [retention policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.html#configure-backup-retention)
+   - Configure the [retention policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md#configure-backup-retention)
 
-   ```
+   ```yaml
    backup:
      enabled: true
      storages:
@@ -125,13 +125,13 @@ spec:
 
 1. Start the backup:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
 The Operator creates a `PerconaServerMongoDBBackup` resource for each scheduled run. Retention with `deleteFromStorage: true` removes old `VolumeSnapshot` objects and PBM metadata when backups age out.
 
-See [Making scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html) for general scheduling and retention concepts.
+See [Making scheduled backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md) for general scheduling and retention concepts.
 
 ## Make an in-place restore from a PVC snapshot backup
 
@@ -143,19 +143,19 @@ You can only restore the data in the PVC snapshot up to the time when the backup
 
 1. Export your namespace as an environment variable. Replace the `<namespace>` placeholder with your value:
 
-   ```
+   ```bash
    export NAMESPACE=<namespace>
    ```
 
 1. Get the backup information. List the backups using this command:
 
-   ```
+   ```bash
    kubectl get psmdb-backup -n $NAMESPACE
    ```
 
 1. Get cluster information. List available clusters using this command:
 
-   ```
+   ```bash
    kubectl get psmdb -n $NAMESPACE
    ```
 
@@ -167,7 +167,7 @@ To make an in-place restore, do the following:
    - `spec.clusterName` - the name of your cluster
    - `spec.backupName` - the name of the external backup to restore from
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDBRestore
    metadata:
@@ -179,13 +179,13 @@ To make an in-place restore, do the following:
 
 1. Apply the restore:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
    ```
 
 1. Monitor the restore state:
 
-   ```
+   ```bash
    kubectl get psmdb-restore -n $NAMESPACE
    kubectl describe psmdb-restore my-snapshot-restore -n $NAMESPACE
    ```
@@ -201,7 +201,7 @@ To make an in-place restore, do the following:
 
 1. Inspect restore conditions:
 
-   ```
+   ```bash
    kubectl get psmdb-restore my-snapshot-restore -n $NAMESPACE -o jsonpath='{range .status.conditions[*]}{.type}{"\t"}{.status}{"\t"}{.reason}{"\n"}{end}'
    ```
 
@@ -214,7 +214,7 @@ You can use a PVC snapshot to restore data to a **different cluster** or when yo
 ### Preconditions
 
 1. When restoring to a new cluster, make sure it has a Secrets object with the same user passwords as in the original cluster.
-1. When using data-at-rest encryption, set the corresponding encryption key of the target cluster. Find more details about encryption in [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html). The name of the required Secrets object can be found out from the spec.secrets key in the `deploy/cr.yaml` (`my-cluster-name-secrets` by default).
+1. When using data-at-rest encryption, set the corresponding encryption key of the target cluster. Find more details about encryption in [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md). The name of the required Secrets object can be found out from the spec.secrets key in the `deploy/cr.yaml` (`my-cluster-name-secrets` by default).
 1. Enable backups and configure the remote backup storage on the target cluster before starting the restore.
 
 To make a restore to a new cluster, do the following:
@@ -242,7 +242,7 @@ To make a restore to a new cluster, do the following:
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDBRestore
    metadata:
@@ -262,13 +262,13 @@ To make a restore to a new cluster, do the following:
 
 1. Apply the configuration to start the restore:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/restore.yaml -n $NAMESPACE
    ```
 
 1. Monitor the restore state:
 
-   ```
+   ```bash
    kubectl get psmdb-restore -n $NAMESPACE
    kubectl describe psmdb-restore my-snapshot-restore -n $NAMESPACE
    ```
@@ -284,7 +284,7 @@ To make a restore to a new cluster, do the following:
 
 1. Inspect restore conditions:
 
-   ```
+   ```bash
    kubectl get psmdb-restore my-snapshot-restore -n $NAMESPACE -o jsonpath='{range .status.conditions[*]}{.type}{"\t"}{.status}{"\t"}{.reason}{"\n"}{end}'
    ```
 
@@ -294,7 +294,7 @@ To make a restore to a new cluster, do the following:
 
 1. Verify cluster health:
 
-   ```
+   ```bash
    kubectl get psmdb -n $NAMESPACE
    kubectl get pods -n $NAMESPACE
    ```
@@ -310,4 +310,4 @@ To make a restore to a new cluster, do the following:
 | PVC not recreated            | Source `VolumeSnapshot` exists and is `readyToUse`; name matches `status.snapshots`                                 |
 | Encryption errors            | For PBM-assisted backups, Operator supplies `db` config; verify encryption settings match the backup source cluster |
 
-For logical and physical restore procedures, see [Restore the cluster from a previously saved backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html).
+For logical and physical restore procedures, see [Restore the cluster from a previously saved backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md).

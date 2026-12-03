@@ -24,7 +24,7 @@ For every new user in the `deploy/cr.yaml` configuration file, specify the follo
 
 Here’s the example configuration:
 
-```
+```yaml
 ...
 users:
   - name: my-user
@@ -43,7 +43,7 @@ After you apply the configuration, the Operator creates a Secret named `<cluster
 
 ### Generate user passwords manually
 
-If you don’t want the Operator to generate a user password automatically, you can create a Secret resource that contains the user password. Then specify a reference to this Secret resource in the `passwordSecretRef` key. You can find a detailed description of the corresponding options in the [Custom Resource reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-users-section).
+If you don’t want the Operator to generate a user password automatically, you can create a Secret resource that contains the user password. Then specify a reference to this Secret resource in the `passwordSecretRef` key. You can find a detailed description of the corresponding options in the [Custom Resource reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-users-section).
 
 Here’s how to do it:
 
@@ -51,7 +51,7 @@ Here’s how to do it:
 
    my-secret.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -63,7 +63,7 @@ Here’s how to do it:
 
 1. Create a Secret object:
 
-   ```
+   ```bash
    kubectl apply -f my-secret.yaml
    ```
 
@@ -71,7 +71,7 @@ Here’s how to do it:
 
    deploy/cr.yaml
 
-   ```
+   ```yaml
    ...
    users:
      - name: my-user
@@ -88,7 +88,7 @@ Here’s how to do it:
 
 1. Apply the configuration to create users:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
@@ -122,7 +122,7 @@ Here’s what you can do with actions:
 
 The following example shows how the `roles` subsection may look:
 
-```
+```yaml
 roles:
     - role: my-role
       db: admin
@@ -144,7 +144,7 @@ roles:
           db: admin
 ```
 
-Find more information about available options and their accepted values in the [roles subsection of the Custom Resource reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#roles-section).
+Find more information about available options and their accepted values in the [roles subsection of the Custom Resource reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#roles-section).
 
 ### Delete users and roles
 
@@ -162,19 +162,19 @@ You can create application-level users manually. Run the commands below, substit
 
 1. Connect to Percona Server for MongoDB:
 
-   ```
+   ```bash
    kubectl run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
    ```
 
    Sample output
 
-   ```
+   ```text
    mongodb@percona-client:/$
    ```
 
 1. Start the `mongosh` session and create a user:
 
-   ```
+   ```bash
    mongosh "mongodb://userAdmin:userAdmin123456@my-cluster-name--mongos.<namespace name>.svc.cluster.local/admin?ssl=false"
    rs0:PRIMARY> db.createUser({
        user: "myApp",
@@ -190,7 +190,7 @@ You can create application-level users manually. Run the commands below, substit
 
 1. Test the newly created user:
 
-   ```
+   ```text
    rs0:PRIMARY> use myApp
    rs0:PRIMARY> db.test.insert({ x: 1 })
    rs0:PRIMARY> db.test.findOne()
@@ -200,19 +200,19 @@ You can create application-level users manually. Run the commands below, substit
 
 1. Connect to Percona Server for MongoDB:
 
-   ```
+   ```bash
    kubectl run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
    ```
 
    Sample output
 
-   ```
+   ```text
    mongodb@percona-client:/$
    ```
 
 1. Start the `mongosh` session and create a user:
 
-   ```
+   ```bash
    mongosh "mongodb+srv://userAdmin:userAdmin123456@my-cluster-name-rs0.<namespace name>.svc.cluster.local/admin?replicaSet=rs0&ssl=false"
    rs0:PRIMARY> db.createUser({
        user: "myApp",
@@ -228,7 +228,7 @@ You can create application-level users manually. Run the commands below, substit
 
 1. Test the newly created user:
 
-   ```
+   ```text
    rs0:PRIMARY> use myApp
    rs0:PRIMARY> db.test.insert({ x: 1 })
    rs0:PRIMARY> db.test.findOne()

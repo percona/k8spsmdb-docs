@@ -26,25 +26,25 @@ You must specify the following information:
 
 - `metadata.name` is the name of the Kubernetes secret which you will reference in the Custom Resource
 - `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are base64-encoded keys to access your S3 storage
-- `AWS_SESSION_TOKEN` is an optional base64-encoded session token. Add it if your storage gives you temporary credentials, for example through MinIO Security Token Service. Available starting with version 1.24.0. To keep temporary credentials valid, see [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials)
+- `AWS_SESSION_TOKEN` is an optional base64-encoded session token. Add it if your storage gives you temporary credentials, for example through MinIO Security Token Service. Available starting with version 1.24.0. To keep temporary credentials valid, see [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md#use-temporary-credentials)
 
 Use the following command to encode the keys:
 
 **in Linux**
 
-```
+```bash
 echo -n 'plain-text-string' | base64 --wrap=0
 ```
 
 **in macOS**
 
-```
+```bash
 echo -n 'plain-text-string' | base64
 ```
 
 Here’s the example configuration of the Secret file:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -57,13 +57,13 @@ data:
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
 Create the Secret object with this file:
 
-```
+```bash
 kubectl apply -f deploy/backup-s3.yaml -n $NAMESPACE
 ```
 
@@ -85,7 +85,7 @@ kubectl apply -f deploy/backup-s3.yaml -n $NAMESPACE
 
    Here’s the example configuration for MinIO storage:
 
-   ```
+   ```yaml
    backup:
      storages:
        minio:
@@ -102,7 +102,7 @@ kubectl apply -f deploy/backup-s3.yaml -n $NAMESPACE
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -121,7 +121,7 @@ To configure TLS verification with custom certificates, do the following:
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    ...
    backup:
      ...
@@ -140,9 +140,9 @@ To configure TLS verification with custom certificates, do the following:
 
    After you apply the configuration, the Operator passes your custom certificate configuration to `pbm-agents`. `pbm-agents` then use it to securely verify TLS communication with S3 storage during backups and restores.
 
-You may use [several S3 storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html) for backups and may have TLS / SSL certificates for secure communication with each storage. In this case, the Operator merges the certificates into a single `ca-bundle.crt` file and passes it to PBM. When connecting to a specific S3 storage, PBM finds the corresponding certificate and uses it to securely verify TLS communication with this storage.
+You may use [several S3 storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md) for backups and may have TLS / SSL certificates for secure communication with each storage. In this case, the Operator merges the certificates into a single `ca-bundle.crt` file and passes it to PBM. When connecting to a specific S3 storage, PBM finds the corresponding certificate and uses it to securely verify TLS communication with this storage.
 
-To encrypt backups at rest, see [Enable server-side encryption for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html).
+To encrypt backups at rest, see [Enable server-side encryption for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md).
 
 ## Verify the storage works
 
@@ -152,7 +152,7 @@ Set `spec.storageName` to the storage name you defined under `backup.storages` (
 
 deploy/backup/backup.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -164,9 +164,9 @@ spec:
 
 Apply it and watch the backup:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).

@@ -4,17 +4,17 @@
 
 This tutorial shows how to configure [Percona ClusterSync for MongoDB (PCSM)](https://docs.percona.com/percona-clustersync-for-mongodb/) with the Operator, start replication from a source MongoDB deployment to an Operator-managed target cluster, and manage the replication lifecycle.
 
-For concepts, architecture, modes, and limitations, see [Real-time replication and near-zero downtime migration with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html).
+For concepts, architecture, modes, and limitations, see [Real-time replication and near-zero downtime migration with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md).
 
 ## Prerequisites
 
 Before you start, make sure that:
 
 - You run Percona Operator for MongoDB **1.23.0** or later.
-- The source and target MongoDB versions are supported. See [Supported MongoDB deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#supported-mongodb-deployments).
+- The source and target MongoDB versions are supported. See [Supported MongoDB deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#supported-mongodb-deployments).
 - The source and target topologies are supported: replica set to replica set, sharded cluster to sharded cluster, or sharded cluster to replica set.
 - The PCSM Pod can reach the source cluster endpoint over the network.
-- You understand the [limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#limitations), including that users and roles are not synchronized and initial sync is not resumable after a hard failure.
+- You understand the [limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#limitations), including that users and roles are not synchronized and initial sync is not resumable after a hard failure.
 
 This tutorial demonstrates how to set up PCSM with both the source and target clusters deployed as sharded clusters in Kubernetes within the same namespace. This configuration is useful for testing or demonstration purposes. In production environments, source and target clusters are typically deployed in separate environments or networks. In such scenarios, ensure that the PCSM Deployment managed by the Operator has network connectivity to the source cluster.
 
@@ -32,7 +32,7 @@ Replace them with your values, if needed.
 
 Percona ClusterSync for MongoDB (PCSM) image and version used in this tutorial are:
 
-```
+```text
 percona/percona-clustersync-mongodb:1.1.0
 ```
 
@@ -42,14 +42,14 @@ percona/percona-clustersync-mongodb:1.1.0
 
 1. Clone the Percona Operator repository to get access to sample manifests and configuration files:
 
-   ```
+   ```bash
    git clone -b v1.23.1 https://github.com/percona/percona-server-mongodb-operator.git
    cd percona-server-mongodb-operator
    ```
 
 1. Set namespace as environment variable:
 
-   ```
+   ```bash
    export NAMESPACE="psmdb-operator"
    ```
 
@@ -59,17 +59,17 @@ The Operator manages every cluster in the namespace it watches, so one Operator 
 
 1. Create the namespace:
 
-   ```
+   ```bash
    kubectl create namespace $NAMESPACE
    ```
 
 1. Deploy the Operator in it:
 
-   ```
+   ```bash
    kubectl apply --server-side -f deploy/bundle.yaml -n $NAMESPACE
    ```
 
-If the source cluster runs in another namespace, deploy a separate Operator there, or install one Operator in [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html) to watch both namespaces.
+If the source cluster runs in another namespace, deploy a separate Operator there, or install one Operator in [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md) to watch both namespaces.
 
 ### 3. Deploy the source cluster
 
@@ -77,13 +77,13 @@ If the source cluster runs in another namespace, deploy a separate Operator ther
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr-source.yaml -n $NAMESPACE
    ```
 
 1. Wait for the cluster to report the `Ready` state
 
-   ```
+   ```bash
    kubectl get psmdb -n $NAMESPACE
    ```
 
@@ -93,20 +93,20 @@ You manage the source cluster regardless how it is deployed. Create a MongoDB us
 
 1. Find the Secret name referenced in your source cluster’s CR under `spec.secrets.users` and export it as environment variable. Run this command to check your cluster’s configuration:
 
-   ```
+   ```bash
    export SOURCESECRET="$(kubectl get psmdb my-source-cluster -n $NAMESPACE -o jsonpath='{.spec.secrets.users}')"
    echo "$SOURCESECRET"
    ```
 
    Sample output
 
-   ```
+   ```text
    my-source-cluster-secrets
    ```
 
 1. Connect to the `mongos` Primary Pod as the `databaseAdmin` user:
 
-   ```
+   ```bash
    kubectl exec -n $NAMESPACE -it my-source-cluster-mongos-0 -c mongos -- \
    mongosh admin -u databaseAdmin -p "$(kubectl get secret $SOURCESECRET -n $NAMESPACE -o jsonpath='{.data.MONGODB_DATABASE_ADMIN_PASSWORD}' | base64 --decode | tr -d '\n')"
    ```
@@ -117,7 +117,7 @@ You manage the source cluster regardless how it is deployed. Create a MongoDB us
 
 1. Create the source user with these roles: `backup`, `clusterMonitor`, and `readAnyDatabase`.
 
-   ```
+   ```javascript
    db.getSiblingDB("admin").createUser({
      user: "pcsmSource",
      pwd: "s3cretPassw0rd",
@@ -133,7 +133,7 @@ You manage the source cluster regardless how it is deployed. Create a MongoDB us
 
    source-credentials.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -146,7 +146,7 @@ You manage the source cluster regardless how it is deployed. Create a MongoDB us
 
    Apply it:
 
-   ```
+   ```bash
    kubectl apply -f source-credentials.yaml -n $NAMESPACE
    ```
 
@@ -158,19 +158,19 @@ You manage the source cluster regardless how it is deployed. Create a MongoDB us
 
    - **For a sharded cluster**, use the `mongos` service as the endpoint. Run the following command to check the endpoint:
 
-     ```
+     ```bash
      kubectl get svc -n $NAMESPACE | grep mongos
      ```
 
      Sample output
 
-     ```
+     ```text
      my-source-cluster-mongos.psmdb-operator.svc.cluster.local:27017
      ```
 
    - **For a replica set**, the endpoint must include each replica set member’s Pod name in the format `<pod>.<rs-service-name>.<namespace>.svc.cluster.local:port` for each replica set member, separated by commas. For example:
 
-     ```
+     ```text
      my-source-cluster-rs0-0.psmdb-operator.svc.cluster.local:27017,
      my-source-cluster-rs0-1.psmdb-operator.svc.cluster.local:27017,
      my-source-cluster-rs0-2.psmdb-operator.svc.cluster.local:27017
@@ -184,7 +184,7 @@ Deploy an Operator-managed Percona Server for MongoDB cluster that will receive 
 
 cr-target.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDB
 metadata:
@@ -242,7 +242,7 @@ spec:
 
 Apply the manifest and wait until the cluster is ready:
 
-```
+```bash
 kubectl apply -f deploy/cr-target.yaml -n $NAMESPACE
 kubectl get psmdb my-target-cluster -n $NAMESPACE -w
 ```
@@ -257,7 +257,7 @@ Create a `PerconaServerMongoDBClusterSync` Custom Resource. Edit the `deploy/clu
 - `spec.source.uri` - specify the endpoint to the source cluster.
 - `spec.source.credentialsSecret` - reference the Secret that stores the credentials of the PCSM user from the source cluster.
 - `spec.mode` defaults to `running`, so replication starts when the PCSM Pod is ready.
-- `spec.size` defaults to `1`. To run PCSM in high-availability mode, first ensure that the Operator and its CRDs are version **1.24.0 or later**, then set `spec.size` to `2` or more. In this mode, an active instance replicates while standby instances take over if it fails. See [High availability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#high-availability).
+- `spec.size` defaults to `1`. To run PCSM in high-availability mode, first ensure that the Operator and its CRDs are version **1.24.0 or later**, then set `spec.size` to `2` or more. In this mode, an active instance replicates while standby instances take over if it fails. See [High availability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#high-availability).
 
 **Replica set**
 
@@ -265,7 +265,7 @@ Use a replica set connection string for the source. List replica set members, th
 
 clustersync-rs.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBClusterSync
 metadata:
@@ -281,11 +281,11 @@ spec:
 
 **Sharded cluster**
 
-For sharded clusters, specify the `mongos` Service name for the source URI. See [Sharding support](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#sharding-support).
+For sharded clusters, specify the `mongos` Service name for the source URI. See [Sharding support](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#sharding-support).
 
 clustersync-sharded.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBClusterSync
 metadata:
@@ -301,7 +301,7 @@ spec:
 
 Create the `PerconaServerMongoDBClusterSync` Custom Resource:
 
-```
+```bash
 kubectl apply -f clustersync-rs.yaml -n $NAMESPACE
 ```
 
@@ -309,7 +309,7 @@ kubectl apply -f clustersync-rs.yaml -n $NAMESPACE
 
 To check the status of your Percona ClusterSync (PCSM), use the following command:
 
-```
+```bash
 kubectl get psmdb-clustersync -n $NAMESPACE
 ```
 
@@ -317,14 +317,14 @@ This displays a summary table with the `MODE`, `STATE`, replication lag, the num
 
 Sample output
 
-```
+```text
 NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
 my-cluster-sync   my-target-cluster   running   running   2        1       my-cluster-sync-pcsm-6d9c7b8f5d-x2k8p   39m
 ```
 
 To get detailed information about a ClusterSync resource and see the replication status, use:
 
-```
+```bash
 kubectl describe psmdb-clustersync <cluster-sync-name> -n $NAMESPACE
 ```
 
@@ -343,7 +343,7 @@ Monitor these fields to verify active and healthy replication.
 
 1. Insert some data into the source cluster:
 
-   ```
+   ```javascript
    use test
    for (let i = 1; i <= 50; i++) {
      db.test.insertOne({ x: i });
@@ -354,7 +354,7 @@ Monitor these fields to verify active and healthy replication.
 
 1. Verify that data is replicated on the target. Connect to MongoDB on the target cluster and run:
 
-   ```
+   ```javascript
    use test
    db.test.countDocuments()
    ```
@@ -363,7 +363,7 @@ Monitor these fields to verify active and healthy replication.
 
 To pause replication, change the replication mode to `paused` in the Custom Resource. Since it is a running deployment, a recommended way is to patch it.
 
-```
+```bash
 kubectl patch psmdb-clustersync my-cluster-sync -n $NAMESPACE \
   --type=merge -p '{"spec":{"mode":"paused"}}'
 ```
@@ -372,7 +372,7 @@ kubectl patch psmdb-clustersync my-cluster-sync -n $NAMESPACE \
 
 To resume replication, change the replication mode to `running`.
 
-```
+```bash
 kubectl patch psmdb-clustersync my-cluster-sync -n $NAMESPACE \
   --type=merge -p '{"spec":{"mode":"running"}}'
 ```
@@ -383,13 +383,13 @@ To finalize replication, change the replication mode to `finalized`.
 
 1. Check the replication lag:
 
-   ```
+   ```bash
    kubectl get psmdb-clustersync -n $NAMESPACE
    ```
 
 1. When the `LAG(S)` value is acceptable and you are ready to complete the migration, run:
 
-   ```
+   ```bash
    kubectl patch psmdb-clustersync my-cluster-sync -n $NAMESPACE \
     --type=merge -p '{"spec":{"mode":"finalized"}}'
    ```
@@ -402,13 +402,13 @@ To finalize replication, change the replication mode to `finalized`.
 
    To start over, you need to delete the `PerconaServerMongoDBClusterSync` object and recreate it. PCSM starts from the initial data sync.
 
-1. Point your applications to the target cluster using its connection Secret - see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#use-in-an-application-deployment).
+1. Point your applications to the target cluster using its connection Secret - see [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#use-in-an-application-deployment).
 
 ### Clean up
 
 When you no longer need the ClusterSync record, remove it:
 
-```
+```bash
 kubectl delete psmdb-clustersync my-cluster-sync -n $NAMESPACE
 ```
 
@@ -420,7 +420,7 @@ This removes the PCSM Deployment and Operator-owned Secrets. The source credenti
 
 Check the Deployment and Pod:
 
-```
+```bash
 kubectl get deploy,pods -l app.kubernetes.io/instance=my-cluster-sync,app.kubernetes.io/component=pcsm -n $NAMESPACE
 kubectl describe deploy my-cluster-sync-pcsm -n $NAMESPACE
 kubectl logs deploy/my-cluster-sync-pcsm -n $NAMESPACE
@@ -443,19 +443,19 @@ Common causes:
 
 1. Check the error:
 
-   ```
+   ```bash
    kubectl get psmdb-clustersync my-cluster-sync -n $NAMESPACE -o jsonpath='{.status.error}{"\n"}'
    ```
 
-1. Make sure the Secret set in the target cluster’s `secrets.ssl` exists and has all three keys. If you provide your own certificates, see [Generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html).
+1. Make sure the Secret set in the target cluster’s `secrets.ssl` exists and has all three keys. If you provide your own certificates, see [Generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md).
 
-The Operator retries on its own and starts PCSM once the Secret is correct. See [TLS connections](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#tls-connections).
+The Operator retries on its own and starts PCSM once the Secret is correct. See [TLS connections](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#tls-connections).
 
 ### Status shows `failed`
 
 Inspect the error:
 
-```
+```bash
 kubectl get psmdb-clustersync my-cluster-sync -n $NAMESPACE \
   -o jsonpath='{.status.state}{"\n"}{.status.error}{"\n"}'
 ```
@@ -466,7 +466,7 @@ If the failure keeps recurring:
 
 1. Pause replication to stop retries:
 
-   ```
+   ```bash
    kubectl patch psmdb-clustersync my-cluster-sync -n $NAMESPACE \
      --type=merge -p '{"spec":{"mode":"paused"}}'
    ```
@@ -475,13 +475,13 @@ If the failure keeps recurring:
 
 1. Resume with `mode: running`, or delete and recreate the ClusterSync CR to start a fresh initial sync.
 
-Initial sync cannot be resumed after a hard failure. This includes a failover of the active PCSM instance during the clone: `status.error` then contains `initial clone interrupted by failover and is not resumable`. Recreate the ClusterSync CR to start over. See [Limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#limitations).
+Initial sync cannot be resumed after a hard failure. This includes a failover of the active PCSM instance during the clone: `status.error` then contains `initial clone interrupted by failover and is not resumable`. Recreate the ClusterSync CR to start over. See [Limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#limitations).
 
 ### Inspect PCSM from inside the Pod
 
 For advanced troubleshooting on Operator **1.24.0 or later**, run the commands below in the active PCSM Pod. With more than one PCSM instance, a standby Pod refuses them with `not_active`. On Operator **1.23.x**, use `kubectl exec -it deploy/my-cluster-sync-pcsm -n $NAMESPACE -- pcsm status` instead.
 
-```
+```bash
 ACTIVE_POD=$(kubectl get psmdb-clustersync my-cluster-sync -n $NAMESPACE -o jsonpath='{.status.activeInstance}')
 kubectl exec -it $ACTIVE_POD -n $NAMESPACE -- pcsm status
 ```

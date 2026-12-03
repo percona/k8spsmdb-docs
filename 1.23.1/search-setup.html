@@ -134,7 +134,7 @@ index, and run a $vectorSearch query.">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.md"></head>
   
   
     
@@ -144,7 +144,7 @@ index, and run a $vectorSearch query.">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6980,20 +6980,20 @@ index, and run a <code>$vectorSearch</code> query.</p>
 <li>Make sure you understand <a href="search-overview.html#availability-and-requirements">requirements</a> and <a href="search-overview.html#limitations">limitations</a> of using Percona Search for MongoDB.</li>
 <li>
 <p>Clone the repository with all manifests and source code:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
 <span class="nb">cd</span><span class="w"> </span>percona-server-mongodb-operator
 </code></pre></div>
 </li>
 <li>
 <p>Create the namespace and export it as environment variable. Replace the <code>&lt;namespace&gt;</code> placeholder with your value:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>&lt;namespace&gt;
 <span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
 <h2 id="deploy-the-operator">Deploy the Operator<a data-markdown-ignore class="headerlink" href="#deploy-the-operator" title="Permanent link">¶</a></h2>
 <p>Install the Operator by applying the <code>deploy/bundle.yaml</code> manifest. This also installs CRDs, Role-based access control (RBAC) and the Operator deployment:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>As the result you will have the Operator Pod up and running.</p>
 <h2 id="install-percona-server-for-mongodb-and-enable-percona-search-for-mongodb">Install Percona Server for MongoDB and enable Percona Search for MongoDB<a data-markdown-ignore class="headerlink" href="#install-percona-server-for-mongodb-and-enable-percona-search-for-mongodb" title="Permanent link">¶</a></h2>
@@ -7008,7 +7008,7 @@ index, and run a <code>$vectorSearch</code> query.</p>
 <li>Configure storage for Percona Search for MongoDB based on your data set. Check <a href="search-overview.html#availability-and-requirements">Requirements</a> for guidance on estimating storage size.</li>
 </ul>
 <p>Here’s the example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">some-name</span>
@@ -7050,26 +7050,26 @@ index, and run a <code>$vectorSearch</code> query.</p>
 </li>
 <li>
 <p>Apply the Custom Resource to install Percona Server for MongoDB:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
 <h3 id="verify-that-percona-search-for-mongodb-is-ready">Verify that Percona Search for MongoDB is ready<a data-markdown-ignore class="headerlink" href="#verify-that-percona-search-for-mongodb-is-ready" title="Permanent link">¶</a></h3>
 <p>Wait until the Percona Search for MongoDB pod is running. For a cluster named <code>my-cluster-name</code>
 with replica set <code>rs0</code>, the pod is <code>my-cluster-name-rs0-search-0</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>search
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>search
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>my-cluster-name-rs0-search-0   1/1     Running   0          2m
+<div class="language-text no-copy highlight"><pre><span></span><code>my-cluster-name-rs0-search-0   1/1     Running   0          2m
 </code></pre></div>
 </details>
 <p>You can also check search status on the cluster Custom Resource:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.search}'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.search}'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"ready"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"size"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ready"</span><span class="p">}}</span>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"ready"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"size"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ready"</span><span class="p">}}</span>
 </code></pre></div>
 </details>
 <p>When search is ready, <code>status.search</code> shows the replica set or shard entry with
@@ -7086,7 +7086,7 @@ store vectors — not the Operator’s <code>searchCoordinator</code> system use
 <li>User: <code>myApp</code> / <code>myPass</code> (create this user if it does not exist yet)</li>
 </ul>
 <p>Create the user if needed:</p>
-<div class="highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createUser</span><span class="p">({</span>
+<div class="language-javascript highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createUser</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"myApp"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"myPass"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
@@ -7101,7 +7101,7 @@ store vectors — not the Operator’s <code>searchCoordinator</code> system use
 embedding field. Each embedding is an array of numbers. In a real workload you
 generate embeddings with an embedding model; here we use small sample vectors
 so you can try the feature quickly.</p>
-<div class="highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">myApp</span>
+<div class="language-javascript highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">myApp</span>
 <span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">insertMany</span><span class="p">([</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"apple"</span><span class="p">,</span><span class="w">  </span><span class="nx">embedding</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"banana"</span><span class="p">,</span><span class="w"> </span><span class="nx">embedding</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
@@ -7111,14 +7111,14 @@ so you can try the feature quickly.</p>
 <span class="p">])</span>
 </code></pre></div>
 <p>Confirm the documents are there:</p>
-<div class="highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">find</span><span class="p">().</span><span class="nx">pretty</span><span class="p">()</span>
+<div class="language-javascript highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">find</span><span class="p">().</span><span class="nx">pretty</span><span class="p">()</span>
 </code></pre></div>
 <h2 id="create-a-vector-search-index">Create a vector search index<a data-markdown-ignore class="headerlink" href="#create-a-vector-search-index" title="Permanent link">¶</a></h2>
 <p>Create a <code>vectorSearch</code> index on the <code>embedding</code> field. The
 <code>numDimensions</code> value must match the length of your embedding arrays (here,
 <code>3</code>). The <code>similarity</code> metric can be <code>cosine</code>, <code>euclidean</code>, or <code>dotProduct</code> —
 use the same metric your embedding model expects.</p>
-<div class="highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">createSearchIndex</span><span class="p">(</span>
+<div class="language-javascript highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">createSearchIndex</span><span class="p">(</span>
 <span class="w">  </span><span class="s2">"vector_search_index"</span><span class="p">,</span>
 <span class="w">  </span><span class="s2">"vectorSearch"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
@@ -7135,11 +7135,11 @@ use the same metric your embedding model expects.</p>
 </code></pre></div>
 <p>Wait until the index is ready to serve queries. An index is queryable when
 <code>queryable</code> is <code>true</code> or <code>status</code> is <code>READY</code>:</p>
-<div class="highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">getSearchIndexes</span><span class="p">(</span><span class="s2">"vector_search_index"</span><span class="p">)</span>
+<div class="language-javascript highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">getSearchIndexes</span><span class="p">(</span><span class="s2">"vector_search_index"</span><span class="p">)</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output when the index is ready</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="p">[</span>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vector_search_index"</span><span class="p">,</span>
@@ -7167,7 +7167,7 @@ use the same metric your embedding model expects.</p>
 <p>Use the <code>$vectorSearch</code> aggregation stage. The <code>queryVector</code> must have the same
 number of dimensions as the indexed field. This example finds the three nearest
 neighbors to <code>[1.0, 0.0, 0.0]</code> (closest to <code>"apple"</code>):</p>
-<div class="highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">aggregate</span><span class="p">([</span>
+<div class="language-javascript highlight" data-prompt="myApp&gt;"><pre><span></span><code><span class="nx">myApp</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">vectors</span><span class="p">.</span><span class="nx">aggregate</span><span class="p">([</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">$vectorSearch</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="nx">index</span><span class="o">:</span><span class="w"> </span><span class="s2">"vector_search_index"</span><span class="p">,</span>
@@ -7181,7 +7181,7 @@ neighbors to <code>[1.0, 0.0, 0.0]</code> (closest to <code>"apple"</code>):</p>
 </code></pre></div>
 <details class="example">
 <summary>Expected nearest neighbors</summary>
-<div class="no-copy highlight"><pre><span></span><code><span class="p">[</span>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="err">_id</span><span class="p">:</span><span class="w"> </span><span class="err">Objec</span><span class="kc">t</span><span class="err">Id(</span><span class="s2">"..."</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="s2">"apple"</span><span class="p">,</span><span class="w">  </span><span class="err">embeddi</span><span class="kc">n</span><span class="err">g</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="err">_id</span><span class="p">:</span><span class="w"> </span><span class="err">Objec</span><span class="kc">t</span><span class="err">Id(</span><span class="s2">"..."</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="s2">"banana"</span><span class="p">,</span><span class="w"> </span><span class="err">embeddi</span><span class="kc">n</span><span class="err">g</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="err">_id</span><span class="p">:</span><span class="w"> </span><span class="err">Objec</span><span class="kc">t</span><span class="err">Id(</span><span class="s2">"..."</span><span class="err">)</span><span class="p">,</span><span class="w"> </span><span class="kc">na</span><span class="err">me</span><span class="p">:</span><span class="w"> </span><span class="s2">"carrot"</span><span class="p">,</span><span class="w"> </span><span class="err">embeddi</span><span class="kc">n</span><span class="err">g</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>

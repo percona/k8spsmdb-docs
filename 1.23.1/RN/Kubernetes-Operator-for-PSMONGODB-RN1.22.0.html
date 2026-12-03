@@ -133,7 +133,7 @@ Upgrade">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md"></head>
   
   
     
@@ -143,7 +143,7 @@ Upgrade">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7476,7 +7476,7 @@ window.addEventListener('afterprint', (event) => {
 <h3 id="restore-to-a-cluster-with-different-replica-set-names">Restore to a cluster with different replica set names<a data-markdown-ignore class="headerlink" href="#restore-to-a-cluster-with-different-replica-set-names" title="Permanent link">¶</a></h3>
 <p>You can now make physical and logical restores to clusters with different replica set names using the Operator. This feature builds on the <a href="https://docs.percona.com/percona-backup-mongodb/features/restore-remapping.html?h=remapp#restoring-into-a-cluster-replica-set-with-a-different-name">implementation in Percona Backup for MongoDB <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and is now embedded directly into the Operator.</p>
 <p>To make a restore, define source and target replica set mappings directly in your <code>PerconaServerMongoDBRestore</code> object:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBRestore</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restore-with-remapping</span>
@@ -7549,7 +7549,7 @@ window.addEventListener('afterprint', (event) => {
 <p>The Operator now adds the <code>minio</code> storage type, aligning with <a href="https://docs.percona.com/percona-backup-mongodb/release-notes/2.12.0.html#native-minio-support-in-pbm">recent PBM changes</a>. The use of the <code>minio</code> storage type instructs PBM to use the native MinIO SDK to interact with MinIO and other S3-compatible storage services. This addition helps avoid connectivity and compatibility issues when S3-compatible services don’t support Signature Version 4 (SigV4) used in AWS SDK v2.</p>
 <p>If your S3-compatible storage shows connectivity issues or depends on older signing mechanisms, consider switching to the <code>minio</code> storage type.</p>
 <p>Adjust your Custom Resource configuration as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">minio</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">minio</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minio</span>
 <span class="w">  </span><span class="nt">minio</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MINIO-BACKUP-BUCKET-NAME-HERE</span>
@@ -7566,7 +7566,7 @@ window.addEventListener('afterprint', (event) => {
 <p>The configuration is straightforward: create the Secret that stores your private CA and certificates to authorize in the S3-compatible storage. Then reference this Secret and specify the CA certificate in the <code>caBundle</code> option in the Custom Resource. The Operator will verify TLS communication against it.</p>
 <p>Note that you must use the <code>minio</code> storage type for your S3-compatible storage services. Read more about this storage type in the <a href="#support-of-the-minio-storage-type-for-backups-to-s3-compatible-storages">Native MinIO support as a backup storage</a> section.</p>
 <p>Here’s the example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storages</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">minio</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">minio</span>
@@ -7597,7 +7597,7 @@ window.addEventListener('afterprint', (event) => {
 <li>A more predictable environment so teams can focus on delivery</li>
 </ul>
 <p>To enable automatic storage resizing, edit the Custom Resource manifest as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storageScaling</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enableVolumeScaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">autoscaling</span><span class="p">:</span>
@@ -7611,13 +7611,13 @@ window.addEventListener('afterprint', (event) => {
 <p>The <code>PerconaServerMongoDB</code> Custom Resource status now includes a new <code>PBMReady</code> condition. It provides a clear, stable signal that PBM has finished processing all configured storages, so automation tools can reliably trigger backups and other operations.</p>
 <p>To check the status, use either the <code>kubectl describe psmdb &lt;cluster-name&gt;</code> or <code>kubectl get psmdb &lt;cluster-name&gt; -o yaml</code> command.</p>
 <p>During initialization or configuration changes, the <code>PBMReady</code> condition is <code>false</code> and you clearly see the reason.</p>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBMReady</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBMReady</span>
 <span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="s">"False"</span>
 <span class="w">  </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBMConfigurationIsChanged</span>
 <span class="w">  </span><span class="nt">lastTransitionTime</span><span class="p">:</span><span class="w"> </span><span class="s">"2025-12-24T09:06:20Z"</span>
 </code></pre></div>
 <p>Once PBM is fully configured and any required resync is complete, the condition changes to <code>true</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBMReady</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBMReady</span>
 <span class="w">  </span><span class="nt">status</span><span class="p">:</span><span class="w"> </span><span class="s">"True"</span>
 <span class="w">  </span><span class="nt">reason</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBMConfigurationIsUpToDate</span>
 <span class="w">  </span><span class="nt">lastTransitionTime</span><span class="p">:</span><span class="w"> </span><span class="s">"2025-12-24T09:06:40Z"</span>

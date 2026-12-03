@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6856,7 +6856,7 @@ window.addEventListener('afterprint', (event) => {
 <p>If you don’t have access to AWS, you can use any S3-compatible storage like <a href="https://min.io/docs/minio/linux/index.html">MinIO  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. Also <a href="backups.html#backup-storage">check the list of supported storages</a>.</p>
 <p>Also, we will use some files from the Operator repository for setting up 
 backups. So, clone the percona-server-mongodb-operator repository:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
 <span class="nb">cd</span><span class="w"> </span>percona-server-mongodb-operator
 </code></pre></div>
 <div class="admonition note">
@@ -6871,12 +6871,12 @@ option while cloning the code on this step. Please be careful.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">on Linux</label><label for="__tabbed_1_2">on MacOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'AWS_ACCESS_KEY_ID'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'AWS_ACCESS_KEY_ID'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 <span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'AWS_SECRET_ACCESS_KEY'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'AWS_ACCESS_KEY_ID'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'AWS_ACCESS_KEY_ID'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>
 <span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s1">'AWS_SECRET_ACCESS_KEY'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>
 </code></pre></div>
 </div>
@@ -6889,7 +6889,7 @@ option while cloning the code on this step. Please be careful.</p>
 <li>the <code>metadata.name</code> key is the name which you use to refer your Kubernetes Secret</li>
 <li>the base64-encoded S3 credentials</li>
 </ul>
-<div class="highlight"><span class="filename">deploy/backup-s3.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><span class="filename">deploy/backup-s3.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
@@ -6901,7 +6901,7 @@ option while cloning the code on this step. Please be careful.</p>
 </li>
 <li>
 <p>Create the Secrets object from this yaml file. Specify your namespace instead of the <code>&lt;namespace&gt;</code> placeholder:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup-s3.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup-s3.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -6912,7 +6912,7 @@ option while cloning the code on this step. Please be careful.</p>
 <li>specify the S3 bucket name for the <code>storages.&lt;NAME&gt;.s3.bucket</code> option</li>
 <li>specify the  region in the <code>storages.&lt;NAME&gt;.s3.region</code> option. Also you can use the <code>storages.&lt;NAME&gt;.s3.prefix</code> option to specify the path (a sub-folder) to the backups inside the S3 bucket. If prefix is not set, backups are stored in the root directory.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">storages</span><span class="p p-Indicator">:</span>
@@ -6926,13 +6926,13 @@ option while cloning the code on this step. Please be careful.</p>
 </code></pre></div>
 <div class="admonition note">
 <p>If you use a different S3-compatible storage instead of AWS S3, add the <code>endpointUrl</code> key in the <code>s3</code> subsection, which should point to the actual cloud used for backups. This value is specific to the cloud provider. For example, using Google Cloud involves the following <code>endpointUrl</code>:</p>
-<div class="highlight"><pre><span></span><code>endpointUrl: https://storage.googleapis.com
+<div class="language-text highlight"><pre><span></span><code>endpointUrl: https://storage.googleapis.com
 </code></pre></div>
 </div>
 </li>
 <li>
 <p>Apply the configuration. Specify your namespace instead of the <code>&lt;namespace&gt;</code> placeholder:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -6952,7 +6952,7 @@ option while cloning the code on this step. Please be careful.</p>
 <li><code>spec.clusterName</code> - specify the name of your cluster. This is the name you specified when deploying Percona Server for MongoDB.</li>
 <li><code>spec.storageName</code> - specify the name of your already configured storage.</li>
 </ul>
-<div class="highlight"><span class="filename">deploy/backup/backup.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">deploy/backup/backup.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBBackup</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">finalizers</span><span class="p">:</span>
@@ -6966,7 +6966,7 @@ option while cloning the code on this step. Please be careful.</p>
 </li>
 <li>
 <p>Apply the configuration. This instructs the Operator to start a backup. Specify your namespace instead of the <code>&lt;namespace&gt;</code> placeholder:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>

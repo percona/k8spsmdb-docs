@@ -12,11 +12,11 @@ See [What gets collected](#what-gets-collected) below — this works differently
 
 Logs are also streamed to standard output, making them accessible via the `kubectl logs` command for quick troubleshooting. For example, to view MongoDB logs, run:
 
-```
+```bash
 kubectl logs my-cluster-name-rs0-0 -c logs
 ```
 
-A `logrotate` sidecar container runs next to the `logs` container and rotates the collected log file. By default, logs are rotated daily, stored for 7 days and are deleted afterwards. See [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.html) for details.
+A `logrotate` sidecar container runs next to the `logs` container and rotates the collected log file. By default, logs are rotated daily, stored for 7 days and are deleted afterwards. See [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) for details.
 
 Logs of all other containers in the Pods are ephemeral, meaning they will not persist after a Pod restart.
 
@@ -28,7 +28,7 @@ Fluent Bit gathers logs from the `mongod` container and saves them to the `/data
 
 ### For mongos Pods
 
-Version added: [1.23.1](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.1.html)
+Version added: [1.23.1](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.1.md)
 
 Important
 
@@ -38,7 +38,7 @@ In a sharded cluster, the Operator also adds the `logs` and `logrotate` sidecar 
 
 `mongos` Pods don’t store data, so they have no PVC by default. To keep `mongos` logs across Pod restarts, configure a dedicated PVC for them in the `sharding.mongos.logs.persistentVolumeClaim` subsection of the Custom Resource. For example:
 
-```
+```yaml
 spec:
   logcollector:
     enabled: true
@@ -52,11 +52,11 @@ spec:
               storage: 1Gi
 ```
 
-The `resources.requests.storage` option is required. See the [Custom Resource reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongoslogspersistentvolumeclaimresourcesrequestsstorage) for all available options.
+The `resources.requests.storage` option is required. See the [Custom Resource reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongoslogspersistentvolumeclaimresourcesrequestsstorage) for all available options.
 
 The Operator creates one PVC per `mongos` Pod. PVCs are named `mongos-logs-<cluster-name>-mongos-<ordinal>`, for example, `mongos-logs-my-cluster-name-mongos-0`. Check them with this command:
 
-```
+```bash
 kubectl get pvc -l app.kubernetes.io/component=mongos -n <namespace>
 ```
 
@@ -64,11 +64,11 @@ Adding or removing the `sharding.mongos.logs.persistentVolumeClaim` subsection m
 
 To view the collected `mongos` logs, run:
 
-```
+```bash
 kubectl logs my-cluster-name-mongos-0 -c logs
 ```
 
-Starting with version 1.24.0, the Operator can grow the `mongos` log PVCs automatically when their usage reaches the threshold, using the same settings as for the data volumes. See [Resize storage automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-automatically). To resize them yourself, see [Resize storage yourself](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself).
+Starting with version 1.24.0, the Operator can grow the `mongos` log PVCs automatically when their usage reaches the threshold, using the same settings as for the data volumes. See [Resize storage automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-automatically). To resize them yourself, see [Resize storage yourself](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself).
 
 ## Configure log collector
 
@@ -86,6 +86,6 @@ Disabling log collection doesn’t delete the `mongos` log PVCs or the logs stor
 
 ## See also
 
-- [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.html)
-- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html)
-- [Delete the database cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.html#delete-the-database-cluster)
+- [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md)
+- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
+- [Delete the database cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md#delete-the-database-cluster)

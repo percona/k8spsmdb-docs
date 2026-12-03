@@ -9,7 +9,7 @@ You can delete backups in the following way:
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -32,13 +32,13 @@ Two things behave differently for incremental backups:
 
 To delete a backup manually, you need to specify the backup name. Get the name from the list of available backups returned by the following command:
 
-```
+```bash
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
 Sample output
 
-```
+```text
 backup1   some-name   minio        s3://operator-testing/2026-02-03T16:54:32Z                             logical   55.21KB   ready    16m         17m
 backup2   some-name   azure-blob   azure://operator-testing/psmdb-scheduled-backup/2026-02-03T16:54:00Z   logical   49.70KB   ready    17m         17m
 backup2   some-name   aws-s3       s3://operator-testing/psmdb-scheduled-backup/2026-02-03T16:54:11Z      logical   50.72KB   ready    17m         17m
@@ -46,15 +46,15 @@ backup2   some-name   aws-s3       s3://operator-testing/psmdb-scheduled-backup/
 
 Now, you can delete the desired backup as follows:
 
-```
+```bash
 kubectl delete psmdb-backup/<backup-name> -n $NAMESPACE
 ```
 
-If the backup is still running, the Operator [cancels it](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html) first and then deletes the object. The Operator removes backup files from storage for `ready` and `canceled` backups, except incremental ones. To remove the files of a failed backup, see [Clean up a canceled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.html#clean-up-a-canceled-backup).
+If the backup is still running, the Operator [cancels it](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md) first and then deletes the object. The Operator removes backup files from storage for `ready` and `canceled` backups, except incremental ones. To remove the files of a failed backup, see [Clean up a canceled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md#clean-up-a-canceled-backup).
 
 Delete base backups for point-in-time recovery
 
-You can delete a backup used [as a base for point-in-time recovery (PITR)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html) starting from the Operator version 1.15.0. Note that deleting such a backup will delete the stored operations log updates based on this backup.
+You can delete a backup used [as a base for point-in-time recovery (PITR)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md) starting from the Operator version 1.15.0. Note that deleting such a backup will delete the stored operations log updates based on this backup.
 
 ### Delete backups with the legacy `ancestor` label
 
@@ -66,17 +66,17 @@ To find and remove these legacy backups:
 
 1. List all backups with the `ancestor` label:
 
-   ```
+   ```bash
    kubectl get psmdb-backup -l ancestor -n $NAMESPACE
    ```
 
 1. Delete them:
 
-   ```
+   ```bash
    kubectl delete psmdb-backup -l ancestor -n $NAMESPACE
    ```
 
 ## See also
 
-- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html)
-- [Data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html)
+- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md)
+- [Data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md)

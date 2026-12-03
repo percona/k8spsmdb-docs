@@ -8,17 +8,17 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html#installation-guidelines)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 ### General availability of Physical Backups
 
-Two releases ago we added experimental support for [Physical Backups and Restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types) to significantly reduce Recovery Time Objective ([RTO](<https://www.percona.com/blog/backups-and-disaster-recovery/#:~:text=Recovery%20time%20objective%20(RTO)%20is,afford%20to%20lose%20after%20recovery>) ), especially for big data sets. With this release Percona announces the general availability of physical backups and restores for Percona Server for MongoDB with the Operator.
+Two releases ago we added experimental support for [Physical Backups and Restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types) to significantly reduce Recovery Time Objective ([RTO](<https://www.percona.com/blog/backups-and-disaster-recovery/#:~:text=Recovery%20time%20objective%20(RTO)%20is,afford%20to%20lose%20after%20recovery>) ), especially for big data sets. With this release Percona announces the general availability of physical backups and restores for Percona Server for MongoDB with the Operator.
 
 ### Automated volume expansion
 
-Kubernetes supports the Persistent Volume expansion as a stable feature since v1.24. Using it with the Operator previously involved manual operations. Now this is automated, and users can resize their PVCs [by just changing the value](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html) of the `resources.requests.storage` option in the PerconaServerMongoDB custom resource. This feature is in a technical preview stage and is not recommended for production environments.
+Kubernetes supports the Persistent Volume expansion as a stable feature since v1.24. Using it with the Operator previously involved manual operations. Now this is automated, and users can resize their PVCs [by just changing the value](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) of the `resources.requests.storage` option in the PerconaServerMongoDB custom resource. This feature is in a technical preview stage and is not recommended for production environments.
 
 *Update from September 16, 2025* Though the Operator automates the storage resizing, the users must still trigger the process by modifying the Custom Resource and applying the new configuration.
 
@@ -28,7 +28,7 @@ Starting from this release, MongoDB 7.0 is now supported. Read our take on top-5
 
 ### Support for ARM architecture (technical preview)
 
-ARM architecture meets the intensive growth of its usage nowadays, both in a segment of highly efficient cloud computing based on systems like AWS Graviton, and the Internet of Things or Edge. [Officially certified images for ARM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.html) are now available for the Operator, as well as Percona Server for MongoDB and Percona Backup for MongoDB, while database monitoring based on PMM Client is yet to follow.
+ARM architecture meets the intensive growth of its usage nowadays, both in a segment of highly efficient cloud computing based on systems like AWS Graviton, and the Internet of Things or Edge. [Officially certified images for ARM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md) are now available for the Operator, as well as Percona Server for MongoDB and Percona Backup for MongoDB, while database monitoring based on PMM Client is yet to follow.
 
 ### Fixing the overloaded allowUnsafeConfigurations flag
 
@@ -36,7 +36,7 @@ In the previous Operator versions `allowUnsafeConfigurations` Custom Resource op
 
 With this release, a separate `unsafeFlags` Custom Resource section is introduced for the fine-grained control of the safety loosening features:
 
-```
+```yaml
 unsafeFlags:
   tls: false
   replsetSize: false
@@ -49,27 +49,27 @@ Also, TLS configuration is now enabled or disabled by a special `tls.mode` Custo
 
 ## New Features
 
-- [K8SPSMDB-1000](https://jira.percona.com/browse/K8SPSMDB-1000): Users who store backups on Azure Blob Storage can now use [private endpoints](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backupstoragesstorage-nameazureendpointurl)
-- [K8SPSMDB-1055](https://jira.percona.com/browse/K8SPSMDB-1055): The `kubectl get psmdb-backup` command now shows [latest restorable time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.html#choose-the-target-time) to make it easier to pick a point-in-time recovery target
-- [K8SPSMDB-491](https://jira.percona.com/browse/K8SPSMDB-491): It is now possible to specify the [existing cert-manager issuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsissuerconfname) which should be used by the Operator
-- [K8SPSMDB-733](https://jira.percona.com/browse/K8SPSMDB-733): It is now possible to [resize Persistent Volume Claims](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself) by patching the PerconaServerMongoDB custom resource: change `persistentVolumeClaim.resources.requests.storage` and let the Operator do the scaling
+- [K8SPSMDB-1000](https://jira.percona.com/browse/K8SPSMDB-1000): Users who store backups on Azure Blob Storage can now use [private endpoints](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupstoragesstorage-nameazureendpointurl)
+- [K8SPSMDB-1055](https://jira.percona.com/browse/K8SPSMDB-1055): The `kubectl get psmdb-backup` command now shows [latest restorable time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md#choose-the-target-time) to make it easier to pick a point-in-time recovery target
+- [K8SPSMDB-491](https://jira.percona.com/browse/K8SPSMDB-491): It is now possible to specify the [existing cert-manager issuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsissuerconfname) which should be used by the Operator
+- [K8SPSMDB-733](https://jira.percona.com/browse/K8SPSMDB-733): It is now possible to [resize Persistent Volume Claims](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself) by patching the PerconaServerMongoDB custom resource: change `persistentVolumeClaim.resources.requests.storage` and let the Operator do the scaling
 
 ## Improvements
 
-- [K8SPSMDB-1004](https://jira.percona.com/browse/K8SPSMDB-1004): [Exposing replica set with split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) allows to specify URIs with non-standard port numbers, which are particularly useful with the NodePort service type
+- [K8SPSMDB-1004](https://jira.percona.com/browse/K8SPSMDB-1004): [Exposing replica set with split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) allows to specify URIs with non-standard port numbers, which are particularly useful with the NodePort service type
 - [K8SPSMDB-1013](https://jira.percona.com/browse/K8SPSMDB-1013): MongoDB 7.0 is now supported.
 - [K8SPSMDB-1015](https://jira.percona.com/browse/K8SPSMDB-1015): Information about backup and restore operations is now included in the Operator’s logs
 - [K8SPSMDB-951](https://jira.percona.com/browse/K8SPSMDB-951), [K8SPSMDB-979](https://jira.percona.com/browse/K8SPSMDB-979) and [K8SPSMDB-1021](https://jira.percona.com/browse/K8SPSMDB-1021): The Operator now allows setting custom configuration for Percona Backup for MongoDB through the set of new Custom Resource options under `backup.configuration.backupOptions`, `backup.configuration.restoreOptions`, and `backup.storages.s3.retryer` subsections
 - [K8SPSMDB-1029](https://jira.percona.com/browse/K8SPSMDB-1029): Mongod is now run in [quiet mode](https://www.mongodb.com/docs/manual/reference/program/mongod/#std-option-mongod.--quiet) by default to reduce the amount of log messages
-- [K8SPSMDB-1032](https://jira.percona.com/browse/K8SPSMDB-1032): It is now [possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosexposenodeport) to define TCP port for mongos Service when it is exposed through a NodePort (thanks to Mike Devresse for contribution)
+- [K8SPSMDB-1032](https://jira.percona.com/browse/K8SPSMDB-1032): It is now [possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposenodeport) to define TCP port for mongos Service when it is exposed through a NodePort (thanks to Mike Devresse for contribution)
 - [K8SPSMDB-1062](https://jira.percona.com/browse/K8SPSMDB-1062): The Operator now sets [appProtocol](https://kubernetes.io/docs/concepts/services-networking/service/#application-protocol) to `mongo` for Service objects, which is useful for service mesh implementations (thanks to Søren Mathiasen for contribution)
-- [K8SPSMDB-732](https://jira.percona.com/browse/K8SPSMDB-732): [Integration of the Operator with OpenLDAP](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.html#using-ldap-over-tls-connection) can now be secured by using TLS connections
-- [K8SPSMDB-755](https://jira.percona.com/browse/K8SPSMDB-755): New `allowInvalidCertificates` option allows to [enable or disable](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#tlsallowinvalidcertificates) bypassing MongoDB Shell checks for the certificates presented by the mongod/mongos instance, useful for self-signed certificates
+- [K8SPSMDB-732](https://jira.percona.com/browse/K8SPSMDB-732): [Integration of the Operator with OpenLDAP](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md#using-ldap-over-tls-connection) can now be secured by using TLS connections
+- [K8SPSMDB-755](https://jira.percona.com/browse/K8SPSMDB-755): New `allowInvalidCertificates` option allows to [enable or disable](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#tlsallowinvalidcertificates) bypassing MongoDB Shell checks for the certificates presented by the mongod/mongos instance, useful for self-signed certificates
 - [K8SPSMDB-948](https://jira.percona.com/browse/K8SPSMDB-948): Officially certified images for ARM architecture are now available for the Operator, as well as Percona Server for MongoDB and Percona Backup for MongoDB
 - [K8SPSMDB-993](https://jira.percona.com/browse/K8SPSMDB-993): To avoid backup fail on clusters where Percona Backup for MongoDB resync process takes too long, the Operator now checks, if there is still a resync operation working, with exponentially increasing interval and total wait time until failure equal to 8715 seconds
-- [K8SPSMDB-995](https://jira.percona.com/browse/K8SPSMDB-995): The Operator now allows storing key for [backups server-side AWS KMS encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html) in a Secret configurable with the `secrets.sse` Custom Resource option
+- [K8SPSMDB-995](https://jira.percona.com/browse/K8SPSMDB-995): The Operator now allows storing key for [backups server-side AWS KMS encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md) in a Secret configurable with the `secrets.sse` Custom Resource option
 - [K8SPSMDB-780](https://jira.percona.com/browse/K8SPSMDB-780): Removing `allowUnsafeConfigurations` Custom Resource option in favor of fine-grained safety control in the `unsafeFlags` subsection
-- [K8SPSMDB-1042](https://jira.percona.com/browse/K8SPSMDB-1042): Helm chart for Percona Server for MongoDB now accepts replica set options as the map argument instead of the array one used in previous releases; this simplifies [how arguments are specified in the command line](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.html#__tabbed_2_1) and allows to specify only part of the replica set parameters, relying on the default values for the other part. **Take this change into account** if you are installing database via helm and want to use set of custom options from previous releases
+- [K8SPSMDB-1042](https://jira.percona.com/browse/K8SPSMDB-1042): Helm chart for Percona Server for MongoDB now accepts replica set options as the map argument instead of the array one used in previous releases; this simplifies [how arguments are specified in the command line](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md#__tabbed_2_1) and allows to specify only part of the replica set parameters, relying on the default values for the other part. **Take this change into account** if you are installing database via helm and want to use set of custom options from previous releases
 
 ## Bugs Fixed
 
@@ -88,8 +88,8 @@ Also, TLS configuration is now enabled or disabled by a special `tls.mode` Custo
 
 ## Deprecation and removal
 
-- Starting from now, `allowUnsafeConfigurations` Custom Resource option is deprecated in favor of a number of options under the `unsafeFlags` subsection. Setting `allowUnsafeConfigurations` won’t have any effect; upgrading existing clusters with `allowUnsafeConfigurations=true` will cause everything under [unsafeFlags](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-unsafeflags-section) set to true and [TLS funuctionality disabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.html)
-- MongoDB 4.4 support in the Operator has reached its end-of-life. Starting from now Percona will not provide [officially certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.html) for it. Make sure that you have a supported MongoDB version before upgrading the Operator to 1.16.0. You can use [major version upgrade functionality](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.html).
+- Starting from now, `allowUnsafeConfigurations` Custom Resource option is deprecated in favor of a number of options under the `unsafeFlags` subsection. Setting `allowUnsafeConfigurations` won’t have any effect; upgrading existing clusters with `allowUnsafeConfigurations=true` will cause everything under [unsafeFlags](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-unsafeflags-section) set to true and [TLS funuctionality disabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.md)
+- MongoDB 4.4 support in the Operator has reached its end-of-life. Starting from now Percona will not provide [officially certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md) for it. Make sure that you have a supported MongoDB version before upgrading the Operator to 1.16.0. You can use [major version upgrade functionality](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.md).
 
 ## Supported Platforms
 

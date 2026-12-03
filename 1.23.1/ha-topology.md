@@ -16,7 +16,7 @@ You define the topology in the `deploy/cr.yaml` Custom Resource:
 - `replsets` - the list of replica sets and their members.
 - `sharding.enabled` - turns sharding on or off. When it is on, `sharding.configsvrReplSet` configures the config server replica set and `sharding.mongos` configures the routers.
 
-Sharding is not a one-way door: see [Turning sharding on and off](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html#turning-sharding-on-and-off).
+Sharding is not a one-way door: see [Turning sharding on and off](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md#turning-sharding-on-and-off).
 
 ## Replica set members
 
@@ -29,11 +29,11 @@ A replica set combines several member types. Only data-bearing voting members se
 | Non-voting   | `replsets.nonvoting.enabled`, `replsets.nonvoting.size` | Yes        | Add read capacity or reach beyond the MongoDB voting-member limit.             |
 | Hidden       | `replsets.hidden.enabled`, `replsets.hidden.size`       | Yes        | Run backups, analytics, or delayed copies without serving application traffic. |
 
-For what each member type does, its trade-offs, and how to configure it, see [Replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html).
+For what each member type does, its trade-offs, and how to configure it, see [Replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md).
 
 Note
 
-Arbiters change the default write concern of the replica set. Review [Default read and write concern for replica sets with an Arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#default-read-and-write-concern-for-replica-sets-with-an-arbiter) before you add one.
+Arbiters change the default write concern of the replica set. Review [Default read and write concern for replica sets with an Arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#default-read-and-write-concern-for-replica-sets-with-an-arbiter) before you add one.
 
 ## Read and write concerns
 
@@ -44,19 +44,19 @@ The `defaultRWConcern` section sets the cluster-wide defaults that apply when a 
 
 ## Where Pods run
 
-Surviving the loss of a node, a rack, or a zone depends on the Pods being spread across them. The Operator applies anti-affinity by default, and you can shape placement further with node selectors, topology spread constraints, tolerations, and priority classes. See [Pod placement and scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html).
+Surviving the loss of a node, a rack, or a zone depends on the Pods being spread across them. The Operator applies anti-affinity by default, and you can shape placement further with node selectors, topology spread constraints, tolerations, and priority classes. See [Pod placement and scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md).
 
-Anti-affinity only protects against *involuntary* disruption - a node dying takes down at most one replica set member, because the others are elsewhere. It does nothing against *voluntary* disruption, such as a node drain during a cluster upgrade, which can evict several anti-affinitized Pods back to back and break quorum anyway. A [Pod Disruption Budget](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#pod-disruption-budgets) is what limits how many Pods a voluntary disruption can take down at once, and is what actually closes that gap.
+Anti-affinity only protects against *involuntary* disruption - a node dying takes down at most one replica set member, because the others are elsewhere. It does nothing against *voluntary* disruption, such as a node drain during a cluster upgrade, which can evict several anti-affinitized Pods back to back and break quorum anyway. A [Pod Disruption Budget](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#pod-disruption-budgets) is what limits how many Pods a voluntary disruption can take down at once, and is what actually closes that gap.
 
-Arbiters need particular attention here, because an arbiter sharing a host with a data-bearing member removes the redundancy it was added to provide. See [Prevent Arbiter nodes on the same Kubernetes hosts with data-bearing replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#prevent-arbiter-nodes-on-the-same-kubernetes-hosts-with-data-bearing-replica-set-members).
+Arbiters need particular attention here, because an arbiter sharing a host with a data-bearing member removes the redundancy it was added to provide. See [Prevent Arbiter nodes on the same Kubernetes hosts with data-bearing replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#prevent-arbiter-nodes-on-the-same-kubernetes-hosts-with-data-bearing-replica-set-members).
 
 ## Limitations
 
-Topology choices interact with other features - selective restores, cross-site replication, and search each place their own constraints on sharding and member types. See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.html).
+Topology choices interact with other features - selective restores, cross-site replication, and search each place their own constraints on sharding and member types. See [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md).
 
 ## See also
 
-- [MongoDB sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html)
-- [Replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html)
-- [Pod placement and scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html)
-- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html)
+- [MongoDB sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md)
+- [Replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md)
+- [Pod placement and scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md)
+- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md)

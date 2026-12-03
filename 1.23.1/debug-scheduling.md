@@ -10,19 +10,19 @@ The Pod’s events name every node the scheduler rejected, and why. Fix that rea
 
 Refer to the sections below for the steps.
 
-For other Pod states, see [Check the Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html#check-the-pods).
+For other Pod states, see [Check the Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md#check-the-pods).
 
 ## Find the reason
 
 1. List the Pods and note which ones are `Pending`:
 
-   ```
+   ```bash
    kubectl get pods -n <namespace> -o wide
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME                    READY   STATUS    RESTARTS   AGE   NODE
    my-cluster-name-rs0-0   4/4     Running   0          12m   node-1
    my-cluster-name-rs0-1   4/4     Running   0          11m   node-2
@@ -33,7 +33,7 @@ For other Pod states, see [Check the Pods](https://docs.percona.com/percona-oper
 
 1. Read the events of the `Pending` Pod:
 
-   ```
+   ```bash
    kubectl describe pod <pod-name> -n <namespace>
    ```
 
@@ -41,7 +41,7 @@ For other Pod states, see [Check the Pods](https://docs.percona.com/percona-oper
 
    Sample output
 
-   ```
+   ```text
    Events:
      Type     Reason            Age   From               Message
      ----     ------            ----  ----               -------
@@ -52,7 +52,7 @@ For other Pod states, see [Check the Pods](https://docs.percona.com/percona-oper
 
 1. Read the whole message. It lists every node and groups the nodes by the reason each was rejected. The number before each reason is how many nodes it applies to, and different nodes can fail for different reasons:
 
-   ```
+   ```text
    0/4 nodes are available: 2 node(s) didn't match pod topology spread constraints, 2 node(s) were unschedulable.
    ```
 
@@ -60,7 +60,7 @@ For other Pod states, see [Check the Pods](https://docs.percona.com/percona-oper
 
 1. Check the Custom Resource. While a Pod is `Pending`, `kubectl get psmdb` reports the state `initializing`. The scheduler’s message is in the status of the replica set, after the next reconcile:
 
-   ```
+   ```bash
    kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.status.replsets.rs0.message}'
    ```
 
@@ -92,15 +92,15 @@ How the Pod picks up a fix depends on where you make it.
 
 - **A fix in the Kubernetes cluster** (uncordon a node, remove a taint, add a node or a label) is picked up by the scheduler on its own. The `Pending` Pod schedules within seconds.
 
-- **A fix in the Custom Resource** (requests, affinity, tolerations, `nodeSelector`, storage) changes the StatefulSet, but not the Pod that is already `Pending`. [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#smart-update) waits for all Pods to be ready before it replaces any of them, and a `Pending` Pod never becomes ready. Apply the change, then delete the `Pending` Pod:
+- **A fix in the Custom Resource** (requests, affinity, tolerations, `nodeSelector`, storage) changes the StatefulSet, but not the Pod that is already `Pending`. [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#smart-update) waits for all Pods to be ready before it replaces any of them, and a `Pending` Pod never becomes ready. Apply the change, then delete the `Pending` Pod:
 
-  ```
+  ```bash
   kubectl apply -f deploy/cr.yaml -n <namespace>
   ```
 
   Before deleting the Pod, inspect its StatefulSet with `kubectl get statefulset <statefulset-name> -n <namespace> -o yaml`. Wait until `spec.template` contains the corrected requests or scheduling constraints. Then delete the Pod:
 
-  ```
+  ```bash
   kubectl delete pod <pending-pod> -n <namespace>
   ```
 
@@ -114,7 +114,7 @@ How the Pod picks up a fix depends on where you make it.
 
 1. Compare the requests with the free capacity. In the output, check the `Allocatable` and `Allocated resources` sections. The `Non-terminated Pods` table shows the requests of every Pod on the node:
 
-   ```
+   ```bash
    kubectl describe node <node-name>
    ```
 
@@ -124,7 +124,7 @@ How the Pod picks up a fix depends on where you make it.
 
    - Lower the requests in the Custom Resource. Check what your cluster can afford before you do, as the database needs enough memory to run:
 
-     ```
+     ```yaml
      spec:
        replsets:
        - name: rs0
@@ -136,13 +136,13 @@ How the Pod picks up a fix depends on where you make it.
 
 1. Apply the change and delete the `Pending` Pod, as described in [Apply the fix](#apply-the-fix).
 
-If other workloads should give way to the database Pods, you can also set `priorityClassName`. See [Priority Classes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#priority-classes). For sizing, see [Scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.html).
+If other workloads should give way to the database Pods, you can also set `priorityClassName`. See [Priority Classes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#priority-classes). For sizing, see [Scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md).
 
 ## Not enough nodes or zones for anti-affinity
 
 **Meaning.** By default, the Operator keeps replica set members on different nodes (`antiAffinityTopologyKey: kubernetes.io/hostname`). When every schedulable node already runs a member, the next Pod has nowhere to go. In the following example, two of four nodes are cordoned, and the other two already run members:
 
-```
+```text
 0/4 nodes are available: 2 node(s) didn't match pod anti-affinity rules, 2 node(s) were unschedulable.
 ```
 
@@ -156,7 +156,7 @@ If you set `affinity.advanced`, the Operator ignores `antiAffinityTopologyKey`. 
 
 1. For a test cluster that has to run on fewer nodes, turn the rule off in `deploy/cr.yaml`:
 
-   ```
+   ```yaml
    spec:
      replsets:
      - name: rs0
@@ -168,7 +168,7 @@ If you set `affinity.advanced`, the Operator ignores `antiAffinityTopologyKey`. 
 
    Don’t use `none` in production. Several members can then land on the same node, and one node failure can take down the majority of the replica set.
 
-See [Affinity and anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#affinity-and-anti-affinity) for all valid values.
+See [Affinity and anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#affinity-and-anti-affinity) for all valid values.
 
 ## Taints, labels, or selectors block the Pod
 
@@ -182,14 +182,14 @@ See [Affinity and anti-affinity](https://docs.percona.com/percona-operator-for-m
 
 1. Check the taints and labels of the nodes. Newer Kubernetes versions print only `had untolerated taint(s)` in the event, without the key and the value, so list the taints from the nodes:
 
-   ```
+   ```bash
    kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints
    kubectl get nodes --show-labels
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME     TAINTS
    node-1   [map[effect:NoSchedule key:dedicated value:mongodb]]
    node-2   <none>
@@ -197,13 +197,13 @@ See [Affinity and anti-affinity](https://docs.percona.com/percona-operator-for-m
 
 1. Compare them with the Custom Resource:
 
-   ```
+   ```bash
    kubectl get psmdb <cluster-name> -n <namespace> -o yaml
    ```
 
    Check `nodeSelector`, `affinity`, `tolerations` and `topologySpreadConstraints` under the section that the Pod belongs to.
 
-1. Either label or untaint the node, or change the Custom Resource so that the Pod matches. For example, add a toleration for a dedicated node pool. A change to the node needs no further steps. A change to the Custom Resource needs the Pod to be deleted, as described in [Apply the fix](#apply-the-fix). See [Tolerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#tolerations), [Node selector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#node-selector) and [Topology Spread Constraints](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#topology-spread-constraints).
+1. Either label or untaint the node, or change the Custom Resource so that the Pod matches. For example, add a toleration for a dedicated node pool. A change to the node needs no further steps. A change to the Custom Resource needs the Pod to be deleted, as described in [Apply the fix](#apply-the-fix). See [Tolerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#tolerations), [Node selector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#node-selector) and [Topology Spread Constraints](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#topology-spread-constraints).
 
 ## A node is cordoned
 
@@ -213,13 +213,13 @@ See [Affinity and anti-affinity](https://docs.percona.com/percona-operator-for-m
 
 1. Find the cordoned nodes:
 
-   ```
+   ```bash
    kubectl get nodes
    ```
 
 1. If no maintenance is running on the node, make it schedulable again:
 
-   ```
+   ```bash
    kubectl uncordon <node-name>
    ```
 
@@ -245,7 +245,7 @@ Database Pods keep their data on PersistentVolumeClaims (PVCs). If the volume ca
 
 1. Check the claims. The cause is in the events of the PVC, not in the events of the Pod:
 
-   ```
+   ```bash
    kubectl get pvc -n <namespace>
    kubectl describe pvc <pvc-name> -n <namespace>
    ```
@@ -254,7 +254,7 @@ Database Pods keep their data on PersistentVolumeClaims (PVCs). If the volume ca
 
    Sample output
 
-   ```
+   ```text
    Warning  ProvisioningFailed  storageclass.storage.k8s.io "does-not-exist" not found
    ```
 
@@ -262,7 +262,7 @@ Database Pods keep their data on PersistentVolumeClaims (PVCs). If the volume ca
 
 A PVC with a StorageClass that waits for the first consumer stays `Pending` until the Pod is scheduled. That alone isn’t an error. Changing `storageClassName` in the Custom Resource doesn’t change PVCs that already exist.
 
-See [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html) for quota and CSI issues.
+See [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md) for quota and CSI issues.
 
 ### Volume node affinity conflict
 
@@ -273,7 +273,7 @@ See [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mong
 
 The event looks like this:
 
-```
+```text
 0/4 nodes are available: 1 node(s) were unschedulable, 3 node(s) didn't match PersistentVolume's node affinity.
 ```
 
@@ -281,14 +281,14 @@ Older Kubernetes versions say `had volume node affinity conflict`.
 
 The PVC still shows `Bound`, so look at the volume instead:
 
-```
+```bash
 kubectl get pvc mongod-data-<pod-name> -n <namespace>
 kubectl describe pv <pv-name>
 ```
 
 Sample output
 
-```
+```text
 Node Affinity:
   Required Terms:
     Term 0:        kubernetes.io/hostname in [node-1]
@@ -300,20 +300,20 @@ Node Affinity:
 
 1. If the node or zone is gone for good, recreate the member. The Operator creates a new, empty volume on an available node, and the member runs an initial sync from the other members. **Do this for one member at a time, and only while the rest of the replica set is healthy and keeps a majority.** This applies to config server members too. The data on the member’s volume is deleted:
 
-   ```
+   ```bash
    kubectl delete pvc mongod-data-<pod-name> -n <namespace> --wait=false
    kubectl delete pod <pod-name> -n <namespace>
    ```
 
    The `--wait=false` option keeps the first command from blocking while a running Pod still uses the claim. If the Pod is already `Pending`, deleting the claim can be enough: the StatefulSet recreates it, and the Pod schedules on its own.
 
-1. Wait until the new member is `SECONDARY` before you touch another one. Open [mongosh](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh), connecting to the affected shard or config server replica set (`cfg`), not through `mongos`. Authenticate as a user authorized to run `replSetGetStatus`, then run `rs.status()` to check the recreated member. `kubectl get psmdb` can show `ready` before the initial sync finishes. If you recreate two members of a three-member replica set at once, there is no majority: the primary steps down, and writes fail until one of the members finishes the sync.
+1. Wait until the new member is `SECONDARY` before you touch another one. Open [mongosh](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh), connecting to the affected shard or config server replica set (`cfg`), not through `mongos`. Authenticate as a user authorized to run `replSetGetStatus`, then run `rs.status()` to check the recreated member. `kubectl get psmdb` can show `ready` before the initial sync finishes. If you recreate two members of a three-member replica set at once, there is no majority: the primary steps down, and writes fail until one of the members finishes the sync.
 
 ## The autoscaler does not add a node
 
 **Meaning.** The Pod stays `Pending` although the cluster has a cluster autoscaler. The autoscaler adds a node only if some node group would fit the Pod. Look for the event:
 
-```
+```bash
 kubectl get events -n <namespace> --field-selector reason=NotTriggerScaleUp
 ```
 
@@ -325,7 +325,7 @@ The message starts with `Pod didn't trigger scale-up:` and gives the reason why 
 
 1. Check that the Pod is scheduled and running:
 
-   ```
+   ```bash
    kubectl get pods -n <namespace> -o wide
    ```
 
@@ -333,20 +333,20 @@ The message starts with `Pod didn't trigger scale-up:` and gives the reason why 
 
 1. Check the cluster state:
 
-   ```
+   ```bash
    kubectl get psmdb -n <namespace>
    ```
 
-   The `STATUS` changes from `initializing` to `ready`. For a recreated member, also check `rs.status()` in [mongosh](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh): the member must be `SECONDARY` or `PRIMARY`, because `ready` can appear before the initial sync finishes.
+   The `STATUS` changes from `initializing` to `ready`. For a recreated member, also check `rs.status()` in [mongosh](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh): the member must be `SECONDARY` or `PRIMARY`, because `ready` can appear before the initial sync finishes.
 
 1. Check that no new `FailedScheduling` events appear:
 
-   ```
+   ```bash
    kubectl get events -n <namespace> --field-selector reason=FailedScheduling
    ```
 
 ## See also
 
-- [Control Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html)
-- [Troubleshoot the Operator installation issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.html)
-- [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html)
+- [Control Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md)
+- [Troubleshoot the Operator installation issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md)
+- [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md)

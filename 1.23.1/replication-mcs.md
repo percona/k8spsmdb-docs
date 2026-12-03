@@ -21,8 +21,8 @@ MCS can charge cross-site replication with additional limitations specific to th
 
 To get started, follow the setup guides for your specific cloud provider:
 
-- [Enable multi-cluster Services on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.html)
-- [Enable multi-cluster Services on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-eks.html)
+- [Enable multi-cluster Services on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md)
+- [Enable multi-cluster Services on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-eks.md)
 
 ### Configure the Operator to use multi-cluster Services
 
@@ -37,7 +37,7 @@ The Operator creates the ServiceExport resource for a cluster when the `multiClu
 - the `multiCluster.enabled` key is set to `true`
 - the `multiCluster.DNSSuffix` string is equal to the cluster domain suffix for multi-cluster Services used by Kubernetes. The [default value](https://cloud.google.com/kubernetes-engine/docs/how-to/multi-cluster-services) is `svc.clusterset.local`.
 
-```
+```yaml
 ...
 multiCluster:
   enabled: true
@@ -47,19 +47,19 @@ multiCluster:
 
 For a Service to be exported and become accessible by other clusters of the fleet, it must have the same name and namespace in each cluster. Once exported, the service is recognized as a single combined Service. It can be resolved from any Pod in any fleet cluster via the shared DNS name:
 
-```
+```text
 SERVICE_NAME.NAMESPACE.svc.clusterset.local
 ```
 
 It takes approximately five minutes to create ServiceExport and sync with the clusters of the fleet. You can check the list of services for export with the following commands:
 
-```
+```bash
 kubectl get serviceexport
 ```
 
 Expected output
 
-```
+```text
 NAME                     AGE
 my-cluster-name-cfg      22m
 my-cluster-name-cfg-0    22m
@@ -76,13 +76,13 @@ A **ServiceImport** is a Kubernetes resource to consume exported services in eac
 
 To check the list of services for import, run this command:
 
-```
+```bash
 kubectl get serviceimport
 ```
 
 Expected output
 
-```
+```text
 NAME                     TYPE           IP                  AGE
 my-cluster-name-cfg      Headless                           22m
 my-cluster-name-cfg-0    ClusterSetIP   ["10.73.200.89"]    22m
@@ -99,4 +99,4 @@ Since ServiceImport is not controlled by the Operator, objects you must check th
 
 ## Next steps
 
-[Enable MCS on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.html) [Enable MCS on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-eks.html)
+[Enable MCS on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md) [Enable MCS on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-eks.md)

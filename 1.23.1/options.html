@@ -134,7 +134,7 @@ Then you pass these options to MongoDB instances in the cluster in one of the fo
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md"></head>
   
   
     
@@ -144,7 +144,7 @@ Then you pass these options to MongoDB instances in the cluster in one of the fo
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6891,7 +6891,7 @@ Then you pass these options to MongoDB instances in the cluster in one of the fo
 </ul>
 <h3 id="example">Example<a data-markdown-ignore class="headerlink" href="#example" title="Permanent link">¶</a></h3>
 <p>This example shows how to enable <a href="https://docs.percona.com/percona-server-for-mongodb/rate-limit.html">rate limit for database profiler</a> and define the default verbosity level for system log:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">replsets</span><span class="p p-Indicator">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
@@ -6926,26 +6926,26 @@ name and a specific suffix:</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>To find the cluster name, you can use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
 </code></pre></div>
 </div>
 <p>For example, let’s define a <code>mongod.conf</code> configuration file and put there
 several MongoDB options we used in the previous example:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">operationProfiling</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">operationProfiling</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">slowOp</span>
 <span class="nt">systemLog</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">verbosity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </code></pre></div>
 <p>You can create a ConfigMap from the <code>mongod.conf</code> file with the
 <code>kubectl create configmap</code> command. It has the following syntax:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>&lt;configmap-name&gt;<span class="w"> </span>&lt;resource-type<span class="o">=</span>resource-name&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>&lt;configmap-name&gt;<span class="w"> </span>&lt;resource-type<span class="o">=</span>resource-name&gt;
 </code></pre></div>
 <p>The following example defines <code>my-cluster-name-rs0-mongod</code> as the ConfigMap name
 and the <code>mongod.conf</code> file as the data source:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>my-cluster-name-rs0-mongod<span class="w"> </span>--from-file<span class="o">=</span>mongod.conf<span class="o">=</span>mongod.conf
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>configmap<span class="w"> </span>my-cluster-name-rs0-mongod<span class="w"> </span>--from-file<span class="o">=</span>mongod.conf<span class="o">=</span>mongod.conf
 </code></pre></div>
 <p>To view the created ConfigMap, use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>configmaps<span class="w"> </span>my-cluster-name-rs0-mongod
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>configmaps<span class="w"> </span>my-cluster-name-rs0-mongod
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -6967,7 +6967,7 @@ name and a specific suffix:</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>To find the cluster name, you can use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb
 </code></pre></div>
 </div>
 <p>Configuration options should be put inside a specific key:</p>
@@ -6978,7 +6978,7 @@ name and a specific suffix:</p>
 <p>Actual options should be encoded with <a href="https://en.wikipedia.org/wiki/Base64">Base64  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p>For example, let’s define a <code>mongod.conf</code> configuration file and put there
 several MongoDB options we used in the previous example:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">operationProfiling</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">operationProfiling</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">slowOp</span>
 <span class="nt">systemLog</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">verbosity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -6988,11 +6988,11 @@ follows:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">in Linux</label><label for="__tabbed_1_2">in macOS</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>mongod.conf<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>mongod.conf<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--wrap<span class="o">=</span><span class="m">0</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>mongod.conf<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>mongod.conf<span class="w"> </span><span class="p">|</span><span class="w"> </span>base64
 </code></pre></div>
 </div>
 </div>
@@ -7001,13 +7001,13 @@ follows:</p>
 <p class="admonition-title">Note</p>
 <p>Similarly, you can read the list of options from a Base64 encoded
 string:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"ICAgICAgb3BlcmF0aW9uUHJvZmlsaW5nOgogICAgICAgIG1vZGU6IHNsb3dPc\</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"ICAgICAgb3BlcmF0aW9uUHJvZmlsaW5nOgogICAgICAgIG1vZGU6IHNsb3dPc\</span>
 <span class="s2">AogICAgICBzeXN0ZW1Mb2c6CiAgICAgICAgdmVyYm9zaXR5OiAxCg=="</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode
 </code></pre></div>
 </div>
 <p>Finally, use a yaml file to create the Secret object. For example, you can
 create a <code>deploy/my-mongod-secret.yaml</code> file with the following contents:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-rs0-mongod</span>
@@ -7016,7 +7016,7 @@ create a <code>deploy/my-mongod-secret.yaml</code> file with the following conte
 <span class="w">   </span><span class="s">AogICAgICBzeXN0ZW1Mb2c6CiAgICAgICAgdmVyYm9zaXR5OiAxCg=="</span>
 </code></pre></div>
 <p>When ready, apply it with the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/my-mongod-secret.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>deploy/my-mongod-secret.yaml
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

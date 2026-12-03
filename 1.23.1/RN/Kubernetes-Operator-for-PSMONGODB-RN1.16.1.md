@@ -8,7 +8,7 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html#installation-guidelines)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md#installation-guidelines)
 
 ## Bugs Fixed
 

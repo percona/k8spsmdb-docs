@@ -8,7 +8,7 @@ The appropriate (sub)sections (`replsets`, `replsets.arbiter`, `backup`, etc.) o
 
 Note
 
-If Pods are already stuck in the `Pending` state, see [Troubleshoot Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.html).
+If Pods are already stuck in the `Pending` state, see [Troubleshoot Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md).
 
 ## Choose your approach
 
@@ -27,7 +27,7 @@ The `nodeSelector` contains one or more key-value pairs. If the node is not labe
 
 The following example binds the Pod to any node having a self-explanatory `disktype: ssd` label:
 
-```
+```yaml
 replsets:
 - name: rs0
   nodeSelector:
@@ -54,7 +54,7 @@ Percona Operator for MongoDB provides an `antiAffinityTopologyKey` option, which
 
 The following example forces Percona Server for MongoDB Pods to avoid occupying the same node:
 
-```
+```yaml
 replsets:
 - name: rs0
   affinity:
@@ -65,7 +65,7 @@ replsets:
 
 The previous method can be used without special knowledge of the Kubernetes way of assigning Pods to specific nodes. Still, in some cases, more complex tuning may be needed. In this case, the `advanced` option placed in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file turns off the effect of the `antiAffinityTopologyKey` and allows the use of the standard Kubernetes affinity constraints of any complexity:
 
-```
+```yaml
 replsets:
 - name: rs0
   affinity:
@@ -119,7 +119,7 @@ Without a `priorityClassName` set, MongoDB Pods carry Kubernetes’ default prio
 
 To use it, add one or more PriorityClasses to your Kubernetes cluster, then set `priorityClassName` in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file:
 
-```
+```yaml
 replsets:
 - name: rs0
   priorityClassName: high-priority
@@ -133,18 +133,18 @@ Affinity and anti-affinity covered above only control *where* Pods land - they d
 
 For the standard 3-member data-bearing replica set, losing 2 members at once breaks quorum - you need a majority of the 3 to elect a primary - so `maxUnavailable: 1` is the most you can afford to lose there:
 
-```
+```yaml
 replsets:
 - name: rs0
   podDisruptionBudget:
     maxUnavailable: 1
 ```
 
-Don’t copy `1` onto a different member count. The right number scales with how many voting members you actually have - see [Manage voting members in replica set](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#manage-voting-members-in-replica-set) to work out your own voting member count for arbiter, hidden, and non-voting members before you set this on a 5- or 7-member set.
+Don’t copy `1` onto a different member count. The right number scales with how many voting members you actually have - see [Manage voting members in replica set](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#manage-voting-members-in-replica-set) to work out your own voting member count for arbiter, hidden, and non-voting members before you set this on a 5- or 7-member set.
 
 **Verify the current budget.** Check how many disruptions the cluster currently allows:
 
-```
+```bash
 export NAMESPACE=<namespace>
 kubectl get pdb -n $NAMESPACE
 ```
@@ -153,15 +153,15 @@ kubectl get pdb -n $NAMESPACE
 
 Both options are configurable per component, but not uniformly. The following table reflects what’s configurable.
 
-| Component                   | `priorityClassName`                                                                                                  | `podDisruptionBudget`                                                                                                                |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `replsets` (data-bearing)   | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetspriorityclassname)          | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetspoddisruptionbudgetmaxunavailable)          |
-| `replsets.nonvoting`        | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsnonvotingpriorityclassname) | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsnonvotingpoddisruptionbudgetmaxunavailable) |
-| `replsets.hidden`           | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetshiddenpriorityclassname)    | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetshiddenpoddisruptionbudgetmaxunavailable)    |
-| `replsets.arbiter`          | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsarbiterpriorityclassname)   | No                                                                                                                                   |
-| `sharding.configsvrReplSet` | No                                                                                                                   | No                                                                                                                                   |
-| `sharding.mongos`           | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongospriorityclassname)    | No                                                                                                                                   |
-| `backup`                    | No                                                                                                                   | No                                                                                                                                   |
+| Component                   | `priorityClassName`                                                                                                | `podDisruptionBudget`                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `replsets` (data-bearing)   | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetspriorityclassname)          | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetspoddisruptionbudgetmaxunavailable)          |
+| `replsets.nonvoting`        | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsnonvotingpriorityclassname) | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsnonvotingpoddisruptionbudgetmaxunavailable) |
+| `replsets.hidden`           | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetshiddenpriorityclassname)    | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetshiddenpoddisruptionbudgetmaxunavailable)    |
+| `replsets.arbiter`          | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsarbiterpriorityclassname)   | No                                                                                                                                 |
+| `sharding.configsvrReplSet` | No                                                                                                                 | No                                                                                                                                 |
+| `sharding.mongos`           | [Yes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongospriorityclassname)    | No                                                                                                                                 |
+| `backup`                    | No                                                                                                                 | No                                                                                                                                 |
 
 ## Topology Spread Constraints
 
@@ -169,7 +169,7 @@ Both options are configurable per component, but not uniformly. The following ta
 
 Pod topology spread constraints are controlled by the `topologySpreadConstraints` subsection, which can be put into `replsets`, `sharding.configsvrReplSet`, and `sharding.mongos` sections of the `deploy/cr.yaml` configuration file as follows:
 
-```
+```yaml
 replsets:
 - name: rs0
   topologySpreadConstraints:
@@ -195,7 +195,7 @@ Toleration should have a specified `effect`, such as the following:
 
 When a *taint* with the `NoExecute` effect is assigned to a Node, any Pod configured to not tolerating this *taint* is removed from the node. This removal can be immediate or after the `tolerationSeconds` interval. The following example defines this effect and the removal interval:
 
-```
+```yaml
 replsets:
 - name: rs0
   tolerations:
@@ -209,5 +209,5 @@ The [Kubernetes Taints and Toleratins](https://kubernetes.io/docs/concepts/confi
 
 ## See also
 
-- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.html)
-- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html)
+- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
+- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md)

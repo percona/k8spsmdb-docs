@@ -4,7 +4,7 @@
 
 You can customize the configuration of Percona Server for MongoDB and install it with customized parameters.
 
-To check available configuration options, see [`deploy/cr.yaml`](https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/cr.yaml) and [Custom Resource Options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html).
+To check available configuration options, see [`deploy/cr.yaml`](https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/cr.yaml) and [Custom Resource Options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md).
 
 **kubectl**
 
@@ -12,13 +12,13 @@ To customize the configuration, do the following:
 
 1. Clone the repository with all manifests and source code by executing the following command:
 
-   ```
+   ```bash
    git clone -b v1.23.1 https://github.com/percona/percona-server-mongodb-operator
    ```
 
 1. Edit the required options and apply the modified `deploy/cr.yaml` file as follows:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
@@ -34,7 +34,7 @@ To pass a custom parameter to Helm, use the `--set key=value` flag with the `hel
 
 For example, to enable [Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-monitoring-and-management/3/index.html) for the database cluster, run:
 
-```
+```bash
 helm install my-db percona/psmdb-db --version 1.23.1 --namespace my-namespace \
   --set pmm.enabled=true
 ```
@@ -43,13 +43,13 @@ helm install my-db percona/psmdb-db --version 1.23.1 --namespace my-namespace \
 
 Create a `values.yaml` file with your custom parameters and pass it to `helm install` with the `-f` or `--values` flag:
 
-```
+```bash
 helm install my-db percona/psmdb-db --version 1.23.1 --namespace my-namespace -f values.yaml
 ```
 
 Example `values.yaml`:
 
-```
+```yaml
 pmm:
   enabled: false
   image:
@@ -70,14 +70,14 @@ You can override the default naming with the `nameOverride` or `fullnameOverride
 
 *Using `nameOverride`* — replaces the chart name but keeps the release name:
 
-```
+```bash
 helm install my-operator percona/psmdb-operator --namespace my-namespace \
   --set nameOverride=mongo-operator
 ```
 
 Deployment name: `my-operator-mongo-operator`.
 
-```
+```bash
 helm install cluster1 percona/psmdb-db -n my-namespace \
   --set nameOverride=mongodb
 ```
@@ -86,14 +86,14 @@ Cluster name: `cluster1-mongodb`.
 
 *Using `fullnameOverride`* — replaces the full resource name:
 
-```
+```bash
 helm install my-operator percona/psmdb-operator --namespace my-namespace \
   --set fullnameOverride=percona-mongodb-operator
 ```
 
 Deployment name: `percona-mongodb-operator`.
 
-```
+```bash
 helm install cluster1 percona/psmdb-db -n my-namespace \
   --set fullnameOverride=my-db
 ```
@@ -108,12 +108,12 @@ For the psmdb-db chart, keep release names and overrides short enough to satisfy
 
 The following table lists commonly used values for the Operator and database charts. For the full list of options, see the chart values files.
 
-| Value                | Charts                                                                                                                                                                                                         | Description                                                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `nameOverride`       | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml), [psmdb-db](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-db/values.yaml) | Replaces the chart name in generated resource names                                                                                    |
-| `fullnameOverride`   | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml), [psmdb-db](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-db/values.yaml) | Replaces the entire generated resource name                                                                                            |
-| `watchAllNamespaces` | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml)                                                                                                   | Deploy the Operator in cluster-wide mode to watch all namespaces                                                                       |
-| `disableTelemetry`   | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml)                                                                                                   | Disable telemetry collection. See [Telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.html) for details |
+| Value                | Charts                                                                                                                                                                                                         | Description                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `nameOverride`       | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml), [psmdb-db](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-db/values.yaml) | Replaces the chart name in generated resource names                                                                                  |
+| `fullnameOverride`   | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml), [psmdb-db](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-db/values.yaml) | Replaces the entire generated resource name                                                                                          |
+| `watchAllNamespaces` | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml)                                                                                                   | Deploy the Operator in cluster-wide mode to watch all namespaces                                                                     |
+| `disableTelemetry`   | [psmdb-operator](https://github.com/percona/percona-helm-charts/blob/main/charts/psmdb-operator/values.yaml)                                                                                                   | Disable telemetry collection. See [Telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md) for details |
 
 ## Configure ports for MongoDB cluster components
 
@@ -125,7 +125,7 @@ Here’s how to do it.
 
 1. Edit the `deploy/cr.yaml` file and specify the following configuration:
 
-   ```
+   ```yaml
    spec: 
      ...
      replsets:
@@ -146,7 +146,7 @@ Here’s how to do it.
 
 1. Apply the `deploy/cr.yaml` to deploy Percona Server for MongoDB:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
@@ -156,7 +156,7 @@ Here’s how to do it.
 
    values.yaml
 
-   ```
+   ```yaml
    replsets:
      rs0:
        name: rs0
@@ -176,10 +176,10 @@ Here’s how to do it.
 
 1. Install Percona Server for MongoDB with the specified configuration:
 
-   ```
+   ```bash
    helm install my-db percona/psmdb-db --namespace psmdb -f values.yaml
    ```
 
 ## Next steps
 
-[Verify the cluster operation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/verify-cluster.html)
+[Verify the cluster operation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/verify-cluster.md)

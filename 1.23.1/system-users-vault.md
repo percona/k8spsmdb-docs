@@ -8,7 +8,7 @@ This allows you to centralize password management, enforce rotation policies, an
 
 ## How it works
 
-When [Vault is enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.html#configure-vault), the Operator:
+When [Vault is enabled](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md#configure-vault), the Operator:
 
 - Retrieves system user passwords from Vault during cluster creation
 - Creates Kubernetes Secrets using those passwords
@@ -58,7 +58,7 @@ Two options control Vault traffic. Both settings accept a time duration value, s
 
 ### Reinitialize the Vault client
 
-[`vault.reinitInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#vaultreinitinterval) sets how often the Operator creates a new Vault client and authenticates again. The default is 30 minutes (`30m`).
+[`vault.reinitInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#vaultreinitinterval) sets how often the Operator creates a new Vault client and authenticates again. The default is 30 minutes (`30m`).
 
 The Operator also creates a new client on the next reconciliation in these cases:
 
@@ -69,11 +69,11 @@ The Operator does not wait for `reinitInterval` in either case. With Kubernetes 
 
 ### Limit reads of user passwords
 
-The [`vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#vaultrequestinterval) option sets how often the Operator reads the system user secret from Vault.
+The [`vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#vaultrequestinterval) option sets how often the Operator reads the system user secret from Vault.
 
-Leave it unset to read Vault on every reconciliation. Set it when password changes do not need to reach the cluster on the next reconciliation. The Operator then waits until the interval has elapsed since the last read and records that time in the [`status.vaultLastRequestedAt`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#perconaservermongodb-status) field.
+Leave it unset to read Vault on every reconciliation. Set it when password changes do not need to reach the cluster on the next reconciliation. The Operator then waits until the interval has elapsed since the last read and records that time in the [`status.vaultLastRequestedAt`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#perconaservermongodb-status) field.
 
-```
+```yaml
 spec:
   vault:
     endpointURL: https://vault-service:8200
@@ -83,4 +83,4 @@ spec:
 
 ## Configuration
 
-See [Configure Vault for system user management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.html)
+See [Configure Vault for system user management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md)

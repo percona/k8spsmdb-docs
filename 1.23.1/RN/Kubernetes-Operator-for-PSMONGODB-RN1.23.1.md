@@ -2,7 +2,7 @@
 
 # Percona Operator for MongoDB 1.23.1 (2026-10-05)
 
-[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html) [Upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
+[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md) [Upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)
 
 ## What’s new at a glance
 
@@ -24,7 +24,7 @@ If you turn persistent logging off, the Operator removes the sidecars but keeps 
 
 `logrotate` uses one cluster-wide policy for `mongod` and `mongos`. It rotates logs daily, when they exceed 100 MB and keeps up to 7 rotated files. When you change that policy, include the configuration for both `mongod` and `mongos`.
 
-Read more in the [persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html#for-mongos-pods) and [log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.html) documentation.
+Read more in the [persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#for-mongos-pods) and [log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) documentation.
 
 ### Control how often the Operator contacts HashiCorp Vault
 
@@ -37,14 +37,14 @@ Use these options in the Custom Resource:
 
 If you update the Vault token in `vault.syncUsers.tokenSecret`, the Operator creates a new Vault client on the next reconciliation and uses that token.
 
-```
+```yaml
 spec:
   vault:
     reinitInterval: 30m
     requestInterval: 1m
 ```
 
-Learn more in [Manage system users with Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.html).
+Learn more in [Manage system users with Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md).
 
 ## CRD Changes
 

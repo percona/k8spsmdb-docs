@@ -4,13 +4,13 @@
 
 Backup storage is defined in the `backup.storages` subsection of the Custom Resource, in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) configuration file. Each entry needs a `type`, the settings for that type, and a way to authenticate.
 
-This page helps you pick the `type` value and the authentication method. For what backups are and when to use each backup type, see [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html).
+This page helps you pick the `type` value and the authentication method. For what backups are and when to use each backup type, see [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md).
 
 ## Anatomy of a storage entry
 
 Each entry under `backup.storages` is a named block. The name is how you refer to the storage everywhere else - in a backup task, in an on-demand backup, and in a restore.
 
-```
+```yaml
 backup:
   storages:
     s3-us-east:          # the storage name you reference elsewhere
@@ -25,7 +25,7 @@ backup:
 
 Three fields deserve attention:
 
-- **`main`** marks the storage the Operator uses when a backup or restore does not name one. Set it on exactly one entry. If you define several storages, read [Multiple storages for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html) before you do.
+- **`main`** marks the storage the Operator uses when a backup or restore does not name one. Set it on exactly one entry. If you define several storages, read [Multiple storages for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md) before you do.
 - **`type`** selects which nested settings block is read. A `type: s3` entry reads the `s3:` block and ignores the others.
 - **`prefix`** stores backups under a folder inside the bucket rather than at its root. If you set it, you must include the same prefix when restoring from that storage - a missing prefix is a common cause of a restore that cannot find its backup.
 
@@ -66,9 +66,9 @@ Most storages read credentials from a [Kubernetes Secret](https://kubernetes.io/
 
 Identity-based guides:
 
-- [Amazon S3 with IRSA or an IAM instance profile](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#choose-the-authentication-method)
-- [Google Cloud Storage with Workload Identity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html#automate-access-to-google-cloud-storage-using-workload-identity)
-- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.html#choose-the-authentication-method)
+- [Amazon S3 with IRSA or an IAM instance profile](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md#choose-the-authentication-method)
+- [Google Cloud Storage with Workload Identity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md#automate-access-to-google-cloud-storage-using-workload-identity)
+- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.md#choose-the-authentication-method)
 
 Warning
 
@@ -78,25 +78,25 @@ For `s3`, a Secret referenced in the Custom Resource always wins over identity-b
 
 Storage problems surface as failed backups, not as errors when you apply the Custom Resource. Confirm the configuration by taking a backup and watching it finish:
 
-```
+```bash
 export NAMESPACE=<namespace>
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup stuck in `running` or `waiting`, or one that lands in `error`, usually means the bucket name, the region, the endpoint, or the credentials are wrong. See [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup stuck in `running` or `waiting`, or one that lands in `error`, usually means the bucket name, the region, the endpoint, or the credentials are wrong. See [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).
 
 ## Storage setup guides
 
 Use the page for your storage type:
 
-- [Amazon S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html)
-- [MinIO and S3-compatible storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.html)
-- [Google Cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html)
-- [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.html)
-- [Alibaba Cloud OSS storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html)
-- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.html)
-- [Remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.html)
+- [Amazon S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md)
+- [MinIO and S3-compatible storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md)
+- [Google Cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md)
+- [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.md)
+- [Alibaba Cloud OSS storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md)
+- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.md)
+- [Remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md)
 
 ## Next steps
 
-[Scheduled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html) [On-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.html)
+[Scheduled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md) [On-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md)

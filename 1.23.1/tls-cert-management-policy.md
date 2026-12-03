@@ -12,7 +12,7 @@ The Operator expects and uses the following Secrets for TLS communication. They 
 - `spec.secrets.sslInternal` - the Secret with the certificates for communication between Percona Server for MongoDB instances in the cluster and for internal authorization.
 - `spec.secrets.sslPBM` - the Secret with the client certificate that the Operator and the backup agents present to the cluster. Starting with version 1.24.0, the Operator needs it when backups are enabled.
 
-To learn more, see [TLS Certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html#tls-certificates)
+To learn more, see [TLS Certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#tls-certificates)
 
 The Operator has two policies to manage TLS certificates. You define a policy via the `spec.tls.certManagementPolicy` option in the Custom Resource:
 
@@ -26,12 +26,12 @@ The Operator has two policies to manage TLS certificates. You define a policy vi
 
 ## When to use each policy
 
-| Your setup                                                                                                                    | Recommended policy |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| Operator self-signed certificates or Operator-driven cert-manager                                                             | `auto` (default)   |
-| [Manually generated certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html) in production | `userProvidedOnly` |
-| External Secrets or GitOps-managed `<cluster>-ssl`, `<cluster>-ssl-internal` and `<cluster>-pbm` Secrets                      | `userProvidedOnly` |
-| You own rotation and must avoid surprise CA changes on Secret loss                                                            | `userProvidedOnly` |
+| Your setup                                                                                                                  | Recommended policy |
+| --------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Operator self-signed certificates or Operator-driven cert-manager                                                           | `auto` (default)   |
+| [Manually generated certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md) in production | `userProvidedOnly` |
+| External Secrets or GitOps-managed `<cluster>-ssl`, `<cluster>-ssl-internal` and `<cluster>-pbm` Secrets                    | `userProvidedOnly` |
+| You own rotation and must avoid surprise CA changes on Secret loss                                                          | `userProvidedOnly` |
 
 The following table explains how the Operator responds under each policy when it cannot access TLS Secrets.
 
@@ -49,11 +49,11 @@ If you provide your own external Secret in the `secrets.ssl` option and the PBM 
 
 Ensure you have:
 
-1. Created the TLS Secrets in the cluster namespace, or that your sync tool created them before the database Pods must start. When backups are enabled, this includes the PBM client Secret. See [Generate TLS certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html).
+1. Created the TLS Secrets in the cluster namespace, or that your sync tool created them before the database Pods must start. When backups are enabled, this includes the PBM client Secret. See [Generate TLS certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md).
 
 1. Referenced the Secret names in the Custom Resource:
 
-   ```
+   ```yaml
    spec:
      secrets:
        ssl: my-cluster-name-ssl
@@ -67,7 +67,7 @@ Ensure you have:
 
 1. Edit the `deploy/cr.yaml` Custom Resource manifest and configure the `spec.tls.certManagementPolicy` option:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDB
    metadata:
@@ -87,7 +87,7 @@ Ensure you have:
 
 1. Apply the manifest:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -103,13 +103,13 @@ If a TLS Secret is missing and `spec.tls.certManagementPolicy` is set to `userPr
 
 To check the condition, run:
 
-```
+```bash
 kubectl -n <namespace> get psmdb my-cluster-name -o jsonpath='{range .status.conditions[?(@.type=="TLSSecretsReady")]}{.status}{"\n"}{.reason}{"\n"}{.message}{"\n"}{end}'
 ```
 
 Sample output when a Secret is missing
 
-```
+```text
 False
 TLSSecretNotFound
 TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedOnly
@@ -119,13 +119,13 @@ The cluster may still show Pods as running while `TLSSecretsReady` is `False`. I
 
 Check Operator logs for errors mentioning `certManagementPolicy is userProvidedOnly`.
 
-See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#conditions) for more on cluster conditions.
+See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#conditions) for more on cluster conditions.
 
 ## Restore TLS Secrets
 
 1. Confirm which Secret is missing:
 
-   ```
+   ```bash
    kubectl -n <namespace> get secret my-cluster-name-ssl my-cluster-name-ssl-internal my-cluster-name-pbm
    ```
 
@@ -133,13 +133,13 @@ See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mon
 
 1. Wait for the next reconciliation cycle, then verify:
 
-   ```
+   ```bash
    kubectl -n <namespace> get psmdb my-cluster-name -o jsonpath='{.status.conditions[?(@.type=="TLSSecretsReady")].status}'
    ```
 
    The output should be `True`.
 
-Under `userProvidedOnly`, restoring Secrets does not by itself force a rolling restart. Pods continue using the certificates already loaded until you [update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.html) intentionally.
+Under `userProvidedOnly`, restoring Secrets does not by itself force a rolling restart. Pods continue using the certificates already loaded until you [update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md) intentionally.
 
 ## Switch between policies
 
@@ -158,7 +158,7 @@ There is no Operator guardrail that blocks `userProvidedOnly` → `auto` when Se
 Certificate rotation remains your responsibility:
 
 1. Update the TLS Secrets with new certificate material (same Secret names).
-1. Follow the steps in [Update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.html) for your certificate source.
+1. Follow the steps in [Update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md) for your certificate source.
 1. Confirm `TLSSecretsReady=True` after all Secrets are valid.
 
 The Operator picks up new Secret content and reconciles Pods according to its normal TLS update flow.

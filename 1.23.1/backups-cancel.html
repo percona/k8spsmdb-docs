@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7032,24 +7032,24 @@ window.addEventListener('afterprint', (event) => {
 <li>The backup isn’t finished. Its status is empty, <code>waiting</code>, <code>requested</code> or <code>running</code>. The annotation has no effect on a <code>ready</code>, <code>error</code> or <code>canceled</code> backup.</li>
 </ul>
 <p>Export your namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 <h2 class="power-number" id="cancel-a-backup">Cancel a backup<a data-markdown-ignore class="headerlink" href="#cancel-a-backup" title="Permanent link">¶</a></h2>
 <ol>
 <li>
 <p>Find the name of the running backup:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                           TYPE       SIZE   STATUS    COMPLETED   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                           TYPE       SIZE   STATUS    COMPLETED   AGE
 backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   physical          running               2m
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Add the <code>percona.com/cancel-backup</code> annotation with the value <code>true</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>percona.com/cancel-backup<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>percona.com/cancel-backup<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7057,11 +7057,11 @@ backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   p
 <ol>
 <li>
 <p>Watch the Backup status change to <code>canceled</code>. A backup that PBM has already started goes through <code>canceling</code> first:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-w
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-w
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                           TYPE       SIZE   STATUS      COMPLETED   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME      CLUSTER           STORAGE      DESTINATION                           TYPE       SIZE   STATUS      COMPLETED   AGE
 backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   physical          canceling               3m
 backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   physical          canceled                3m
 </code></pre></div>
@@ -7069,7 +7069,7 @@ backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   p
 </li>
 <li>
 <p>Optionally, check the status in PBM. Get the PBM backup name from the Backup object, then describe the backup from any database Pod of this cluster. Replace <code>my-cluster-name</code> with your cluster name:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">PBM_NAME</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.pbmName}'</span><span class="k">)</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">PBM_NAME</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.pbmName}'</span><span class="k">)</span>
 kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>pbm<span class="w"> </span>describe-backup<span class="w"> </span><span class="nv">$PBM_NAME</span>
 </code></pre></div>
 <p>The <code>status</code> field is <code>canceled</code>. The <code>error</code> field shows why PBM stopped the backup, for example <code>context canceled</code>. This is expected.</p>
@@ -7078,11 +7078,11 @@ kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </sp
 <h2 id="clean-up-a-canceled-backup">Clean up a canceled backup<a data-markdown-ignore class="headerlink" href="#clean-up-a-canceled-backup" title="Permanent link">¶</a></h2>
 <p>A canceled backup can leave files on the storage. A file that was uploading when you canceled the backup can remain. This can happen with physical and incremental backups and with logical backups on sharded clusters. PBM also keeps a record of the canceled backup.</p>
 <p>To remove the files and the PBM record, delete the Backup object:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The Operator removes the files when the Backup object has the <code>percona.com/delete-backup</code> finalizer. Scheduled backups have it unless <code>retention.deleteFromStorage</code> is <code>false</code>. For on-demand backups, add it to the manifest, as in <code>deploy/backup/backup.yaml</code>. The Operator first waits until PBM releases the backup lock, then deletes the backup in PBM. For <code>external</code> backups, it deletes the VolumeSnapshots.</p>
 <p>The Operator doesn’t remove files of incremental backups. To remove them, delete the backup in PBM first, then delete the Backup object. Replace <code>my-cluster-name</code> with your cluster name:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">PBM_NAME</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.pbmName}'</span><span class="k">)</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">PBM_NAME</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.pbmName}'</span><span class="k">)</span>
 kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>pbm<span class="w"> </span>delete-backup<span class="w"> </span>-y<span class="w"> </span><span class="nv">$PBM_NAME</span>
 kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>backup1<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
@@ -7108,7 +7108,7 @@ kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span c
 <li>Check the <code>backup-agent</code> logs of the Pod that runs the backup. The <code>status.pbmPod</code> field of the Backup object names that Pod. See <a href="debug-backup-restore.html#find-the-pod-that-ran-the-backup">Troubleshoot backups and restores</a>.</li>
 <li>
 <p>For a PVC snapshot backup, check which snapshots remain and why they aren’t deleted:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshot<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshot<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>describe<span class="w"> </span>volumesnapshot<span class="w"> </span>&lt;snapshot-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>

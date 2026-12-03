@@ -2,7 +2,7 @@
 
 # Configure search and vector search
 
-Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html)
+Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 
 Tech preview
 
@@ -10,7 +10,7 @@ Search capabilities feature is in the tech preview stage. We don’t recommend u
 
 This guide shows how to enable vector search on a cluster managed by Percona Operator for MongoDB, insert sample vector data, create a vector search index, and run a `$vectorSearch` query.
 
-Vector search is implemented via Percona Search for MongoDB search engine that runs the `mongot` search process. To learn how it works with the Operator and what use cases you can implement, see [About full-text and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html).
+Vector search is implemented via Percona Search for MongoDB search engine that runs the `mongot` search process. To learn how it works with the Operator and what use cases you can implement, see [About full-text and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md).
 
 This setup uses the following software versions:
 
@@ -20,18 +20,18 @@ This setup uses the following software versions:
 
 ## Before you begin
 
-1. Make sure you understand [requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html#availability-and-requirements) and [limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html#limitations) of using Percona Search for MongoDB.
+1. Make sure you understand [requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md#availability-and-requirements) and [limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md#limitations) of using Percona Search for MongoDB.
 
 1. Clone the repository with all manifests and source code:
 
-   ```
+   ```bash
    git clone -b v1.23.1 https://github.com/percona/percona-server-mongodb-operator
    cd percona-server-mongodb-operator
    ```
 
 1. Create the namespace and export it as environment variable. Replace the `<namespace>` placeholder with your value:
 
-   ```
+   ```bash
    kubectl create namespace <namespace>
    export NAMESPACE=<namespace>
    ```
@@ -40,7 +40,7 @@ This setup uses the following software versions:
 
 Install the Operator by applying the `deploy/bundle.yaml` manifest. This also installs CRDs, Role-based access control (RBAC) and the Operator deployment:
 
-```
+```bash
 kubectl apply --server-side -f deploy/bundle.yaml -n $NAMESPACE
 ```
 
@@ -54,11 +54,11 @@ As the result you will have the Operator Pod up and running.
    - Set `spec.search.enabled` to `true`
    - Specify the Percona Search for MongoDB image in `spec.search.image`
    - Keep `size: 1` as only one Percona Search for MongoDB pod is allowed per replica set or shard.
-   - Configure storage for Percona Search for MongoDB based on your data set. Check [Requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html#availability-and-requirements) for guidance on estimating storage size.
+   - Configure storage for Percona Search for MongoDB based on your data set. Check [Requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md#availability-and-requirements) for guidance on estimating storage size.
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDB
    metadata:
@@ -101,7 +101,7 @@ As the result you will have the Operator Pod up and running.
 
 1. Apply the Custom Resource to install Percona Server for MongoDB:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -109,25 +109,25 @@ As the result you will have the Operator Pod up and running.
 
 Wait until the Percona Search for MongoDB pod is running. For a cluster named `my-cluster-name` with replica set `rs0`, the pod is `my-cluster-name-rs0-search-0`:
 
-```
+```bash
 kubectl get pods -n $NAMESPACE | grep search
 ```
 
 Expected output
 
-```
+```text
 my-cluster-name-rs0-search-0   1/1     Running   0          2m
 ```
 
 You can also check search status on the cluster Custom Resource:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n $NAMESPACE -o jsonpath='{.status.search}' && echo
 ```
 
 Expected output
 
-```
+```json
 {"rs0":{"ready":1,"size":1,"status":"ready"}}
 ```
 
@@ -135,7 +135,7 @@ When search is ready, `status.search` shows the replica set or shard entry with 
 
 ## Connect to the cluster
 
-Open a MongoDB client session using the steps in [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh). Use an application user with `readWrite` and `dbAdmin` (or equivalent) on the database where you will store vectors — not the Operator’s `searchCoordinator` system user.
+Open a MongoDB client session using the steps in [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh). Use an application user with `readWrite` and `dbAdmin` (or equivalent) on the database where you will store vectors — not the Operator’s `searchCoordinator` system user.
 
 The examples below use:
 
@@ -145,7 +145,7 @@ The examples below use:
 
 Create the user if needed:
 
-```
+```javascript
 admin> db.getSiblingDB("admin").createUser({
   user: "myApp",
   pwd: "myPass",
@@ -162,7 +162,7 @@ Then authenticate as that user, or reconnect with those credentials.
 
 Switch to your application database and insert documents that include an embedding field. Each embedding is an array of numbers. In a real workload you generate embeddings with an embedding model; here we use small sample vectors so you can try the feature quickly.
 
-```
+```javascript
 myApp> use myApp
 myApp> db.vectors.insertMany([
   { name: "apple",  embedding: [1.0, 0.0, 0.0] },
@@ -175,7 +175,7 @@ myApp> db.vectors.insertMany([
 
 Confirm the documents are there:
 
-```
+```javascript
 myApp> db.vectors.find().pretty()
 ```
 
@@ -183,7 +183,7 @@ myApp> db.vectors.find().pretty()
 
 Create a `vectorSearch` index on the `embedding` field. The `numDimensions` value must match the length of your embedding arrays (here, `3`). The `similarity` metric can be `cosine`, `euclidean`, or `dotProduct` — use the same metric your embedding model expects.
 
-```
+```javascript
 myApp> db.vectors.createSearchIndex(
   "vector_search_index",
   "vectorSearch",
@@ -202,13 +202,13 @@ myApp> db.vectors.createSearchIndex(
 
 Wait until the index is ready to serve queries. An index is queryable when `queryable` is `true` or `status` is `READY`:
 
-```
+```javascript
 myApp> db.vectors.getSearchIndexes("vector_search_index")
 ```
 
 Sample output when the index is ready
 
-```
+```json
 [
   {
     "id": "...",
@@ -237,7 +237,7 @@ If the index is still building, wait a short time and run `getSearchIndexes` aga
 
 Use the `$vectorSearch` aggregation stage. The `queryVector` must have the same number of dimensions as the indexed field. This example finds the three nearest neighbors to `[1.0, 0.0, 0.0]` (closest to `"apple"`):
 
-```
+```javascript
 myApp> db.vectors.aggregate([
   {
     $vectorSearch: {
@@ -253,7 +253,7 @@ myApp> db.vectors.aggregate([
 
 Expected nearest neighbors
 
-```
+```json
 [
   { _id: ObjectId("..."), name: "apple",  embedding: [1.0, 0.0, 0.0] },
   { _id: ObjectId("..."), name: "banana", embedding: [0.8, 0.2, 0.0] },
@@ -267,4 +267,4 @@ For more index and query options, see the [MongoDB Vector Search documentation](
 
 ## See also
 
-- [Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.html) - `mongot` authenticates like any other client
+- [Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.md) - `mongot` authenticates like any other client

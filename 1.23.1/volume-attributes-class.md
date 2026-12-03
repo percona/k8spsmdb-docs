@@ -35,13 +35,13 @@ To use `VolumeAttributesClass`, your environment must meet the following require
 
 - A CSI driver that supports `ModifyVolume`. The example of such driver on GKE is `pd.csi.storage.gke.io`. You can check the list of CSI drivers with the following command:
 
-  ```
+  ```bash
   kubectl get storageclasses
   ```
 
   Expected output
 
-  ```
+  ```text
   NAME                     PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
   premium-rwo              pd.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   5h18m
   standard                 kubernetes.io/gce-pd    Delete          Immediate              true                   5h18m
@@ -58,7 +58,7 @@ To configure a VolumeAttributesClass, you need to create a `VolumeAttributesClas
 
    volume-attributes-class.yaml
 
-   ```
+   ```yaml
    apiVersion: storage.k8s.io/v1
    kind: VolumeAttributesClass
    metadata:
@@ -71,26 +71,26 @@ To configure a VolumeAttributesClass, you need to create a `VolumeAttributesClas
 
 1. Apply the configuration file to create the `VolumeAttributesClass` resource:
 
-   ```
+   ```bash
    kubectl apply -f volume-attributes-class.yaml -n <namespace>
    ```
 
 1. Check that the `VolumeAttributesClass` is created:
 
-   ```
+   ```bash
    kubectl get volumeattributesclass -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME     DRIVERNAME              AGE
    silver   pd.csi.storage.gke.io   9m32s
    ```
 
 1. Reference the `VolumeAttributesClass` in the PVC template in your cluster’s Custom Resource (CR). For example, edit the `deploy/cr.yaml` file and add the following:
 
-   ```
+   ```yaml
    replsets:
    - name: rs0
      ...
@@ -104,7 +104,7 @@ To configure a VolumeAttributesClass, you need to create a `VolumeAttributesClas
 
 1. Apply the changes to your cluster:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -114,13 +114,13 @@ To configure a VolumeAttributesClass, you need to create a `VolumeAttributesClas
 
 1. Verify that the `VolumeAttributesClass` was applied to the PVC:
 
-   ```
+   ```bash
    kubectl get pvc my-cluster-name-rs0-0 -n <namespace> -o yaml
    ```
 
    Expected output
 
-   ```
+   ```text
    apiVersion: v1
    kind: PersistentVolumeClaim
    metadata:
@@ -139,7 +139,7 @@ To configure a VolumeAttributesClass, you need to create a `VolumeAttributesClas
 
 ## See also
 
-- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.html)
-- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html)
-- [Monitoring and observability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring-observability.html)
-- [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.html)
+- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
+- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
+- [Monitoring and observability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring-observability.md)
+- [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md)

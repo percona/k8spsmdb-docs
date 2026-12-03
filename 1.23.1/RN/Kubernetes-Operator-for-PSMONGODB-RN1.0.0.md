@@ -2,7 +2,7 @@
 
 # Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0
 
-Percona announces the general availability of *Percona Kubernetes Operator for Percona Server for MongoDB* 1.0.0 on May 29, 2019. This release is now the current GA release in the 1.0 series. [Install the Kubernetes Operator for Percona Server for MongoDB by following the instructions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.html). Please see the [GA release announcement](https://www.percona.com/blog/2019/05/29/percona-kubernetes-operators/) . All of Percona’s software is open-source and free.
+Percona announces the general availability of *Percona Kubernetes Operator for Percona Server for MongoDB* 1.0.0 on May 29, 2019. This release is now the current GA release in the 1.0 series. [Install the Kubernetes Operator for Percona Server for MongoDB by following the instructions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md). Please see the [GA release announcement](https://www.percona.com/blog/2019/05/29/percona-kubernetes-operators/) . All of Percona’s software is open-source and free.
 
 The Percona Kubernetes Operator for Percona Server for MongoDB automates the lifecycle of your Percona Server for MongoDB environment. The Operator can be used to create a Percona Server for MongoDB replica set, or scale an existing replica set.
 
@@ -28,4 +28,4 @@ The advantages are the following:
 
 ## Installation
 
-Installation is performed by following the documentation installation instructions [for Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.html) and [OpenShift](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/openshift.html).
+Installation is performed by following the documentation installation instructions [for Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md) and [OpenShift](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/openshift.md).

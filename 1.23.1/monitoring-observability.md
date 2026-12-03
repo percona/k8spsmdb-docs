@@ -16,21 +16,21 @@ Knowing that a cluster is healthy takes three different signals: database metric
 
 PMM runs as a client container beside each database Pod and reports to a PMM Server you run yourself. It is enabled with `pmm.enabled` and pointed at a server with `pmm.serverHost`. You can pass extra collection flags for `mongod` and `mongos` through `pmm.mongodParams` and `pmm.mongosParams`.
 
-See [Monitor with Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.html).
+See [Monitor with Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md).
 
 ## Kubernetes-layer monitoring
 
-PMM tells you about the database; it does not tell you that a PVC is full or a Pod is stuck Pending. For that, monitor the Kubernetes objects themselves - see [Monitor Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitor-kubernetes.html).
+PMM tells you about the database; it does not tell you that a PVC is full or a Pod is stuck Pending. For that, monitor the Kubernetes objects themselves - see [Monitor Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitor-kubernetes.md).
 
 ## Logs
 
 Container logs vanish when a Pod is replaced, which is precisely when you most want them. The `logcollector` section enables a collector that keeps logs beyond the life of the Pod, and rotation keeps them from filling the volume.
 
-- [Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html)
-- [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.html)
+- [Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md)
+- [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md)
 
 ## See also
 
-- [Monitor with Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.html)
-- [Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html)
-- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html)
+- [Monitor with Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md)
+- [Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md)
+- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md)

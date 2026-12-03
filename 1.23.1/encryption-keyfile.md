@@ -6,7 +6,7 @@ Data-at-rest encryption using a Kubernetes Secret allows you to securely store t
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -16,7 +16,7 @@ export NAMESPACE=<namespace>
 
    In your Custom Resource file, set `secrets.encryptionKey` to the name of the Secret that will hold the encryption key. The default Secret name is `my-cluster-name-mongodb-encryption-key`. If you use your own key and Secret, reference that Secret name here:
 
-   ```
+   ```yaml
    secrets:
      ...
      encryptionKey: my-cluster-name-mongodb-encryption-key
@@ -25,9 +25,9 @@ export NAMESPACE=<namespace>
 1. Enable encryption and set the cipher mode in the configuration passed to MongoDB. Set these options in every relevant `configuration` block:
 
    - `replsets.configuration`,
-   - `replsets.nonvoting.configuration` if you use [non-voting members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#non-voting-nodes),
-   - `replsets.hidden.configuration` if you use [hidden members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#hidden-nodes),
-   - `replsets.arbiter.configuration` if you use [arbiter nodes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html),
+   - `replsets.nonvoting.configuration` if you use [non-voting members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#non-voting-nodes),
+   - `replsets.hidden.configuration` if you use [hidden members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#hidden-nodes),
+   - `replsets.arbiter.configuration` if you use [arbiter nodes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md),
    - `sharding.configsvrReplSet.configuration` if you use sharding.
 
    Add or update the `security` section in each block with this configuration:
@@ -35,7 +35,7 @@ export NAMESPACE=<namespace>
    - `enableEncryption` – Set to `true` to turn on data-at-rest encryption (this is the default).
    - `encryptionCipherMode` – Use `AES256-CBC` (default) or `AES256-GCM`.
 
-   ```
+   ```yaml
    ...
    configuration: |
      ...
@@ -47,7 +47,7 @@ export NAMESPACE=<namespace>
 
 1. Apply the updated Custom Resource:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -55,13 +55,13 @@ export NAMESPACE=<namespace>
 
 1. Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
-   ```
+   ```javascript
    db.serverStatus().encryptionAtRest
    ```
 
    Expected output
 
-   ```
+   ```json
    {
      "encryptionEnabled": true,
      "encryptionCipherMode": "AES256-CBC",
@@ -73,7 +73,7 @@ export NAMESPACE=<namespace>
 
 The encryption key Secret must exist before the cluster starts, and its name must match `secrets.encryptionKey`:
 
-```
+```bash
 kubectl get secret -n $NAMESPACE | grep encryption-key
 kubectl get psmdb -n $NAMESPACE
 ```

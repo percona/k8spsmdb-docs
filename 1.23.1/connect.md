@@ -10,11 +10,11 @@ The Operator creates a Secret with a ready-to-use connection string for the `dat
 
 1. List the Secrets objects
 
-   ```
+   ```bash
    kubectl get secrets -n <namespace>
    ```
 
-   The connection string Secret is named `<cluster_name>-databaseadmin-conn-str`. The `<cluster_name>` value is the [name of your Percona Server for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#metadata). The default variant is:
+   The connection string Secret is named `<cluster_name>-databaseadmin-conn-str`. The `<cluster_name>` value is the [name of your Percona Server for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#metadata). The default variant is:
 
    **via kubectl**
 
@@ -28,43 +28,43 @@ The Operator creates a Secret with a ready-to-use connection string for the `dat
 
    **sharding is on**
 
-   ```
+   ```bash
    kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
      -o jsonpath='{.data.databaseAdmin_mongos_connectionString}' | base64 --decode && echo
    ```
 
    Sample output
 
-   ```
+   ```text
    mongodb://databaseAdmin:password123456@34.118.227.158:27017/?authSource=admin
    ```
 
    **sharding is off**
 
-   ```
+   ```bash
    kubectl get secret <cluster-name>-databaseadmin-conn-str -n <namespace> \
      -o jsonpath='{.data.databaseAdmin_rs0_connectionStringSrv}' | base64 --decode && echo
    ```
 
    Sample output
 
-   ```
+   ```text
    mongodb+srv://databaseAdmin:password123456@my-cluster-name-rs0.mongodb-operator.svc.cluster.local/?authSource=admin&replicaSet=rs0
    ```
 
-   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) for other key names (standard URI, exposed endpoints, custom users).
+   See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) for other key names (standard URI, exposed endpoints, custom users).
 
 1. Open an interactive `mongosh` shell using that connection string.
 
    - Run the container with a MongoDB client and connect its console output to your terminal. The following command does this, naming the new Pod `percona-client`:
 
-     ```
+     ```bash
      kubectl -n <namespace> run -i --rm --tty percona-client --image=percona/percona-server-mongodb:8.3.13-4 --restart=Never -- bash -il
      ```
 
    - Connect to Percona Server for MongoDB using the connection string from step 2:
 
-     ```
+     ```bash
      mongosh "<connection-string>"
      ```
 
@@ -72,13 +72,13 @@ The Operator creates a Secret with a ready-to-use connection string for the `dat
 
      The following example connects to the `admin` database of a Percona Server for MongoDB 8.0 sharded cluster named `my-cluster-name` in the `mongodb-operator` namespace:
 
-     ```
+     ```bash
      mongosh "mongodb://databaseAdmin:databaseAdminPassword@my-cluster-name-mongos.mongodb-operator.svc.cluster.local/admin?authSource=admin"
      ```
 
      The exact URI depends on your cluster configuration. Use the value retrieved from the connection string Secret.
 
-To connect from your own application (connection string, credentials, code examples) instead, see [Get started](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-a-cluster.html) (developer path) or [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.html).
+To connect from your own application (connection string, credentials, code examples) instead, see [Get started](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-a-cluster.md) (developer path) or [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.md).
 
 Keep this shell open - you’ll use it in the next section.
 
@@ -88,7 +88,7 @@ MongoDB provides [multiple methods for data insert](https://www.mongodb.com/docs
 
 1. Run the following command:
 
-   ```
+   ```javascript
    admin> for (var i = 1; i <= 50; i++) {
       db.test.insertOne( { x : i } )
    }
@@ -98,7 +98,7 @@ MongoDB provides [multiple methods for data insert](https://www.mongodb.com/docs
 
    Output
 
-   ```
+   ```json
    {
      acknowledged: true,
      insertedId: ObjectId("652567e5eedca48f97e1868f")
@@ -107,13 +107,13 @@ MongoDB provides [multiple methods for data insert](https://www.mongodb.com/docs
 
 1. Query the collection to verify the data insertion
 
-   ```
+   ```javascript
    admin> db.test.find()
    ```
 
    Output
 
-   ```
+   ```json
    [
      { _id: ObjectId("652567e4eedca48f97e1865e"), x: 1 },
      { _id: ObjectId("652567e4eedca48f97e1865f"), x: 2 },
@@ -144,7 +144,7 @@ Now your cluster has some data in it.
 
 You’re done with the `percona-client` Pod now. Exit `mongosh` and the shell (`exit` or Ctrl+D, twice), then delete the Pod:
 
-```
+```bash
 kubectl delete pod percona-client -n <namespace>
 ```
 
@@ -152,4 +152,4 @@ Congratulations! You have connected to Percona Server for MongoDB and inserted s
 
 ## Next steps
 
-[Take your first backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.html)
+[Take your first backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.md)

@@ -20,7 +20,7 @@ Ensure you have the following:
 
 Export your namespace so the commands can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -34,7 +34,7 @@ export NAMESPACE=<namespace>
 
    Run the following command. Replace the `<storage-account-name>` and `<storage-account-key>` placeholders with your values.
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-azure-secret \
      --from-literal=AZURE_STORAGE_ACCOUNT_NAME=<storage-account-name> \
      --from-literal=AZURE_STORAGE_ACCOUNT_KEY=<storage-account-key> \
@@ -47,13 +47,13 @@ export NAMESPACE=<namespace>
 
       - On Linux:
 
-      ```
+      ```bash
       echo -n 'plain-text-string' | base64 --wrap=0
       ```
 
       - On macOS:
 
-      ```
+      ```bash
       echo -n 'plain-text-string' | base64
       ```
 
@@ -61,7 +61,7 @@ export NAMESPACE=<namespace>
 
       backup-azure.yaml
 
-      ```
+      ```yaml
       apiVersion: v1
       kind: Secret
       metadata:
@@ -74,7 +74,7 @@ export NAMESPACE=<namespace>
 
    1. Create the Secret object:
 
-      ```
+      ```bash
       kubectl apply -f backup-azure.yaml -n $NAMESPACE
       ```
 
@@ -88,7 +88,7 @@ export NAMESPACE=<namespace>
 
    Run the following command. Replace the `<storage-account-name>` and `<storage-account-key>` placeholders with your values:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-azure-secret \
      --from-literal=AZURE_STORAGE_CONNECTION_STRING='DefaultEndpointsProtocol=https;AccountName=<storage-account-name>;AccountKey=<storage-account-key>;EndpointSuffix=core.windows.net' \
      -n $NAMESPACE
@@ -102,7 +102,7 @@ export NAMESPACE=<namespace>
 
       backup-azure.yaml
 
-      ```
+      ```yaml
       apiVersion: v1
       kind: Secret
       metadata:
@@ -114,7 +114,7 @@ export NAMESPACE=<namespace>
 
    1. Create the Secret object:
 
-      ```
+      ```bash
       kubectl apply -f backup-azure.yaml -n $NAMESPACE
       ```
 
@@ -125,11 +125,11 @@ export NAMESPACE=<namespace>
    - `storages.NAME.azure.container` - the name of the Azure container.
    - `storages.NAME.azure.prefix` - the path, or sub-folder, inside the container. If you don’t set it, backups are stored in the root directory.
 
-   These and other options within the `storages.NAME.azure` subsection are described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   These and other options within the `storages.NAME.azure` subsection are described in the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
    Here is an example:
 
-   ```
+   ```yaml
    ...
    backup:
      ...
@@ -145,7 +145,7 @@ export NAMESPACE=<namespace>
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -153,14 +153,14 @@ export NAMESPACE=<namespace>
 
 - If the Secret has a non-empty `AZURE_STORAGE_CONNECTION_STRING` key, the Operator uses it and ignores `AZURE_STORAGE_ACCOUNT_NAME` and `AZURE_STORAGE_ACCOUNT_KEY`.
 - Otherwise, the Operator uses `AZURE_STORAGE_ACCOUNT_NAME` and `AZURE_STORAGE_ACCOUNT_KEY`.
-- From the connection string, the Operator takes only `AccountName` and `AccountKey`. It ignores other fields, such as `DefaultEndpointsProtocol`, `EndpointSuffix` or `BlobEndpoint`. To use a custom endpoint, set [`azure.endpointUrl`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backupstoragesstorage-nameazureendpointurl) in the Custom Resource.
+- From the connection string, the Operator takes only `AccountName` and `AccountKey`. It ignores other fields, such as `DefaultEndpointsProtocol`, `EndpointSuffix` or `BlobEndpoint`. To use a custom endpoint, set [`azure.endpointUrl`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupstoragesstorage-nameazureendpointurl) in the Custom Resource.
 - A connection string without `AccountKey`, for example one that uses a shared access signature (SAS) token, isn’t supported.
 
 ## Switch an existing storage to a connection string
 
 You don’t need to change the Custom Resource. Add the connection string to the Secret that your storage already uses:
 
-```
+```bash
 kubectl patch secret my-cluster-azure-secret -n $NAMESPACE --type=merge \
   -p '{"stringData":{"AZURE_STORAGE_CONNECTION_STRING":"DefaultEndpointsProtocol=https;AccountName=<storage-account-name>;AccountKey=<storage-account-key>;EndpointSuffix=core.windows.net"}}'
 ```
@@ -175,7 +175,7 @@ Set `spec.storageName` to the storage name you defined under `backup.storages` (
 
 deploy/backup/backup.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -187,12 +187,12 @@ spec:
 
 Apply it and watch the backup:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).
 
 ## Troubleshooting
 
@@ -206,10 +206,10 @@ The backup must reach the `ready` state. A backup that lands in `error`, or stay
 
 1. Check the value in the Secret:
 
-   ```
+   ```bash
    kubectl get secret my-cluster-azure-secret -n $NAMESPACE -o jsonpath='{.data.AZURE_STORAGE_CONNECTION_STRING}' | base64 -d
    ```
 
 1. Replace it with a connection string that contains `AccountName` and `AccountKey`. You can copy it from **Access keys** of your storage account in the Azure portal.
 
-For other backup problems, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+For other backup problems, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).

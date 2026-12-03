@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6994,7 +6994,7 @@ window.addEventListener('afterprint', (event) => {
 <li>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code> with your
   value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ul>
@@ -7010,7 +7010,7 @@ matching section below.</p>
 <ol>
 <li>
 <p>Add the following LDIF portions to your OpenLDAP server.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">0-percona-ous.ldif</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|-</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">0-percona-ous.ldif</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|-</span>
 <span class="w">  </span><span class="no">dn: ou=perconadba,dc=ldap,dc=local</span>
 <span class="w">  </span><span class="no">objectClass: organizationalUnit</span>
 <span class="w">  </span><span class="no">ou: perconadba</span>
@@ -7042,7 +7042,7 @@ matching section below.</p>
 </li>
 <li>
 <p>Create a read-only user for the database-issued user lookups. Use the following command, resetting the percona user password:</p>
-<div class="highlight"><pre><span></span><code>ldappasswd<span class="w"> </span>-s<span class="w"> </span>percona<span class="w"> </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=ldap,dc=local"</span><span class="w"> </span>-w<span class="w"> </span>password<span class="w"> </span>-x<span class="w"> </span><span class="s2">"uid=percona,ou=perconadba,dc=ldap,dc=local"</span>
+<div class="language-bash highlight"><pre><span></span><code>ldappasswd<span class="w"> </span>-s<span class="w"> </span>percona<span class="w"> </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=ldap,dc=local"</span><span class="w"> </span>-w<span class="w"> </span>password<span class="w"> </span>-x<span class="w"> </span><span class="s2">"uid=percona,ou=perconadba,dc=ldap,dc=local"</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7062,7 +7062,7 @@ matching section below.</p>
 <ol>
 <li>
 <p>Create a configuration Secret for mongod. This fragment provides <code>mongod</code> configuration with LDAP-specific parameters, such as the FQDN of the LDAP server (<code>servers</code>), the explicit lookup user, domain rules, and more.</p>
-<div class="highlight"><span class="filename">my_mongod.conf</span><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">my_mongod.conf</span><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"enabled"</span>
 <span class="w">  </span><span class="nt">ldap</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">authz</span><span class="p">:</span>
@@ -7085,20 +7085,20 @@ matching section below.</p>
 </li>
 <li>
 <p>Put the snippet on your local machine and create a Kubernetes Secret object named <code>&lt;cluster-name&gt;-&lt;replicaset-name&gt;-mongod</code>. Find the cluster name in the <code>metadata.name</code> field and the replica set name in the <code>spec.replsets.name</code> field of your Custom Resource. The following command creates a Secret for the cluster named <code>my-cluster-name</code> and <code>rs0</code> replica set:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-rs0-mongod<span class="w"> </span>--from-file<span class="o">=</span>mongod.conf<span class="o">=</span>my_mongod.conf
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-rs0-mongod<span class="w"> </span>--from-file<span class="o">=</span>mongod.conf<span class="o">=</span>my_mongod.conf
 </code></pre></div>
 </li>
 <li>
 <p>Apply the configuration to create or update the database:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Create roles for the ‘external’ user inside the MongoDB. This user is managed by LDAP. For this, log into MongoDB as administrator:</p>
-<div class="highlight"><pre><span></span><code>mongo<span class="w"> </span><span class="s2">"mongodb+srv://userAdmin:&lt;userAdmin_password&gt;@&lt;your_cluster_name&gt;-rs0.&lt;your_namespace&gt;.svc.cluster.local/admin?replicaSet=rs0&amp;ssl=false"</span>
+<div class="language-bash highlight"><pre><span></span><code>mongo<span class="w"> </span><span class="s2">"mongodb+srv://userAdmin:&lt;userAdmin_password&gt;@&lt;your_cluster_name&gt;-rs0.&lt;your_namespace&gt;.svc.cluster.local/admin?replicaSet=rs0&amp;ssl=false"</span>
 </code></pre></div>
 <p>When logged in, execute the following:</p>
-<div class="highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createRole</span><span class="p">(</span>
+<div class="language-javascript highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createRole</span><span class="p">(</span>
 <span class="p">{</span>
 <span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"cn=admin,ou=perconadba,dc=ldap,dc=local"</span><span class="p">,</span>
 <span class="nx">privileges</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
@@ -7140,14 +7140,14 @@ matching section below.</p>
 <ol>
 <li>
 <p>Now the new <code>percona</code> user created inside OpenLDAP is able to login to MongoDB as administrator. Verify whether the user role has been identified correctly with the following command:</p>
-<div class="highlight"><pre><span></span><code>mongo<span class="w"> </span>--username<span class="w"> </span>percona<span class="w"> </span>--password<span class="w"> </span><span class="s1">'percona'</span><span class="w"> </span>--authenticationMechanism<span class="w"> </span><span class="s1">'PLAIN'</span><span class="w"> </span>--authenticationDatabase<span class="w"> </span><span class="s1">'$external'</span><span class="w"> </span>--host<span class="w"> </span>&lt;mongodb-rs-endpoint&gt;<span class="w"> </span>--port<span class="w"> </span><span class="m">27017</span>
+<div class="language-bash highlight"><pre><span></span><code>mongo<span class="w"> </span>--username<span class="w"> </span>percona<span class="w"> </span>--password<span class="w"> </span><span class="s1">'percona'</span><span class="w"> </span>--authenticationMechanism<span class="w"> </span><span class="s1">'PLAIN'</span><span class="w"> </span>--authenticationDatabase<span class="w"> </span><span class="s1">'$external'</span><span class="w"> </span>--host<span class="w"> </span>&lt;mongodb-rs-endpoint&gt;<span class="w"> </span>--port<span class="w"> </span><span class="m">27017</span>
 </code></pre></div>
 <p>When logged in, execute the following:</p>
-<div class="highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="mf">1</span><span class="p">})</span>
+<div class="language-javascript highlight" data-prompt="admin&gt;"><pre><span></span><code><span class="nx">admin</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="mf">1</span><span class="p">})</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
 <span class="nt">"authInfo"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"authenticatedUsers"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
@@ -7213,7 +7213,7 @@ matching section below.</p>
 <li>Create configuration Secrets for the <code>mongos</code> and the configuration server replica set respectively.</li>
 </ol>
 <p>Example Secret for <code>mongos</code>:</p>
-<div class="highlight"><pre><span></span><code>```yaml title="my_mongos.conf"
+<div class="language-text highlight"><pre><span></span><code>```yaml title="my_mongos.conf"
 security:
   ldap:
     servers: "openldap"
@@ -7262,7 +7262,7 @@ Both files are pretty much the same except the `authz` subsection, which is only
 <li>Put the snippets on your local machine and create Kubernetes Secret objects. The Secret for <code>mongos</code> is named <code>&lt;cluster-name&gt;-mongos</code>. The Secret for the configuration server replica set is named <code>&lt;cluster-name&gt;-cfg-mongod</code>.</li>
 </ol>
 <p>Find the cluster name in the <code>metadata.name</code> field of your Custom Resource. The following commands create Secrets for the cluster named <code>my-cluster-name</code>:</p>
-<div class="highlight"><pre><span></span><code>```bash
+<div class="language-text highlight"><pre><span></span><code>```bash
 kubectl create secret generic my-cluster-name-mongos --from-file=mongos.conf=my_mongos.conf
 kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf=my_mongod.conf
 ```
@@ -7270,15 +7270,15 @@ kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf
 <ol>
 <li>
 <p>Apply the configuration to create or update the database cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Create roles for the ‘external’ user inside the MongoDB. This user is managed by LDAP. For this, log into MongoDB as administrator:</p>
-<div class="highlight"><pre><span></span><code>mongo<span class="w"> </span><span class="s2">"mongodb://userAdmin:&lt;userAdmin_password&gt;@&lt;your_cluster_name&gt;-mongos.&lt;your_namespace&gt;.svc.cluster.local/admin?ssl=false"</span>
+<div class="language-bash highlight"><pre><span></span><code>mongo<span class="w"> </span><span class="s2">"mongodb://userAdmin:&lt;userAdmin_password&gt;@&lt;your_cluster_name&gt;-mongos.&lt;your_namespace&gt;.svc.cluster.local/admin?ssl=false"</span>
 </code></pre></div>
 <p>When logged in, execute the following:</p>
-<div class="highlight" data-prompt="mongos&gt;"><pre><span></span><code><span class="nx">mongos</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createRole</span><span class="p">(</span>
+<div class="language-javascript highlight" data-prompt="mongos&gt;"><pre><span></span><code><span class="nx">mongos</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createRole</span><span class="p">(</span>
 <span class="p">{</span>
 <span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"cn=admin,ou=perconadba,dc=ldap,dc=local"</span><span class="p">,</span>
 <span class="nx">privileges</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
@@ -7312,19 +7312,19 @@ kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf
 <span class="p">)</span>
 </code></pre></div>
 <p>!!! note</p>
-<div class="highlight"><pre><span></span><code>  Extra roles listed in the above example are just to show more than one possible variant.
+<div class="language-text highlight"><pre><span></span><code>  Extra roles listed in the above example are just to show more than one possible variant.
 </code></pre></div>
 </li>
 <li>
 <p>Now the new <code>percona</code> user created inside OpenLDAP is able to login to MongoDB as administrator. Verify whether the user role has been identified correctly with the following command:</p>
-<div class="highlight"><pre><span></span><code>mongo<span class="w"> </span>--username<span class="w"> </span>percona<span class="w"> </span>--password<span class="w"> </span><span class="s1">'percona'</span><span class="w"> </span>--authenticationMechanism<span class="w"> </span><span class="s1">'PLAIN'</span><span class="w"> </span>--authenticationDatabase<span class="w"> </span><span class="s1">'$external'</span><span class="w"> </span>--host<span class="w"> </span>&lt;your_cluster_name&gt;-mongos<span class="w"> </span>--port<span class="w"> </span><span class="m">27017</span>
+<div class="language-bash highlight"><pre><span></span><code>mongo<span class="w"> </span>--username<span class="w"> </span>percona<span class="w"> </span>--password<span class="w"> </span><span class="s1">'percona'</span><span class="w"> </span>--authenticationMechanism<span class="w"> </span><span class="s1">'PLAIN'</span><span class="w"> </span>--authenticationDatabase<span class="w"> </span><span class="s1">'$external'</span><span class="w"> </span>--host<span class="w"> </span>&lt;your_cluster_name&gt;-mongos<span class="w"> </span>--port<span class="w"> </span><span class="m">27017</span>
 </code></pre></div>
 <p>When logged in, execute the following:</p>
-<div class="highlight" data-prompt="mongos&gt;"><pre><span></span><code><span class="nx">mongos</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="mf">1</span><span class="p">})</span>
+<div class="language-javascript highlight" data-prompt="mongos&gt;"><pre><span></span><code><span class="nx">mongos</span><span class="o">&gt;</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="mf">1</span><span class="p">})</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight" data-prompt="mongos&gt;"><pre><span></span><code><span class="p">{</span>
+<div class="language-json highlight" data-prompt="mongos&gt;"><pre><span></span><code><span class="p">{</span>
 <span class="nt">"authInfo"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"authenticatedUsers"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
@@ -7387,12 +7387,12 @@ kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf
 <ol>
 <li>
 <p>First, create a secret that contains the SSL certificate to connect to LDAP. The following example creates it from the file with CA certificate (the one you use in <code>/etc/openldap/ldap.conf</code>), naming the new secret <code>my-ldap-secret</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-ldap-secret<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ldap-ca.pem
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-ldap-secret<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ldap-ca.pem
 </code></pre></div>
 </li>
 <li>
 <p>Set the <code>secrets.ldapSecret</code> Custom Resource option to the name of your newly created secret. Your modified <code>deploy/cr.yaml</code> may look as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="nn">...</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nn">...</span>
 <span class="w">  </span><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">ldapSecret</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-ldap-secret</span>
@@ -7401,7 +7401,7 @@ kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf
 <li>
 <p>It is also necessary to change the value of transportSecurity to <code>tls</code> in mongod and mongos configurations. The configuration is similar to one described at the <a href="#configure-the-operator-and-percona-server-for-mongodb">Configure the Operator and Percona Server for MongoDB</a> subsection:</p>
 <p>Changed mongod configuration should look as follows:</p>
-<div class="highlight"><span class="filename">my_mongod.conf</span><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">my_mongod.conf</span><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">authorization</span><span class="p">:</span><span class="w"> </span><span class="s">"enabled"</span>
 <span class="w">  </span><span class="nt">ldap</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">authz</span><span class="p">:</span>
@@ -7422,7 +7422,7 @@ kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf
 <span class="w">  </span><span class="nt">authenticationMechanisms</span><span class="p">:</span><span class="w"> </span><span class="s">'PLAIN,SCRAM-SHA-256'</span>
 </code></pre></div>
 <p>If <strong>sharding is on</strong>, you will also need to change mongos configuration:</p>
-<div class="highlight"><span class="filename">my_mongos.conf</span><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">my_mongos.conf</span><pre><span></span><code><span class="nt">security</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">ldap</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">servers</span><span class="p">:</span><span class="w"> </span><span class="s">"openldap"</span>
 <span class="hll"><span class="w">    </span><span class="nt">transportSecurity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tls</span>
@@ -7444,12 +7444,12 @@ kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf
 <h2 id="verify-ldap-authentication">Verify LDAP authentication<a data-markdown-ignore class="headerlink" href="#verify-ldap-authentication" title="Permanent link">¶</a></h2>
 <p>Connect to the cluster as one of your LDAP users, authenticating against the <code>$external</code>
 database with the <code>PLAIN</code> mechanism:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--authenticationMechanism<span class="o">=</span>PLAIN<span class="w"> </span>--authenticationDatabase<span class="o">=</span><span class="s1">'$external'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-u<span class="w"> </span>&lt;ldap-user&gt;<span class="w"> </span>-p
 </code></pre></div>
 <p>Then confirm the roles the LDAP group mapping produced:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">})</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">runCommand</span><span class="p">({</span><span class="nx">connectionStatus</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">})</span>
 </code></pre></div>
 <p>The <code>authInfo.authenticatedUserRoles</code> array in the output shows the MongoDB roles the user
 received. An empty array means authentication succeeded but the group-to-role mapping did

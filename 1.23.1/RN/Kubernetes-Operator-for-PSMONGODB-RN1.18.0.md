@@ -8,15 +8,15 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html#installation-guidelines)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md#installation-guidelines)
 
 ## Release Highlights
 
 ### Enhancements of the declarative user management
 
-The [declarative management of custom MongoDB users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html) was improved compared to its initial implementation in the previous release, where the Operator did not track and sync user-related changes in the Custom Resource and the database. Also, starting from now you can create custom MongoDB roles on various databases just like users in the `deploy/cr.yaml` manifest:
+The [declarative management of custom MongoDB users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md) was improved compared to its initial implementation in the previous release, where the Operator did not track and sync user-related changes in the Custom Resource and the database. Also, starting from now you can create custom MongoDB roles on various databases just like users in the `deploy/cr.yaml` manifest:
 
-```
+```yaml
 ...
 roles:
   - name: clusterAdmin
@@ -25,13 +25,13 @@ roles:
     db: admin
 ```
 
-See [the documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#custom-mongodb-roles) to find more details about this feature.
+See [the documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#custom-mongodb-roles) to find more details about this feature.
 
 ### Support for selective restores
 
 Percona Backup for MongoDB 2.0.0 has introduced a new functionality that allows partial restores, which means selectively restoring only with the desired subset of data. Now the Operator also supports this feature, allowing you to restore a specific database or a collection from a backup. You can achieve this by using an additional `selective` section in the `PerconaServerMongoDBRestore` Custom Resource:
 
-```
+```yaml
 spec:
   selective:
     withUsersAndRoles: true
@@ -39,28 +39,28 @@ spec:
     - "db.collection"
 ```
 
-You can find more on selective restores and their limitations [in our documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.html#selective-restore).
+You can find more on selective restores and their limitations [in our documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#selective-restore).
 
 ### Splitting the replica set of the database cluster over multiple Kubernetes clusters
 
-Recent improvements in cross-site replication made it possible to [keep the replica set of the database cluster in different data centers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html). The Operator itself cannot deploy MongoDB replicas to other data centers, but this still can be achieved with a number of Operator deployments, equal to the size of your replica set: one Operator to control the replica set via cross-site replication, and at least two Operators to bootstrap the unmanaged clusters with other MongoDB replica set instances. Splitting the replica set of the database cluster over multiple Kubernetes clusters can be useful to get a fault-tolerant system in which all replicas are in different data centers. You can find more about configuring such a multi-datacenter MongoDB cluster and the limitations of this solution on the [dedicated documentation page](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html).
+Recent improvements in cross-site replication made it possible to [keep the replica set of the database cluster in different data centers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md). The Operator itself cannot deploy MongoDB replicas to other data centers, but this still can be achieved with a number of Operator deployments, equal to the size of your replica set: one Operator to control the replica set via cross-site replication, and at least two Operators to bootstrap the unmanaged clusters with other MongoDB replica set instances. Splitting the replica set of the database cluster over multiple Kubernetes clusters can be useful to get a fault-tolerant system in which all replicas are in different data centers. You can find more about configuring such a multi-datacenter MongoDB cluster and the limitations of this solution on the [dedicated documentation page](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md).
 
 ## New Features
 
 - [K8SPSMDB-894](https://jira.percona.com/browse/K8SPSMDB-894): It is now possible to restore a subset of data (a specific database or a collection) from a backup which is useful to reduce time on restore operations when fixing corrupted data fragment
 - [K8SPSMDB-1113](https://jira.percona.com/browse/K8SPSMDB-1113): The new `percona.com/delete-pitr-chunks` finalizer allows the deletion of PITR log files from the backup storage when deleting a cluster so that leftover data does not continue to take up space in the cloud
 - [K8SPSMDB-1124](https://jira.percona.com/browse/K8SPSMDB-1124) and [K8SPSMDB-1146](https://jira.percona.com/browse/K8SPSMDB-1146): Declarative user management now covers creating and managing user roles, and syncs user-related changes between the Custom Resource and the database
-- [K8SPSMDB-1140](https://jira.percona.com/browse/K8SPSMDB-1140) and [K8SPSMDB-1141](https://jira.percona.com/browse/K8SPSMDB-1141): Multi-datacenter cluster deployment [is now possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html)
+- [K8SPSMDB-1140](https://jira.percona.com/browse/K8SPSMDB-1140) and [K8SPSMDB-1141](https://jira.percona.com/browse/K8SPSMDB-1141): Multi-datacenter cluster deployment [is now possible](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md)
 
 ## Improvements
 
 - [K8SPSMDB-739](https://jira.percona.com/browse/K8SPSMDB-739): A number of Service exposure options in the `replsets`, `sharding.configsvrReplSet`, and `sharding.mongos` were renamed for unification with other Percona Operators
-- [K8SPSMDB-1002](https://jira.percona.com/browse/K8SPSMDB-1002): New Custom Resource options under the [replsets.primaryPreferTagSelector\`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsprimaryprefertagselectorregion) subsection allow providing Primary instance selection preferences based on specific zone and region, which may be especially useful within the planned zone switchover process (Thanks to sergelogvinov for contribution)
+- [K8SPSMDB-1002](https://jira.percona.com/browse/K8SPSMDB-1002): New Custom Resource options under the [replsets.primaryPreferTagSelector\`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsprimaryprefertagselectorregion) subsection allow providing Primary instance selection preferences based on specific zone and region, which may be especially useful within the planned zone switchover process (Thanks to sergelogvinov for contribution)
 - [K8SPSMDB-1096](https://jira.percona.com/browse/K8SPSMDB-1096): Restore logs were improved to contain pbm-agent logs in mongod containers, useful to debug failures in the backup restoration process
-- [K8SPSMDB-1135](https://jira.percona.com/browse/K8SPSMDB-1135): Split-horizon DNS for external (unmanaged) nodes [is now configurable](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) via the `replsets.externalNodes` subsection in Custom Resource
+- [K8SPSMDB-1135](https://jira.percona.com/browse/K8SPSMDB-1135): Split-horizon DNS for external (unmanaged) nodes [is now configurable](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) via the `replsets.externalNodes` subsection in Custom Resource
 - [K8SPSMDB-1152](https://jira.percona.com/browse/K8SPSMDB-1152): Starting from now, the Operator uses multi-architecture images of Percona Server for MongoDB and Percona Backup for MongoDB, making it easier to deploy a cluster on ARM
-- [K8SPSMDB-1160](https://jira.percona.com/browse/K8SPSMDB-1160): The [PVC resize](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html) feature introduced in previous release can now be enabled or disabled via the `enableVolumeExpansion` Custom Resource option (`false` by default), which protects the cluster from storage resize triggered by mistake
-- [K8SPSMDB-1132](https://jira.percona.com/browse/K8SPSMDB-1132): A new [`secrets.keyFile`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#secretskeyfile) Custom Resource option allows to configure custom name for the Secret with the MongoDB internal auth key file
+- [K8SPSMDB-1160](https://jira.percona.com/browse/K8SPSMDB-1160): The [PVC resize](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) feature introduced in previous release can now be enabled or disabled via the `enableVolumeExpansion` Custom Resource option (`false` by default), which protects the cluster from storage resize triggered by mistake
+- [K8SPSMDB-1132](https://jira.percona.com/browse/K8SPSMDB-1132): A new [`secrets.keyFile`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#secretskeyfile) Custom Resource option allows to configure custom name for the Secret with the MongoDB internal auth key file
 
 ## Bugs Fixed
 
@@ -73,7 +73,7 @@ Recent improvements in cross-site replication made it possible to [keep the repl
 
 ## Deprecation, Rename and Removal
 
-- The new `enableVolumeExpansion` Custom Resource option allows users to disable the [automated storage scaling with Volume Expansion capability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself). The default value of this option is `false`, which means that the automated scaling is turned off by default.
+- The new `enableVolumeExpansion` Custom Resource option allows users to disable the [automated storage scaling with Volume Expansion capability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself). The default value of this option is `false`, which means that the automated scaling is turned off by default.
 
 - A number of Service exposure Custom Resource options in the `replsets`, `sharding.configsvrReplSet`, and `sharding.mongos` subsections were renamed to provide a unified experience with other Percona Operators:
 

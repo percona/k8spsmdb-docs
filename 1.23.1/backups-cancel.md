@@ -12,7 +12,7 @@ You cancel on-demand and scheduled backups in the same way. Read [How cancellati
 
 - You can’t undo a cancellation. Once the status is `canceling`, removing the annotation doesn’t stop it.
 - You can’t restore from a canceled backup.
-- For a [PVC snapshot backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html), the Operator deletes the `VolumeSnapshot` objects it created for this backup.
+- For a [PVC snapshot backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md), the Operator deletes the `VolumeSnapshot` objects it created for this backup.
 - Deleting a running Backup object also cancels the backup. Keep this in mind if a GitOps tool prunes Backup objects.
 
 ## Before you start
@@ -22,7 +22,7 @@ You cancel on-demand and scheduled backups in the same way. Read [How cancellati
 
 Export your namespace. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -30,20 +30,20 @@ export NAMESPACE=<namespace>
 
 1. Find the name of the running backup:
 
-   ```
+   ```bash
    kubectl get psmdb-backup -n $NAMESPACE
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME      CLUSTER           STORAGE      DESTINATION                           TYPE       SIZE   STATUS    COMPLETED   AGE
    backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   physical          running               2m
    ```
 
 1. Add the `percona.com/cancel-backup` annotation with the value `true`:
 
-   ```
+   ```bash
    kubectl annotate psmdb-backup backup1 percona.com/cancel-backup=true -n $NAMESPACE
    ```
 
@@ -51,13 +51,13 @@ export NAMESPACE=<namespace>
 
 1. Watch the Backup status change to `canceled`. A backup that PBM has already started goes through `canceling` first:
 
-   ```
+   ```bash
    kubectl get psmdb-backup backup1 -n $NAMESPACE -w
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME      CLUSTER           STORAGE      DESTINATION                           TYPE       SIZE   STATUS      COMPLETED   AGE
    backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   physical          canceling               3m
    backup1   my-cluster-name   s3-us-west   s3://my-bucket/2026-11-06T10:34:59Z   physical          canceled                3m
@@ -65,7 +65,7 @@ export NAMESPACE=<namespace>
 
 1. Optionally, check the status in PBM. Get the PBM backup name from the Backup object, then describe the backup from any database Pod of this cluster. Replace `my-cluster-name` with your cluster name:
 
-   ```
+   ```bash
    PBM_NAME=$(kubectl get psmdb-backup backup1 -n $NAMESPACE -o jsonpath='{.status.pbmName}')
    kubectl exec my-cluster-name-rs0-0 -c backup-agent -n $NAMESPACE -- pbm describe-backup $PBM_NAME
    ```
@@ -78,7 +78,7 @@ A canceled backup can leave files on the storage. A file that was uploading when
 
 To remove the files and the PBM record, delete the Backup object:
 
-```
+```bash
 kubectl delete psmdb-backup backup1 -n $NAMESPACE
 ```
 
@@ -86,7 +86,7 @@ The Operator removes the files when the Backup object has the `percona.com/delet
 
 The Operator doesn’t remove files of incremental backups. To remove them, delete the backup in PBM first, then delete the Backup object. Replace `my-cluster-name` with your cluster name:
 
-```
+```bash
 PBM_NAME=$(kubectl get psmdb-backup backup1 -n $NAMESPACE -o jsonpath='{.status.pbmName}')
 kubectl exec my-cluster-name-rs0-0 -c backup-agent -n $NAMESPACE -- pbm delete-backup -y $PBM_NAME
 kubectl delete psmdb-backup backup1 -n $NAMESPACE
@@ -104,7 +104,7 @@ kubectl delete psmdb-backup backup1 -n $NAMESPACE
 - If the `pbm-agent` stops responding during the cancellation, the Operator waits for `backup.startingDeadlineSeconds` from the cluster Custom Resource, 120 seconds by default. This deadline is counted from the last PBM heartbeat. It also waits until PBM releases its backup lock, which adds about 30 seconds. Then it sets the status to `error`.
 - When you delete a running Backup object, the Operator finishes the cancellation first, then removes the files and deletes the object. See [Clean up a canceled backup](#clean-up-a-canceled-backup).
 - A restore from a canceled backup fails with the `backup is in canceled state` error.
-- The [retention policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.html#configure-backup-retention) counts canceled backups together with `ready` ones and deletes canceled backups first.
+- The [retention policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md#configure-backup-retention) counts canceled backups together with `ready` ones and deletes canceled backups first.
 
 ## Troubleshooting
 
@@ -116,11 +116,11 @@ kubectl delete psmdb-backup backup1 -n $NAMESPACE
 
 **Fix:**
 
-1. Check the `backup-agent` logs of the Pod that runs the backup. The `status.pbmPod` field of the Backup object names that Pod. See [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html#find-the-pod-that-ran-the-backup).
+1. Check the `backup-agent` logs of the Pod that runs the backup. The `status.pbmPod` field of the Backup object names that Pod. See [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#find-the-pod-that-ran-the-backup).
 
 1. For a PVC snapshot backup, check which snapshots remain and why they aren’t deleted:
 
-   ```
+   ```bash
    kubectl get volumesnapshot -n $NAMESPACE
    kubectl describe volumesnapshot <snapshot-name> -n $NAMESPACE
    ```
@@ -139,7 +139,7 @@ kubectl delete psmdb-backup backup1 -n $NAMESPACE
 
 **Fix:**
 
-1. Check that the `backup-agent` containers are running and PBM is ready. See [Check PBM readiness on the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html#check-pbm-readiness-on-the-cluster).
+1. Check that the `backup-agent` containers are running and PBM is ready. See [Check PBM readiness on the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#check-pbm-readiness-on-the-cluster).
 1. Remove the backup files and the PBM record with `pbm delete-backup`, then delete the Backup object, as shown for incremental backups in [Clean up a canceled backup](#clean-up-a-canceled-backup). The Operator doesn’t remove the files of a backup in the `error` state when you delete the Backup object.
 1. Make a new backup.
 
@@ -147,4 +147,4 @@ When the `pbm-agent` comes back, PBM can still finish the cancellation. Then `pb
 
 ## Next steps
 
-[Delete the unneeded backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.html)
+[Delete the unneeded backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md)

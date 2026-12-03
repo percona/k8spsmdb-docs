@@ -2,17 +2,17 @@
 
 # Troubleshoot the Operator
 
-Use this page when the Operator itself is the problem: the installation fails, the Operator Pod doesn’t run, the cluster gets no status or doesn’t react to your changes, or it stays in `initializing`. For problems with the database Pods, backups or connections, start with [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html).
+Use this page when the Operator itself is the problem: the installation fails, the Operator Pod doesn’t run, the cluster gets no status or doesn’t react to your changes, or it stays in `initializing`. For problems with the database Pods, backups or connections, start with [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md).
 
 ## Before you start
 
 - Install `kubectl` and configure it for your Kubernetes cluster.
 
-- Know the namespace of the Operator and of the database cluster. They are the same namespace unless you run the Operator in [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html).
+- Know the namespace of the Operator and of the database cluster. They are the same namespace unless you run the Operator in [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md).
 
 - Find the name of the Operator Deployment. It is `percona-server-mongodb-operator` for a `kubectl` installation, and usually ends with `psmdb-operator` for Helm:
 
-  ```
+  ```bash
   kubectl get deployments -A | grep -E 'percona-server-mongodb-operator|psmdb-operator'
   ```
 
@@ -26,20 +26,20 @@ Use this page when the Operator itself is the problem: the installation fails, t
 
 1. Check the connection:
 
-   ```
+   ```bash
    kubectl cluster-info
    ```
 
    Sample output
 
-   ```
+   ```text
    Kubernetes control plane is running at https://<control-plane-ip>:49475
    CoreDNS is running at https://<control-plane-ip>:49475/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
    ```
 
 1. If the output shows the wrong cluster, check the current context and switch to the right one:
 
-   ```
+   ```bash
    kubectl config current-context
    kubectl config use-context <context-name>
    ```
@@ -58,13 +58,13 @@ Use this page when the Operator itself is the problem: the installation fails, t
 
 1. Check your privileges with the privileges check script. It reports what’s missing for each Percona Operator:
 
-   ```
+   ```bash
    bash <(curl -s https://gist.githubusercontent.com/cshiv/6048bdd0174275b48f633549c69d0844/raw/fd547b783a30b827362ee9f9ec03436f9bc79524/check_priviliges.sh)
    ```
 
    Sample output
 
-   ```
+   ```text
    Checking privileges to install Percona Operators in kubernetes cluster...
    Warning: Unable to check the privileges for resource 'issuers', check if the resource 'issuers' is present in the cluster
    Warning: Unable to check the privileges for resource 'certificates', check if the resource 'certificates' is present in the cluster
@@ -83,7 +83,7 @@ Use this page when the Operator itself is the problem: the installation fails, t
 
    If your security policy doesn’t allow running a downloaded script, check the privileges with `kubectl auth can-i` instead. Each command prints `yes` or `no`:
 
-   ```
+   ```bash
    kubectl auth can-i create customresourcedefinitions
    kubectl auth can-i create serviceaccounts -n <namespace>
    kubectl auth can-i create roles -n <namespace>
@@ -91,7 +91,7 @@ Use this page when the Operator itself is the problem: the installation fails, t
    kubectl auth can-i create deployments -n <namespace>
    ```
 
-   For [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html), check `clusterroles` and `clusterrolebindings` instead of `roles` and `rolebindings`.
+   For [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md), check `clusterroles` and `clusterrolebindings` instead of `roles` and `rolebindings`.
 
 1. If any check fails, ask your Kubernetes cluster administrator to grant the missing privileges or to install the CustomResourceDefinitions for you.
 
@@ -101,9 +101,9 @@ Use this page when the Operator itself is the problem: the installation fails, t
 
 **Cause:** A client-side `kubectl apply` stores the whole object in an annotation. The `PerconaServerMongoDB` CustomResourceDefinition is larger than the annotation limit.
 
-**Fix:** Apply the file with server-side apply, as the [installation guides](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) do:
+**Fix:** Apply the file with server-side apply, as the [installation guides](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) do:
 
-```
+```bash
 kubectl apply --server-side -f deploy/bundle.yaml -n <namespace>
 ```
 
@@ -117,17 +117,17 @@ kubectl apply --server-side -f deploy/bundle.yaml -n <namespace>
 
 1. Check the Pod state and events:
 
-   ```
+   ```bash
    kubectl describe pod -l app.kubernetes.io/component=operator -n <operator-namespace>
    ```
 
    For a Helm installation, use `kubectl get pods -n <operator-namespace>` to find the Pod name.
 
-1. For an image pull error, check the image name and your registry access. See [Use a private registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.html).
+1. For an image pull error, check the image name and your registry access. See [Use a private registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md).
 
 1. Read the Operator log. For a crash, `--previous` shows the log of the last run:
 
-   ```
+   ```bash
    kubectl logs deployment/<operator-deployment> -n <operator-namespace> --previous
    ```
 
@@ -146,14 +146,14 @@ kubectl apply --server-side -f deploy/bundle.yaml -n <namespace>
 
 1. Check which namespaces the Operator watches:
 
-   ```
+   ```bash
    kubectl get deployment <operator-deployment> -n <operator-namespace> \
      -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="WATCH_NAMESPACE")]}'
    ```
 
    A `fieldRef` to `metadata.namespace` means the Operator watches only its own namespace.
 
-1. Create the cluster in a watched namespace, or reinstall the Operator in [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html) with the cluster’s namespace in `WATCH_NAMESPACE`. See [Single-namespace and multi-namespace deployment modes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.html).
+1. Create the cluster in a watched namespace, or reinstall the Operator in [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md) with the cluster’s namespace in `WATCH_NAMESPACE`. See [Single-namespace and multi-namespace deployment modes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.md).
 
 ## Options are missing after an Operator upgrade
 
@@ -161,13 +161,13 @@ kubectl apply --server-side -f deploy/bundle.yaml -n <namespace>
 
 **Cause:** The CustomResourceDefinitions are older than the Operator. Kubernetes drops the fields that the installed CustomResourceDefinition doesn’t define.
 
-**Fix:** Upgrade the CustomResourceDefinitions to the Operator’s version before you use new options. See [Upgrade the Operator and CRD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html).
+**Fix:** Upgrade the CustomResourceDefinitions to the Operator’s version before you use new options. See [Upgrade the Operator and CRD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md).
 
 ## Cluster stays in `initializing`
 
-The cluster reports `initializing` while any of the conditions in [What `ready` means](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#what-ready-means) is not met. First find the affected component. Compare `ready` with `size` for each replica set and for `mongos`:
+The cluster reports `initializing` while any of the conditions in [What `ready` means](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#what-ready-means) is not met. First find the affected component. Compare `ready` with `size` for each replica set and for `mongos`:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.status.replsets}{"\n"}{.status.mongos}{"\n"}'
 ```
 
@@ -182,7 +182,7 @@ Then find the matching entry.
 **Fix:**
 
 1. List the backups and restores: `kubectl get psmdb-backup,psmdb-restore -n <namespace>`.
-1. Wait until they finish. If one is stuck, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+1. Wait until they finish. If one is stuck, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).
 
 ### A member isn’t ready
 
@@ -192,9 +192,9 @@ Then find the matching entry.
 
 **Fix:**
 
-1. Check the member state in the database log. See [Check the logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.html).
+1. Check the member state in the database log. See [Check the logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md).
 1. For an initial sync, wait. It can take hours for large data sets.
-1. For a member that stays `RECOVERING`, see [Health checks and probes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.html#what-this-means-for-users) for why Kubernetes doesn’t restart it and what it blocks.
+1. For a member that stays `RECOVERING`, see [Health checks and probes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#what-this-means-for-users) for why Kubernetes doesn’t restart it and what it blocks.
 
 ### The PBM agents report an error
 
@@ -205,7 +205,7 @@ Then find the matching entry.
 **Fix:**
 
 1. Check the error in the `backup-agent` container logs: `kubectl logs <pod-name> -n <namespace> -c backup-agent`.
-1. Fix the storage configuration. See [Configure storage for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html).
+1. Fix the storage configuration. See [Configure storage for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md).
 
 ### A PVC resize is in progress
 
@@ -216,7 +216,7 @@ Then find the matching entry.
 **Fix:**
 
 1. Check the PVC events: `kubectl describe pvc <pvc-name> -n <namespace>`.
-1. If the resize fails, see [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.html).
+1. If the resize fails, see [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md).
 
 ### No endpoint is assigned
 
@@ -238,12 +238,12 @@ Then find the matching entry.
 **Fix:**
 
 1. Read the reason: `kubectl describe pod <pod-name> -n <namespace>`.
-1. Add nodes or relax the scheduling rules. See [Troubleshoot Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.html).
+1. Add nodes or relax the scheduling rules. See [Troubleshoot Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md).
 
-If the problem started after an upgrade or a `crVersion` change, see [Troubleshoot upgrades and `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.html).
+If the problem started after an upgrade or a `crVersion` change, see [Troubleshoot upgrades and `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.md).
 
 ## See also
 
-- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.html) for problems with the database Pods, a quick health check and a symptom table for every layer.
-- [System requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.html) for the supported platforms and the resources the cluster needs.
-- [Upgrade the Operator and CRD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html) for the order to follow when you upgrade.
+- [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md) for problems with the database Pods, a quick health check and a symptom table for every layer.
+- [System requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md) for the supported platforms and the resources the cluster needs.
+- [Upgrade the Operator and CRD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md) for the order to follow when you upgrade.

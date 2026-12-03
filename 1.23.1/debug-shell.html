@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6761,46 +6761,46 @@ window.addEventListener('afterprint', (event) => {
 <ul>
 <li>
 <p>Run <code>date</code> command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-ti<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>date
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-ti<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>date
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Thu Nov 24 10:01:17 UTC 2022
+<div class="language-text no-copy highlight"><pre><span></span><code>Thu Nov 24 10:01:17 UTC 2022
 </code></pre></div>
 </details>
 <p>You will see an error if the command is not present in a container. For
 example, trying to run the <code>time</code> command, which is not present in the
 container, by executing <code>kubectl exec -ti my-cluster-name-rs0-0 -c mongod -- time</code>
 would show the following result:</p>
-<div class="no-copy highlight"><pre><span></span><code>OCI runtime exec failed: exec failed: unable to start container process: exec: "time": executable file not found in $PATH: unknown command terminated with exit code 126
+<div class="language-text no-copy highlight"><pre><span></span><code>OCI runtime exec failed: exec failed: unable to start container process: exec: "time": executable file not found in $PATH: unknown command terminated with exit code 126
 </code></pre></div>
 </li>
 <li>
 <p>Print <code>/var/log/mongo/mongod.log</code> file to a terminal:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-ti<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>cat<span class="w"> </span>/var/log/mongo/mongod.log
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-ti<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>cat<span class="w"> </span>/var/log/mongo/mongod.log
 </code></pre></div>
 </li>
 <li>
 <p>Similarly, you can open an Interactive terminal, execute a pair of commands in
     the container, and exit:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-ti<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>bash
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-ti<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>bash
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>[mongodb@my-cluster-name-rs0-0 db]$ 
+<div class="language-text highlight"><pre><span></span><code>[mongodb@my-cluster-name-rs0-0 db]$ 
 </code></pre></div>
 </details>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/hostname
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/hostname
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="highlight"><pre><span></span><code>my-cluster-name-rs0-0 
+<div class="language-text highlight"><pre><span></span><code>my-cluster-name-rs0-0 
 </code></pre></div>
 </details>
-<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>/var/log/mongo/mongod.log<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>/var/log/mongo/mongod.log<span class="w"> </span>
 ls<span class="w"> </span>/var/log/mongo/mongod.log
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="nb">exit</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">exit</span>
 </code></pre></div>
 </li>
 </ul>
@@ -6816,10 +6816,10 @@ of the container entry point is triggered by the presence of the
 confg server Pods.</p>
 <p>For example, you can do it for the <code>mongod</code> container of an appropriate Percona
 Server for MongoDB Pod as follows:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-cfg-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'touch /data/db/sleep-forever'</span><span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-cfg-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'touch /data/db/sleep-forever'</span><span class="w"> </span>
 </code></pre></div>
 <p>If <code>mongod</code> container can’t start, you can use <code>backup-agent</code> container instead:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-cfg-0<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'touch /data/db/sleep-forever'</span><span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-cfg-0<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'touch /data/db/sleep-forever'</span><span class="w"> </span>
 </code></pre></div>
 <p>The instance will restart automatically and run in its usual way as soon as you
 remove this file (you can do it with a command similar to the one you have used

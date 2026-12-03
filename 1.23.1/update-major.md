@@ -10,22 +10,22 @@ A major upgrade is supported by the Operator within one major version at a time:
 
 ## Before you begin
 
-- Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
-- Check [Considerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html#considerations) for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.
+- Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
+- Check [Considerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md#considerations) for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.
 
 ## Assumptions
 
 For the procedures in this tutorial, we assume that you have set up the Smart Update strategy to update the objects in your database cluster.
 
-Read more about the Smart Update strategy and other available ones in the [Upgrade strategies](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies) section.
+Read more about the Smart Update strategy and other available ones in the [Upgrade strategies](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies) section.
 
 ## Procedure
 
-1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to the [Operator upgrade guide](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html).
+1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to the [Operator upgrade guide](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md).
 
-1. Set the [upgradeOptions.apply](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#upgradeoptionsapply) key in the `deploy/cr.yaml` Custom Resource manifest to `<version>-recommended`:
+1. Set the [upgradeOptions.apply](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#upgradeoptionsapply) key in the `deploy/cr.yaml` Custom Resource manifest to `<version>-recommended`:
 
-   ```
+   ```yaml
    spec:
      upgradeOptions:
        apply: 8.3-recommended
@@ -33,7 +33,7 @@ Read more about the Smart Update strategy and other available ones in the [Upgra
 
 1. Apply the `deploy/cr.yaml` Custom Resource manifest to start the major version upgrade:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -41,7 +41,7 @@ Read more about the Smart Update strategy and other available ones in the [Upgra
 
 By default, the Operator doesn’t set [FeatureCompatibilityVersion (FCV)](https://docs.mongodb.com/manual/reference/command/setFeatureCompatibilityVersion/) to match the new version. This ensures that backwards-incompatible features are not automatically enabled with the major version upgrade (which the is recommended and safe behavior).
 
-You can turn this backward compatibility off at any moment (after the upgrade or even before it) by setting the [upgradeOptions.setFCV](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#upgradeoptionssetfcv) flag in the `deploy/cr.yaml` configuration file to `true`.
+You can turn this backward compatibility off at any moment (after the upgrade or even before it) by setting the [upgradeOptions.setFCV](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#upgradeoptionssetfcv) flag in the `deploy/cr.yaml` configuration file to `true`.
 
 Note that with this setting, the Operator doesn’t yet support major version rollback if the`setFeatureCompatibilityVersion` is set. Therefore it is recommended to stay without enabling this flag for some time after the major upgrade to ensure that everything works as expected and you won’t have to downgrade.
 
@@ -53,4 +53,4 @@ When making downgrades (e.g. changing version from 8.0 to 7.0), make sure to rem
 
 ## See also
 
-- [Choose your upgrade path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
+- [Choose your upgrade path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)

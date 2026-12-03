@@ -25,7 +25,7 @@ Sign in with the Azure CLI using the [official authentication guide](https://doc
 
 1. Create the cluster. The following creates a 3-node cluster named `my-cluster-name` in resource group `my-resource-group` (create the resource group first if it does not exist):
 
-   ```
+   ```bash
    az aks create --resource-group my-resource-group --name my-cluster-name \
      --enable-managed-identity --node-count 3 --node-vm-size Standard_B4ms \
      --node-osdisk-size 30 --network-plugin kubenet --generate-ssh-keys --outbound-type loadbalancer
@@ -35,16 +35,16 @@ Sign in with the Azure CLI using the [official authentication guide](https://doc
 
 1. Configure `kubectl` to use the new cluster:
 
-   ```
+   ```bash
    az aks get-credentials --resource-group my-resource-group --name my-cluster-name
    ```
 
 ## Delete the AKS cluster
 
-To remove the Kubernetes cluster and all resources, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.html#delete-the-kubernetes-cluster-platform-specific).
+To remove the Kubernetes cluster and all resources, see [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md#delete-the-kubernetes-cluster-platform-specific).
 
 ## Next steps
 
-Deploy the Operator and Percona Server for MongoDB in [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) or [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html).
+Deploy the Operator and Percona Server for MongoDB in [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) or [cluster-wide mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md).
 
-[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.html) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html)
+[Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md)

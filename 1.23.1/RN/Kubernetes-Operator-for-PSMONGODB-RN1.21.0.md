@@ -2,7 +2,7 @@
 
 # Percona Operator for MongoDB 1.21.0 (2025-10-20)
 
-[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html)
+[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md)
 
 ## Release Highlights
 
@@ -12,13 +12,13 @@ We strongly recommend that you **do not upgrade to this version** due to a Mongo
 
 For more details, see [K8SPSMDB-1504](https://perconadev.atlassian.net/browse/K8SPSMDB-1504).
 
-The issue is resolved and included in the Operator version [1.21.1](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.21.1.html). Please plan your upgrades to this version.
+The issue is resolved and included in the Operator version [1.21.1](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.21.1.md). Please plan your upgrades to this version.
 
 This release of Percona Operator for MongoDB includes the following new features and improvements:
 
 ### Percona Server for MongoDB 8.0 is now the default version
 
-For you to enjoy all features and improvements that come with the latest major version out of the box, the Operator now deploys the cluster with Percona Server for MongoDB 8.0 by default. You can always change the version to your desired one for the installation and update. Check the list of [Percona certified images](#percona-certified-images) for the database versions available for this release. For previous Operator versions, learn [how to query the Version Service](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/image-query.html) and retrieve the available images from it.
+For you to enjoy all features and improvements that come with the latest major version out of the box, the Operator now deploys the cluster with Percona Server for MongoDB 8.0 by default. You can always change the version to your desired one for the installation and update. Check the list of [Percona certified images](#percona-certified-images) for the database versions available for this release. For previous Operator versions, learn [how to query the Version Service](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/image-query.md) and retrieve the available images from it.
 
 ### PMM3 support
 
@@ -28,7 +28,7 @@ Note that the Operator supports both PMM2 and PMM3. The decision on what PMM ver
 
 To use PMM, ensure that the PMM client image is compatible with the PMM Server version. Check [Percona certified images](#percona-certified-images) for the correct client image.
 
-For how to configure monitoring with PMM [see the documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.html).
+For how to configure monitoring with PMM [see the documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md).
 
 ### Hidden nodes support
 
@@ -52,7 +52,7 @@ To use Google Cloud Storage for backups with service account keys, you need to d
 1. Create a Secrets object with this key
 1. Configure the storage in the Custom Resource
 
-See the [Configure Google Cloud Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html) documentation for detailed steps.
+See the [Configure Google Cloud Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md) documentation for detailed steps.
 
 The configuration of Google Cloud Storage with HMAC keys remains unchanged. However, PBM has a known issue for using HMAC keys with GCS, which was reported in [PBM-1605](https://perconadev.atlassian.net/browse/PBM-1605). The issue is in uploading large files (~512MB+) to the storage when the network is unstable. Such backups may be corrupted or incomplete but they are incorrectly treated as valid backups and pose a risk of restore failures. Therefore, we recommend migrating to the native GCS connection type with service account (JSON) keys after the upgrade.
 
@@ -64,7 +64,7 @@ Cluster-level logging is done with Fluent Bit, running as a sidecar container wi
 
 Currently, logs are collected only for the `mongod` instances. All other logs are ephemeral, meaning they will not persist after a Pod restart. Logs are stored for 7 days and are rotated afterwards.
 
-Learn more about persistent logging in the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html)
+Learn more about persistent logging in the [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md)
 
 ### Improved backup retention for streamlined management of scheduled backups in cloud storage
 
@@ -74,7 +74,7 @@ With the `deleteFromStorage` flag, you can disable automatic deletion from AWS S
 
 The legacy `keep` option is now deprecated and mapped to the new `retention` block for compatibility. We encourage you to start using the `backup.tasks.retention` configuration:
 
-```
+```yaml
 spec:
   backup:
     tasks:
@@ -104,7 +104,7 @@ Custom Resource Definition (CRD) is compatible with the last three Operator vers
 
 To view the labels, run:
 
-```
+```bash
 kubectl get crd perconaservermongodbs.psmdb.percona.com --show-labels
 ```
 
@@ -168,12 +168,12 @@ To use an external autoscaler, set the `spec.enableExternalVolumeAutoscaling` op
 
 ## Documentation improvements
 
-- The [multi-cluster and multi-region deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html) section has been improved and expanded with the information about multi-cluster deployment and its value as well as how it works. It provides improved guidance on multi-cluster services, a step-by-step tutorial for enabling multi-cluster deployments on GKE, and revised instructions for deploying and interconnecting sites for replication. The docs also walk you through planned switchover and controlled failover procedures in disaster scenarios.
-- Updated the [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html) topic with the information about the `pvc-resize-in-progress` annotation and how it works.
-- Updated the [Configure backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.html) with the Google Cloud Storage configuration.
+- The [multi-cluster and multi-region deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md) section has been improved and expanded with the information about multi-cluster deployment and its value as well as how it works. It provides improved guidance on multi-cluster services, a step-by-step tutorial for enabling multi-cluster deployments on GKE, and revised instructions for deploying and interconnecting sites for replication. The docs also walk you through planned switchover and controlled failover procedures in disaster scenarios.
+- Updated the [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) topic with the information about the `pvc-resize-in-progress` annotation and how it works.
+- Updated the [Configure backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md) with the Google Cloud Storage configuration.
 - Configuration for config server split horizons is now accurately documented, simplifying multi-cluster deployments and external DNS integration.
-- The [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html) topic is updated with the correct steps for using HashiCorp Vault.
-- New documentation is available detailing [important considerations for upgrading your Kubernetes cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html#for-kubernetes-cluster-versions-and-upgrades) before updating any Operator.
+- The [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md) topic is updated with the correct steps for using HashiCorp Vault.
+- New documentation is available detailing [important considerations for upgrading your Kubernetes cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md#for-kubernetes-cluster-versions-and-upgrades) before updating any Operator.
 
 ## Supported software
 

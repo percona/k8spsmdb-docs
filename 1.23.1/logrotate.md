@@ -4,7 +4,7 @@
 
 `logrotate` is a tool to manage the log file growth. MongoDB logs can grow quickly. Without rotation, logs may fill the filesystem and disrupt the database. `logrotate` ensures predictable log retention and disk usage.
 
-When [log collection](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html) is enabled, `logrotate` runs in a `logrotate` sidecar container next to the MongoDB container. Each Pod gets its own `logrotate` sidecar, which rotates the log file of that Pod:
+When [log collection](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md) is enabled, `logrotate` runs in a `logrotate` sidecar container next to the MongoDB container. Each Pod gets its own `logrotate` sidecar, which rotates the log file of that Pod:
 
 - replica set and config server Pods: `/data/db/logs/mongod.full.log`
 - `mongos` Pods: `/data/db/logs/mongos.full.log` (starting with Operator version 1.23.1)
@@ -48,7 +48,7 @@ Important
 
 Here’s an example configuration:
 
-```
+```yaml
 spec:
   logcollector:
     logrotate:
@@ -94,7 +94,7 @@ The `mongos.full.log` rules are required only for sharded clusters. Because of t
 
 Apply the configuration:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
@@ -110,7 +110,7 @@ For example, you want to also rotate audit log files. Here’s how to provide th
 
 1. Create a ConfigMap configuration file. For example, `auditlog.yaml`.
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: ConfigMap
    metadata:
@@ -131,13 +131,13 @@ For example, you want to also rotate audit log files. Here’s how to provide th
 
 1. Create the ConfigMap:
 
-   ```
+   ```bash
    kubectl apply -f auditlog.yaml
    ```
 
 1. Reference the ConfigMap in your Custom Resource and specify the path to audit logs:
 
-   ```
+   ```yaml
    spec:
      # ...
      replsets:
@@ -156,7 +156,7 @@ For example, you want to also rotate audit log files. Here’s how to provide th
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -166,7 +166,7 @@ Starting with version 1.22.0, the default logrotate schedule changed from runnin
 
 Use the `logcollector.logrotate.schedule` option in the Custom Resource to set a custom rotation schedule. The value is a five-field [crontab expression](https://en.wikipedia.org/wiki/Cron) : minute, hour, day of month, month, and day of week. For example, set the new rotation time to 2:15 a.m. every Sunday:
 
-```
+```yaml
 spec:
   logcollector:
     logrotate:
@@ -175,11 +175,11 @@ spec:
 
 Apply the configuration:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
 ## See also
 
-- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.html)
-- [Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.html)
+- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
+- [Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.md)

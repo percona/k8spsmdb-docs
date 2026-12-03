@@ -16,7 +16,7 @@ You can use one of the following options to authenticate to GCS:
 
 Note
 
-You can still use the S3-compatible implementation of GCS with HMAC keys. Refer to the [Amazon S3 storage setup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html) section for steps.
+You can still use the S3-compatible implementation of GCS with HMAC keys. Refer to the [Amazon S3 storage setup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md) section for steps.
 
 However, we don’t recommend their usage due to a [known issue in PBM](https://docs.percona.com/percona-backup-mongodb/release-notes/2.11.0.html#known-limitations-for-using-hmac-keys-on-gcs) and encourage you to use the native `gcs` storage type instead.
 
@@ -27,7 +27,7 @@ However, we don’t recommend their usage due to a [known issue in PBM](https://
 
 ## Automate access to Google Cloud Storage using Workload Identity
 
-Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html)
+Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 
 [GKE Workload Identity](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity) lets Pods authenticate to Google Cloud as a Google service account. Percona Backup for MongoDB uses Application Default Credentials and receives short-lived tokens automatically. For how PBM uses Workload Identity and ADC, see the [PBM documentation](https://docs.percona.com/percona-backup-mongodb/details/workload-identity-auth.html) .
 
@@ -35,14 +35,14 @@ Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.
 
 Before you start, make sure you have the following:
 
-- A [GKE cluster with Workload Identity enabled](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity#enable) and the Operator and database deployed. See also [Install on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.html).
+- A [GKE cluster with Workload Identity enabled](https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity#enable) and the Operator and database deployed. See also [Install on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md).
 - A GCS bucket for backups
 - The [Google Cloud CLI (gcloud)](https://cloud.google.com/sdk/docs/install) and [kubectl](https://kubernetes.io/docs/tasks/tools/) installed and configured
 - Permission to create service accounts and manage IAM bindings
 
 Set environment variables for the commands below. Replace the placeholders with your values:
 
-```
+```bash
 export PROJECT_ID=<my-project-id>
 export GCS_BUCKET=<my-backup-bucket>
 export GSA_NAME=<my-gcs-backup-gsa>
@@ -56,7 +56,7 @@ export KSA_NAME=default
 
 1. Create a Google service account (GSA), if you don’t have one already:
 
-   ```
+   ```bash
    gcloud iam service-accounts create $GSA_NAME \
      --project=$PROJECT_ID \
      --display-name="Percona MongoDB GCS backups"
@@ -64,7 +64,7 @@ export KSA_NAME=default
 
 1. Grant the GSA permissions on the backup bucket. For example, grant object read and write access:
 
-   ```
+   ```bash
    gcloud storage buckets add-iam-policy-binding gs://$GCS_BUCKET \
      --member="serviceAccount:${GSA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com" \
      --role="roles/storage.objectUser"
@@ -76,7 +76,7 @@ export KSA_NAME=default
 
 1. Allow the Kubernetes Service Account to impersonate the Google service account:
 
-   ```
+   ```bash
    gcloud iam service-accounts add-iam-policy-binding \
      ${GSA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com \
      --role roles/iam.workloadIdentityUser \
@@ -85,7 +85,7 @@ export KSA_NAME=default
 
 1. Annotate the Kubernetes Service Account with the Google service account email:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE annotate serviceaccount $KSA_NAME \
      iam.gke.io/gcp-service-account=${GSA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com \
      --overwrite
@@ -93,7 +93,7 @@ export KSA_NAME=default
 
 1. Annotating a Service Account does not restart existing Pods automatically. Restart the database Pods so they pick up the Workload Identity configuration. For a replica set named `rs0`, run the following:
 
-   ```
+   ```bash
    export DBCLUSTER=my-cluster-name
    kubectl rollout restart sts/$DBCLUSTER-rs0 -n $NAMESPACE
    ```
@@ -113,7 +113,7 @@ Now you are ready to configure Percona Server for MongoDB to use Workload Identi
 
    Here’s the example configuration:
 
-   ```
+   ```yaml
    ...
    backup:
      enabled: true
@@ -127,17 +127,17 @@ Now you are ready to configure Percona Server for MongoDB to use Workload Identi
    ...
    ```
 
-   For more storage options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#operator-backup-section).
+   For more storage options, see the [Operator Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-backup-section).
 
 1. Apply the configuration and deploy the cluster:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
 1. Wait for the cluster to report the Ready status:
 
-   ```
+   ```bash
    kubectl get psmdb -n $NAMESPACE
    ```
 
@@ -151,26 +151,26 @@ If your running Percona Server for MongoDB cluster is currently using a Kubernet
 
    - Export the cluster name as an environment variable:
 
-     ```
+     ```bash
      export DBCLUSTER=my-cluster-name
      ```
 
    - Restart the Pods:
 
-     ```
+     ```bash
      kubectl rollout restart sts/$DBCLUSTER-rs0 -n $NAMESPACE
      ```
 
 1. Remove the credentials Secret from the Custom Resource. The storage name in the following command is `gcs`. Replace it with your value if you use another name:
 
-   ```
+   ```bash
    kubectl -n $NAMESPACE patch psmdb $DBCLUSTER --type=json \
      -p '[{"op":"remove","path":"/spec/backup/storages/gcs/gcs/credentialsSecret"}]'
    ```
 
 ### Verify access to GCS using Workload Identity
 
-[Run an on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.html) to confirm that the cluster can write to the GCS bucket.
+[Run an on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md) to confirm that the cluster can write to the GCS bucket.
 
 ### Troubleshooting
 
@@ -194,7 +194,7 @@ Follow these steps to authenticate using a service account JSON key. This method
 
    The following command shows how to encode a private key. Replace the placeholder with your private key and service account email:
 
-   ```
+   ```bash
    echo -n "-----BEGIN PRIVATE KEY-----\nPRIVATE_KEY\n-----END PRIVATE KEY-----\n" | base64
    ```
 
@@ -202,7 +202,7 @@ Follow these steps to authenticate using a service account JSON key. This method
 
    gcp-cs-secret.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -215,7 +215,7 @@ Follow these steps to authenticate using a service account JSON key. This method
 
 1. Create the Kubernetes Secrets object:
 
-   ```
+   ```bash
    kubectl apply -f gcp-cs-secret.yaml -n $NAMESPACE
    ```
 
@@ -225,7 +225,7 @@ Follow these steps to authenticate using a service account JSON key. This method
    - Specify the bucket name for the `storages.NAME.gcs.bucket` option
    - Specify the Secrets object name you created for the `storages.NAME.gcs.credentialsSecret` option
 
-   ```
+   ```yaml
    backup:
      storages:
        gcp-cs:
@@ -237,7 +237,7 @@ Follow these steps to authenticate using a service account JSON key. This method
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -249,7 +249,7 @@ Set `spec.storageName` to the storage name you defined under `backup.storages` (
 
 deploy/backup/backup.yaml
 
-```
+```yaml
 apiVersion: psmdb.percona.com/v1
 kind: PerconaServerMongoDBBackup
 metadata:
@@ -261,9 +261,9 @@ spec:
 
 Apply it and watch the backup:
 
-```
+```bash
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
-The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+The backup must reach the `ready` state. A backup that lands in `error`, or stays in `running` or `waiting`, usually means the bucket, the endpoint, the region, or the credentials are wrong. Check the backup object’s status message and the `pbm-agent` logs, and see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).

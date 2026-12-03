@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7063,7 +7063,7 @@ window.addEventListener('afterprint', (event) => {
 <p>You can generate TLS certificates manually instead of using the Operator’s automatic certificate generation. This approach gives you full control over certificate properties and is useful for production environments with specific security requirements.</p>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code>
 with your value:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 <h2 id="what-youll-create">What you’ll create<a data-markdown-ignore class="headerlink" href="#what-youll-create" title="Permanent link">¶</a></h2>
 <p>When you follow the steps from this guide, you’ll generate these certificate files:</p>
@@ -7109,14 +7109,14 @@ with your value:</p>
 <ol>
 <li>
 <p>Set your cluster variables</p>
-<div class="highlight"><pre><span></span><code><span class="nv">CLUSTER_NAME</span><span class="o">=</span>my-cluster-name
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">CLUSTER_NAME</span><span class="o">=</span>my-cluster-name
 <span class="nv">NAMESPACE</span><span class="o">=</span>my-namespace
 </code></pre></div>
 </li>
 <li>
 <p>Create the Certificate Authority (CA)</p>
 <p>This command creates a root Certificate Authority that will sign all your certificates:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -initca - | cfssljson -bare ca</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -initca - | cfssljson -bare ca</span>
 <span class="s">  {</span>
 <span class="s">    "CN": "Root CA",</span>
 <span class="s">    "names": [</span>
@@ -7134,7 +7134,7 @@ with your value:</p>
 </li>
 <li>
 <p>Create CA configuration file that defines how the CA will sign certificates:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; ca-config.json</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; ca-config.json</span>
 <span class="s">  {</span>
 <span class="s">    "signing": {</span>
 <span class="s">      "default": {</span>
@@ -7148,7 +7148,7 @@ with your value:</p>
 </li>
 <li>
 <p>Generate the certificate for internal MongoDB node communication, including all shard components:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare server</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare server</span>
 <span class="s">  {</span>
 <span class="s">    "hosts": [</span>
 <span class="s">      "localhost",</span>
@@ -7187,17 +7187,17 @@ with your value:</p>
 </li>
 <li>
 <p>Bundle the server certificate with the CA certificate:</p>
-<div class="highlight"><pre><span></span><code>cfssl<span class="w"> </span>bundle<span class="w"> </span>-ca-bundle<span class="o">=</span>ca.pem<span class="w"> </span>-cert<span class="o">=</span>server.pem<span class="w"> </span><span class="p">|</span><span class="w"> </span>cfssljson<span class="w"> </span>-bare<span class="w"> </span>server
+<div class="language-bash highlight"><pre><span></span><code>cfssl<span class="w"> </span>bundle<span class="w"> </span>-ca-bundle<span class="o">=</span>ca.pem<span class="w"> </span>-cert<span class="o">=</span>server.pem<span class="w"> </span><span class="p">|</span><span class="w"> </span>cfssljson<span class="w"> </span>-bare<span class="w"> </span>server
 </code></pre></div>
 </li>
 <li>
 <p>Create a Kubernetes Secret for internal cluster communication:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Generate the certificate for external client connections, including all shard components:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare client</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare client</span>
 <span class="s">  {</span>
 <span class="s">    "hosts": [</span>
 <span class="s">      "${CLUSTER_NAME}-rs0",</span>
@@ -7235,12 +7235,12 @@ with your value:</p>
 </li>
 <li>
 <p>Create a Kubernetes Secret for external client connections:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>client.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>client-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>client.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>client-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>If backups are enabled, generate the PBM client certificate. It has no hostnames and is valid only for client authentication:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; pbm-config.json</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; pbm-config.json</span>
 <span class="s">  {</span>
 <span class="s">    "signing": {</span>
 <span class="s">      "default": {</span>
@@ -7269,7 +7269,7 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </li>
 <li>
 <p>Create a Kubernetes Secret for the PBM client certificate:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>pbm.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>pbm-key.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>pbm.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>pbm-key.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The Secret needs only <code>tls.crt</code> and <code>tls.key</code>. When <code>tls.allowInvalidCertificates</code> is <code>false</code>, the backup agent verifies the MongoDB server with the CA from the <code>my-cluster-name-ssl</code> Secret.</p>
 </li>
@@ -7279,14 +7279,14 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 <ol>
 <li>
 <p>Set your cluster variables</p>
-<div class="highlight"><pre><span></span><code><span class="nv">CLUSTER_NAME</span><span class="o">=</span>my-cluster-name
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">CLUSTER_NAME</span><span class="o">=</span>my-cluster-name
 <span class="nv">NAMESPACE</span><span class="o">=</span>my-namespace
 </code></pre></div>
 </li>
 <li>
 <p>Create the Certificate Authority (CA)</p>
 <p>This command creates a root Certificate Authority that will sign all your certificates:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -initca - | cfssljson -bare ca</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -initca - | cfssljson -bare ca</span>
 <span class="s">  {</span>
 <span class="s">    "CN": "Root CA",</span>
 <span class="s">    "names": [</span>
@@ -7304,7 +7304,7 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </li>
 <li>
 <p>Create a CA configuration file that defines how the CA will sign certificates:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; ca-config.json</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; ca-config.json</span>
 <span class="s">  {</span>
 <span class="s">    "signing": {</span>
 <span class="s">      "default": {</span>
@@ -7318,7 +7318,7 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </li>
 <li>
 <p>Generate the certificate for internal MongoDB node communication:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare server</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare server</span>
 <span class="s">  {</span>
 <span class="s">    "hosts": [</span>
 <span class="s">      "localhost",</span>
@@ -7345,17 +7345,17 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </li>
 <li>
 <p>Bundle the server certificate with the CA certificate:</p>
-<div class="highlight"><pre><span></span><code>cfssl<span class="w"> </span>bundle<span class="w"> </span>-ca-bundle<span class="o">=</span>ca.pem<span class="w"> </span>-cert<span class="o">=</span>server.pem<span class="w"> </span><span class="p">|</span><span class="w"> </span>cfssljson<span class="w"> </span>-bare<span class="w"> </span>server
+<div class="language-bash highlight"><pre><span></span><code>cfssl<span class="w"> </span>bundle<span class="w"> </span>-ca-bundle<span class="o">=</span>ca.pem<span class="w"> </span>-cert<span class="o">=</span>server.pem<span class="w"> </span><span class="p">|</span><span class="w"> </span>cfssljson<span class="w"> </span>-bare<span class="w"> </span>server
 </code></pre></div>
 </li>
 <li>
 <p>Create a Kubernetes Secret for internal cluster communication:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl-internal<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>server.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>server-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Generate the certificate for external client connections:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare client</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pem  -ca-key=ca-key.pem -config=./ca-config.json - | cfssljson -bare client</span>
 <span class="s">  {</span>
 <span class="s">    "hosts": [</span>
 <span class="s">      "${CLUSTER_NAME}-rs0",</span>
@@ -7381,12 +7381,12 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </li>
 <li>
 <p>Create a Kubernetes Secret for external client connections:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>client.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>client-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>client.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>client-key.pem<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>If backups are enabled, generate the PBM client certificate. It has no hostnames and is valid only for client authentication:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; pbm-config.json</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF &gt; pbm-config.json</span>
 <span class="s">  {</span>
 <span class="s">    "signing": {</span>
 <span class="s">      "default": {</span>
@@ -7415,7 +7415,7 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </li>
 <li>
 <p>Create a Kubernetes Secret for the PBM client certificate:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>pbm.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>pbm-key.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>pbm.pem<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>pbm-key.pem<span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The Secret needs only <code>tls.crt</code> and <code>tls.key</code>. When <code>tls.allowInvalidCertificates</code> is <code>false</code>, the backup agent verifies the MongoDB server with the CA from the <code>my-cluster-name-ssl</code> Secret.</p>
 </li>
@@ -7425,7 +7425,7 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </div>
 <h3 id="configure-your-cluster">Configure your cluster<a data-markdown-ignore class="headerlink" href="#configure-your-cluster" title="Permanent link">¶</a></h3>
 <p>After creating the Secrets, add them to your cluster configuration in the <code>deploy/cr.yaml</code> file:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">secrets</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">ssl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-ssl</span><span class="w">          </span><span class="c1"># External certificate secret</span>
 <span class="w">    </span><span class="nt">sslInternal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-ssl-internal</span><span class="w">  </span><span class="c1"># Internal certificate secret</span>
@@ -7451,11 +7451,11 @@ cat<span class="w"> </span><span class="s">&lt;&lt;EOF | cfssl gencert -ca=ca.pe
 </ul>
 <h2 id="verify-the-certificates">Verify the certificates<a data-markdown-ignore class="headerlink" href="#verify-the-certificates" title="Permanent link">¶</a></h2>
 <p>Confirm the Secrets exist and carry the three expected keys:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">','</span><span class="w"> </span><span class="s1">'\n'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">','</span><span class="w"> </span><span class="s1">'\n'</span>
 </code></pre></div>
 <p>You should see <code>ca.crt</code>, <code>tls.crt</code>, and <code>tls.key</code>. Check the certificate is valid for the
 names the cluster uses:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-text<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A1<span class="w"> </span><span class="s1">'Subject Alternative Name'</span>
 </code></pre></div>
 <p>The Subject Alternative Name (SAN) list must cover the Pod and Service DNS names of your cluster. A certificate that is
@@ -7463,12 +7463,12 @@ otherwise valid but missing those names produces connection failures that look l
 misconfiguration rather than a naming problem.</p>
 <p>If the cluster uses <a href="expose.html#exposing-replica-set-with-split-horizon-dns">split-horizon DNS</a>, include each horizon hostname in that list. Do not include the port. The Operator does not add these names to a certificate you created.
 If backups are enabled, check that the PBM certificate is a client certificate with its own subject:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-pbm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-ext<span class="w"> </span>extendedKeyUsage
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>subject=O=PBM, CN=my-cluster-name-pbm
+<div class="language-text no-copy highlight"><pre><span></span><code>subject=O=PBM, CN=my-cluster-name-pbm
 X509v3 Extended Key Usage:
     TLS Web Client Authentication
 </code></pre></div>
@@ -7477,7 +7477,7 @@ X509v3 Extended Key Usage:
 <h2 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
 <h3 id="the-cluster-stops-reconciling-after-you-provide-your-own-certificates">The cluster stops reconciling after you provide your own certificates<a data-markdown-ignore class="headerlink" href="#the-cluster-stops-reconciling-after-you-provide-your-own-certificates" title="Permanent link">¶</a></h3>
 <p><strong>Symptom:</strong> the cluster is in the <code>error</code> state. The status message and the Operator log report:</p>
-<div class="no-copy highlight"><pre><span></span><code>TLS secrets handler: "PBM client TLS secret my-cluster-name-pbm is required when custom SSL secret my-cluster-name-ssl is provided and backups are enabled". Please create your TLS secret my-cluster-name-ssl manually or setup cert-manager correctly
+<div class="language-text no-copy highlight"><pre><span></span><code>TLS secrets handler: "PBM client TLS secret my-cluster-name-pbm is required when custom SSL secret my-cluster-name-ssl is provided and backups are enabled". Please create your TLS secret my-cluster-name-ssl manually or setup cert-manager correctly
 </code></pre></div>
 <p>The database Pods keep running, but the Operator doesn’t apply other changes until you fix this.</p>
 <p><strong>Cause:</strong> you created the external Secret yourself, backups are enabled, <code>crVersion</code> is 1.24.0 or later, and the PBM client Secret doesn’t exist. Starting with version 1.24.0, the Operator doesn’t create the PBM certificate when the external certificate comes from you.</p>

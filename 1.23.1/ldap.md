@@ -20,7 +20,7 @@ To help you understand and perform the integration of OpenLDAP with Percona Serv
 
 - Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-  ```
+  ```bash
   export NAMESPACE=<namespace>
   ```
 
@@ -34,7 +34,7 @@ Add users to your LDAP directory. To do that, use [LDIF](https://en.wikipedia.or
 
 1. Add the following LDIF portions to your OpenLDAP server.
 
-   ```
+   ```yaml
    0-percona-ous.ldif: |-
      dn: ou=perconadba,dc=ldap,dc=local
      objectClass: organizationalUnit
@@ -67,7 +67,7 @@ Add users to your LDAP directory. To do that, use [LDIF](https://en.wikipedia.or
 
 1. Create a read-only user for the database-issued user lookups. Use the following command, resetting the percona user password:
 
-   ```
+   ```bash
    ldappasswd -s percona -D "cn=admin,dc=ldap,dc=local" -w password -x "uid=percona,ou=perconadba,dc=ldap,dc=local"
    ```
 
@@ -92,7 +92,7 @@ The steps are the following:
 
    my_mongod.conf
 
-   ```
+   ```yaml
    security:
      authorization: "enabled"
      ldap:
@@ -116,25 +116,25 @@ The steps are the following:
 
 1. Put the snippet on your local machine and create a Kubernetes Secret object named `<cluster-name>-<replicaset-name>-mongod`. Find the cluster name in the `metadata.name` field and the replica set name in the `spec.replsets.name` field of your Custom Resource. The following command creates a Secret for the cluster named `my-cluster-name` and `rs0` replica set:
 
-   ```
+   ```bash
    kubectl create secret generic my-cluster-name-rs0-mongod --from-file=mongod.conf=my_mongod.conf
    ```
 
 1. Apply the configuration to create or update the database:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml
    ```
 
 1. Create roles for the ‘external’ user inside the MongoDB. This user is managed by LDAP. For this, log into MongoDB as administrator:
 
-   ```
+   ```bash
    mongo "mongodb+srv://userAdmin:<userAdmin_password>@<your_cluster_name>-rs0.<your_namespace>.svc.cluster.local/admin?replicaSet=rs0&ssl=false"
    ```
 
    When logged in, execute the following:
 
-   ```
+   ```javascript
    admin> db.getSiblingDB("admin").createRole(
    {
    role: "cn=admin,ou=perconadba,dc=ldap,dc=local",
@@ -175,19 +175,19 @@ Extra roles listed in the above example are just to show more than one possible 
 
 1. Now the new `percona` user created inside OpenLDAP is able to login to MongoDB as administrator. Verify whether the user role has been identified correctly with the following command:
 
-   ```
+   ```bash
    mongo --username percona --password 'percona' --authenticationMechanism 'PLAIN' --authenticationDatabase '$external' --host <mongodb-rs-endpoint> --port 27017
    ```
 
    When logged in, execute the following:
 
-   ```
+   ```javascript
    admin> db.runCommand({connectionStatus:1})
    ```
 
    Sample output
 
-   ```
+   ```json
    {
    "authInfo" : {
      "authenticatedUsers" : [
@@ -255,7 +255,7 @@ You must configure both `mongos` and the configuration server replica set (`mong
 
 Example Secret for `mongos`:
 
-````
+````text
 ```yaml title="my_mongos.conf"
 security:
   ldap:
@@ -301,149 +301,234 @@ setParameter:
 
 Both files are pretty much the same except the `authz` subsection, which is only present for the configuration server replica set.
 
-```
+````
 
 1. Put the snippets on your local machine and create Kubernetes Secret objects. The Secret for `mongos` is named `<cluster-name>-mongos`. The Secret for the configuration server replica set is named `<cluster-name>-cfg-mongod`.
 
 Find the cluster name in the `metadata.name` field of your Custom Resource. The following commands create Secrets for the cluster named `my-cluster-name`:
 
-```
-
+```text
 ```bash
 kubectl create secret generic my-cluster-name-mongos --from-file=mongos.conf=my_mongos.conf
 kubectl create secret generic my-cluster-name-cfg-mongod --from-file=mongod.conf=my_mongod.conf
-```
+````
 
-```
+````
 
 1. Apply the configuration to create or update the database cluster:
 
-```
+   ```bash
+   kubectl apply -f deploy/cr.yaml
+````
 
-kubectl apply -f deploy/cr.yaml
-
-```
 2. Create roles for the ‘external’ user inside the MongoDB. This user is managed by LDAP. For this, log into MongoDB as administrator:
 
-```
+   ```bash
+   mongo "mongodb://userAdmin:<userAdmin_password>@<your_cluster_name>-mongos.<your_namespace>.svc.cluster.local/admin?ssl=false"
+   ```
 
-mongo "mongodb://userAdmin:\<userAdmin_password>@\<your_cluster_name>-mongos.\<your_namespace>.svc.cluster.local/admin?ssl=false"
+   When logged in, execute the following:
 
-```
+   ```javascript
+   mongos> db.getSiblingDB("admin").createRole(
+   {
+   role: "cn=admin,ou=perconadba,dc=ldap,dc=local",
+   privileges: [],
+   roles : [
+     {
+       "role" : "readAnyDatabase",
+       "db" : "admin"
+     },
+     {
+       "role" : "dbAdminAnyDatabase",
+       "db" : "admin"
+     },
+     {
+       "role" : "clusterMonitor",
+       "db" : "admin"
+     },
+     {
+       "role" : "readWriteAnyDatabase",
+       "db" : "admin"
+     },
+     {
+       "role" : "restore",
+       "db" : "admin"
+     },
+     {
+       "role" : "backup",
+       "db" : "admin"
+     }
+   ],
+   }
+   )
+   ```
 
-When logged in, execute the following:
+   !!! note
 
-```
+   ```text
+     Extra roles listed in the above example are just to show more than one possible variant.
+   ```
 
-mongos> db.getSiblingDB("admin").createRole( { role: "cn=admin,ou=perconadba,dc=ldap,dc=local", privileges: [], roles : [ { "role" : "readAnyDatabase", "db" : "admin" }, { "role" : "dbAdminAnyDatabase", "db" : "admin" }, { "role" : "clusterMonitor", "db" : "admin" }, { "role" : "readWriteAnyDatabase", "db" : "admin" }, { "role" : "restore", "db" : "admin" }, { "role" : "backup", "db" : "admin" } ], } )
+1. Now the new `percona` user created inside OpenLDAP is able to login to MongoDB as administrator. Verify whether the user role has been identified correctly with the following command:
 
-```
+   ```bash
+   mongo --username percona --password 'percona' --authenticationMechanism 'PLAIN' --authenticationDatabase '$external' --host <your_cluster_name>-mongos --port 27017
+   ```
 
-!!! note
+   When logged in, execute the following:
 
-```
+   ```javascript
+   mongos> db.runCommand({connectionStatus:1})
+   ```
 
-```
- Extra roles listed in the above example are just to show more than one possible variant.
-```
+   Sample output
 
-```
-3. Now the new `percona` user created inside OpenLDAP is able to login to MongoDB as administrator. Verify whether the user role has been identified correctly with the following command:
-
-```
-
-mongo --username percona --password 'percona' --authenticationMechanism 'PLAIN' --authenticationDatabase '$external' --host \<your_cluster_name>-mongos --port 27017
-
-```
-
-When logged in, execute the following:
-
-```
-
-mongos> db.runCommand({connectionStatus:1})
-
-```
-
-Sample output
-
-```
-
-{ "authInfo" : { "authenticatedUsers" : [ { "user" : "percona", "db" : "$external" } ], "authenticatedUserRoles" : [ { "role" : "restore", "db" : "admin" }, { "role" : "readAnyDatabase", "db" : "admin" }, { "role" : "clusterMonitor", "db" : "admin" }, { "role" : "dbAdminAnyDatabase", "db" : "admin" }, { "role" : "backup", "db" : "admin" }, { "role" : "cn=admin,ou=perconadba,dc=ldap,dc=local", "db" : "admin" }, { "role" : "readWriteAnyDatabase", "db" : "admin" } ] }, "ok" : 1, "$clusterTime" : { "clusterTime" : Timestamp(1663067287, 4), "signature" : { "hash" : BinData(0,"ZaLGSVj4ZwZrngXZSOqXB5rx+oo="), "keyId" : NumberLong("7142816031004688408") } }, "operationTime" : Timestamp(1663067287, 4) } mongos>
-
-```
+   ```json
+   {
+   "authInfo" : {
+     "authenticatedUsers" : [
+       {
+         "user" : "percona",
+         "db" : "$external"
+       }
+     ],
+     "authenticatedUserRoles" : [
+       {
+         "role" : "restore",
+         "db" : "admin"
+       },
+       {
+         "role" : "readAnyDatabase",
+         "db" : "admin"
+       },
+       {
+         "role" : "clusterMonitor",
+         "db" : "admin"
+       },
+       {
+         "role" : "dbAdminAnyDatabase",
+         "db" : "admin"
+       },
+       {
+         "role" : "backup",
+         "db" : "admin"
+       },
+       {
+         "role" : "cn=admin,ou=perconadba,dc=ldap,dc=local",
+         "db" : "admin"
+       },
+       {
+         "role" : "readWriteAnyDatabase",
+         "db" : "admin"
+       }
+     ]
+   },
+   "ok" : 1,
+   "$clusterTime" : {
+     "clusterTime" : Timestamp(1663067287, 4),
+     "signature" : {
+       "hash" : BinData(0,"ZaLGSVj4ZwZrngXZSOqXB5rx+oo="),
+       "keyId" : NumberLong("7142816031004688408")
+     }
+   },
+   "operationTime" : Timestamp(1663067287, 4)
+   }
+   mongos>
+   ```
 
 ## OIDC authentication and LDAP authorization
 
 A configuration file provided via a Secret takes precedence over Custom Resource settings (`spec.configuration`).
 
-If you use [OIDC authentication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.html) with LDAP authorization, merge both setups in one place — either in the Secret or in the Custom Resource — so one configuration does not overwrite the other. In this case, also update the authentication mechanisms to include `MONGODB-OIDC`.
+If you use [OIDC authentication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.md) with LDAP authorization, merge both setups in one place — either in the Secret or in the Custom Resource — so one configuration does not overwrite the other. In this case, also update the authentication mechanisms to include `MONGODB-OIDC`.
 
 ## Using LDAP over TLS connection
 
-[LDAP over TLS](https://www.openldap.org/faq/data/cache/185.html)  allows you to use Transport Layer Security, encrypting your communication between MongoDB and OpenLDAP server.
+[LDAP over TLS](https://www.openldap.org/faq/data/cache/185.html) allows you to use Transport Layer Security, encrypting your communication between MongoDB and OpenLDAP server.
 
 Here are the needed modifications to [Configure the Operator and Percona Server for MongoDB](#configure-the-operator-and-percona-server-for-mongodb) subsection which will enable it:
 
 1. First, create a secret that contains the SSL certificate to connect to LDAP. The following example creates it from the file with CA certificate (the one you use in `/etc/openldap/ldap.conf`), naming the new secret `my-ldap-secret`:
 
-```
+   ```bash
+   kubectl create secret generic my-ldap-secret --from-file=ca.crt=ldap-ca.pem
+   ```
 
-kubectl create secret generic my-ldap-secret --from-file=ca.crt=ldap-ca.pem
+1. Set the `secrets.ldapSecret` Custom Resource option to the name of your newly created secret. Your modified `deploy/cr.yaml` may look as follows:
 
-```
-2. Set the `secrets.ldapSecret` Custom Resource option to the name of your newly created secret. Your modified `deploy/cr.yaml` may look as follows:
+   ```yaml
+   ...
+     secrets:
+       ...
+       ldapSecret: my-ldap-secret
+   ```
 
-```
+1. It is also necessary to change the value of transportSecurity to `tls` in mongod and mongos configurations. The configuration is similar to one described at the [Configure the Operator and Percona Server for MongoDB](#configure-the-operator-and-percona-server-for-mongodb) subsection:
 
-... secrets: ... ldapSecret: my-ldap-secret
+   Changed mongod configuration should look as follows:
 
-```
-3. It is also necessary to change the value of transportSecurity to `tls` in mongod and mongos configurations. The configuration is similar to one described at the [Configure the Operator and Percona Server for MongoDB](#configure-the-operator-and-percona-server-for-mongodb) subsection:
+   my_mongod.conf
 
-Changed mongod configuration should look as follows:
+   ```yaml
+   security:
+     authorization: "enabled"
+     ldap:
+       authz:
+         queryTemplate: '{USER}?memberOf?base'
+       servers: "openldap"
+       transportSecurity: tls
+       bind:
+         queryUser: "cn=readonly,dc=ldap,dc=local"
+         queryPassword: "password"
+       userToDNMapping:
+         '[
+             {
+               match : "(.+)",
+               ldapQuery: "OU=perconadba,DC=ldap,DC=local??sub?(uid={0})"
+             }
+      ]'
+   setParameter:
+     authenticationMechanisms: 'PLAIN,SCRAM-SHA-256'
+   ```
 
-my_mongod.conf
+   If **sharding is on**, you will also need to change mongos configuration:
 
-```
+   my_mongos.conf
 
-security: authorization: "enabled" ldap: authz: queryTemplate: '{USER}?memberOf?base' servers: "openldap" transportSecurity: tls bind: queryUser: "cn=readonly,dc=ldap,dc=local" queryPassword: "password" userToDNMapping: '[ { match : "(.+)", ldapQuery: "OU=perconadba,DC=ldap,DC=local??sub?(uid={0})" } ]' setParameter: authenticationMechanisms: 'PLAIN,SCRAM-SHA-256'
-
-```
-
-If **sharding is on**, you will also need to change mongos configuration:
-
-my_mongos.conf
-
-```
-
-security: ldap: servers: "openldap" transportSecurity: tls bind: queryUser: "cn=readonly,dc=ldap,dc=local" queryPassword: "password" userToDNMapping: '[ { match : "(.+)", ldapQuery: "OU=perconadba,DC=ldap,DC=local??sub?(uid={0})" } ]' setParameter: authenticationMechanisms: 'PLAIN,SCRAM-SHA-256'
-
-```
+   ```yaml
+   security:
+     ldap:
+       servers: "openldap"
+       transportSecurity: tls
+       bind:
+         queryUser: "cn=readonly,dc=ldap,dc=local"
+         queryPassword: "password"
+       userToDNMapping:
+         '[
+             {
+               match : "(.+)",
+               ldapQuery: "OU=perconadba,DC=ldap,DC=local??sub?(uid={0})"
+             }
+       ]'
+   setParameter:
+     authenticationMechanisms: 'PLAIN,SCRAM-SHA-256'
+   ```
 
 ## Verify LDAP authentication
 
-Connect to the cluster as one of your LDAP users, authenticating against the `$external`
-database with the `PLAIN` mechanism:
+Connect to the cluster as one of your LDAP users, authenticating against the `$external` database with the `PLAIN` mechanism:
 
-```
-
+```bash
 kubectl exec -it my-cluster-name-rs0-0 -n $NAMESPACE -- mongosh \
---authenticationMechanism=PLAIN --authenticationDatabase='$external' \
--u <ldap-user> -p
-
+  --authenticationMechanism=PLAIN --authenticationDatabase='$external' \
+  -u <ldap-user> -p
 ```
 
 Then confirm the roles the LDAP group mapping produced:
 
+```javascript
+db.runCommand({connectionStatus: 1})
 ```
 
-db.runCommand({connectionStatus: 1})
-
-````
-
-The `authInfo.authenticatedUserRoles` array in the output shows the MongoDB roles the user
-received. An empty array means authentication succeeded but the group-to-role mapping did
-not match - re-check `userToDNMapping` and the LDAP query in your configuration. An
-authentication failure instead points at the LDAP server address, the lookup user, or
-`authenticationMechanisms` not including `PLAIN`.```
-````
+The `authInfo.authenticatedUserRoles` array in the output shows the MongoDB roles the user received. An empty array means authentication succeeded but the group-to-role mapping did not match - re-check `userToDNMapping` and the LDAP query in your configuration. An authentication failure instead points at the LDAP server address, the lookup user, or `authenticationMechanisms` not including `PLAIN`.

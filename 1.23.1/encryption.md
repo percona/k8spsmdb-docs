@@ -2,7 +2,7 @@
 
 # Data-at-rest encryption
 
-Version added: [1.1.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.1.0.html)
+Version added: [1.1.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.1.0.md)
 
 Data-at-rest encryption ensures that data stored on disk remains protected even if the underlying storage is compromised. This process is transparent to your applications, meaning you don’t need to change the application’s code. If an unauthorized user gains access to the storage, they can’t read the data files.
 
@@ -29,7 +29,7 @@ Once configured, encryption is transparent to your applications; no code changes
 
 ## Use HashiCorp Vault to store and manage encryption keys
 
-Version added: [1.13.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.13.0.html)
+Version added: [1.13.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.13.0.md)
 
 You can configure the Operator to use [HashiCorp Vault](https://www.vaultproject.io/) - a universal, secure and reliable way to store and distribute secrets without depending on the operating system, platform or cloud provider.
 
@@ -55,6 +55,6 @@ The Operator expects the encryption key to be stored in Vault’s **KV (Key-Valu
 
 Choose a setup guide based on your security requirements:
 
-- [Configure data-at-rest encryption using an encryption key Secret](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.html)
-- [Configure data-at-rest encryption using HashiCorp Vault without TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault.html)
-- [Configure data-at-rest encryption using HashiCorp Vault with TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault-tls.html)
+- [Configure data-at-rest encryption using an encryption key Secret](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.md)
+- [Configure data-at-rest encryption using HashiCorp Vault without TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault.md)
+- [Configure data-at-rest encryption using HashiCorp Vault with TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault-tls.md)

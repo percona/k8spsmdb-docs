@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7360,7 +7360,7 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Export the namespaces and other variables as environment variables to simplify further configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span><span class="s2">"vault"</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span><span class="s2">"vault"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">CLUSTER_NAMESPACE</span><span class="o">=</span><span class="s2">"psmdb"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">VAULT_HELM_VERSION</span><span class="o">=</span><span class="s2">"0.30.0"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">SERVICE</span><span class="o">=</span><span class="s2">"vault"</span>
@@ -7372,7 +7372,7 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Create a working directory for certificate and configuration files:</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/tmp/vault
+<div class="language-bash highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/tmp/vault
 </code></pre></div>
 </li>
 <li>
@@ -7380,12 +7380,12 @@ window.addEventListener('afterprint', (event) => {
 <ul>
 <li>For Vault server:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>vault
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>vault
 </code></pre></div>
 <ul>
 <li>For Percona Server for MongoDB cluster:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>psmdb
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>psmdb
 </code></pre></div>
 </li>
 </ol>
@@ -7399,7 +7399,7 @@ window.addEventListener('afterprint', (event) => {
 <p>These files store sensitive information. Make sure to keep them in a secure location.</p>
 <h3 id="generate-the-private-key">Generate the private key<a data-markdown-ignore class="headerlink" href="#generate-the-private-key" title="Permanent link">¶</a></h3>
 <p>Generate a private key for the Vault server:</p>
-<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>genrsa<span class="w"> </span>-out<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault.key<span class="w"> </span><span class="m">2048</span>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>genrsa<span class="w"> </span>-out<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault.key<span class="w"> </span><span class="m">2048</span>
 </code></pre></div>
 <h3 id="create-the-certificate-signing-request-csr">Create the Certificate Signing Request (CSR)<a data-markdown-ignore class="headerlink" href="#create-the-certificate-signing-request-csr" title="Permanent link">¶</a></h3>
 <p>A Certificate Signing Request (CSR) is a file that contains information about your server and the certificate you need. You create it using your private key, and then submit it to Kubernetes to get a certificate signed by the Kubernetes Certificate Authority (CA). The signed certificate proves your server’s identity and enables secure TLS connections.</p>
@@ -7412,7 +7412,7 @@ window.addEventListener('afterprint', (event) => {
 <li><strong>Certificate extensions</strong> (<code>[v3_req]</code>): Defines how the certificate can be used. <code>serverAuth</code> allows the certificate for server authentication, while <code>keyUsage</code> specifies the cryptographic operations the certificate supports (non-repudiation, digital signature, and key encipherment).</li>
 <li><strong>Subject Alternative Names</strong> (<code>[alt_names]</code>): Lists all DNS names and IP addresses where your Vault service can be accessed. This includes the service name, fully qualified domain names (FQDNs) for different Kubernetes DNS contexts (namespace-scoped, cluster-scoped with <code>.svc</code>, and fully qualified with <code>.svc.cluster.local</code>), and the localhost IP address.</li>
 </ul>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/csr.conf"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/csr.conf"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">[req]</span>
 <span class="s">default_bits = 2048</span>
 <span class="s">prompt = no</span>
@@ -7442,7 +7442,7 @@ window.addEventListener('afterprint', (event) => {
 <li>
 <p>Generate the CSR. The following command creates the Certificate Signing Request file using your private key and the configuration file.</p>
 <p>The <code>-subj</code> parameter specifies the distinguished name directly: the Common Name (CN) identifies your Vault service using the Kubernetes node naming convention (<code>system:node:${SERVICE}.${NAMESPACE}.svc</code>), and the Organization (O) field is set to <code>system:nodes</code>, which Kubernetes requires to recognize and sign the certificate. The command combines these subject fields with the certificate extensions defined in the configuration file to produce the complete CSR.</p>
-<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-key<span class="w"> </span><span class="nv">$WORKDIR</span>/vault.key<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-key<span class="w"> </span><span class="nv">$WORKDIR</span>/vault.key<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-subj<span class="w"> </span><span class="s2">"/CN=system:node:</span><span class="si">${</span><span class="nv">SERVICE</span><span class="si">}</span><span class="s2">.</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">.svc;/O=system:nodes"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-out<span class="w"> </span><span class="nv">$WORKDIR</span>/server.csr<span class="w"> </span>-config<span class="w"> </span><span class="nv">$WORKDIR</span>/csr.conf
 </code></pre></div>
@@ -7459,7 +7459,7 @@ window.addEventListener('afterprint', (event) => {
 <li>The groups field (<code>system:authenticated</code>) that identifies who can approve this CSR</li>
 <li>The certificate usages that define how the certificate can be used (digital signature, key encipherment, and server authentication)</li>
 </ul>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$WORKDIR</span>/csr.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$WORKDIR</span>/csr.yaml<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">apiVersion: certificates.k8s.io/v1</span>
 <span class="s">kind: CertificateSigningRequest</span>
 <span class="s">metadata:</span>
@@ -7478,21 +7478,21 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Create the CertificateSigningRequest (CSR) object:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/csr.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/csr.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Approve the CSR in Kubernetes:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>certificate<span class="w"> </span>approve<span class="w"> </span><span class="si">${</span><span class="nv">CSR_NAME</span><span class="si">}</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>certificate<span class="w"> </span>approve<span class="w"> </span><span class="si">${</span><span class="nv">CSR_NAME</span><span class="si">}</span>
 </code></pre></div>
 </li>
 <li>
 <p>Confirm the certificate was issued:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>csr<span class="w"> </span><span class="si">${</span><span class="nv">CSR_NAME</span><span class="si">}</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>csr<span class="w"> </span><span class="si">${</span><span class="nv">CSR_NAME</span><span class="si">}</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME        AGE   SIGNERNAME                      REQUESTOR       REQUESTEDDURATION   CONDITION
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME        AGE   SIGNERNAME                      REQUESTOR       REQUESTEDDURATION   CONDITION
 vault-csr   16s   kubernetes.io/kubelet-serving   minikube-user   &lt;none&gt;              Approved,Issued
 </code></pre></div>
 </details>
@@ -7503,13 +7503,13 @@ vault-csr   16s   kubernetes.io/kubelet-serving   minikube-user   &lt;none&gt;  
 <ol>
 <li>
 <p>Retrieve the signed certificate from the CertificateSigningRequest object. The certificate is base64-encoded in Kubernetes, so you decode it and save it to a file.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>csr<span class="w"> </span><span class="si">${</span><span class="nv">CSR_NAME</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.certificate}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$WORKDIR</span>/vault.crt
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>csr<span class="w"> </span><span class="si">${</span><span class="nv">CSR_NAME</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.certificate}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$WORKDIR</span>/vault.crt
 </code></pre></div>
 </li>
 <li>
 <p>Retrieve Kubernetes CA certificate:</p>
 <p>This command retrieves the Kubernetes cluster’s Certificate Authority (CA) certificate from your <code>kubeconfig</code> file. The CA certificate is needed to verify that the signed certificate is valid and was issued by the Kubernetes CA. The command uses <code>kubectl config view</code> with flags to get the raw, flattened configuration and extract the CA certificate data, which is also base64-encoded.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>config<span class="w"> </span>view<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>config<span class="w"> </span>view<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--raw<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--minify<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--flatten<span class="w"> </span><span class="se">\</span>
@@ -7520,7 +7520,7 @@ vault-csr   16s   kubernetes.io/kubelet-serving   minikube-user   &lt;none&gt;  
 </ol>
 <h3 id="store-certificates-in-kubernetes-secrets">Store certificates in Kubernetes secrets<a data-markdown-ignore class="headerlink" href="#store-certificates-in-kubernetes-secrets" title="Permanent link">¶</a></h3>
 <p>Create a TLS secret in Kubernetes to store the certificates and key:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span><span class="si">${</span><span class="nv">SECRET_NAME_VAULT</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span><span class="si">${</span><span class="nv">SECRET_NAME_VAULT</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>vault.key<span class="o">=</span><span class="nv">$WORKDIR</span>/vault.key<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span>vault.crt<span class="o">=</span><span class="nv">$WORKDIR</span>/vault.crt<span class="w"> </span><span class="se">\</span>
@@ -7531,13 +7531,13 @@ vault-csr   16s   kubernetes.io/kubelet-serving   minikube-user   &lt;none&gt;  
 <ol>
 <li>
 <p>Add and update the Vault Helm repository:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>hashicorp<span class="w"> </span>https://helm.releases.hashicorp.com
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>hashicorp<span class="w"> </span>https://helm.releases.hashicorp.com
 helm<span class="w"> </span>repo<span class="w"> </span>update
 </code></pre></div>
 </li>
 <li>
 <p>Install Vault with TLS enabled:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span><span class="si">${</span><span class="nv">SERVICE</span><span class="si">}</span><span class="w"> </span>hashicorp/vault<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span><span class="si">${</span><span class="nv">SERVICE</span><span class="si">}</span><span class="w"> </span>hashicorp/vault<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--disable-openapi-validation<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--version<span class="w"> </span><span class="si">${</span><span class="nv">VAULT_HELM_VERSION</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
@@ -7581,7 +7581,7 @@ helm<span class="w"> </span>repo<span class="w"> </span>update
 </ul>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME: vault
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME: vault
 LAST DEPLOYED: Wed Aug 20 12:55:38 2025
 NAMESPACE: vault
 STATUS: deployed
@@ -7598,11 +7598,11 @@ https://developer.hashicorp.com/vault/docs
 </li>
 <li>
 <p>Retrieve the Pod name where Vault is running:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span><span class="si">${</span><span class="nv">SERVICE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{.metadata.name}{"\n"}{end}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span><span class="si">${</span><span class="nv">SERVICE</span><span class="si">}</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .items[*]}{.metadata.name}{"\n"}{end}'</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>vault-0
+<div class="language-text no-copy highlight"><pre><span></span><code>vault-0
 vault-1
 vault-2
 </code></pre></div>
@@ -7613,7 +7613,7 @@ vault-2
 <ol>
 <li>
 <p>After Vault is installed, you need to initialize it. Run the following command to initialize the first pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>pod/vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span>operator<span class="w"> </span>init<span class="w"> </span>-key-shares<span class="o">=</span><span class="m">1</span><span class="w"> </span>-key-threshold<span class="o">=</span><span class="m">1</span><span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>&gt;<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault-init
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>pod/vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span>operator<span class="w"> </span>init<span class="w"> </span>-key-shares<span class="o">=</span><span class="m">1</span><span class="w"> </span>-key-threshold<span class="o">=</span><span class="m">1</span><span class="w"> </span>-format<span class="o">=</span>json<span class="w"> </span>&gt;<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault-init
 </code></pre></div>
 <p>The command does the following:</p>
 <ul>
@@ -7626,14 +7626,14 @@ vault-2
 <li>
 <p>Vault is started in a sealed state. In this state Vault can access the storage but it cannot decrypt data. In order to use Vault, you need to unseal it.</p>
 <p>Retrieve the unseal key from the file:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">unsealKey</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".unseal_keys_b64[]"</span><span class="w"> </span>&lt;<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault-init<span class="k">)</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">unsealKey</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".unseal_keys_b64[]"</span><span class="w"> </span>&lt;<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault-init<span class="k">)</span>
 </code></pre></div>
 <p>Now, unseal Vault. Run the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>pod/vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span>operator<span class="w"> </span>unseal<span class="w"> </span><span class="s2">"</span><span class="nv">$unsealKey</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>pod/vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span>operator<span class="w"> </span>unseal<span class="w"> </span><span class="s2">"</span><span class="nv">$unsealKey</span><span class="s2">"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Key                     Value
+<div class="language-text no-copy highlight"><pre><span></span><code>Key                     Value
 ---                     -----
 Seal Type               shamir
 Initialized             true
@@ -7657,7 +7657,7 @@ Raft Applied Index      37
 </li>
 <li>
 <p>Add the remaining Pods to the Vault cluster. If you have another secret name, replace the <code>vault-secret</code> with your value in the following for loop:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>POD<span class="w"> </span><span class="k">in</span><span class="w"> </span>vault-1<span class="w"> </span>vault-2<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>POD<span class="w"> </span><span class="k">in</span><span class="w"> </span>vault-1<span class="w"> </span>vault-2<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$POD</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
 <span class="s1">    vault operator raft join -address=https://${HOSTNAME}.vault-internal:8200 \</span>
 <span class="s1">      -leader-ca-cert="$(cat /vault/userconfig/vault-secret/vault.ca)" \</span>
@@ -7673,7 +7673,7 @@ Raft Applied Index      37
 * Ensures all nodes participate in the Raft consensus and share storage responsibilities.</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Key       Value
+<div class="language-text no-copy highlight"><pre><span></span><code>Key       Value
 ---       -----
 Joined    true
 </code></pre></div>
@@ -7681,7 +7681,7 @@ Joined    true
 </li>
 <li>
 <p>Unseal the remaining Pods. Use this for loop:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>POD<span class="w"> </span><span class="k">in</span><span class="w"> </span>vault-1<span class="w"> </span>vault-2<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>POD<span class="w"> </span><span class="k">in</span><span class="w"> </span>vault-1<span class="w"> </span>vault-2<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="nv">$POD</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <span class="s2">        vault operator unseal \"</span><span class="nv">$unsealKey</span><span class="s2">\"</span>
 <span class="s2">    "</span>
@@ -7689,7 +7689,7 @@ Joined    true
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-value highlight"><pre><span></span><code>Key                     Value
+<div class="language-text no-value highlight"><pre><span></span><code>Key                     Value
 ---                     -----
 Seal Type               shamir
 Initialized             true
@@ -7715,43 +7715,43 @@ HA Enabled              true
 <ol>
 <li>
 <p>Extract the Vault root token from the file where you saved the init response output:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault-init<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".root_token"</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span>/vault-init<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".root_token"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>hvs.*************Jg9r
+<div class="language-text no-copy highlight"><pre><span></span><code>hvs.*************Jg9r
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Connect to Vault Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh
 </code></pre></div>
 </li>
 <li>
 <p>Authenticate in Vault with this token:</p>
-<div class="highlight"><pre><span></span><code>vault<span class="w"> </span>login<span class="w"> </span>hvs.*************Jg9r
+<div class="language-bash highlight"><pre><span></span><code>vault<span class="w"> </span>login<span class="w"> </span>hvs.*************Jg9r
 </code></pre></div>
 </li>
 <li>
 <p>Enable the secrets engine at the mount path. The following command enables KV secrets engine v2 at the <code>secret</code> mount-path:</p>
-<div class="highlight"><pre><span></span><code>vault<span class="w"> </span>secrets<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--version<span class="o">=</span><span class="m">2</span><span class="w"> </span>-path<span class="o">=</span>secret<span class="w"> </span>kv
+<div class="language-bash highlight"><pre><span></span><code>vault<span class="w"> </span>secrets<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--version<span class="o">=</span><span class="m">2</span><span class="w"> </span>-path<span class="o">=</span>secret<span class="w"> </span>kv
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Success! Enabled the kv secrets engine at: secret/
+<div class="language-text no-copy highlight"><pre><span></span><code>Success! Enabled the kv secrets engine at: secret/
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Exit the Vault pod:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">exit</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">exit</span>
 </code></pre></div>
 </li>
 </ol>
 <h3 id="create-the-access-policy-for-the-operator">Create the access policy for the Operator<a data-markdown-ignore class="headerlink" href="#create-the-access-policy-for-the-operator" title="Permanent link">¶</a></h3>
 <p>Create a policy for accessing the kv engine path and define the required permissions in the <code>capabilities</code> parameter:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault policy write </span><span class="nv">$POLICY_NAME</span><span class="s2"> - &lt;&lt; 'EOF'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault policy write </span><span class="nv">$POLICY_NAME</span><span class="s2"> - &lt;&lt; 'EOF'</span>
 <span class="s2">path \"secret/psmdb/operator/*\" {</span>
 <span class="s2">  capabilities = [\"read\"]</span>
 <span class="s2">}</span>
@@ -7778,38 +7778,38 @@ HA Enabled              true
 <ol>
 <li>
 <p>Enable the Kubernetes authentication method in Vault:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault auth enable kubernetes"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault auth enable kubernetes"</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Success! Enabled kubernetes auth method at: kubernetes/
+<div class="language-text no-copy highlight"><pre><span></span><code>Success! Enabled kubernetes auth method at: kubernetes/
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Configure the Kubernetes endpoint in Vault:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/config kubernetes_host=https://</span><span class="nv">$KUBERNETES_SERVICE_HOST</span><span class="s2">:</span><span class="nv">$KUBERNETES_SERVICE_PORT</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/config kubernetes_host=https://</span><span class="nv">$KUBERNETES_SERVICE_HOST</span><span class="s2">:</span><span class="nv">$KUBERNETES_SERVICE_PORT</span><span class="s2">"</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Success! Data written to: auth/kubernetes/config
+<div class="language-text no-copy highlight"><pre><span></span><code>Success! Data written to: auth/kubernetes/config
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Discover the service account issuer and export it as an environment variable:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ISSUER</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>--raw<span class="w"> </span>/.well-known/openid-configuration<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.issuer'</span><span class="k">)</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ISSUER</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>--raw<span class="w"> </span>/.well-known/openid-configuration<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.issuer'</span><span class="k">)</span><span class="s2">"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output for GKE</summary>
-<div class="no-copy highlight"><pre><span></span><code>echo $ISSUER
+<div class="language-text no-copy highlight"><pre><span></span><code>echo $ISSUER
 https://container.googleapis.com/v1/projects/&lt;project-ID&gt;/locations/&lt;region&gt;/clusters/&lt;kubernetes-cluster-name&gt;
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Create a Vault role bound to the Operator Service Account:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/role/operator \</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/role/operator \</span>
 <span class="s2"> bound_service_account_names=percona-server-mongodb-operator \</span>
 <span class="s2"> bound_service_account_namespaces=</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2"> \</span>
 <span class="s2"> policies=operator \</span>
@@ -7818,13 +7818,13 @@ https://container.googleapis.com/v1/projects/&lt;project-ID&gt;/locations/&lt;re
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Success! Data written to: auth/kubernetes/role/operator
+<div class="language-text no-copy highlight"><pre><span></span><code>Success! Data written to: auth/kubernetes/role/operator
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Create a RoleBinding resource for your cluster. This grants Vault permission to call the Kubernetes TokenReview API (<code>system:auth-delegator</code>), which is required to validate the Operator service account JWT during login. The default service account name is <code>percona-server-mongodb-operator</code>.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
 <span class="s">apiVersion: rbac.authorization.k8s.io/v1</span>
 <span class="s">kind: RoleBinding</span>
 <span class="s">metadata:</span>
@@ -7843,11 +7843,11 @@ https://container.googleapis.com/v1/projects/&lt;project-ID&gt;/locations/&lt;re
 </li>
 <li>
 <p>Check that a RoleBinding is created:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>rolebindings<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>rolebindings<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                                              ROLE                                   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                                              ROLE                                   AGE
 role-tokenreview-binding                          ClusterRole/system:auth-delegator      16s
 service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-operator   4m39s
 </code></pre></div>
@@ -7858,22 +7858,22 @@ service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-op
 <ol>
 <li>
 <p>Create a non-root token in Vault using the <a href="#create-the-access-policy-for-the-operator">access policy</a> you created before:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pod/vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault token create -policy="</span>operator<span class="s2">" -format=json"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pod/vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault token create -policy="</span>operator<span class="s2">" -format=json"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span>
 </code></pre></div>
 </li>
 <li>
 <p>Export a token as an environment variable:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NEW_TOKEN</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.auth.client_token'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span><span class="k">)</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NEW_TOKEN</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.auth.client_token'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span><span class="k">)</span>
 </code></pre></div>
 </li>
 <li>
 <p>Create a Kubernetes Secret with the token for the namespace where Percona Server for MongoDB is deployed</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>vault-sync-secret<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>vault-sync-secret<span class="w"> </span><span class="se">\</span>
 <span class="w"> </span>--from-literal<span class="o">=</span><span class="nv">token</span><span class="o">=</span><span class="s2">"</span><span class="nv">$NEW_TOKEN</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>secret/vault-sync-secret created
+<div class="language-text no-copy highlight"><pre><span></span><code>secret/vault-sync-secret created
 </code></pre></div>
 </details>
 </li>
@@ -7889,7 +7889,7 @@ service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-op
 <ol>
 <li>
 <p>Create a file in JSON format:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | tee $WORKDIR/passwords.json</span>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | tee $WORKDIR/passwords.json</span>
 <span class="s">{</span>
 <span class="s">    "MONGODB_USER_ADMIN_USER": "userAdmin",</span>
 <span class="s">    "MONGODB_USER_ADMIN_PASSWORD": "strongPass",</span>
@@ -7907,16 +7907,16 @@ service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-op
 </li>
 <li>
 <p>Copy the file to a folder inside the Vault Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>cp<span class="w"> </span><span class="nv">$WORKDIR</span>/passwords.json<span class="w"> </span><span class="nv">$NAMESPACE</span>/vault-0:/tmp/passwords.json
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>cp<span class="w"> </span><span class="nv">$WORKDIR</span>/passwords.json<span class="w"> </span><span class="nv">$NAMESPACE</span>/vault-0:/tmp/passwords.json
 </code></pre></div>
 </li>
 <li>
 <p>Upload the file in Vault:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv put -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users/ @/tmp/passwords.json"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv put -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users/ @/tmp/passwords.json"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>=========================== Secret Path ===========================
+<div class="language-text no-copy highlight"><pre><span></span><code>=========================== Secret Path ===========================
 secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
 ======= Metadata =======
 Key                Value
@@ -7931,11 +7931,11 @@ version            1
 </li>
 <li>
 <p>Verify the insertion:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv get -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv get -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>=========================== Secret Path ===========================
+<div class="language-text no-copy highlight"><pre><span></span><code>=========================== Secret Path ===========================
 secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
 ======= Metadata =======
 Key                Value
@@ -7970,7 +7970,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <p>You can specify what TLS certificate the Operator should use when it connects to Vault over TLS. To do that, you must create a Secret object with this data and reference it in the <code>tlsSecret</code> option in the Custom Resource.</p>
 <p>If you don’t set the <code>tlsSecret</code>, the Operator authenticates to Vault over an unencrypted HTTP protocol. </p>
 <p>Create the Secret with the following command. Specify the path to your TLS certificate:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-tls-vault-secret<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span><span class="nv">$WORKDIR</span>/vault.ca<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-tls-vault-secret<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span><span class="nv">$WORKDIR</span>/vault.ca<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
 </code></pre></div>
 <h3 id="reference-vault-configuration-in-the-custom-resource">Reference Vault configuration in the Custom Resource<a data-markdown-ignore class="headerlink" href="#reference-vault-configuration-in-the-custom-resource" title="Permanent link">¶</a></h3>
 <p>Now, configure Vault in the Custom Resource to make the Operator aware of it.</p>
@@ -7996,7 +7996,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Kubernetes authentication</label><label for="__tabbed_1_2">Authentication with Vault token</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">vault</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">endpointURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://vault.vault.svc.cluster.local:8200</span>
 <span class="w">    </span><span class="nt">tlsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-tls-vault-secret</span>
@@ -8007,7 +8007,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">vault</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">endpointURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://vault.vault.svc.cluster.local:8200</span>
 <span class="w">    </span><span class="nt">tlsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-tls-vault-secret</span>
@@ -8037,12 +8037,12 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">sharding is on</label><label for="__tabbed_2_2">sharding is off</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.databaseAdmin_mongos_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.databaseAdmin_rs0_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 </div>
@@ -8054,7 +8054,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <p>Your cluster uses TLS by default, and MongoDB requires a client certificate for any TLS
     connection. Retrieve the certificate, key, and CA certificate from the
     <code>&lt;cluster-name&gt;-ssl</code> Secret:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>tls.crt
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>tls.crt
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>tls.key
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>ca.crt
 cat<span class="w"> </span>tls.crt<span class="w"> </span>tls.key<span class="w"> </span>&gt;<span class="w"> </span>client.pem
@@ -8062,24 +8062,24 @@ cat<span class="w"> </span>tls.crt<span class="w"> </span>tls.key<span class="w"
 </li>
 <li>
 <p>Spin up a <code>mongo</code> client Pod and copy the certificate files into it:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>run<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>sleep<span class="w"> </span><span class="m">3600</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>run<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>sleep<span class="w"> </span><span class="m">3600</span>
 kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>cp<span class="w"> </span>client.pem<span class="w"> </span>percona-client:/tmp/client.pem
 kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>cp<span class="w"> </span>ca.crt<span class="w"> </span>percona-client:/tmp/ca.crt
 </code></pre></div>
 </li>
 <li>
 <p>Open a shell inside the Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>percona-client<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>percona-client<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 </li>
 <li>
 <p>Inside the Pod, connect using the connection string from step 1 and the certificate
     files you copied in:</p>
-<div class="highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"&lt;connection-string&gt;"</span><span class="w"> </span>--tlsCertificateKeyFile<span class="w"> </span>/tmp/client.pem<span class="w"> </span>--tlsCAFile<span class="w"> </span>/tmp/ca.crt
+<div class="language-bash highlight"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"&lt;connection-string&gt;"</span><span class="w"> </span>--tlsCertificateKeyFile<span class="w"> </span>/tmp/client.pem<span class="w"> </span>--tlsCAFile<span class="w"> </span>/tmp/ca.crt
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>.....
+<div class="language-text no-copy highlight"><pre><span></span><code>.....
 [direct: mongos] admin&gt;
 </code></pre></div>
 </details>
@@ -8088,7 +8088,7 @@ flags and connect with just <code>mongosh "&lt;connection-string&gt;"</code>.</p
 </li>
 <li>
 <p>Update the password for the <code>MONGODB_DATABASE_ADMIN_PASSWORD</code> user:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv patch -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users MONGODB_DATABASE_ADMIN_PASSWORD="</span>newStrongPass<span class="s2">""</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv patch -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users MONGODB_DATABASE_ADMIN_PASSWORD="</span>newStrongPass<span class="s2">""</span>
 </code></pre></div>
 </li>
 <li>
@@ -8096,7 +8096,7 @@ flags and connect with just <code>mongosh "&lt;connection-string&gt;"</code>.</p
 </li>
 <li>
 <p>When you’re done, delete the client Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>percona-client<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>percona-client<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>

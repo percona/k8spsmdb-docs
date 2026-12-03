@@ -135,7 +135,7 @@ OpenShift environment demonstrates the process:">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md"></head>
   
   
     
@@ -145,7 +145,7 @@ OpenShift environment demonstrates the process:">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6794,21 +6794,21 @@ OpenShift environment demonstrates the process:</p>
 <ol>
 <li>
 <p>Log into the OpenShift and create a project.</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>login
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>login
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Authentication required for https://192.168.1.100:8443 (openshift)
+<div class="language-text no-copy highlight"><pre><span></span><code>Authentication required for https://192.168.1.100:8443 (openshift)
 Username: admin
 Password:
 Login successful.
 </code></pre></div>
 </details>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>new-project<span class="w"> </span>psmdb
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>new-project<span class="w"> </span>psmdb
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Now using project "psmdb" on server "https://192.168.1.100:8443".
+<div class="language-text no-copy highlight"><pre><span></span><code>Now using project "psmdb" on server "https://192.168.1.100:8443".
 </code></pre></div>
 </details>
 </li>
@@ -6820,40 +6820,40 @@ Login successful.
 <li>the registry IP address</li>
 </ul>
 <p>You can view the token with the following command:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>whoami<span class="w"> </span>-t
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>whoami<span class="w"> </span>-t
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s
+<div class="language-text no-copy highlight"><pre><span></span><code>ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s
 </code></pre></div>
 </details>
 <p>The following command returns the registry IP address:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services/docker-registry<span class="w"> </span>-n<span class="w"> </span>default
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services/docker-registry<span class="w"> </span>-n<span class="w"> </span>default
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME              TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME              TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
 docker-registry   ClusterIP   172.30.162.173   &lt;none&gt;        5000/TCP   1d
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Use the user token and the registry IP address to login to the registry:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>login<span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s<span class="w"> </span><span class="m">172</span>.30.162.173:5000
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>login<span class="w"> </span>-u<span class="w"> </span>admin<span class="w"> </span>-p<span class="w"> </span>ADO8CqCDappWR4hxjfDqwijEHei31yXAvWg61Jg210s<span class="w"> </span><span class="m">172</span>.30.162.173:5000
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Login Succeeded
+<div class="language-text no-copy highlight"><pre><span></span><code>Login Succeeded
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Use the Docker commands to pull the needed image by its SHA digest:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>pull<span class="w"> </span>docker.io/perconalab/percona-server-mongodb@sha256:991d6049059e5eb1a74981290d829a5fb4ab0554993748fde1e67b2f46f26bf0
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>pull<span class="w"> </span>docker.io/perconalab/percona-server-mongodb@sha256:991d6049059e5eb1a74981290d829a5fb4ab0554993748fde1e67b2f46f26bf0
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>Trying to pull repository docker.io/perconalab/percona-server-mongodb ...
+<div class="language-text no-copy highlight"><pre><span></span><code>Trying to pull repository docker.io/perconalab/percona-server-mongodb ...
 sha256:991d6049059e5eb1a74981290d829a5fb4ab0554993748fde1e67b2f46f26bf0: Pulling from docker.io/perconalab/percona-server-mongodb
 Digest: sha256:991d6049059e5eb1a74981290d829a5fb4ab0554993748fde1e67b2f46f26bf0
 Status: Image is up to date for docker.io/perconalab/percona-server-mongodb@sha256:991d6049059e5eb1a74981290d829a5fb4ab0554993748fde1e67b2f46f26bf0
@@ -6865,7 +6865,7 @@ Status: Image is up to date for docker.io/perconalab/percona-server-mongodb@sha2
 <li>
 <p>The following method can push an image to the custom registry for the example
     OpenShift <code>psmdb</code> project:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>tag<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>docker<span class="w"> </span>tag<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>docker.io/perconalab/percona-server-mongodb@sha256:991d6049059e5eb1a74981290d829a5fb4ab0554993748fde1e67b2f46f26bf0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="m">172</span>.30.162.173:5000/psmdb/percona-server-mongodb:7.0.43-23
 docker<span class="w"> </span>push<span class="w"> </span><span class="m">172</span>.30.162.173:5000/psmdb/percona-server-mongodb:7.0.43-23
@@ -6873,11 +6873,11 @@ docker<span class="w"> </span>push<span class="w"> </span><span class="m">172</s
 </li>
 <li>
 <p>Verify the image is available in the OpenShift registry with the following command:</p>
-<div class="highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>is
+<div class="language-bash highlight"><pre><span></span><code>oc<span class="w"> </span>get<span class="w"> </span>is
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                              DOCKER REPO                                                             TAGS             UPDATED
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                              DOCKER REPO                                                             TAGS             UPDATED
 percona-server-mongodb            docker-registry.default.svc:5000/psmdb/percona-server-mongodb  7.0.43-23  2 hours ago
 </code></pre></div>
 </details>

@@ -13,7 +13,7 @@ Then you pass these options to MongoDB instances in the cluster in one of the fo
 
 Note that you can’t change options that may break the behavior of the Operator. For example, TLS/SSL options. If you try changing such options, your changes will be ignored.
 
-Some options, such as `enableLocalhostAuthBypass`, can be set via `replsets.configuration` and, for sharded clusters, `sharding.configsvrReplSet.configuration`, but only on running clusters. Setting them before the cluster has bootstrapped prevents initialization. See [Disable localhost authentication bypass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-bypass-localhost.html) for details.
+Some options, such as `enableLocalhostAuthBypass`, can be set via `replsets.configuration` and, for sharded clusters, `sharding.configsvrReplSet.configuration`, but only on running clusters. Setting them before the cluster has bootstrapped prevents initialization. See [Disable localhost authentication bypass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-bypass-localhost.md) for details.
 
 Important
 
@@ -23,15 +23,15 @@ When you set options through `configuration`, the Operator passes them to the da
 
 You can add MongoDB configuration options to the following keys of the `deploy/cr.yaml`:
 
-- [replsets.configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsconfiguration)
-- [sharding.mongos.configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosconfiguration)
-- [sharding.configsvrReplSet.configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingconfigsvrreplsetconfiguration)
+- [replsets.configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsconfiguration)
+- [sharding.mongos.configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosconfiguration)
+- [sharding.configsvrReplSet.configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingconfigsvrreplsetconfiguration)
 
 ### Example
 
 This example shows how to enable [rate limit for database profiler](https://docs.percona.com/percona-server-for-mongodb/rate-limit.html) and define the default verbosity level for system log:
 
-```
+```yaml
 spec:
   ...
   replsets:
@@ -67,13 +67,13 @@ Note
 
 To find the cluster name, you can use the following command:
 
-```
+```bash
 kubectl get psmdb
 ```
 
 For example, let’s define a `mongod.conf` configuration file and put there several MongoDB options we used in the previous example:
 
-```
+```yaml
 operationProfiling:
   mode: slowOp
 systemLog:
@@ -82,25 +82,25 @@ systemLog:
 
 You can create a ConfigMap from the `mongod.conf` file with the `kubectl create configmap` command. It has the following syntax:
 
-```
+```bash
 kubectl create configmap <configmap-name> <resource-type=resource-name>
 ```
 
 The following example defines `my-cluster-name-rs0-mongod` as the ConfigMap name and the `mongod.conf` file as the data source:
 
-```
+```bash
 kubectl create configmap my-cluster-name-rs0-mongod --from-file=mongod.conf=mongod.conf
 ```
 
 To view the created ConfigMap, use the following command:
 
-```
+```bash
 kubectl describe configmaps my-cluster-name-rs0-mongod
 ```
 
 Note
 
-Do not forget to restart Percona Server for MongoDB to ensure the cluster has updated the configuration (see details on how to connect in the [Install Percona Server for MongoDB on Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.html) page).
+Do not forget to restart Percona Server for MongoDB to ensure the cluster has updated the configuration (see details on how to connect in the [Install Percona Server for MongoDB on Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md) page).
 
 ## Use a Secret Object
 
@@ -116,7 +116,7 @@ Note
 
 To find the cluster name, you can use the following command:
 
-```
+```bash
 kubectl get psmdb
 ```
 
@@ -129,7 +129,7 @@ Actual options should be encoded with [Base64](https://en.wikipedia.org/wiki/Bas
 
 For example, let’s define a `mongod.conf` configuration file and put there several MongoDB options we used in the previous example:
 
-```
+```yaml
 operationProfiling:
   mode: slowOp
 systemLog:
@@ -140,13 +140,13 @@ You can get a Base64 encoded string from your options via the command line as fo
 
 **in Linux**
 
-```
+```bash
 cat mongod.conf | base64 --wrap=0
 ```
 
 **in macOS**
 
-```
+```bash
 cat mongod.conf | base64
 ```
 
@@ -154,14 +154,14 @@ Note
 
 Similarly, you can read the list of options from a Base64 encoded string:
 
-```
+```bash
 echo "ICAgICAgb3BlcmF0aW9uUHJvZmlsaW5nOgogICAgICAgIG1vZGU6IHNsb3dPc\
 AogICAgICBzeXN0ZW1Mb2c6CiAgICAgICAgdmVyYm9zaXR5OiAxCg==" | base64 --decode
 ```
 
 Finally, use a yaml file to create the Secret object. For example, you can create a `deploy/my-mongod-secret.yaml` file with the following contents:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -173,10 +173,10 @@ data:
 
 When ready, apply it with the following command:
 
-```
+```bash
 kubectl create -f deploy/my-mongod-secret.yaml
 ```
 
 Note
 
-Do not forget to restart Percona Server for MongoDB to ensure the cluster has updated the configuration (see details on how to connect in the [Install Percona Server for MongoDB on Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.html) page).
+Do not forget to restart Percona Server for MongoDB to ensure the cluster has updated the configuration (see details on how to connect in the [Install Percona Server for MongoDB on Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md) page).

@@ -13,7 +13,7 @@ Use this page when a cluster misbehaves after an upgrade, after you changed `crV
   - [None of these match](#none-of-these-match)
   - [See also](#see-also)
 
-For what the Operator does with each `crVersion` value, see [`crVersion` behavior](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.html).
+For what the Operator does with each `crVersion` value, see [`crVersion` behavior](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md).
 
 ## Pods stuck in `Init:ErrImagePull`
 
@@ -23,11 +23,11 @@ For what the Operator does with each `crVersion` value, see [`crVersion` behavio
 
 **Check:** Describe the Pod and look at the `mongo-init` container image in the Events:
 
-```
+```bash
 kubectl describe pod <pod-name> -n <namespace>
 ```
 
-**Fix:** Set `crVersion` to a released version that is not newer than the Operator. With a custom registry, mirror the Operator image tag that matches `crVersion`, or set [`initImage`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#initimage). See [Init image](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.html#init-image).
+**Fix:** Set `crVersion` to a released version that is not newer than the Operator. With a custom registry, mirror the Operator image tag that matches `crVersion`, or set [`initImage`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#initimage). See [Init image](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md#init-image).
 
 ## Cluster stuck in `initializing` with `malformed version` in the log
 
@@ -37,13 +37,13 @@ kubectl describe pod <pod-name> -n <namespace>
 
 **Check:** Look for `malformed version` in the Operator log:
 
-```
+```bash
 kubectl logs deploy/<operator-deployment-name> -n <namespace>
 ```
 
 **Fix:** Set a valid `major.minor.patch` value. The cluster recovers once the value is valid. For example:
 
-```
+```bash
 kubectl patch psmdb <cluster-name> -n <namespace> --type merge -p '{"spec":{"crVersion":"<version>"}}'
 ```
 
@@ -57,13 +57,13 @@ kubectl patch psmdb <cluster-name> -n <namespace> --type merge -p '{"spec":{"crV
 
 ## Pods restarted after you re-applied a manifest
 
-**Impact:** The Operator moved the cluster to its own version, and the Pods roll. With the default [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies) strategy, the Operator restarts Pods one at a time and updates the primary last.
+**Impact:** The Operator moved the cluster to its own version, and the Pods roll. With the default [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies) strategy, the Operator restarts Pods one at a time and updates the primary last.
 
-**Cause:** Your manifest omits `crVersion`, and re-applying it removed the value. Whether this happens depends on how you applied the manifest. See [Re-apply a manifest that omits `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.html#re-apply-a-manifest-that-omits-crversion).
+**Cause:** Your manifest omits `crVersion`, and re-applying it removed the value. Whether this happens depends on how you applied the manifest. See [Re-apply a manifest that omits `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md#re-apply-a-manifest-that-omits-crversion).
 
 **Check:** Read the current value:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.crVersion}'
 ```
 
@@ -75,34 +75,34 @@ kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.crVersion}'
 
 **Cause:** The manifest in Git omits `crVersion`, and the Operator adds the field to the live Custom Resource.
 
-**Fix:** See [Keep Argo CD in sync with `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.html#keep-argo-cd-in-sync-with-crversion).
+**Fix:** See [Keep Argo CD in sync with `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md#keep-argo-cd-in-sync-with-crversion).
 
 ## None of these match
 
 Compare the `crVersion` of the cluster with the version of the Operator:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.crVersion}'
 ```
 
-```
+```bash
 kubectl get deploy <operator-deployment-name> -n <namespace> -o jsonpath='{.spec.template.spec.containers[0].image}'
 ```
 
 Then check the cluster state and the Operator log:
 
-```
+```bash
 kubectl get psmdb <cluster-name> -n <namespace>
 ```
 
-```
+```bash
 kubectl logs deploy/<operator-deployment-name> -n <namespace>
 ```
 
-For general checks of the cluster, see [Troubleshooting database cluster issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.html#troubleshooting-database-cluster-issues).
+For general checks of the cluster, see [Troubleshooting database cluster issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md#troubleshooting-database-cluster-issues).
 
 ## See also
 
-- [Update Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
-- [`crVersion` behavior](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.html)
-- [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html)
+- [Update Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)
+- [`crVersion` behavior](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md)
+- [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md)

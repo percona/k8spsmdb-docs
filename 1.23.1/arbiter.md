@@ -24,7 +24,7 @@ To add an Arbiter node, add an `arbiter` section under `replsets` in your `deplo
 
 This example creates a cluster with 4 data instances and 1 Arbiter:
 
-```
+```yaml
 replsets:
   size: 4
   arbiter:
@@ -32,17 +32,17 @@ replsets:
     size: 1
 ```
 
-Find the description of other available options in the [replsets.arbiter section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsarbiterenabled) of the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html).
+Find the description of other available options in the [replsets.arbiter section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsarbiterenabled) of the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md).
 
-**Verify the Arbiter joined the replica set.** [Connect to the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh), then check its state:
+**Verify the Arbiter joined the replica set.** [Connect to the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh), then check its state:
 
-```
+```javascript
 rs.status().members
 ```
 
 The Arbiter’s entry shows `stateStr: 'ARBITER'`. To confirm it’s configured as an arbiter (not just currently acting as one), check the replica set configuration instead:
 
-```
+```javascript
 rs.conf().members
 ```
 
@@ -52,9 +52,9 @@ The same entry shows `arbiterOnly: true`.
 
 MongoDB’s [implicit default write concern](https://www.mongodb.com/docs/manual/reference/write-concern/#implicit-default-write-concern) falls back to `w: 1` instead of `w: "majority"` when a replica set has an Arbiter and the number of data-bearing voting members alone isn’t enough to reach a voting majority — for example, 2 data nodes plus 1 Arbiter, which is exactly the kind of configuration this Operator’s Arbiter feature is meant for. With `w: 1`, the primary acknowledges a write as soon as it applies it locally. If the primary then fails over before that write replicates to the secondary, the write is silently [rolled back](https://www.mongodb.com/docs/manual/core/replica-set-rollbacks/) once the old primary rejoins the set, even though the client already received a success response. To close this gap, the Operator always sets the cluster-wide default read and write concern to `majority` whenever a replica set has an Arbiter enabled, regardless of the exact node count.
 
-Note the trade-off: with `w: "majority"` in a Primary-Secondary-Arbiter (PSA) replica set, the Arbiter holds no data and therefore can never acknowledge a write, so `majority` effectively requires both the primary and the secondary to be up. If the secondary becomes unavailable, `majority`-write-concern operations can stall or time out. You can override the Operator’s defaults using the [`defaultRWConcern`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#defaultrwconcernreadconcern) section in your `deploy/cr.yaml` file if you’d rather favor availability over this durability guarantee:
+Note the trade-off: with `w: "majority"` in a Primary-Secondary-Arbiter (PSA) replica set, the Arbiter holds no data and therefore can never acknowledge a write, so `majority` effectively requires both the primary and the secondary to be up. If the secondary becomes unavailable, `majority`-write-concern operations can stall or time out. You can override the Operator’s defaults using the [`defaultRWConcern`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#defaultrwconcernreadconcern) section in your `deploy/cr.yaml` file if you’d rather favor availability over this durability guarantee:
 
-```
+```yaml
 spec:
   defaultRWConcern:
     readConcern: majority
@@ -67,9 +67,9 @@ Setting `defaultRWConcern` also applies the specified default read and write con
 
 ### Prevent Arbiter nodes on the same Kubernetes hosts with data-bearing replica set members
 
-By default, Arbiter nodes can run on the same Kubernetes hosts as your data nodes, which keeps the node count down but raises the odds of a 50/50 vote split if the network partitions. To prevent this, apply an [anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.html#affinity-and-anti-affinity) constraint that forces Arbiter nodes onto separate nodes:
+By default, Arbiter nodes can run on the same Kubernetes hosts as your data nodes, which keeps the node count down but raises the odds of a 50/50 vote split if the network partitions. To prevent this, apply an [anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md#affinity-and-anti-affinity) constraint that forces Arbiter nodes onto separate nodes:
 
-```
+```yaml
 arbiter:
   enabled: true
   size: 1
@@ -97,7 +97,7 @@ To add non-voting nodes, set `replsets.nonvoting.enabled` and `replsets.nonvotin
 
 This example creates a cluster with 3 data instances and 1 non-voting instance:
 
-```
+```yaml
 replsets:
   size: 3
   nonvoting:
@@ -105,13 +105,13 @@ replsets:
     size: 1
 ```
 
-Find the description of other available options in the [replsets.nonvoting section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsnonvotingenabled) of the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html).
+Find the description of other available options in the [replsets.nonvoting section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsnonvotingenabled) of the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md).
 
-You can also add a non-voting node or an external arbiter in another location through the `externalNodes` option. See [Voting members across sites](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html#voting-members-across-sites) and [Deploy Primary-Secondary-Arbiter across sites](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html#deploy-primary-secondary-arbiter-across-sites) for details.
+You can also add a non-voting node or an external arbiter in another location through the `externalNodes` option. See [Voting members across sites](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md#voting-members-across-sites) and [Deploy Primary-Secondary-Arbiter across sites](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md#deploy-primary-secondary-arbiter-across-sites) for details.
 
-**Verify the node is non-voting.** [Connect to the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh), then run:
+**Verify the node is non-voting.** [Connect to the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh), then run:
 
-```
+```javascript
 rs.config().members
 ```
 
@@ -127,7 +127,7 @@ To add a hidden node, set `replsets.hidden.enabled` and `replsets.hidden.size` i
 
 This example creates a cluster with 3 data instances and 2 hidden nodes:
 
-```
+```yaml
 replsets:
   size: 3
   hidden:
@@ -135,11 +135,11 @@ replsets:
     size: 2
 ```
 
-Find the description of other available options in the [replsets.hidden section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetshiddenenabled) of the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html).
+Find the description of other available options in the [replsets.hidden section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetshiddenenabled) of the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md).
 
-**Verify the node is hidden.** [Connect to the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#open-an-interactive-shell-with-mongosh), then run:
+**Verify the node is hidden.** [Connect to the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#open-an-interactive-shell-with-mongosh), then run:
 
-```
+```javascript
 rs.config().members
 ```
 
@@ -155,6 +155,6 @@ Since hidden nodes can participate in elections, the Operator enforces rules to 
 
 To inspect the current configuration, connect to the cluster with clusterAdmin privileges and run:
 
-```
+```javascript
 rs.config()
 ```

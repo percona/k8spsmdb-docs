@@ -4,7 +4,7 @@
 
 This guide provides step-by-step instructions for configuring and using Persistent Volume Claim (PVC) Snapshots with Percona Operator for MongoDB.
 
-For when to use snapshots compared with other backup types, see [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types). For requirements, see [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.html).
+For when to use snapshots compared with other backup types, see [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types). For requirements, see [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md).
 
 Amazon EKS users
 
@@ -22,25 +22,25 @@ Your environment must satisfy the following before PVC snapshots work at all:
 
    Check what driver you have:
 
-   ```
+   ```bash
    kubectl get csidriver
    ```
 
 1. Your Kubernetes cluster must have VolumeSnapshot CRDs installed. Most managed Kubernetes providers include these by default. Verify by running:
 
-   ```
+   ```bash
    kubectl get crd | grep volumesnapshot
    ```
 
    Expected output
 
-   ```
+   ```text
    volumesnapshotclasses.snapshot.storage.k8s.io
    ```
 
 1. At least one VolumeSnapshotClass must exist and be compatible with the storage class used by your MongoDB data volumes. Check it with:
 
-   ```
+   ```bash
    kubectl get volumesnapshotclasses
    ```
 
@@ -52,14 +52,14 @@ Your environment must satisfy the following before PVC snapshots work at all:
 
 1. Clone the Operator repository to be able to edit manifests:
 
-   ```
+   ```bash
    git clone -b v1.23.1 https://github.com/percona/percona-server-mongodb-operator
    cd percona-server-mongodb-operator
    ```
 
 1. Export your cluster namespace:
 
-   ```
+   ```bash
    export NAMESPACE=<namespace>
    ```
 
@@ -73,7 +73,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    volume-snapshot-class.yaml
 
-   ```
+   ```yaml
    apiVersion: snapshot.storage.k8s.io/v1
    kind: VolumeSnapshotClass
    metadata:
@@ -86,7 +86,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    volume-snapshot-class.yaml
 
-   ```
+   ```yaml
    apiVersion: snapshot.storage.k8s.io/v1
    kind: VolumeSnapshotClass
    metadata:
@@ -99,7 +99,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    volume-snapshot-class.yaml
 
-   ```
+   ```yaml
    apiVersion: snapshot.storage.k8s.io/v1
    kind: VolumeSnapshotClass
    metadata:
@@ -110,19 +110,19 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
 1. Create the VolumeSnapshotClass resource:
 
-   ```
+   ```bash
    kubectl apply -f volume-snapshot-class.yaml
    ```
 
 1. Verify that the VolumeSnapshotClass resource is created:
 
-   ```
+   ```bash
    kubectl get volumesnapshotclasses
    ```
 
    Sample output
 
-   ```
+   ```text
    NAME                 DRIVER                  DELETIONPOLICY   AGE
    gke-snapshot-class   pd.csi.storage.gke.io   Delete           42s
    ```
@@ -141,7 +141,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    If you deploy the cluster with `eksctl` or a similar tool, include these addons in your cluster configuration:
 
-   ```
+   ```yaml
    addons:
      - name: aws-ebs-csi-driver
        wellKnownPolicies:
@@ -158,7 +158,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    If your cluster already exists, enable the addons with the AWS CLI. Replace with the name of your EKS cluster in the following commands:
 
-   ```
+   ```bash
    aws eks create-addon \
      --cluster-name <CLUSTER_NAME> \
      --addon-name aws-ebs-csi-driver \
@@ -175,7 +175,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
      ebs-gp3-storage-class.yaml
 
-     ```
+     ```yaml
      apiVersion: storage.k8s.io/v1
      kind: StorageClass
      metadata:
@@ -189,7 +189,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    - Apply the configuration to create the StorageClass:
 
-   ```
+   ```bash
    kubectl apply -f ebs-gp3-storage-class.yaml
    ```
 
@@ -199,7 +199,7 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    ebs-gp3-snapshot-class.yaml
 
-   ```
+   ```yaml
    apiVersion: snapshot.storage.k8s.io/v1
    kind: VolumeSnapshotClass
    metadata:
@@ -210,13 +210,13 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
    Apply it with:
 
-   ```
+   ```bash
    kubectl apply -f ebs-gp3-snapshot-class.yaml
    ```
 
    Expected output
 
-   ```
+   ```text
    volumesnapshotclass.snapshot.storage.k8s.io/ebs-csi-gp3 created
    ```
 
@@ -224,13 +224,13 @@ If your cluster has no suitable `VolumeSnapshotClass`, create one for your platf
 
 Confirm the `VolumeSnapshotClass` exists and names the CSI driver your storage class uses:
 
-```
+```bash
 kubectl get volumesnapshotclass
 ```
 
 Then take a PVC snapshot backup and confirm it completes:
 
-```
+```bash
 kubectl get psmdb-backup -n $NAMESPACE
 ```
 
@@ -238,4 +238,4 @@ The backup must reach the `ready` state. A backup that fails here usually means 
 
 ## Next steps
 
-[Use PVC snapshots for backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.html)
+[Use PVC snapshots for backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md)

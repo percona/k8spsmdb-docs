@@ -21,7 +21,7 @@ You might want to disable authentication in the following scenarios:
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
 
-```
+```bash
 export NAMESPACE=<namespace>
 ```
 
@@ -29,7 +29,7 @@ export NAMESPACE=<namespace>
 
 Consider the following for disabling authentication
 
-- You must [disable TLS encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.html) first. You cannot disable authentication while TLS is enabled.
+- You must [disable TLS encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.md) first. You cannot disable authentication while TLS is enabled.
 - You must disable authentication for each component of your Percona Server for MongoDB cluster separately. This mean you must modify the configuration for each shard and the config server replica set.
 
 ## Disable authentication for a new cluster
@@ -38,7 +38,7 @@ To disable authentication for a new cluster, follow these steps:
 
 1. Export the namespace where you will deploy your cluster as an environment variable
 
-   ```
+   ```bash
    export NAMEPSPACE=my-namespace
    ```
 
@@ -50,7 +50,7 @@ To disable authentication for a new cluster, follow these steps:
 
    **Non-sharded cluster**
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -71,7 +71,7 @@ To disable authentication for a new cluster, follow these steps:
 
    For sharded clusters, you must disable authentication for each component separately: replica sets, config server replica set, and mongos.
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -103,23 +103,23 @@ To disable authentication for a new cluster, follow these steps:
 
 1. Apply the manifest.
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
 ## Disable authentication for a running cluster
 
-To disable authentication for a running cluster, you must [pause](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.html) the cluster, update the configuration, and then unpause it.
+To disable authentication for a running cluster, you must [pause](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.md) the cluster, update the configuration, and then unpause it.
 
 1. Export the namespace where your cluster is running as an environment variable:
 
-   ```
+   ```bash
    export NAMEPSPACE=my-namespace
    ```
 
 1. Pause the cluster. Edit the `deploy/cr.yaml` Custom Resource manifest:
 
-   ```
+   ```yaml
    spec:
      .......
      pause: true
@@ -127,19 +127,19 @@ To disable authentication for a running cluster, you must [pause](https://docs.p
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
 1. Wait for the cluster to be paused. Check the status with the `kubectl get psmdb` command:
 
-   ```
+   ```bash
    kubectl get psmdb -n $NAMESPACE
    ```
 
    Expected output
 
-   ```
+   ```text
    NAME              ENDPOINT                                                 STATUS   AGE
    my-cluster-name   my-cluster-name-mongos.default.svc.cluster.local:27017   paused   3m
    ```
@@ -148,7 +148,7 @@ To disable authentication for a running cluster, you must [pause](https://docs.p
 
    **Non-sharded cluster**
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -167,7 +167,7 @@ To disable authentication for a running cluster, you must [pause](https://docs.p
 
    **Sharded cluster**
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -195,13 +195,13 @@ To disable authentication for a running cluster, you must [pause](https://docs.p
 
 1. Apply the changes:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
 1. Resume the cluster. Set the `pause` key to `false` in the Custom Resource manifest:
 
-   ```
+   ```yaml
    spec:
    ......
       pause: false
@@ -209,7 +209,7 @@ To disable authentication for a running cluster, you must [pause](https://docs.p
 
 1. Apply the changes:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n $NAMESPACE
    ```
 
@@ -225,13 +225,13 @@ After disabling authentication, you can connect to the cluster without providing
 
 **Non-sharded cluster**
 
-```
+```bash
 mongosh "mongodb://my-cluster-name-rs0.<namespace>.svc.cluster.local:27017/?replicaSet=rs0"
 ```
 
 **Sharded cluster**
 
-```
+```bash
 mongosh "mongodb://my-cluster-name-mongos.<namespace>.svc.cluster.local:27017"
 ```
 

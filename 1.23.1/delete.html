@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6999,27 +6999,27 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>List the Custom Resources. Replace the <code>&lt;namespace&gt;</code> placeholder with your value</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Delete the Custom Resource with the name of your cluster</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster_name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster_name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>It may take a while to stop and delete the cluster. </p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>perconaservermongodb.psmdb.percona.com "my-cluster-name" deleted
+<div class="language-text no-copy highlight"><pre><span></span><code>perconaservermongodb.psmdb.percona.com "my-cluster-name" deleted
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Check that the cluster is deleted by listing the Custom Resources again:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>No resources found in &lt;namespace&gt; namespace.
+<div class="language-text no-copy highlight"><pre><span></span><code>No resources found in &lt;namespace&gt; namespace.
 </code></pre></div>
 </details>
 </li>
@@ -7031,21 +7031,21 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>List the deployments. Replace the <code>&lt;namespace&gt;</code> placeholder with your namespace.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Delete the <code>percona-*</code> deployment</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>deploy<span class="w"> </span>percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>deploy<span class="w"> </span>percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Check that the Operator is deleted by listing the Pods. As a result you should have no Pods related to it.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>No resources found in &lt;namespace&gt; namespace.
+<div class="language-text no-copy highlight"><pre><span></span><code>No resources found in &lt;namespace&gt; namespace.
 </code></pre></div>
 </details>
 </li>
@@ -7053,16 +7053,16 @@ window.addEventListener('afterprint', (event) => {
 <p>If you are not just deleting the Operator and MongoDB cluster from a specific namespace, but want to clean up your entire Kubernetes environment, you can also delete the <a href="https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/#customresourcedefinitions">CustomResourceDefinitions (CRDs)  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p><i warning=""><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2z"></path></svg></span> Warning:</i> CRDs in Kubernetes are non-namespaced but are available to the whole environment. This means that you shouldn’t delete CRDs if you still have the Operator and database cluster in some namespace.</p>
 <p>Get the list of CRDs. </p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd
 </code></pre></div>
 </li>
 <li>
 <p>Delete the <code>percona*.psmdb.percona.com</code> CRDs</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbbackups.psmdb.percona.com<span class="w"> </span>perconaservermongodbrestores.psmdb.percona.com<span class="w"> </span>perconaservermongodbs.psmdb.percona.com
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbbackups.psmdb.percona.com<span class="w"> </span>perconaservermongodbrestores.psmdb.percona.com<span class="w"> </span>perconaservermongodbs.psmdb.percona.com
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>customresourcedefinition.apiextensions.k8s.io "perconaservermongodbbackups.psmdb.percona.com" deleted
+<div class="language-text no-copy highlight"><pre><span></span><code>customresourcedefinition.apiextensions.k8s.io "perconaservermongodbbackups.psmdb.percona.com" deleted
 customresourcedefinition.apiextensions.k8s.io "perconaservermongodbrestores.psmdb.percona.com" deleted
 customresourcedefinition.apiextensions.k8s.io "perconaservermongodbs.psmdb.percona.com" deleted
 </code></pre></div>
@@ -7074,23 +7074,23 @@ customresourcedefinition.apiextensions.k8s.io "perconaservermongodbs.psmdb.perco
 <ol>
 <li>
 <p>List the Helm charts:</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>cluster1    &lt;namespace&gt;         1           2023-10-31 10:18:10.763049 +0100 CET    deployed    psmdb-db-1.14.4         1.23.1
+<div class="language-text no-copy highlight"><pre><span></span><code>cluster1    &lt;namespace&gt;         1           2023-10-31 10:18:10.763049 +0100 CET    deployed    psmdb-db-1.14.4         1.23.1
 my-op       &lt;namespace&gt;         1           2023-10-31 10:15:18.41444 +0100 CET     deployed    psmdb-operator-1.14.3   1.23.1
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Delete the <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for Percona Server for MongoDB </p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>uninstall<span class="w"> </span>cluster1<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>uninstall<span class="w"> </span>cluster1<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Delete the <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for the Operator </p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>uninstall<span class="w"> </span>my-op<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>uninstall<span class="w"> </span>my-op<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>This command deletes only the Operator deployment. The CRDs remain in the Kubernetes environment, allowing other clusters in other namespaces to run.</p>
 </li>
@@ -7101,7 +7101,7 @@ my-op       &lt;namespace&gt;         1           2023-10-31 10:15:18.41444 +010
 <p>Although you install the CRD Helm chart (<code>psmdb-operator-crds</code>) in a specific namespace, the CRDs themselves are cluster-scoped resources and apply to <em>all</em> namespaces in your Kubernetes environment. If you uninstall or delete this CRD chart, it will remove the CRDs from the Kubernetes environment. This will irreversibly delete <em>all</em> Percona Server for MongoDB clusters managed by these CRDs across <em>all</em> namespaces where you deployed them.</p>
 <p>If you run other Percona Server for MongoDB clusters in other namespaces, skip this step.</p>
 </div>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>uninstall<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>uninstall<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -7116,11 +7116,11 @@ my-op       &lt;namespace&gt;         1           2023-10-31 10:15:18.41444 +010
 <ol>
 <li>
 <p>List PVCs. Replace the <code>&lt;namespace&gt;</code> placeholder with your namespace:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 mongod-data-my-cluster-name-cfg-0   Bound    pvc-245641fe-b172-439b-8c9c-cba5ea4ccd80   3Gi        RWO            standard-rwo   10m
 mongod-data-my-cluster-name-cfg-1   Bound    pvc-4ff7c3c4-b91c-4938-a52e-591fd559f4a4   3Gi        RWO            standard-rwo   9m19s
 mongod-data-my-cluster-name-cfg-2   Bound    pvc-acbff4a3-784a-48e7-ad4b-8b00239982d3   3Gi        RWO            standard-rwo   8m36s
@@ -7132,11 +7132,11 @@ mongod-data-my-cluster-name-rs0-2   Bound    pvc-9ff0d41d-c739-494d-a45c-576f3a1
 </li>
 <li>
 <p>Delete PVCs related to your cluster. The following command deletes PVCs for the <code>my-cluster-name</code> cluster:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>mongod-data-my-cluster-name-cfg-0<span class="w"> </span>mongod-data-my-cluster-name-cfg-1<span class="w"> </span>mongod-data-my-cluster-name-cfg-2<span class="w"> </span>mongod-data-my-cluster-name-rs0-0<span class="w"> </span>mongod-data-my-cluster-name-rs0-1<span class="w"> </span>mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>mongod-data-my-cluster-name-cfg-0<span class="w"> </span>mongod-data-my-cluster-name-cfg-1<span class="w"> </span>mongod-data-my-cluster-name-cfg-2<span class="w"> </span>mongod-data-my-cluster-name-rs0-0<span class="w"> </span>mongod-data-my-cluster-name-rs0-1<span class="w"> </span>mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>persistentvolumeclaim "mongod-data-my-cluster-name-cfg-0" deleted persistentvolumeclaim "mongod-data-my-cluster-name-cfg-1" deleted
+<div class="language-text no-copy highlight"><pre><span></span><code>persistentvolumeclaim "mongod-data-my-cluster-name-cfg-0" deleted persistentvolumeclaim "mongod-data-my-cluster-name-cfg-1" deleted
 persistentvolumeclaim "mongod-data-my-cluster-name-cfg-2" deleted
 persistentvolumeclaim "mongod-data-my-cluster-name-rs0-0" deleted
 persistentvolumeclaim "mongod-data-my-cluster-name-rs0-1" deleted
@@ -7153,12 +7153,12 @@ persistentvolumeclaim "mongod-data-my-cluster-name-rs0-2" deleted
 <ol>
 <li>
 <p>List Secrets:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Delete the Secret:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>&lt;secret_name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>&lt;secret_name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -7172,27 +7172,27 @@ persistentvolumeclaim "mongod-data-my-cluster-name-rs0-2" deleted
 </div>
 <h3 id="amazon-eks">Amazon EKS<a data-markdown-ignore class="headerlink" href="#amazon-eks" title="Permanent link">¶</a></h3>
 <p>You need the cluster name and AWS region. With <code>eksctl</code>:</p>
-<div class="highlight"><pre><span></span><code>eksctl<span class="w"> </span>delete<span class="w"> </span>cluster<span class="w"> </span>--region<span class="o">=</span>&lt;region&gt;<span class="w"> </span>--name<span class="o">=</span><span class="s2">"&lt;cluster name&gt;"</span>
+<div class="language-bash highlight"><pre><span></span><code>eksctl<span class="w"> </span>delete<span class="w"> </span>cluster<span class="w"> </span>--region<span class="o">=</span>&lt;region&gt;<span class="w"> </span>--name<span class="o">=</span><span class="s2">"&lt;cluster name&gt;"</span>
 </code></pre></div>
 <p>Deletion can take several minutes.</p>
 <h3 id="google-kubernetes-engine-gke">Google Kubernetes Engine (GKE)<a data-markdown-ignore class="headerlink" href="#google-kubernetes-engine-gke" title="Permanent link">¶</a></h3>
 <p>Using <code>gcloud</code> (replace placeholders with your cluster name, zone, and project ID):</p>
-<div class="highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>delete<span class="w"> </span>&lt;cluster<span class="w"> </span>name&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>gcloud<span class="w"> </span>container<span class="w"> </span>clusters<span class="w"> </span>delete<span class="w"> </span>&lt;cluster<span class="w"> </span>name&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--zone<span class="w"> </span>&lt;zone&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--project<span class="w"> </span>&lt;project<span class="w"> </span>ID&gt;
 </code></pre></div>
 <p>Type <code>y</code> when prompted to confirm. Deletion can take several minutes.</p>
 <h3 id="microsoft-azure-kubernetes-service-aks">Microsoft Azure Kubernetes Service (AKS)<a data-markdown-ignore class="headerlink" href="#microsoft-azure-kubernetes-service-aks" title="Permanent link">¶</a></h3>
 <p>Using Azure CLI (replace placeholders with your resource group and cluster name):</p>
-<div class="highlight"><pre><span></span><code>az<span class="w"> </span>aks<span class="w"> </span>delete<span class="w"> </span>--name<span class="w"> </span>&lt;cluster<span class="w"> </span>name&gt;<span class="w"> </span>--resource-group<span class="w"> </span>&lt;resource<span class="w"> </span>group&gt;<span class="w"> </span>--yes<span class="w"> </span>--no-wait
+<div class="language-bash highlight"><pre><span></span><code>az<span class="w"> </span>aks<span class="w"> </span>delete<span class="w"> </span>--name<span class="w"> </span>&lt;cluster<span class="w"> </span>name&gt;<span class="w"> </span>--resource-group<span class="w"> </span>&lt;resource<span class="w"> </span>group&gt;<span class="w"> </span>--yes<span class="w"> </span>--no-wait
 </code></pre></div>
 <p>The cluster is removed asynchronously; it may take several minutes.</p>
 <h3 id="minikube">Minikube<a data-markdown-ignore class="headerlink" href="#minikube" title="Permanent link">¶</a></h3>
 <p>To stop the local cluster:</p>
-<div class="highlight"><pre><span></span><code>minikube<span class="w"> </span>stop
+<div class="language-bash highlight"><pre><span></span><code>minikube<span class="w"> </span>stop
 </code></pre></div>
 <p>To delete the cluster and its data:</p>
-<div class="highlight"><pre><span></span><code>minikube<span class="w"> </span>delete
+<div class="language-bash highlight"><pre><span></span><code>minikube<span class="w"> </span>delete
 </code></pre></div>
 <hr>
 <div class="md-source-file">

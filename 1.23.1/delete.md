@@ -17,7 +17,7 @@ There are two [finalizers](https://kubernetes.io/docs/tasks/extend-kubernetes/cu
 
 - `percona.com/delete-psmdb-pods-in-order`: it is enabled by default and it ensures the Pods are deleted in order on cluster deletion. PVCs are not deleted.
 
-- `percona.com/delete-psmdb-pvc`: if present, [Persistent Volume Claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for the database cluster Pods are deleted along with the cluster deletion. This includes the PVCs that store `mongos` logs, if you configured them for [persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html#for-mongos-pods) in a sharded cluster.
+- `percona.com/delete-psmdb-pvc`: if present, [Persistent Volume Claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for the database cluster Pods are deleted along with the cluster deletion. This includes the PVCs that store `mongos` logs, if you configured them for [persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#for-mongos-pods) in a sharded cluster.
 
   This finalizer is off by default in the `deploy/cr.yaml` configuration file, allowing you to recreate the cluster without losing data. If you need, you can [delete TLS-related objects and PVCs manually](#clean-up-resources).
 
@@ -25,13 +25,13 @@ The steps are the following:
 
 1. List the Custom Resources. Replace the `<namespace>` placeholder with your value
 
-   ```
+   ```bash
    kubectl get psmdb -n <namespace>
    ```
 
 1. Delete the Custom Resource with the name of your cluster
 
-   ```
+   ```bash
    kubectl delete psmdb <cluster_name> -n <namespace>
    ```
 
@@ -39,19 +39,19 @@ The steps are the following:
 
    Sample output
 
-   ```
+   ```text
    perconaservermongodb.psmdb.percona.com "my-cluster-name" deleted
    ```
 
 1. Check that the cluster is deleted by listing the Custom Resources again:
 
-   ```
+   ```bash
    kubectl get psmdb -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    No resources found in <namespace> namespace.
    ```
 
@@ -65,25 +65,25 @@ To uninstall the Operator, delete the [Deployments](https://kubernetes.io/docs/c
 
 1. List the deployments. Replace the `<namespace>` placeholder with your namespace.
 
-   ```
+   ```bash
    kubectl get deploy -n <namespace>
    ```
 
 1. Delete the `percona-*` deployment
 
-   ```
+   ```bash
    kubectl delete deploy percona-server-mongodb-operator -n <namespace>
    ```
 
 1. Check that the Operator is deleted by listing the Pods. As a result you should have no Pods related to it.
 
-   ```
+   ```bash
    kubectl get pods -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    No resources found in <namespace> namespace.
    ```
 
@@ -93,19 +93,19 @@ To uninstall the Operator, delete the [Deployments](https://kubernetes.io/docs/c
 
    Get the list of CRDs.
 
-   ```
+   ```bash
    kubectl get crd
    ```
 
 1. Delete the `percona*.psmdb.percona.com` CRDs
 
-   ```
+   ```bash
    kubectl delete crd perconaservermongodbbackups.psmdb.percona.com perconaservermongodbrestores.psmdb.percona.com perconaservermongodbs.psmdb.percona.com
    ```
 
    Sample output
 
-   ```
+   ```text
    customresourcedefinition.apiextensions.k8s.io "perconaservermongodbbackups.psmdb.percona.com" deleted
    customresourcedefinition.apiextensions.k8s.io "perconaservermongodbrestores.psmdb.percona.com" deleted
    customresourcedefinition.apiextensions.k8s.io "perconaservermongodbs.psmdb.percona.com" deleted
@@ -117,26 +117,26 @@ To delete the Operator, do the following:
 
 1. List the Helm charts:
 
-   ```
+   ```bash
    helm list -n <namespace>
    ```
 
    Sample output
 
-   ```
+   ```text
    cluster1    <namespace>         1           2023-10-31 10:18:10.763049 +0100 CET    deployed    psmdb-db-1.14.4         1.23.1
    my-op       <namespace>         1           2023-10-31 10:15:18.41444 +0100 CET     deployed    psmdb-operator-1.14.3   1.23.1
    ```
 
 1. Delete the [release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) for Percona Server for MongoDB
 
-   ```
+   ```bash
    helm uninstall cluster1 --namespace <namespace>
    ```
 
 1. Delete the [release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) for the Operator
 
-   ```
+   ```bash
    helm uninstall my-op --namespace <namespace>
    ```
 
@@ -150,7 +150,7 @@ To delete the Operator, do the following:
 
    If you run other Percona Server for MongoDB clusters in other namespaces, skip this step.
 
-   ```
+   ```bash
    helm uninstall psmdb-operator-crds --namespace <namespace>
    ```
 
@@ -158,7 +158,7 @@ To delete the Operator, do the following:
 
 By default, TLS-related objects and data volumes remain in Kubernetes environment after you delete the cluster to allow you to recreate it without losing the data.
 
-You can automate resource cleanup by turning on `percona.com/delete-psmdb-pvc` [finalizer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#metadata). Note that in this case user Secrets will also be deleted.
+You can automate resource cleanup by turning on `percona.com/delete-psmdb-pvc` [finalizer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#metadata). Note that in this case user Secrets will also be deleted.
 
 You can also delete TLS-related objects and PVCs manually.
 
@@ -168,13 +168,13 @@ To manually clean up resources, do the following:
 
    1. List PVCs. Replace the `<namespace>` placeholder with your namespace:
 
-      ```
+      ```bash
       kubectl get pvc -n <namespace>
       ```
 
       Sample output
 
-      ```
+      ```text
       NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
       mongod-data-my-cluster-name-cfg-0   Bound    pvc-245641fe-b172-439b-8c9c-cba5ea4ccd80   3Gi        RWO            standard-rwo   10m
       mongod-data-my-cluster-name-cfg-1   Bound    pvc-4ff7c3c4-b91c-4938-a52e-591fd559f4a4   3Gi        RWO            standard-rwo   9m19s
@@ -186,13 +186,13 @@ To manually clean up resources, do the following:
 
    1. Delete PVCs related to your cluster. The following command deletes PVCs for the `my-cluster-name` cluster:
 
-      ```
+      ```bash
       kubectl delete pvc mongod-data-my-cluster-name-cfg-0 mongod-data-my-cluster-name-cfg-1 mongod-data-my-cluster-name-cfg-2 mongod-data-my-cluster-name-rs0-0 mongod-data-my-cluster-name-rs0-1 mongod-data-my-cluster-name-rs0-2 -n <namespace>
       ```
 
       Sample output
 
-      ```
+      ```text
       persistentvolumeclaim "mongod-data-my-cluster-name-cfg-0" deleted persistentvolumeclaim "mongod-data-my-cluster-name-cfg-1" deleted
       persistentvolumeclaim "mongod-data-my-cluster-name-cfg-2" deleted
       persistentvolumeclaim "mongod-data-my-cluster-name-rs0-0" deleted
@@ -200,7 +200,7 @@ To manually clean up resources, do the following:
       persistentvolumeclaim "mongod-data-my-cluster-name-rs0-2" deleted
       ```
 
-   If you configured [persistent logging for `mongos` Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html#for-mongos-pods) in a sharded cluster, the list also includes PVCs for each `mongos` Pod named `mongos-logs-<cluster-name>-mongos-<ordinal>`. They store `mongos` logs and remain after you delete the cluster or disable log collection. Delete them the same way.
+   If you configured [persistent logging for `mongos` Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#for-mongos-pods) in a sharded cluster, the list also includes PVCs for each `mongos` Pod named `mongos-logs-<cluster-name>-mongos-<ordinal>`. They store `mongos` logs and remain after you delete the cluster or disable log collection. Delete them the same way.
 
    Note that if your Custom Resource manifest includes the `percona.com/delete-psmdb-pvc` finalizer, all Secrets will be automatically deleted when you delete the PVCs. To prevent this from happening, disable the finalizer.
 
@@ -208,13 +208,13 @@ To manually clean up resources, do the following:
 
    1. List Secrets:
 
-      ```
+      ```bash
       kubectl get secrets -n <namespace>
       ```
 
    1. Delete the Secret:
 
-      ```
+      ```bash
       kubectl delete secret <secret_name> -n <namespace>
       ```
 
@@ -230,7 +230,7 @@ Deleting the cluster removes all data and resources in it. This cannot be undone
 
 You need the cluster name and AWS region. With `eksctl`:
 
-```
+```bash
 eksctl delete cluster --region=<region> --name="<cluster name>"
 ```
 
@@ -240,7 +240,7 @@ Deletion can take several minutes.
 
 Using `gcloud` (replace placeholders with your cluster name, zone, and project ID):
 
-```
+```bash
 gcloud container clusters delete <cluster name> \
   --zone <zone> \
   --project <project ID>
@@ -252,7 +252,7 @@ Type `y` when prompted to confirm. Deletion can take several minutes.
 
 Using Azure CLI (replace placeholders with your resource group and cluster name):
 
-```
+```bash
 az aks delete --name <cluster name> --resource-group <resource group> --yes --no-wait
 ```
 
@@ -262,12 +262,12 @@ The cluster is removed asynchronously; it may take several minutes.
 
 To stop the local cluster:
 
-```
+```bash
 minikube stop
 ```
 
 To delete the cluster and its data:
 
-```
+```bash
 minikube delete
 ```

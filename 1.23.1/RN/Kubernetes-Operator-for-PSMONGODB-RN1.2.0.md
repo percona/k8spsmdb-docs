@@ -2,7 +2,7 @@
 
 # Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0
 
-Percona announces the *Percona Kubernetes Operator for Percona Server for MongoDB* 1.2.0 release on September 20, 2019. This release is now the current GA release in the 1.2 series. [Install the Kubernetes Operator for Percona Server for MongoDB by following the instructions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.html).
+Percona announces the *Percona Kubernetes Operator for Percona Server for MongoDB* 1.2.0 release on September 20, 2019. This release is now the current GA release in the 1.2 series. [Install the Kubernetes Operator for Percona Server for MongoDB by following the instructions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md).
 
 The Operator simplifies the deployment and management of the [Percona Server for MongoDB](https://www.percona.com/software/mongo-database/percona-server-for-mongodb) in Kubernetes-based environments. It extends the Kubernetes API with a new custom resource for deploying, configuring and managing the application through the whole life cycle.
 

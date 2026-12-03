@@ -2,7 +2,7 @@
 
 # Percona Operator for MongoDB 1.20.0 (2025-05-19)
 
-[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html)
+[Get started with the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md)
 
 ## Release Highlights
 
@@ -10,13 +10,13 @@ This release of Percona Operator for MongoDB includes the following new features
 
 ### Point-in-time recovery from any backup storage
 
-The Operator now natively supports [multiple backup storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html) inheriting this feature from Percona Backup for MongoDB (PBM). This enables you to make a point-in-time recovery from any backup stored on any storage - PBM and the Operator maintain the data consistency for you. And you no longer have to wait till the Operator reconfigures a cluster after you select a different storage for a backup or a restore. As a result, overall performance of your backup flow improves.
+The Operator now natively supports [multiple backup storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md) inheriting this feature from Percona Backup for MongoDB (PBM). This enables you to make a point-in-time recovery from any backup stored on any storage - PBM and the Operator maintain the data consistency for you. And you no longer have to wait till the Operator reconfigures a cluster after you select a different storage for a backup or a restore. As a result, overall performance of your backup flow improves.
 
 ### Improve RTO with the added support of incremental physical backups (tech preview)
 
-Using [incremental physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types) in the Operator, you can now back up only the changes happened since the previous backup. Since increments are smaller in size than the whole backup, the backup completion is faster and you also save on the storage and data transfer costs. Using incremental backups and point-in-time recovery improves your recovery time objective (RTO).
+Using [incremental physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types) in the Operator, you can now back up only the changes happened since the previous backup. Since increments are smaller in size than the whole backup, the backup completion is faster and you also save on the storage and data transfer costs. Using incremental backups and point-in-time recovery improves your recovery time objective (RTO).
 
-You do need the base backup to start the incremental backup chain and you must make the whole chain from the same storage. Also note that the `percona.com/delete-backup` finalizer and the [`.spec.backup.tasks.[].keep`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backuptaskskeep) option apply for the incremental base backup but are ignored for subsequent incremental backups.
+You do need the base backup to start the incremental backup chain and you must make the whole chain from the same storage. Also note that the `percona.com/delete-backup` finalizer and the [`.spec.backup.tasks.[].keep`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backuptaskskeep) option apply for the incremental base backup but are ignored for subsequent incremental backups.
 
 ### Improved monitoring for clusters in multi-region or multi-namespace deployments in PMM
 
@@ -24,7 +24,7 @@ Now you can define a custom name for your clusters deployed in different data ce
 
 To assign a custom name, define this configuration in the Custom Resource manifest for your cluster:
 
-```
+```yaml
 spec:
   pmm:
     customClusterName: mongo-cluster
@@ -68,9 +68,9 @@ spec:
 
 ## Upgrade considerations
 
-The [added support for multiple backup storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html) requires specifying the main storage. If you use a single storage, it will automatically be marked as main in the Custom Resource manifest during the upgrade. If you use multiple storages, you must define one of them as the main storage when you upgrade to version 1.20.0. The following command shows how to set the `s3-us-west` storage as the main one:
+The [added support for multiple backup storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md) requires specifying the main storage. If you use a single storage, it will automatically be marked as main in the Custom Resource manifest during the upgrade. If you use multiple storages, you must define one of them as the main storage when you upgrade to version 1.20.0. The following command shows how to set the `s3-us-west` storage as the main one:
 
-```
+```bash
 kubectl patch psmdb my-cluster-name --type=merge --patch '{
     "spec": {
       "crVersion": "1.20.0",

@@ -13,7 +13,7 @@ The Percona Server for MongoDB parameter `enableLocalhostAuthBypass` controls wh
 Here’s what you need to know before disabling the localhost exception:
 
 1. Never disable the localhost exception when you create a new cluster. Setting `enableLocalhostAuthBypass: false` **before** the Operator creates system users prevents it from initializing the replica set. You will see repeated failures logged in the Operator.
-1. Disabling localhost exception means you can no longer use it as a recovery mechanism if you lost all your admin credentials. Therefore, ensure you have working backups of the cluster data and the Kubernetes Secrets containing the cluster credentials. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html) and [System users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.html).
+1. Disabling localhost exception means you can no longer use it as a recovery mechanism if you lost all your admin credentials. Therefore, ensure you have working backups of the cluster data and the Kubernetes Secrets containing the cluster credentials. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md) and [System users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.md).
 
 ## Disable localhost authentication bypass on running clusters
 
@@ -21,17 +21,17 @@ Perform the following steps on your **running** cluster. Review the [Considerati
 
 1. Confirm that your cluster is running:
 
-   ```
+   ```bash
    kubectl -n <namespace> get psmdb <cluster-name> -o jsonpath='{.status.state}'
    ```
 
-   The command should return `ready`. See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html) for other possible values.
+   The command should return `ready`. See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md) for other possible values.
 
 1. Edit the `deploy/cr.yaml` Custom Resource manifest and add the `setParameter` block to the `configuration` section for each replica set:
 
    **Non-sharded cluster**
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -47,7 +47,7 @@ Perform the following steps on your **running** cluster. Review the [Considerati
 
    For sharded clusters, apply the same block to every shard replica set and to the config server replica set:
 
-   ```
+   ```yaml
    ...
    spec:
      ...
@@ -66,18 +66,18 @@ Perform the following steps on your **running** cluster. Review the [Considerati
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
 1. Wait for the Operator to perform a rolling restart. Check the cluster status:
 
-   ```
+   ```bash
    kubectl get psmdb <cluster-name> -n <namespace>
    ```
 
-For more information about Percona Server for MongoDB configuration options, see [Changing MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.html).
+For more information about Percona Server for MongoDB configuration options, see [Changing MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md).
 
 ## See also
 
-- [Monitoring and observability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring-observability.html)
+- [Monitoring and observability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring-observability.md)

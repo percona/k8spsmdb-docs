@@ -2,7 +2,7 @@
 
 # 3. Take your first backup
 
-In this tutorial you will learn how to make a logical backup of your data manually. To learn more about backup types and storages, see [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html).
+In this tutorial you will learn how to make a logical backup of your data manually. To learn more about backup types and storages, see [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md).
 
 ## Considerations and prerequisites
 
@@ -13,11 +13,11 @@ In this tutorial we use the [AWS S3](https://aws.amazon.com/s3/) as the backup s
 - the region - the location of the bucket
 - the S3 credentials to be used to access the storage.
 
-If you don’t have access to AWS, you can use any S3-compatible storage like [MinIO](https://min.io/docs/minio/linux/index.html) . Also [check the list of supported storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-storage).
+If you don’t have access to AWS, you can use any S3-compatible storage like [MinIO](https://min.io/docs/minio/linux/index.html) . Also [check the list of supported storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-storage).
 
 Also, we will use some files from the Operator repository for setting up backups. So, clone the percona-server-mongodb-operator repository:
 
-```
+```bash
 git clone -b v1.23.1 https://github.com/percona/percona-server-mongodb-operator
 cd percona-server-mongodb-operator
 ```
@@ -32,14 +32,14 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
    **on Linux**
 
-   ```
+   ```bash
    echo -n 'AWS_ACCESS_KEY_ID' | base64 --wrap=0
    echo -n 'AWS_SECRET_ACCESS_KEY' | base64 --wrap=0
    ```
 
    **on MacOS**
 
-   ```
+   ```bash
    echo -n 'AWS_ACCESS_KEY_ID' | base64 
    echo -n 'AWS_SECRET_ACCESS_KEY' | base64
    ```
@@ -51,7 +51,7 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
    deploy/backup-s3.yaml
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -64,7 +64,7 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
 1. Create the Secrets object from this yaml file. Specify your namespace instead of the `<namespace>` placeholder:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup-s3.yaml -n <namespace>
    ```
 
@@ -75,7 +75,7 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
    - specify the S3 bucket name for the `storages.<NAME>.s3.bucket` option
    - specify the region in the `storages.<NAME>.s3.region` option. Also you can use the `storages.<NAME>.s3.prefix` option to specify the path (a sub-folder) to the backups inside the S3 bucket. If prefix is not set, backups are stored in the root directory.
 
-   ```
+   ```yaml
    ...
    backup:
      ...
@@ -91,13 +91,13 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
    If you use a different S3-compatible storage instead of AWS S3, add the `endpointUrl` key in the `s3` subsection, which should point to the actual cloud used for backups. This value is specific to the cloud provider. For example, using Google Cloud involves the following `endpointUrl`:
 
-   ```
+   ```text
    endpointUrl: https://storage.googleapis.com
    ```
 
 1. Apply the configuration. Specify your namespace instead of the `<namespace>` placeholder:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
@@ -116,7 +116,7 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
    deploy/backup/backup.yaml
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDBBackup
    metadata:
@@ -131,7 +131,7 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
 1. Apply the configuration. This instructs the Operator to start a backup. Specify your namespace instead of the `<namespace>` placeholder:
 
-   ```
+   ```bash
    kubectl apply -f deploy/backup/backup.yaml -n <namespace>
    ```
 
@@ -151,10 +151,10 @@ It is crucial to specify the right branch with `-b` option while cloning the cod
 
 ## Troubleshooting
 
-If you face issues with the backup, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.html).
+If you face issues with the backup, see [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md).
 
-Congratulations! You have made the first backup manually. Continue with [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.html) to [enable point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html), [encrypt backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html), and [run backups on a schedule](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html).
+Congratulations! You have made the first backup manually. Continue with [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md) to [enable point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md), [encrypt backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md), and [run backups on a schedule](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md).
 
 ## Next steps
 
-[Restore sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.html)
+[Restore sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.md)

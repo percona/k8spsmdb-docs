@@ -4,26 +4,26 @@
 
 The examples below connect and run a simple operation with the official MongoDB drivers for Node.js, Python, and Go.
 
-None of them hardcodes a URI. Each one reads `MONGODB_URI` from the environment, so the same code works with the connection string the Operator generated for you - whatever the cluster name, namespace, replica set name, or TLS setting happens to be. Take the URI from [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.html) and put it in the environment first:
+None of them hardcodes a URI. Each one reads `MONGODB_URI` from the environment, so the same code works with the connection string the Operator generated for you - whatever the cluster name, namespace, replica set name, or TLS setting happens to be. Take the URI from [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.md) and put it in the environment first:
 
-```
+```bash
 export MONGODB_URI=$(kubectl get secret <connection-secret-name> -n <namespace> \
   -o jsonpath='{.data.<username>_mongos_connectionString}' | base64 --decode)
 ```
 
-On a replica set cluster the key is `<username>_rs0_connectionString` instead. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#secret-names) for the full key layout.
+On a replica set cluster the key is `<username>_rs0_connectionString` instead. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#secret-names) for the full key layout.
 
 ## Node.js
 
 Use the [MongoDB Node.js driver](https://www.mongodb.com/docs/drivers/node/current/). Install it with:
 
-```
+```bash
 npm install mongodb
 ```
 
 Example: connect and insert one document.
 
-```
+```javascript
 const { MongoClient } = require("mongodb");
 
 const uri = process.env.MONGODB_URI;
@@ -49,13 +49,13 @@ The Operator’s replica set connection string already carries `replicaSet=rs0`,
 
 Use [PyMongo](https://pymongo.readthedocs.io/). Install it with:
 
-```
+```bash
 pip install pymongo
 ```
 
 Example: connect and insert one document.
 
-```
+```python
 import os
 from pymongo import MongoClient
 
@@ -70,19 +70,19 @@ finally:
     client.close()
 ```
 
-Use the same URI format as in [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.html). For replica set, include `replicaSet=rs0` in the URI; PyMongo will discover members and handle failover.
+Use the same URI format as in [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.md). For replica set, include `replicaSet=rs0` in the URI; PyMongo will discover members and handle failover.
 
 ## Go
 
 Use the [MongoDB Go driver](https://www.mongodb.com/docs/drivers/go/current/). Add the module:
 
-```
+```bash
 go get go.mongodb.org/mongo-driver/mongo
 ```
 
 Example: connect and insert one document.
 
-```
+```go
 package main
 
 import (
@@ -122,14 +122,14 @@ Do not hardcode the MongoDB URI or credentials in your code. Use environment var
 
 Example:
 
-```
+```bash
 export MONGODB_URI=$(kubectl get secret <connection-secret-name> -n <namespace> \
   -o jsonpath='{.data.<username>_mongos_connectionString}' | base64 --decode)
 ```
 
-Taking the value from the Secret rather than typing a URI keeps the host, the replica set name, and the TLS settings correct without you tracking them. Your app reads the variable at startup. In Kubernetes, you can inject it from a [Secret](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.html#use-the-connection-string-in-your-app) or ConfigMap.
+Taking the value from the Secret rather than typing a URI keeps the host, the replica set name, and the TLS settings correct without you tracking them. Your app reads the variable at startup. In Kubernetes, you can inject it from a [Secret](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.md#use-the-connection-string-in-your-app) or ConfigMap.
 
-Use a [dedicated application user](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.html) rather than the database admin account, with only the roles it needs. That limits the damage if the credentials leak.
+Use a [dedicated application user](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.md) rather than the database admin account, with only the roles it needs. That limits the damage if the credentials leak.
 
 ## Retries and connection pooling
 
@@ -137,4 +137,4 @@ MongoDB drivers support automatic retries and connection pooling. For replica se
 
 ## Next steps
 
-[Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.html)
+[Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.md)

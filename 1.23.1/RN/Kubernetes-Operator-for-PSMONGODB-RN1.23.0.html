@@ -133,7 +133,7 @@ Upgrade">
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md"></head>
   
   
     
@@ -143,7 +143,7 @@ Upgrade">
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7572,7 +7572,7 @@ window.addEventListener('afterprint', (event) => {
 <li>Bind that Google service account to the Kubernetes Service Account used by your database Pods.</li>
 </ol>
 <p>Then configure GCS storage in the Custom Resource and omit <code>gcs.credentialsSecret</code>. The Operator configures Percona Backup for MongoDB to use Application Default Credentials (ADC), so Pods authenticate with short-lived tokens instead of long-lived keys.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storages</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">gcs-wi</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gcs</span>
@@ -7596,7 +7596,7 @@ window.addEventListener('afterprint', (event) => {
 <h3 id="support-of-alibaba-cloud-oss-for-backups">Support of Alibaba Cloud OSS for backups<a data-markdown-ignore class="headerlink" href="#support-of-alibaba-cloud-oss-for-backups" title="Permanent link">¶</a></h3>
 <p>You can now store backups made through the Operator in <a href="https://www.alibabacloud.com/en/product/object-storage-service">Alibaba Cloud Object Storage Service (OSS) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. If you operate in Asia-Pacific or China region or already use Alibaba Cloud infrastructure, this ability lets you reduce latency, simplify compliance, and achieve fewer cross-cloud hops.</p>
 <p>With the new <code>oss</code> storage type, configure backups the same way as for other cloud storages: create a Secret with Alibaba credentials, point the Custom Resource at your OSS bucket and endpoint, then run on-demand or scheduled backups and restores as usual.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">backup</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">storages</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">alibaba-oss</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">oss</span>
@@ -7614,7 +7614,7 @@ window.addEventListener('afterprint', (event) => {
 <p>You can now restore a single collection from a full logical backup under a different name up to a certain point in time alongside the current collection in the same database, to a different database or to a different cluster. This is useful when you need to recover from an accidental delete or bad write. Restore the collection side by side, compare or validate the data, then merge what you need back into production.</p>
 <p>The Operator automates the full flow through the Restore Custom Resource, so you don’t need to exec into pods or run PBM manually. You get safer partial recovery with less operational risk and a clear, trackable restore status.</p>
 <p>Set the source and target namespaces in the <code>PerconaServerMongoDBRestore</code> Custom Resource:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBRestore</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restore-remap</span>
@@ -7629,7 +7629,7 @@ window.addEventListener('afterprint', (event) => {
 <h3 id="configure-external-nodes-as-arbiters">Configure external nodes as arbiters<a data-markdown-ignore class="headerlink" href="#configure-external-nodes-as-arbiters" title="Permanent link">¶</a></h3>
 <p>You can now declare an external node as an arbiter in your Custom Resource by setting <code>arbiterOnly: true</code> under <code>replsets.externalNodes</code>. This lets you add a lightweight tie-breaker vote in a third location without running another data-bearing member in Kubernetes.</p>
 <p>Here’s the example configuration:
-</p><div class="highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+</p><div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">    </span><span class="nt">externalNodes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arbiter-0.example.com</span>
@@ -7646,7 +7646,7 @@ window.addEventListener('afterprint', (event) => {
 <li><code>auto</code> (default) — Keeps the existing behavior. If TLS Secrets are missing, the Operator creates new certificates automatically.</li>
 <li><code>userProvidedOnly</code> — Certificate lifecycle stays entirely under your control. The Operator does not create or replace TLS certificates, if a TLS Secret is temporarily unavailable. In this way, your applications can keep using the existing certificates while you restore access to the Secret.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">tls</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preferTLS</span>
 <span class="w">    </span><span class="nt">certManagementPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">userProvidedOnly</span>
@@ -7665,7 +7665,7 @@ window.addEventListener('afterprint', (event) => {
 <p>The Operator re-runs reconciliation on a fixed schedule to keep each cluster aligned with its Custom Resource. Before this release, that interval was hardcoded to 5 seconds. In environments with many clusters, that default can generate a high volume of Kubernetes API requests.</p>
 <p>You can now tune the reconciliation behavior to match your environment. Set the <code>RECONCILE_INTERVAL</code> environment variable on the Operator Deployment to reduce API traffic in stable production setups, ease pressure on shared Kubernetes clusters or avoid throttling without rebuilding images. The default value remains <code>5s</code> seconds, so existing deployments behave as before.</p>
 <p>Set the value as a Go duration string (for example, <code>30s</code> or <code>1m</code>):
-</p><div class="highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
+</p><div class="language-yaml highlight"><pre><span></span><code><span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RECONCILE_INTERVAL</span>
 <span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"30s"</span>
 </code></pre></div><p></p>
@@ -7673,7 +7673,7 @@ window.addEventListener('afterprint', (event) => {
 <h3 id="control-statefulset-revision-history-from-your-custom-resource">Control StatefulSet revision history from your Custom Resource<a data-markdown-ignore class="headerlink" href="#control-statefulset-revision-history-from-your-custom-resource" title="Permanent link">¶</a></h3>
 <p>Every configuration change creates a new revision in the StatefulSet history. Without a limit, old revisions can accumulate and clutter the namespace.</p>
 <p>With this release, you can configure how many past revisions Kubernetes keeps for your database StatefulSets. Set the value for the <code>spec.revisionHistoryLimit</code> option in the <code>PerconaServerMongoDB</code> Custom Resource:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">updateStrategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SmartUpdate</span>
 <span class="w">  </span><span class="nt">revisionHistoryLimit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
 </code></pre></div>
@@ -7690,7 +7690,7 @@ window.addEventListener('afterprint', (event) => {
 <li>Percona Server for MongoDB configured to log slow operations to the diagnostic log (for example, <code>operationProfiling.mode: off</code> with a <code>slowOpThresholdMs</code> value)</li>
 </ul>
 <p>Example configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">pmm</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">querySource</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongolog</span>

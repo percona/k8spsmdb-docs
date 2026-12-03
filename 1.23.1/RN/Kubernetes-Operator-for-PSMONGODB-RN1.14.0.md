@@ -8,18 +8,18 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md)
 
 ## Release Highlights
 
-- Backups and Restores are critical for business continuity. With this release you can significantly reduce your Recovery Time Objective (RTO) with [Physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types) support in the Operator. The feature is now in technical preview.
-- MongoDB 6.0 [comes with a variety](https://www.percona.com/blog/mongodb-6-0-should-you-upgrade-now/) of improvements and new features. It is now fully supported by the Operator. See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.html) to learn how to upgrade.
+- Backups and Restores are critical for business continuity. With this release you can significantly reduce your Recovery Time Objective (RTO) with [Physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types) support in the Operator. The feature is now in technical preview.
+- MongoDB 6.0 [comes with a variety](https://www.percona.com/blog/mongodb-6-0-should-you-upgrade-now/) of improvements and new features. It is now fully supported by the Operator. See our [documentation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.md) to learn how to upgrade.
 
 ## New Features
 
-- [K8SPSMDB-713](https://jira.percona.com/browse/K8SPSMDB-713) [Physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types) are now supported by the Operator to recover big data sets faster
+- [K8SPSMDB-713](https://jira.percona.com/browse/K8SPSMDB-713) [Physical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types) are now supported by the Operator to recover big data sets faster
 - [K8SPSMDB-737](https://jira.percona.com/browse/K8SPSMDB-737) MongoDB 6.0 is now officially supported in addition to 4.x and 5.x versions. Read more about version 6 in our [blog post](https://www.percona.com/blog/mongodb-6-0-should-you-upgrade-now/)
-- [K8SPSMDB-824](https://jira.percona.com/browse/K8SPSMDB-824) New `ignoreAnnotations` and `ignoreLabels` Custom Resource options allow to list [specific annotations and labels](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.html) for Kubernetes Service objects, which the Operator should ignore (useful with various Kubernetes flavors which add annotations to the objects managed by the Operator)
+- [K8SPSMDB-824](https://jira.percona.com/browse/K8SPSMDB-824) New `ignoreAnnotations` and `ignoreLabels` Custom Resource options allow to list [specific annotations and labels](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.md) for Kubernetes Service objects, which the Operator should ignore (useful with various Kubernetes flavors which add annotations to the objects managed by the Operator)
 
 ## Improvements
 
@@ -27,15 +27,15 @@
 - [K8SPSMDB-708](https://jira.percona.com/browse/K8SPSMDB-708) The new `initContainerSecurityContext` option allows to configure securityContext for the container which can be used instead of the official image during the initial Operator installation
 - [K8SPSMDB-721](https://jira.percona.com/browse/K8SPSMDB-721) The backup subsystem was improved so that database is not crashing in case if the backup agent is not able to connect to MongoDB (e.g. due to misconfigured password)
 - [K8SPSMDB-758](https://jira.percona.com/browse/K8SPSMDB-758) The ServiceMesh fully qualified domain names (FQDNs) for config servers are now prioritized if DNSMode is set to ServiceMesh (thanks to Jo Lyshoel for contribution)
-- [K8SPSMDB-793](https://jira.percona.com/browse/K8SPSMDB-793) It is now possible to set [annotations and labels](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.html) for Persistent Volume Claims for better integration with Cloud Native tools
+- [K8SPSMDB-793](https://jira.percona.com/browse/K8SPSMDB-793) It is now possible to set [annotations and labels](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.md) for Persistent Volume Claims for better integration with Cloud Native tools
 - [K8SPSMDB-803](https://jira.percona.com/browse/K8SPSMDB-803) The Operator now does not attempt to start Percona Monitoring and Management (PMM) client sidecar if the corresponding secret does not contain the `pmmserver` or `pmmserverkey` key
 - [K8SPSMDB-817](https://jira.percona.com/browse/K8SPSMDB-817) Adding external nodes to the cluster is now allowed even when the replica set is not exposed. This unblocks the creation of complex multi-cluster topologies
 - [K8SPSMDB-844](https://jira.percona.com/browse/K8SPSMDB-844) Update the RuntimeClass API version to `v1` from the `v1beta1`, which was already deprecated since the Kubernetes version 1.22
 - [K8SPSMDB-848](https://jira.percona.com/browse/K8SPSMDB-848) Remove formatted strings from log messages to avoid confronting with structured logging based on key-value pairs
 - [K8SPSMDB-882](https://jira.percona.com/browse/K8SPSMDB-882) Percona Server for MongoDB Helm chart now persists data by default instead of deleting Persistent Volumes after the cluster deletion
 - [CLOUD-768](https://jira.percona.com/browse/CLOUD-768) Helm charts now use random passwords generated by the Operator by default instead of providing pre-configured passwords specified in the values file
-- [K8SPSMDB-853](https://jira.percona.com/browse/K8SPSMDB-853) To improve the operator we capture anonymous telemetry and usage data. In this release we [add more data points](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.html) to it
-- [K8SPSMDB-867](https://jira.percona.com/browse/K8SPSMDB-867) The Operator now [configures replset members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#controlling-hostnames-in-replset-configuration) using local fully-qualified domain names (FQDN) resolvable and available only from inside the cluster instead of using IP addresses; the old behavior can be restored by setting the `clusterServiceDNSMode` option to `External`
+- [K8SPSMDB-853](https://jira.percona.com/browse/K8SPSMDB-853) To improve the operator we capture anonymous telemetry and usage data. In this release we [add more data points](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md) to it
+- [K8SPSMDB-867](https://jira.percona.com/browse/K8SPSMDB-867) The Operator now [configures replset members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#controlling-hostnames-in-replset-configuration) using local fully-qualified domain names (FQDN) resolvable and available only from inside the cluster instead of using IP addresses; the old behavior can be restored by setting the `clusterServiceDNSMode` option to `External`
 
 ## Bugs Fixed
 
@@ -58,7 +58,7 @@
 
 ## Known Issues and Limitations
 
-- [K8SPSMDB-875](https://jira.percona.com/browse/K8SPSMDB-875) Physical backups cannot be restored on the clusters with [arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#arbiter-nodes), [non-voting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#non-voting-nodes), or [delayed](https://www.mongodb.com/docs/v6.0/core/replica-set-delayed-member/) members due to current Percona Backup for MongoDB limitations
+- [K8SPSMDB-875](https://jira.percona.com/browse/K8SPSMDB-875) Physical backups cannot be restored on the clusters with [arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#arbiter-nodes), [non-voting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#non-voting-nodes), or [delayed](https://www.mongodb.com/docs/v6.0/core/replica-set-delayed-member/) members due to current Percona Backup for MongoDB limitations
 - [K8SPSMDB-846](https://jira.percona.com/browse/K8SPSMDB-846) After switching the cluster to unsafe mode by setting allowUnsafeConfig: true, it is not possible to switch back into safe mode. The user can still scale the cluster safely, but the flag is ignored
 
 ## Supported Platforms

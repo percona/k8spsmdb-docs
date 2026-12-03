@@ -4,7 +4,7 @@
 
 A ClusterSync resource is a Kubernetes object that tells the Operator how to deploy and manage [Percona ClusterSync for MongoDB (PCSM)](https://docs.percona.com/percona-clustersync-for-mongodb/) . The `deploy/clustersync.yaml` file is a template for creating the `PerconaServerMongoDBClusterSync` resource.
 
-This document describes the options you can use to configure ClusterSync. For concepts and limitations, see [Real-time replication with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html). For a hands-on walkthrough, see [Set up and use PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.html).
+This document describes the options you can use to configure ClusterSync. For concepts and limitations, see [Real-time replication with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md). For a hands-on walkthrough, see [Set up and use PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md).
 
 ## `apiVersion`
 
@@ -56,7 +56,7 @@ Allowed values:
 
 ### `size`
 
-The number of PCSM instances. With `1`, PCSM runs as a single instance. With `2` or more, the instances form an active/standby group: one replicates, and the others take over if it fails. See [High availability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#high-availability). Available starting with version 1.24.0.
+The number of PCSM instances. With `1`, PCSM runs as a single instance. With `2` or more, the instances form an active/standby group: one replicates, and the others take over if it fails. See [High availability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#high-availability). Available starting with version 1.24.0.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -94,7 +94,7 @@ Defines how PCSM connects to the source MongoDB cluster. You manage the source.
 
 ### `source.uri`
 
-Specifies the source MongoDB connection string **without credentials**. Include replica set options, TLS parameters, and other driver options in the URI query string as needed. TLS options here apply only to the source. The Operator sets up TLS to the target cluster for you. See [TLS connections](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html#tls-connections).
+Specifies the source MongoDB connection string **without credentials**. Include replica set options, TLS parameters, and other driver options in the URI query string as needed. TLS options here apply only to the source. The Operator sets up TLS to the target cluster for you. See [TLS connections](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#tls-connections).
 
 For replica sets, use replica set members and `replicaSet`. For sharded clusters, use the `mongos` endpoint.
 

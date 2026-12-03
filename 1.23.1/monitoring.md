@@ -41,7 +41,7 @@ Now you must pass the credentials to the Operator. To do so, create a Secret obj
 
 1. Create a Secret configuration file. You can use the [deploy/secrets.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/secrets.yaml) secrets file. Specify the service account token as the `PMM_SERVER_TOKEN` value:
 
-   ```
+   ```yaml
    apiVersion: v1
    kind: Secret
    metadata:
@@ -57,13 +57,13 @@ Now you must pass the credentials to the Operator. To do so, create a Secret obj
 
 1. Create the Secrets object using the `deploy/secrets.yaml` file.
 
-   ```
+   ```bash
    kubectl apply -f deploy/secrets.yaml -n <namespace>
    ```
 
    Expected output
 
-   ```
+   ```text
    secret/my-cluster-name-secrets created
    ```
 
@@ -75,7 +75,7 @@ Now you must pass the credentials to the Operator. To do so, create a Secret obj
    - Specify your PMM Server hostname / an IP address for the `pmm.serverHost` option. The PMM Server IP address should be resolvable and reachable from within your cluster.
    - Check that the name of the Secret object that you created earlier is specified in the `secrets.users` field.
 
-   ```
+   ```yaml
    secrets:
      users: my-cluster-name-secrets
    pmm:
@@ -86,13 +86,13 @@ Now you must pass the credentials to the Operator. To do so, create a Secret obj
 
 1. Apply the changes:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr.yaml -n <namespace>
    ```
 
 1. Check that corresponding Pods are not in a cycle of stopping and restarting. This cycle occurs if there are errors on the previous steps:
 
-   ```
+   ```bash
    kubectl get pods -n <namespace>
    kubectl logs <cluster-name>-rs0-0 -c pmm-client -n <namespace>
    ```
@@ -117,10 +117,10 @@ Let’s see how the collected data is visualized in PMM.
 
 ## Configure Query Analytics
 
-To analyze query execution on the [PMM Query Analytics (QAN)](https://docs.percona.com/percona-monitoring-and-management/3/use/qan/index.html) dashboard, you must configure how PMM collects query data. Starting with Operator version 1.23.0, use the [`pmm.querySource`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#pmmquerysource) option to choose the collection method:
+To analyze query execution on the [PMM Query Analytics (QAN)](https://docs.percona.com/percona-monitoring-and-management/3/use/qan/index.html) dashboard, you must configure how PMM collects query data. Starting with Operator version 1.23.0, use the [`pmm.querySource`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#pmmquerysource) option to choose the collection method:
 
 - `profiler` (default) — PMM reads query performance data from each database’s `system.profile` collection. This method requires you to [enable profiling](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html#compare-query-source-methods) explicitly.
-- `mongolog` — PMM reads slow-query data directly from mongod log files. This method has minimal impact on the database and scales better in clusters with many databases. It requires [PMM 3.3.0 or newer](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html#compare-query-source-methods) and the [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html) enabled so that logs are written to `/data/db/logs/`.
+- `mongolog` — PMM reads slow-query data directly from mongod log files. This method has minimal impact on the database and scales better in clusters with many databases. It requires [PMM 3.3.0 or newer](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html#compare-query-source-methods) and the [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md) enabled so that logs are written to `/data/db/logs/`.
 
 See the [PMM documentation on query source methods](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html#compare-query-source-methods) for a detailed comparison.
 
@@ -131,11 +131,11 @@ To use the default `profiler` query source, do the following:
 - [enable profiling in PMM](https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html#compare-query-source-methods)
 - Configure the Operator:
 - set the `pmm.querySource` option to `profiler`
-- enable profiling in the Percona Server for MongoDB, so PMM can collect query data. You can pass MongoDB options in several ways: edit the Custom Resource, via the ConfigMap or a Secret. Read more about [changing MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.html).
+- enable profiling in the Percona Server for MongoDB, so PMM can collect query data. You can pass MongoDB options in several ways: edit the Custom Resource, via the ConfigMap or a Secret. Read more about [changing MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md).
 
 This example shows how to configure `profiler` and pass the configuration via the `configuration` subsection of the `deploy/cr.yaml` manifest:
 
-```
+```yaml
 spec:
   pmm:
     enabled: true
@@ -152,26 +152,26 @@ spec:
 
 Apply the configuration:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
 ### Configure the mongolog query source
 
-Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html)
+Version added: [1.23.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 
 To use `mongolog`, do the following:
 
-- Enable [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html) so that mongod logs are available at `/data/db/logs/` for the PMM Client
+- Enable [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md) so that mongod logs are available at `/data/db/logs/` for the PMM Client
 
-When using mongolog, configure [log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.html) carefully. Avoid moving or renaming active log files during rotation, as this can interrupt mongolog collection.
+When using mongolog, configure [log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) carefully. Avoid moving or renaming active log files during rotation, as this can interrupt mongolog collection.
 
 - Set `pmm.querySource` to `mongolog`
 - Configure MongoDB to write slow operations to the mongod log.
 
 Here’s the example configuration:
 
-```
+```yaml
 spec:
   pmm:
     enabled: true
@@ -189,7 +189,7 @@ spec:
 
 Apply the configuration:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml -n <namespace>
 ```
 
@@ -203,7 +203,7 @@ Do not pass username, password, service name, host, or query source in `pmm.mong
 
 When done, apply the edited `deploy/cr.yaml` file:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml
 ```
 
@@ -215,13 +215,13 @@ To encode a password or any other parameter, run the following command:
 
 **on Linux**
 
-```
+```bash
 echo -n "password" | base64 --wrap=0
 ```
 
 **on macOS**
 
-```
+```bash
 echo -n "password" | base64
 ```
 
@@ -229,12 +229,12 @@ For example, to set the new PMM Server token in the `my-cluster-name-secrets` ob
 
 **on Linux**
 
-```
+```bash
 kubectl patch secret/my-cluster-name-secrets -p '{"data":{"PMM_SERVER_TOKEN": '$(echo -n <new-token> | base64 --wrap=0)'}}'
 ```
 
 **on macOS**
 
-```
+```bash
 kubectl patch secret/my-cluster-name-secrets -p '{"data":{"PMM_SERVER_TOKEN": '$(echo -n <new-token> | base64)'}}'
 ```

@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6871,7 +6871,7 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Create the cluster. The following creates a 3-node cluster named <code>my-cluster-name</code> in resource group <code>my-resource-group</code> (create the resource group first if it does not exist):</p>
-<div class="highlight"><pre><span></span><code>az<span class="w"> </span>aks<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span>my-resource-group<span class="w"> </span>--name<span class="w"> </span>my-cluster-name<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>az<span class="w"> </span>aks<span class="w"> </span>create<span class="w"> </span>--resource-group<span class="w"> </span>my-resource-group<span class="w"> </span>--name<span class="w"> </span>my-cluster-name<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--enable-managed-identity<span class="w"> </span>--node-count<span class="w"> </span><span class="m">3</span><span class="w"> </span>--node-vm-size<span class="w"> </span>Standard_B4ms<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--node-osdisk-size<span class="w"> </span><span class="m">30</span><span class="w"> </span>--network-plugin<span class="w"> </span>kubenet<span class="w"> </span>--generate-ssh-keys<span class="w"> </span>--outbound-type<span class="w"> </span>loadbalancer
 </code></pre></div>
@@ -6879,7 +6879,7 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Configure <code>kubectl</code> to use the new cluster:</p>
-<div class="highlight"><pre><span></span><code>az<span class="w"> </span>aks<span class="w"> </span>get-credentials<span class="w"> </span>--resource-group<span class="w"> </span>my-resource-group<span class="w"> </span>--name<span class="w"> </span>my-cluster-name
+<div class="language-bash highlight"><pre><span></span><code>az<span class="w"> </span>aks<span class="w"> </span>get-credentials<span class="w"> </span>--resource-group<span class="w"> </span>my-resource-group<span class="w"> </span>--name<span class="w"> </span>my-cluster-name
 </code></pre></div>
 </li>
 </ol>

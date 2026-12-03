@@ -8,26 +8,26 @@
 
 - **Installation**
 
-  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.html)
+  [Installing Percona Operator for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md)
 
 ## Release Highlights
 
-- [Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.html) is now officially supported platform, so developers and vendors of the solutions based on the Azure platform can take advantage of the official support from Percona or just use officially certified Percona Operator for MongoDB images
-- Starting from now, the Operator [can be installed in multi-namespace (so-called “cluster-wide”) mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html), when a single Operator can be given a list of namespaces in which to manage Percona Server for MongoDB clusters
+- [Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md) is now officially supported platform, so developers and vendors of the solutions based on the Azure platform can take advantage of the official support from Percona or just use officially certified Percona Operator for MongoDB images
+- Starting from now, the Operator [can be installed in multi-namespace (so-called “cluster-wide”) mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md), when a single Operator can be given a list of namespaces in which to manage Percona Server for MongoDB clusters
 
 ## New Features
 
-- [K8SPSMDB-203](https://jira.percona.com/browse/K8SPSMDB-203) Support for the [cluster-wide operator mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.html) allowing one Operator to watch for Percona Server for MongoDB Custom Resources in several namespaces
-- [K8SPSMDB-287](https://jira.percona.com/browse/K8SPSMDB-287) Support for the [HashiCorp Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html#use-hashicorp-vault-to-store-and-manage-encryption-keys) for encryption keys as a universal, secure and reliable way to store and distribute secrets without depending on the operating system, platform or cloud provider
-- [K8SPSMDB-704](https://jira.percona.com/browse/K8SPSMDB-704) Support for the [Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.html)
+- [K8SPSMDB-203](https://jira.percona.com/browse/K8SPSMDB-203) Support for the [cluster-wide operator mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md) allowing one Operator to watch for Percona Server for MongoDB Custom Resources in several namespaces
+- [K8SPSMDB-287](https://jira.percona.com/browse/K8SPSMDB-287) Support for the [HashiCorp Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md#use-hashicorp-vault-to-store-and-manage-encryption-keys) for encryption keys as a universal, secure and reliable way to store and distribute secrets without depending on the operating system, platform or cloud provider
+- [K8SPSMDB-704](https://jira.percona.com/browse/K8SPSMDB-704) Support for the [Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md)
 
 ## Improvements
 
 - [K8SPSMDB-515](https://jira.percona.com/browse/K8SPSMDB-515) Allow setting requireTLS mode for MongoDB through the Operator to enforce security by restricting each MongoDB server to use TLS/SSL encrypted connections only
 - [K8SPSMDB-636](https://jira.percona.com/browse/K8SPSMDB-636) An additional `databaseAdmin` user was added to the list of system users which are automatically created by the Operator. This user is intended to provision databases, collections and perform data modifications
-- [K8SPSMDB-699](https://jira.percona.com/browse/K8SPSMDB-699) Disable [automated upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.html) by default to prevent an unplanned downtime for user applications and to provide defaults more focused on strict user’s control over the cluster
-- [K8SPSMDB-725](https://jira.percona.com/browse/K8SPSMDB-725) Configuring the log structuring and leveling [is now supported](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.html#changing-logs-representation) using the `LOG_STRUCTURED` and `LOG_LEVEL` environment variables. This reduces the information overload in logs, still leaving the possibility of getting more details when needed, for example, for debugging
-- [K8SPSMDB-719](https://jira.percona.com/browse/K8SPSMDB-719) Details about using sharding, Hashicorp Vault and cluster-wide mode were added to [telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.html)
+- [K8SPSMDB-699](https://jira.percona.com/browse/K8SPSMDB-699) Disable [automated upgrade](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md) by default to prevent an unplanned downtime for user applications and to provide defaults more focused on strict user’s control over the cluster
+- [K8SPSMDB-725](https://jira.percona.com/browse/K8SPSMDB-725) Configuring the log structuring and leveling [is now supported](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md#changing-logs-representation) using the `LOG_STRUCTURED` and `LOG_LEVEL` environment variables. This reduces the information overload in logs, still leaving the possibility of getting more details when needed, for example, for debugging
+- [K8SPSMDB-719](https://jira.percona.com/browse/K8SPSMDB-719) Details about using sharding, Hashicorp Vault and cluster-wide mode were added to [telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md)
 - [K8SPSMDB-715](https://jira.percona.com/browse/K8SPSMDB-715) Starting from now, the Opearator changed its API version to v1 instead of having a separate API version for each release. Three last API version are supported in addition to `v1`, which substantially reduces the size of Custom Resource Definition to prevent reaching the etcd limit
 - [K8SPSMDB-709](https://jira.percona.com/browse/K8SPSMDB-709) Make it possible to use API Key to authorize within Percona Monitoring and Management Server as a more convenient and modern alternative password-based authentication
 - [K8SPSMDB-707](https://jira.percona.com/browse/K8SPSMDB-707) Allow to set Service labels for replica set, config servers and mongos in Custom Resource to enable various integrations with cloud providers or service meshes

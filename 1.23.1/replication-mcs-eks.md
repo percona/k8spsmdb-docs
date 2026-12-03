@@ -4,7 +4,7 @@
 
 The [AWS Cloud Map MCS Controller](https://github.com/aws/aws-cloud-map-mcs-controller-for-k8s) is an open-source Kubernetes controller that implements the Multi-Cluster Services API using [AWS Cloud Map](https://docs.aws.amazon.com/cloud-map/latest/dg/what-is-cloud-map.html) as the backend. It allows services exported from one cluster to be discovered and consumed in another using the DNS format:
 
-```
+```text
 SERVICE_NAME.NAMESPACE.svc.clusterset.local
 ```
 
@@ -16,7 +16,7 @@ Also, learn more about [AWS Cloud Map pricing](https://aws.amazon.com/cloud-map/
 
 Before you get started with MCS on EKS, ensure you have the following:
 
-1. Two EKS clusters that can communicate with each other over the [Virtual Private Cloud (Amazon VPC) peering](https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html) . See [Create the EKS cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.html#create-the-eks-cluster) guide for the cluster creation steps.
+1. Two EKS clusters that can communicate with each other over the [Virtual Private Cloud (Amazon VPC) peering](https://docs.aws.amazon.com/vpc/latest/peering/create-vpc-peering-connection.html) . See [Create the EKS cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.md#create-the-eks-cluster) guide for the cluster creation steps.
 
 1. Each EKS cluster has permissions to communicate with AWS Cloud Map. A service account must have the IAM policy assigned that grants access to the AWS Cloud Map. For testing purposes, you can use the *AWSCloudMapFullAccess* policy. In production, apply least privilege permissions.
 
@@ -28,7 +28,7 @@ Follow the steps from the [AWS Cloud Map MCS Controller for K8s](https://aws.ama
 
 Before you enable MCS on the clusters, create the ClusterProperty objects on each cluster:
 
-```
+```yaml
 apiVersion: about.k8s.io/v1alpha1
 kind: ClusterProperty
 metadata:
@@ -48,4 +48,4 @@ Check the [AWS MCS controller repository](https://github.com/aws/aws-cloud-map-m
 
 ## Next steps
 
-[Deploy the Main site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html)
+[Deploy the Main site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md)

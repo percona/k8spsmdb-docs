@@ -12,7 +12,7 @@ Custom sidecar containers [can easily access other components of your cluster](h
 
 You can add sidecar containers to Percona Distribution for MongoDB Replica Set, Config Servers, and mongos Pods. Just use `sidecars` subsection in the `replsets`, `sharding.configsvrReplSet`, and `sharding.mongos` of the `deploy/cr.yaml` configuration file. In this subsection, you should specify the name and image of your container and possibly a command to run:
 
-```
+```yaml
 spec:
   replsets:
     ....
@@ -26,19 +26,19 @@ spec:
 
 Apply your modifications as usual:
 
-```
+```bash
 kubectl apply -f deploy/cr.yaml
 ```
 
 Running `kubectl describe` command for the appropriate Pod can bring you the information about the newly created container:
 
-```
+```bash
 kubectl describe pod my-cluster-name-rs0-0
 ```
 
 Expected output
 
-```
+```text
 ....
 Containers:
 ....
@@ -67,7 +67,7 @@ rs-sidecar-0:
 
 You can login to your sidecar container as follows:
 
-```
+```bash
 kubectl exec -it my-cluster-name-rs0-0 -c rs-sidecar-0 -- sh
 / #
 ```
@@ -84,7 +84,7 @@ You can use [Persistent volumes](https://kubernetes.io/docs/concepts/storage/per
 
 The following example requests 1G storage with `sidecar-volume-claim` PersistentVolumeClaim, and mounts the correspondent Persistent Volume to the `rs-sidecar-0` container’s filesystem under the `/volume0` directory:
 
-```
+```yaml
 ...
 sidecars:
 - image: busybox
@@ -118,7 +118,7 @@ You can use a [secret volume](https://kubernetes.io/docs/concepts/storage/volume
 
 You can mount a secret volume via the `sidecarVolumes` subsection as follows:
 
-```
+```yaml
 ...
 sidecars:
 - image: busybox
@@ -146,7 +146,7 @@ You can use a [configMap volume](https://kubernetes.io/docs/concepts/storage/vol
 
 You can mount a configMap volume via the `sidecarVolumes` subsection as follows:
 
-```
+```yaml
 ...
 sidecars:
 - image: busybox

@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -6904,12 +6904,12 @@ window.addEventListener('afterprint', (event) => {
 </div>
 <h2 id="list-the-services">List the services<a data-markdown-ignore class="headerlink" href="#list-the-services" title="Permanent link">¶</a></h2>
 <p>Ensure that the nodes are exposed by listing the services. Run the following command on both clusters:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>services
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
 <p>This is the sample output for the <code>main</code> cluster</p>
-<div class="no-copy highlight"><pre><span></span><code>gke-mcs-6i19n16iou    ClusterIP      34.118.226.213   &lt;none&gt;          27017/TCP         30m
+<div class="language-text no-copy highlight"><pre><span></span><code>gke-mcs-6i19n16iou    ClusterIP      34.118.226.213   &lt;none&gt;          27017/TCP         30m
 gke-mcs-7kc05t4an8    ClusterIP      34.118.232.25    &lt;none&gt;          27017/TCP         34m
 gke-mcs-8rnph5kn83    ClusterIP      34.118.232.15    &lt;none&gt;          27017/TCP         30m
 gke-mcs-c2rifb19i2    ClusterIP      34.118.227.18    &lt;none&gt;          27017/TCP         37m
@@ -6948,7 +6948,7 @@ as a primary. A zero <code>0</code> priority adds the node as a <a href="arbiter
 should be used for non-voting members of the cluster).</li>
 </ul>
 <p>Here is an example:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main-cluster</span>
@@ -7007,7 +7007,7 @@ should be used for non-voting members of the cluster).</li>
 </li>
 <li>
 <p>Apply the changes:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-main.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-main.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -7017,7 +7017,7 @@ should be used for non-voting members of the cluster).</li>
 <p>Modify the <code>deploy/cr-replica.yaml</code> file of the Replica site and define the exposed nodes of the Main site in the
 <code>replsets.externalNodes</code> and <code>sharding.configsvrReplSet.externalNodes</code>
 subsections.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">replica-cluster</span>
@@ -7053,7 +7053,7 @@ subsections.</p>
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-replica.yaml
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-replica.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -7062,16 +7062,16 @@ subsections.</p>
 <ol>
 <li>
 <p>Connect to one of the Pods directly using the credentials of the database admin user. Refer to <a href="connection-secrets.html#retrieve-a-connection-string">Connection secrets</a> for how to retrieve user credentials:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>main-cluster-rs0-0<span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span>-u<span class="w"> </span>databaseAdmin<span class="w"> </span>-p<span class="w"> </span>&lt;dbAdminPassword&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>main-cluster-rs0-0<span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span>-u<span class="w"> </span>databaseAdmin<span class="w"> </span>-p<span class="w"> </span>&lt;dbAdminPassword&gt;
 </code></pre></div>
 </li>
 <li>
 <p>List replica set members:</p>
-<div class="highlight"><pre><span></span><code>rs.status().members
+<div class="language-text highlight"><pre><span></span><code>rs.status().members
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>{
+<div class="language-text no-copy highlight"><pre><span></span><code>{
     _id: 0,
     name: 'main-cluster-rs0-0.psmdb.svc.clusterset.local:27017',
     health: 1,

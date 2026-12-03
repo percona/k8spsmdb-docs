@@ -9,7 +9,7 @@ There are the following Custom Resources:
 - `PerconaServerMongoDB` contains options to configure Percona Server for MongoDB.
 - `PerconaServerMongoDBBackup` contains options for PBM to make backups.
 - `PerconaServerMongoDBRestore` contains options to restore Percona Server for MongoDB from backups.
-- `PerconaServerMongoDBClusterSync` contains options to deploy and manage Percona ClusterSync for MongoDB (PCSM). See [ClusterSync Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-options.html).
+- `PerconaServerMongoDBClusterSync` contains options to deploy and manage Percona ClusterSync for MongoDB (PCSM). See [ClusterSync Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-options.md).
 
 ## PerconaServerMongoDB Custom Resource options
 
@@ -43,7 +43,7 @@ The metadata part of the `deploy/cr.yaml` contains metadata about the resource, 
 
   - `percona.com/delete-psmdb-pods-in-order` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which controls the proper Pods deletion order in case of the cluster deletion event (on by default)
   - `percona.com/delete-psmdb-pvc` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes appropriate [Persistent Volume Claims](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) after the cluster deletion event (off by default). It also deletes Secrets.
-  - `percona.com/delete-pitr-chunks` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes all [point-in-time recovery chunks from the cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html) on cluster deletion (off by default)
+  - `percona.com/delete-pitr-chunks` if present, activates the [Finalizer](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#finalizers) which deletes all [point-in-time recovery chunks from the cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md) on cluster deletion (off by default)
 
 ## Toplevel `spec` elements
 
@@ -67,7 +67,7 @@ Pause/resume: setting it to `true` gracefully stops the cluster, and setting it 
 
 ### `enableVolumeExpansion`
 
-Enables or disables [volume expansion](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself). The Operator needs it to resize the PVCs, both when you change the size and when it resizes them automatically.
+Enables or disables [volume expansion](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself). The Operator needs it to resize the PVCs, both when you change the size and when it resizes them automatically.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -87,7 +87,7 @@ This option is deprecated and will be removed in version 1.25.0. Use the [`stora
 
 ### `unmanaged`
 
-Setting it to `true` instructs the Operator to run the cluster in unmanaged state - the Operator does not form replica sets, and does not generate TLS certificates or user credentials. This can be useful for migration scenarios and for [cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.html).
+Setting it to `true` instructs the Operator to run the cluster in unmanaged state - the Operator does not form replica sets, and does not generate TLS certificates or user credentials. This can be useful for migration scenarios and for [cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -95,7 +95,7 @@ Setting it to `true` instructs the Operator to run the cluster in unmanaged stat
 
 ### `storageScaling.enableVolumeScaling`
 
-Enables or disables [volume expansion](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself). The Operator needs it to resize the PVCs, both when you change the size and when it resizes them automatically.
+Enables or disables [volume expansion](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself). The Operator needs it to resize the PVCs, both when you change the size and when it resizes them automatically.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -103,7 +103,7 @@ Enables or disables [volume expansion](https://docs.percona.com/percona-operator
 
 ### `storageScaling.enableVolumeShrink`
 
-Enables or disables [shrinking storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
+Enables or disables [shrinking storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -119,7 +119,7 @@ The maximum disk usage on any Pod, as a percentage of the new, smaller size. If 
 
 ### `storageScaling.enableExternalAutoscaling`
 
-Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Use an external autoscaler](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#use-an-external-autoscaler)
+Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Use an external autoscaler](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#use-an-external-autoscaler)
 
 | Value type | Example |
 | ---------- | ------- |
@@ -127,9 +127,9 @@ Enables or disables the use of external volume autoscaler. When disabled, the Op
 
 ### `storageScaling.autoscaling.enabled`
 
-Enables or disables automatic storage resizing based on user-defined thresholds. Read more about this feature in [Resize storage automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-automatically).
+Enables or disables automatic storage resizing based on user-defined thresholds. Read more about this feature in [Resize storage automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-automatically).
 
-Applies to all PVCs that the Operator resizes: database data and, starting with version 1.24.0, `mongos` logs and search index data. All of them use the same `storageScaling.autoscaling` settings. See [Volumes and their size](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#volumes-and-their-size).
+Applies to all PVCs that the Operator resizes: database data and, starting with version 1.24.0, `mongos` logs and search index data. All of them use the same `storageScaling.autoscaling` settings. See [Volumes and their size](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#volumes-and-their-size).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -137,7 +137,7 @@ Applies to all PVCs that the Operator resizes: database data and, starting with 
 
 ### `storageScaling.autoscaling.triggerThresholdPercent`
 
-The percentage of the storage usage that triggers automatic resizing. It applies to all PVCs that the Operator resizes. Minimum value is 50, maximum is 95. If you use [search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html), set it below 90: Percona Search for MongoDB becomes read-only at about 90% disk usage.
+The percentage of the storage usage that triggers automatic resizing. It applies to all PVCs that the Operator resizes. Minimum value is 50, maximum is 95. If you use [search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md), set it below 90: Percona Search for MongoDB becomes read-only at about 90% disk usage.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -163,7 +163,7 @@ The maximum size to which storage can be automatically resized. It applies to al
 
 The Operator version whose behavior the cluster follows. Changing this value rolls the database Pods.
 
-The option is optional. If you omit it, the Operator writes its own version into the Custom Resource on the first reconcile and keeps that value after later Operator upgrades. We recommend setting it explicitly. See [What `crVersion` does](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.html#what-crversion-does).
+The option is optional. If you omit it, the Operator writes its own version into the Custom Resource on the first reconcile and keeps that value after later Operator upgrades. We recommend setting it explicitly. See [What `crVersion` does](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md#what-crversion-does).
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -171,7 +171,7 @@ The option is optional. If you omit it, the Operator writes its own version into
 
 ### `image`
 
-The Docker image of [Percona Server for MongoDB](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/index.html) to deploy (actual image names can be found [in the list of certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.html)).
+The Docker image of [Percona Server for MongoDB](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/index.html) to deploy (actual image names can be found [in the list of certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md)).
 
 | Value type | Example                                        |
 | ---------- | ---------------------------------------------- |
@@ -187,7 +187,7 @@ The [policy used to update images](https://kubernetes.io/docs/concepts/container
 
 ### `imagePullSecrets.name`
 
-The [Kubernetes ImagePullSecret](https://kubernetes.io/docs/concepts/configuration/secret/#using-imagepullsecrets) to access the [custom registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.html).
+The [Kubernetes ImagePullSecret](https://kubernetes.io/docs/concepts/configuration/secret/#using-imagepullsecrets) to access the [custom registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md).
 
 | Value type | Example                            |
 | ---------- | ---------------------------------- |
@@ -219,7 +219,7 @@ The (non-standard) cluster domain to be used as a suffix of the Service name.
 
 ### `clusterServiceDNSMode`
 
-Can be `internal` (local fully-qualified domain names will be used in replset configuration even if the replset is exposed - the default value), `external` (exposed MongoDB instances will use ClusterIP addresses, [should be applied with caution](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#controlling-hostnames-in-replset-configuration)) or `ServiceMesh` (use a [special FQDN based on the Pod name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#application-protocol-support-for-service-mesh-integrations)). Being set, `ServiceMesh` value suprecedes multiCluster settings, and therefore these two modes cannot be combined together.
+Can be `internal` (local fully-qualified domain names will be used in replset configuration even if the replset is exposed - the default value), `external` (exposed MongoDB instances will use ClusterIP addresses, [should be applied with caution](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#controlling-hostnames-in-replset-configuration)) or `ServiceMesh` (use a [special FQDN based on the Pod name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#application-protocol-support-for-service-mesh-integrations)). Being set, `ServiceMesh` value suprecedes multiCluster settings, and therefore these two modes cannot be combined together.
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -227,7 +227,7 @@ Can be `internal` (local fully-qualified domain names will be used in replset co
 
 ### `allowUnsafeConfigurations`
 
-Prevents users from configuring a cluster with unsafe parameters: starting it with less than 3 replica set instances, with an [even number of replica set instances without additional arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html), or without TLS/SSL certificates, or running a sharded cluster with less than 3 config server Pods or less than 2 mongos Pods (if `false`, the Operator will automatically change unsafe parameters to safe defaults). *After switching to unsafe configurations permissive mode you will not be able to switch the cluster back by setting `spec.allowUnsafeConfigurations` key to `false`, the flag will be ignored*. **This option is deprecated and will be removed in future releases**. Use `unsafeFlags` subsection instead
+Prevents users from configuring a cluster with unsafe parameters: starting it with less than 3 replica set instances, with an [even number of replica set instances without additional arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md), or without TLS/SSL certificates, or running a sharded cluster with less than 3 config server Pods or less than 2 mongos Pods (if `false`, the Operator will automatically change unsafe parameters to safe defaults). *After switching to unsafe configurations permissive mode you will not be able to switch the cluster back by setting `spec.allowUnsafeConfigurations` key to `false`, the flag will be ignored*. **This option is deprecated and will be removed in future releases**. Use `unsafeFlags` subsection instead
 
 | Value type | Example |
 | ---------- | ------- |
@@ -235,7 +235,7 @@ Prevents users from configuring a cluster with unsafe parameters: starting it wi
 
 ### `updateStrategy`
 
-A strategy the Operator uses for [upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html). Possible values are [SmartUpdate](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies), [RollingUpdate](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#rolling-updates) and [OnDelete](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#on-delete) .
+A strategy the Operator uses for [upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md). Possible values are [SmartUpdate](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies), [RollingUpdate](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#rolling-updates) and [OnDelete](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#on-delete) .
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -251,7 +251,7 @@ The maximum number of [revisions](https://kubernetes.io/docs/concepts/workloads/
 
 ### `ignoreAnnotations`
 
-The list of annotations [to be ignored](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.html#specifying-labels-and-annotations-ignored-by-the-operator) by the Operator.
+The list of annotations [to be ignored](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.md#specifying-labels-and-annotations-ignored-by-the-operator) by the Operator.
 
 | Value type | Example                                                         |
 | ---------- | --------------------------------------------------------------- |
@@ -259,7 +259,7 @@ The list of annotations [to be ignored](https://docs.percona.com/percona-operato
 
 ### `ignoreLabels`
 
-The list of labels [to be ignored](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.html#setting-labels-and-annotations-in-the-custom-resource) by the Operator.
+The list of labels [to be ignored](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.md#setting-labels-and-annotations-in-the-custom-resource) by the Operator.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -267,7 +267,7 @@ The list of labels [to be ignored](https://docs.percona.com/percona-operator-for
 
 ### `multiCluster.enabled`
 
-[Multi-cluster Services (MCS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.html): setting it to `true` enables [MCS cluster mode](https://cloud.google.com/kubernetes-engine/docs/concepts/multi-cluster-services) .
+[Multi-cluster Services (MCS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.md): setting it to `true` enables [MCS cluster mode](https://cloud.google.com/kubernetes-engine/docs/concepts/multi-cluster-services) .
 
 | Value type | Example |
 | ---------- | ------- |
@@ -275,7 +275,7 @@ The list of labels [to be ignored](https://docs.percona.com/percona-operator-for
 
 ### `multiCluster.DNSSuffix`
 
-The cluster domain to be used as a suffix for [multi-cluster Services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.html) used by Kubernetes (`svc.clusterset.local` [by default](https://cloud.google.com/kubernetes-engine/docs/how-to/multi-cluster-services) ).
+The cluster domain to be used as a suffix for [multi-cluster Services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.md) used by Kubernetes (`svc.clusterset.local` [by default](https://cloud.google.com/kubernetes-engine/docs/how-to/multi-cluster-services) ).
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -285,7 +285,7 @@ The cluster domain to be used as a suffix for [multi-cluster Services](https://d
 
 The default [read concern](https://www.mongodb.com/docs/manual/reference/read-concern/) level for the cluster. The Operator applies it with MongoDB’s [`setDefaultRWConcern`](https://www.mongodb.com/docs/manual/reference/command/setDefaultRWConcern/) command. Allowed values are `local`, `available`, and `majority`.
 
-If you leave this option and `defaultRWConcern.writeConcern.w` unset, the Operator does not change the current value—except for replica sets with an [Arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#default-read-and-write-concern-for-replica-sets-with-an-arbiter). For those, it defaults to `majority`. Without that, MongoDB can fall back to write concern `w: 1` after you add an Arbiter, which risks silent rollback of acknowledged writes on failover.
+If you leave this option and `defaultRWConcern.writeConcern.w` unset, the Operator does not change the current value—except for replica sets with an [Arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#default-read-and-write-concern-for-replica-sets-with-an-arbiter). For those, it defaults to `majority`. Without that, MongoDB can fall back to write concern `w: 1` after you add an Arbiter, which risks silent rollback of acknowledged writes on failover.
 
 The Operator sets the default read/write concern for every sharded cluster (through `mongos`). For individual replica sets, it sets them when an Arbiter is enabled or when you configure this section explicitly.
 
@@ -325,7 +325,7 @@ Prevents users from configuring a cluster without TLS/SSL certificates (if `fals
 
 ### `unsafeFlags.replsetSize`
 
-Prevents users from configuring a cluster with unsafe parameters: starting it with less than 3 replica set instances or with an [even number of replica set instances without additional arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html) (if `false`, the Operator will automatically change unsafe parameters to safe defaults).
+Prevents users from configuring a cluster with unsafe parameters: starting it with less than 3 replica set instances or with an [even number of replica set instances without additional arbiter](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md) (if `false`, the Operator will automatically change unsafe parameters to safe defaults).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -341,7 +341,7 @@ Prevents users from configuring a sharded cluster with less than 3 config server
 
 ### `unsafeFlags.terminationGracePeriod`
 
-Prevents users from configuring a sharded cluster without termination grace period for [replica set](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#replsetsterminationgraceperiodseconds), [config servers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingconfigsvrreplsetterminationgraceperiodseconds) and [mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#shardingmongosterminationgraceperiodseconds) Pods.
+Prevents users from configuring a sharded cluster without termination grace period for [replica set](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsterminationgraceperiodseconds), [config servers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingconfigsvrreplsetterminationgraceperiodseconds) and [mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosterminationgraceperiodseconds) Pods.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -357,13 +357,13 @@ Prevents running backup on a cluster with [failed health checks](https://kuberne
 
 ### TLS (extended cert-manager configuration section)
 
-The `tls` section in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options for additional customization of the [Transport Layer Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html).
+The `tls` section in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options for additional customization of the [Transport Layer Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md).
 
-The [`tls.issuerConf`](#tlsissuerconfname) options below control which cert-manager issuer signs MongoDB TLS certificates. See [Configure TLS using cert-manager](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html) for setup examples.
+The [`tls.issuerConf`](#tlsissuerconfname) options below control which cert-manager issuer signs MongoDB TLS certificates. See [Configure TLS using cert-manager](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md) for setup examples.
 
 ### `tls.mode`
 
-Controls if the [TLS encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html) should be used and/or enforced. Can be `disabled`, `allowTLS`, `preferTLS`, or `requireTLS`. If set to `disabled`, it also requires setting `unsafeFlags.tls option to`true\`.
+Controls if the [TLS encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md) should be used and/or enforced. Can be `disabled`, `allowTLS`, `preferTLS`, or `requireTLS`. If set to `disabled`, it also requires setting `unsafeFlags.tls option to`true\`.
 
 | Value type | Example     |
 | ---------- | ----------- |
@@ -381,8 +381,8 @@ The validity duration of the external certificate for cert manager (90 days by d
 
 Controls whether invalid TLS certificates are accepted. If `true` (the default):
 
-- `mongod` and `mongos` don’t check that the cluster CA signed the certificates that clients present. See [Connect with a client certificate](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html#connect-with-a-client-certificate).
-- With `crVersion` 1.24.0 or later, the Operator, the backup agent and [PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.html) don’t check the MongoDB server certificate. The backup agent connection string includes `tlsInsecure=true`, and the Operator uses the same string during a physical restore. With an earlier `crVersion`, they don’t check the server certificate, whatever the option says.
+- `mongod` and `mongos` don’t check that the cluster CA signed the certificates that clients present. See [Connect with a client certificate](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#connect-with-a-client-certificate).
+- With `crVersion` 1.24.0 or later, the Operator, the backup agent and [PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md) don’t check the MongoDB server certificate. The backup agent connection string includes `tlsInsecure=true`, and the Operator uses the same string during a physical restore. With an earlier `crVersion`, they don’t check the server certificate, whatever the option says.
 
 Deprecated default
 
@@ -394,7 +394,7 @@ Keep the option `true` if your cluster uses any of the following setups. The cer
 - A [`clusterServiceDNSMode`](#clusterservicednsmode) other than `Internal`. With `ServiceMesh`, the Operator connects to the Pods by names in the form `<pod-name>.<namespace>.<cluster-DNS-suffix>`. With `External`, it connects to exposed replica set members by their external IP addresses or hostnames.
 - Host overrides, set in [`replsets.replsetOverrides.MEMBER-NAME.host`](#replsetsreplsetoverridesmember-namehost).
 
-To use `false` with these setups, [generate your own certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.html) that include these hostnames.
+To use `false` with these setups, [generate your own certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md) that include these hostnames.
 
 Set the option to `false` when both of these are true:
 
@@ -424,7 +424,7 @@ Controls how the Operator manages TLS certificates when it loses access to the S
 
 The name of the cert-manager [Issuer](https://cert-manager.io/docs/concepts/issuer/) resource that signs MongoDB TLS certificates.
 
-When set, the Operator creates `Certificate` resources that reference this issuer and does not create its own CA chain. Use this to integrate with an existing organizational PKI. See [Use an existing ClusterIssuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html#use-an-existing-clusterissuer) for setup steps.
+When set, the Operator creates `Certificate` resources that reference this issuer and does not create its own CA chain. Use this to integrate with an existing organizational PKI. See [Use an existing ClusterIssuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md#use-an-existing-clusterissuer) for setup steps.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -437,7 +437,7 @@ The cert-manager [issuer type](https://cert-manager.io/docs/configuration/) refe
 Supported values:
 
 - `Issuer` (default) — namespace-scoped issuer in the database namespace.
-- `ClusterIssuer` — cluster-scoped issuer. Available starting with Operator 1.23.0. Use this when your platform team manages a cluster-wide issuer (for example, Smallstep or ACME). Read more in [Use an existing ClusterIssuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.html#use-an-existing-clusterissuer)
+- `ClusterIssuer` — cluster-scoped issuer. Available starting with Operator 1.23.0. Use this when your platform team manages a cluster-wide issuer (for example, Smallstep or ACME). Read more in [Use an existing ClusterIssuer](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md#use-an-existing-clusterissuer)
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -465,7 +465,7 @@ The Version Service URL used to check versions compatibility for upgrade.
 
 ### `upgradeOptions.apply`
 
-Specifies how [updates are processed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.html) by the Operator. `Never` or `Disabled` will completely disable automatic upgrades, otherwise it can be set to `Latest` or `Recommended` or to a specific version stringof Percona Server for MongoDB (e.g. `7.0.43-23`) that is wished to be version-locked (so that the user can control the version running, but use automatic upgrades to move between them).
+Specifies how [updates are processed](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md) by the Operator. `Never` or `Disabled` will completely disable automatic upgrades, otherwise it can be set to `Latest` or `Recommended` or to a specific version stringof Percona Server for MongoDB (e.g. `7.0.43-23`) that is wished to be version-locked (so that the user can control the version running, but use automatic upgrades to move between them).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -509,7 +509,7 @@ The name of the Secrets object for the MongoDB users required to run the operato
 
 ### `secrets.sse`
 
-The name of the Secrets object for [server side encryption credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html)
+The name of the Secrets object for [server side encryption credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md)
 
 | Value type | Example               |
 | ---------- | --------------------- |
@@ -517,7 +517,7 @@ The name of the Secrets object for [server side encryption credentials](https://
 
 ### `secrets.ssl`
 
-A secret with TLS certificate generated for *external* communications. When generated by the Operator, the name defaults to `<cluster-name>-ssl`. See [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html) for details.
+A secret with TLS certificate generated for *external* communications. When generated by the Operator, the name defaults to `<cluster-name>-ssl`. See [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md) for details.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -525,7 +525,7 @@ A secret with TLS certificate generated for *external* communications. When gene
 
 ### `secrets.sslInternal`
 
-A secret with TLS certificate generated for *internal* communications. When generated by the Operator, the name defaults to `<cluster-name>-ssl-internal`. See [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html) for details.
+A secret with TLS certificate generated for *internal* communications. When generated by the Operator, the name defaults to `<cluster-name>-ssl-internal`. See [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md) for details.
 
 | Value type | Example                  |
 | ---------- | ------------------------ |
@@ -533,7 +533,7 @@ A secret with TLS certificate generated for *internal* communications. When gene
 
 ### `secrets.sslPBM`
 
-A Secret with the client TLS certificate that the Operator and the backup agents present when they connect to the database. The Secret holds the `tls.crt` and `tls.key` keys. The name defaults to `<cluster-name>-pbm`. The Operator creates this certificate when TLS and backups are enabled and `crVersion` is 1.24.0 or later, unless you provide your own external certificate in `secrets.ssl`. With cert-manager, the `Certificate` is always named `<cluster-name>-pbm`. This option sets only the Secret name. Available starting with version 1.24.0. See [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.html) for how the certificates work together.
+A Secret with the client TLS certificate that the Operator and the backup agents present when they connect to the database. The Secret holds the `tls.crt` and `tls.key` keys. The name defaults to `<cluster-name>-pbm`. The Operator creates this certificate when TLS and backups are enabled and `crVersion` is 1.24.0 or later, unless you provide your own external certificate in `secrets.ssl`. With cert-manager, the `Certificate` is always named `<cluster-name>-pbm`. This option sets only the Secret name. Available starting with version 1.24.0. See [Transport Layer Security (TLS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md) for how the certificates work together.
 
 | Value type | Example               |
 | ---------- | --------------------- |
@@ -549,7 +549,7 @@ Specifies a secret object with the [encryption key](https://docs.mongodb.com/man
 
 ### `secrets.vault`
 
-Specifies a secret object [to provide integration with HashiCorp Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html#use-hashicorp-vault-to-store-and-manage-encryption-keys).
+Specifies a secret object [to provide integration with HashiCorp Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md#use-hashicorp-vault-to-store-and-manage-encryption-keys).
 
 | Value type | Example                 |
 | ---------- | ----------------------- |
@@ -557,7 +557,7 @@ Specifies a secret object [to provide integration with HashiCorp Vault](https://
 
 ### `secrets.ldapSecret`
 
-Specifies a secret object for [LDAP over TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.html#using-ldap-over-tls-connection) connection between MongoDB and OpenLDAP server.
+Specifies a secret object for [LDAP over TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md#using-ldap-over-tls-connection) connection between MongoDB and OpenLDAP server.
 
 | Value type | Example          |
 | ---------- | ---------------- |
@@ -565,7 +565,7 @@ Specifies a secret object for [LDAP over TLS](https://docs.percona.com/percona-o
 
 ## Vault section
 
-The Vault section defines how the Operator connects to HashiCorp Vault to sync system user credentials. Read more about this feature in [Manage system users with Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.html)
+The Vault section defines how the Operator connects to HashiCorp Vault to sync system user credentials. Read more about this feature in [Manage system users with Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md)
 
 ### `vault.endpointURL`
 
@@ -585,7 +585,7 @@ The Kubernetes Secret with Vault TLS certificates. If set, the Operator uses the
 
 ### `vault.reinitInterval`
 
-How often the Operator creates a new Vault client and authenticates again. The default is 30 minutes. If you change Vault configuration in `spec.vault` or update the Secret named by `vault.syncUsers.tokenSecret`, the Operator creates a new client on the next reconciliation. See [Control how often the Operator contacts Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.html#control-how-often-the-operator-contacts-vault).
+How often the Operator creates a new Vault client and authenticates again. The default is 30 minutes. If you change Vault configuration in `spec.vault` or update the Secret named by `vault.syncUsers.tokenSecret`, the Operator creates a new client on the next reconciliation. See [Control how often the Operator contacts Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md#control-how-often-the-operator-contacts-vault).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -593,7 +593,7 @@ How often the Operator creates a new Vault client and authenticates again. The d
 
 ### `vault.requestInterval`
 
-How often the Operator reads system user credentials from Vault. If this value is unset, the Operator reads Vault on every reconciliation. When this value is set, the time of the last read is stored in [`status.vaultLastRequestedAt`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.html#perconaservermongodb-status).
+How often the Operator reads system user credentials from Vault. If this value is unset, the Operator reads Vault on every reconciliation. When this value is set, the time of the last read is stored in [`status.vaultLastRequestedAt`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#perconaservermongodb-status).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -703,7 +703,7 @@ What to do with a Pod if it doesn’t satisfy the [Kubernetes Pod Topology Sprea
 
 ### `replsets.replsetOverrides.MEMBER-NAME.host`
 
-Use if you need to [override the replica set members FQDNs with custom host names](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#override-hostnames-with-external-domain-names) (for example, external domain names). Each key (`MEMBER-NAME`) under `replsetOverrides` should be name of a Pod. The Operator won’t perform any validation for hostnames, so it’s the user’s responsibility to ensure connectivity.
+Use if you need to [override the replica set members FQDNs with custom host names](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#override-hostnames-with-external-domain-names) (for example, external domain names). Each key (`MEMBER-NAME`) under `replsetOverrides` should be name of a Pod. The Operator won’t perform any validation for hostnames, so it’s the user’s responsibility to ensure connectivity.
 
 | Value type | Example                                   |
 | ---------- | ----------------------------------------- |
@@ -711,7 +711,7 @@ Use if you need to [override the replica set members FQDNs with custom host name
 
 ### `replsets.replsetOverrides.MEMBER-NAME.horizons.HORIZON-NAME`
 
-DNS name for one [split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) entry on this Pod. `HORIZON-NAME` is the horizon key, such as `external`. The value may include a port number. The certificate lists the DNS name without the port. Starting with version 1.24.0, the Operator adds this name to the TLS certificates. If the same key is set in `splitHorizons`, this value replaces it.
+DNS name for one [split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) entry on this Pod. `HORIZON-NAME` is the horizon key, such as `external`. The value may include a port number. The certificate lists the DNS name without the port. Starting with version 1.24.0, the Operator adds this name to the TLS certificates. If the same key is set in `splitHorizons`, this value replaces it.
 
 | Value type | Example             |
 | ---------- | ------------------- |
@@ -735,7 +735,7 @@ Optional custom tags which can be added to the replset members to make their ide
 
 ### `replsets.externalNodes.host`
 
-The URL or IP address of the [external replica set instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The URL or IP address of the [external replica set instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -743,7 +743,7 @@ The URL or IP address of the [external replica set instance](https://docs.percon
 
 ### `replsets.externalNodes.port`
 
-The port number of the [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The port number of the [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -751,7 +751,7 @@ The port number of the [external replset instance](https://docs.percona.com/perc
 
 ### `replsets.externalNodes.votes`
 
-The number of [votes](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The number of [votes](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -759,7 +759,7 @@ The number of [votes](https://docs.mongodb.com/manual/reference/replica-configur
 
 ### `replsets.externalNodes.priority`
 
-The [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -767,7 +767,7 @@ The [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#
 
 ### `replsets.externalNodes.arbiterOnly`
 
-Defines whether this [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html) acts as an [arbiter](https://www.mongodb.com/docs/manual/core/replica-set-arbiter/) and makes an odd number of voting members in the multi-cluster setup. Available with the Operator version 1.23.0+.
+Defines whether this [external replset instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md) acts as an [arbiter](https://www.mongodb.com/docs/manual/core/replica-set-arbiter/) and makes an odd number of voting members in the multi-cluster setup. Available with the Operator version 1.23.0+.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -783,7 +783,7 @@ Custom configuration options for mongod. Please refer to the [official manual](h
 
 ### `replsets.env.name`
 
-The name of a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -791,7 +791,7 @@ The name of a custom environment variable for mongod containers in this replica 
 
 ### `replsets.env.value`
 
-The vallue for a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The vallue for a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -799,7 +799,7 @@ The vallue for a custom environment variable for mongod containers in this repli
 
 ### `replsets.envFrom.configMapRef.name`
 
-The name of a ConfigMap from where environment variables will be loaded for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a ConfigMap from where environment variables will be loaded for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -807,7 +807,7 @@ The name of a ConfigMap from where environment variables will be loaded for mong
 
 ### `replsets.envFrom.secretRef.name`
 
-The name of a Sexcret object from where environment variables will be loaded for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a Sexcret object from where environment variables will be loaded for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -925,7 +925,7 @@ The ratio used to compute the [storage.wiredTiger.engineConfig.cacheSizeGB optio
 | ---------- | ------- |
 | float      | `0.5`   |
 
-The Operator sets the cache size to `(memory limit − 1 GiB) × ratio`, with a minimum of 0.25 GB. Without a memory limit, the Operator doesn’t set the cache size, and `mongod` sizes it from the memory of the node. See [How the Operator sizes the cache](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.html#how-the-operator-sizes-the-cache).
+The Operator sets the cache size to `(memory limit − 1 GiB) × ratio`, with a minimum of 0.25 GB. Without a memory limit, the Operator doesn’t set the cache size, and `mongod` sizes it from the memory of the node. See [How the Operator sizes the cache](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md#how-the-operator-sizes-the-cache).
 
 ### `replsets.storage.wiredTiger.engineConfig.directoryForIndexes`
 
@@ -1091,7 +1091,7 @@ The inline hook script that you can apply to the replica set Pods before the mai
 
 ### `replsets.sidecars.image`
 
-Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Replica Set Pods.
+Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Replica Set Pods.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -1099,7 +1099,7 @@ Image for the [custom sidecar container](https://docs.percona.com/percona-operat
 
 ### `replsets.sidecars.command`
 
-Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Replica Set Pods.
+Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Replica Set Pods.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -1107,7 +1107,7 @@ Command for the [custom sidecar container](https://docs.percona.com/percona-oper
 
 ### `replsets.sidecars.args`
 
-Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Replica Set Pods.
+Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Replica Set Pods.
 
 | Value type | Example                                                                           |
 | ---------- | --------------------------------------------------------------------------------- |
@@ -1115,7 +1115,7 @@ Command arguments for the [custom sidecar container](https://docs.percona.com/pe
 
 ### `replsets.sidecars.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Replica Set Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Replica Set Pods.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -1123,7 +1123,7 @@ Name of the [custom sidecar container](https://docs.percona.com/percona-operator
 
 ### `replsets.sidecars.volumeMounts.mountPath`
 
-Mount path of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+Mount path of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -1131,7 +1131,7 @@ Mount path of the [custom sidecar container](https://docs.percona.com/percona-op
 
 ### `replsets.sidecars.volumeMounts.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -1139,7 +1139,7 @@ Name of the [custom sidecar container](https://docs.percona.com/percona-operator
 
 ### `replsets.sidecarVolumes.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example          |
 | ---------- | ---------------- |
@@ -1147,7 +1147,7 @@ Name of the [custom sidecar container](https://docs.percona.com/percona-operator
 
 ### `replsets.sidecarVolumes.configMap.name`
 
-Name of the [ConfigMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) for a [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+Name of the [ConfigMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) for a [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -1155,7 +1155,7 @@ Name of the [ConfigMap](https://kubernetes.io/docs/concepts/storage/volumes/#con
 
 ### `replsets.sidecarVolumes.secret.secretName`
 
-Name of the [Secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret) for a [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+Name of the [Secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret) for a [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example          |
 | ---------- | ---------------- |
@@ -1163,7 +1163,7 @@ Name of the [Secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret
 
 ### `replsets.sidecarVolumes.nfs.server`
 
-The hostname of the NFS server that will provide remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+The hostname of the NFS server that will provide remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example                                 |
 | ---------- | --------------------------------------- |
@@ -1171,7 +1171,7 @@ The hostname of the NFS server that will provide remote filesystem to the [custo
 
 ### `replsets.sidecarVolumes.nfs.path`
 
-The path on the NFS server that will be provided as a remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+The path on the NFS server that will be provided as a remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -1179,7 +1179,7 @@ The path on the NFS server that will be provided as a remote filesystem to the [
 
 ### `replsets.sidecarPVCs`
 
-[Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Replica Set Pods.
+[Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Replica Set Pods.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1203,7 +1203,7 @@ The [Kubernetes Pod distribution budget](https://kubernetes.io/docs/concepts/wor
 
 ### `replsets.splitHorizons.REPLICASET-POD-NAME.external`
 
-External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster. Starting with version 1.24.0, the Operator adds this name to the TLS certificates when you set or change it.
+External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster. Starting with version 1.24.0, the Operator adds this name to the TLS certificates when you set or change it.
 
 | Value type | Example               |
 | ---------- | --------------------- |
@@ -1211,7 +1211,7 @@ External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-m
 
 ### `replsets.splitHorizons.REPLICASET-POD-NAME.external-2`
 
-External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster. Starting with version 1.24.0, the Operator adds this name to the TLS certificates when you set or change it.
+External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster. Starting with version 1.24.0, the Operator adds this name to the TLS certificates when you set or change it.
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -1275,7 +1275,7 @@ Specifies whether Service for MongoDB instances should [route internal traffic t
 
 ### `replsets.expose.externalTrafficPolicy`
 
-Specifies whether Service for MongoDB instances [should route external traffic](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip) to cluster-wide (`Cluster`) or to node-local (`Local`) endpoints. It [can influence the load balancing effectiveness](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#connecting-from-outside-kubernetes).
+Specifies whether Service for MongoDB instances [should route external traffic](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip) to cluster-wide (`Cluster`) or to node-local (`Local`) endpoints. It [can influence the load balancing effectiveness](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#connecting-from-outside-kubernetes).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1291,7 +1291,7 @@ DNS label prefix for automatically generated hostnames for each per-Pod Service 
 
 Note
 
-The Operator owns `external-dns.alpha.kubernetes.io/hostname` and `/ttl` on Services marked with `percona.com/external-dns-managed: "true"`. Customize those values through this section; do not edit the annotations on the Service directly. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#how-the-operator-manages-external-dns-annotations).
+The Operator owns `external-dns.alpha.kubernetes.io/hostname` and `/ttl` on Services marked with `percona.com/external-dns-managed: "true"`. Customize those values through this section; do not edit the annotations on the Service directly. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#how-the-operator-manages-external-dns-annotations).
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -1315,7 +1315,7 @@ Optional TTL in seconds for the `external-dns.alpha.kubernetes.io/ttl` annotatio
 
 ### `replsets.nonvoting.enabled`
 
-Enable or disable creation of [Replica Set non-voting instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#non-voting-nodes) within the cluster.
+Enable or disable creation of [Replica Set non-voting instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#non-voting-nodes) within the cluster.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1323,7 +1323,7 @@ Enable or disable creation of [Replica Set non-voting instances](https://docs.pe
 
 ### `replsets.nonvoting.size`
 
-The number of [Replica Set non-voting instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#non-voting-nodes) within the cluster.
+The number of [Replica Set non-voting instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#non-voting-nodes) within the cluster.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1539,7 +1539,7 @@ The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/stora
 
 ### `replsets.nonvoting.volumeSpec.persistentVolumeClaim.volumeAttributesClassName`
 
-The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html) to learn more.
+The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to learn more.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -1563,7 +1563,7 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 
 ### `replsets.hidden.enabled`
 
-Enable or disable creation of [Replica Set hidden instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#hidden-nodes) within the cluster.
+Enable or disable creation of [Replica Set hidden instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#hidden-nodes) within the cluster.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1571,7 +1571,7 @@ Enable or disable creation of [Replica Set hidden instances](https://docs.percon
 
 ### `replsets.hidden.size`
 
-The number of [Replica Set hidden instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#hidden-nodes) within the cluster.
+The number of [Replica Set hidden instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#hidden-nodes) within the cluster.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1771,7 +1771,7 @@ The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/stora
 
 ### `replsets.hidden.volumeSpec.persistentVolumeClaim.volumeAttributesClassName`
 
-The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html) to learn more.
+The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to learn more.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -1987,7 +1987,7 @@ The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/stora
 
 ### `replsets.volumeSpec.persistentVolumeClaim.volumeAttributesClassName`
 
-The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html) to learn more.
+The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to learn more.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -2035,7 +2035,7 @@ Per-replica-set override for the number of `mongot` pods for this replica set or
 
 ### `replsets.search.storage.persistentVolumeClaim.resources.requests.storage`
 
-Per-replica-set override for the `mongot` PVC size. Fully replaces the cluster-wide [`search.storage`](#searchstoragepersistentvolumeclaimresourcesrequestsstorage) value for this replica set or shard. Starting with version 1.24.0, the Operator sets this option when it [grows the search PVC automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#search-volumes).
+Per-replica-set override for the `mongot` PVC size. Fully replaces the cluster-wide [`search.storage`](#searchstoragepersistentvolumeclaimresourcesrequestsstorage) value for this replica set or shard. Starting with version 1.24.0, the Operator sets this option when it [grows the search PVC automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#search-volumes).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2227,8 +2227,8 @@ Defines the source for Query Analytics (QAN) data collection. The Operator passe
 
 Supported values:
 
-- `profiler` — collect queries via the MongoDB profiler (default). Requires profiling to be enabled in PMM and in MongoDB. See [Configure the profiler query source](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.html#configure-the-profiler-query-source).
-- `mongolog` — collect queries from mongod log files. Requires [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html) to be enabled so that logs are written to `/data/db/logs/`. See [Configure the mongolog query source](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.html#configure-the-mongolog-query-source).
+- `profiler` — collect queries via the MongoDB profiler (default). Requires profiling to be enabled in PMM and in MongoDB. See [Configure the profiler query source](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md#configure-the-profiler-query-source).
+- `mongolog` — collect queries from mongod log files. Requires [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md) to be enabled so that logs are written to `/data/db/logs/`. See [Configure the mongolog query source](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md#configure-the-mongolog-query-source).
 
 If omitted, the Operator does not pass the `--query-source` flag and PMM uses the profiler method.
 
@@ -2358,7 +2358,7 @@ Number of consecutive unsuccessful tries of the readiness probe to be undertaken
 
 ## Search section
 
-The `search` section in the `deploy/cr.yaml` file contains configuration options for [Search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html) process called `mongot`.
+The `search` section in the `deploy/cr.yaml` file contains configuration options for [Search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md) process called `mongot`.
 
 ### `search.enabled`
 
@@ -2402,7 +2402,7 @@ Number of `mongot` pods per replica set or shard. Default: `1`. Per-replica-set 
 
 ### `search.storage.persistentVolumeClaim.resources.requests.storage`
 
-The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) size for `mongot` index data. Each `mongot` pod needs its own PVC, separate from the database storage. Refer to [Requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.html#availability-and-requirements) for guidance on estimating storage size search indexes based on your data set size. Starting with version 1.24.0, you can [increase this size](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself) on a running cluster.
+The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) size for `mongot` index data. Each `mongot` pod needs its own PVC, separate from the database storage. Refer to [Requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md#availability-and-requirements) for guidance on estimating storage size search indexes based on your data set size. Starting with version 1.24.0, you can [increase this size](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself) on a running cluster.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2564,7 +2564,7 @@ Number of seconds after which the readiness probe times out.
 
 ## Sharding Section
 
-The `sharding` section in the deploy/cr.yaml file contains configuration options for Percona Server for MondoDB [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.html).
+The `sharding` section in the deploy/cr.yaml file contains configuration options for Percona Server for MondoDB [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md).
 
 NOTE: sharding.configsvrReplSet create Kubernetes StatefulSets, and certain fields, such as spec.volumeClaimTemplates, are immutable after creation. Any subsequent changes to these fields in the sharding.configsvrReplSet configuration will not be applied to the existing StatefulSets. Such changes may require manual intervention, depending on the field being modified.
 
@@ -2634,7 +2634,7 @@ What to do with a Pod if it doesn’t satisfy the [Kubernetes Pod Topology Sprea
 
 ### `sharding.configsvrReplSet.externalNodes.host`
 
-The URL or IP address of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The URL or IP address of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -2642,7 +2642,7 @@ The URL or IP address of the [external config server instance](https://docs.perc
 
 ### `sharding.configsvrReplSet.externalNodes.port`
 
-The port number of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The port number of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2650,7 +2650,7 @@ The port number of the [external config server instance](https://docs.percona.co
 
 ### `sharding.configsvrReplSet.externalNodes.votes`
 
-The number of [votes](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The number of [votes](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2658,7 +2658,7 @@ The number of [votes](https://docs.mongodb.com/manual/reference/replica-configur
 
 ### `sharding.configsvrReplSet.externalNodes.priority`
 
-The [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html).
+The [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external config server instance](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2682,7 +2682,7 @@ The [Kubernetes Pod priority class](https://kubernetes.io/docs/concepts/scheduli
 
 ### `sharding.configsvrReplSet.env.name`
 
-The name of a custom environment variable for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a custom environment variable for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -2690,7 +2690,7 @@ The name of a custom environment variable for Config Server mongod containers (a
 
 ### `sharding.configsvrReplSet.env.value`
 
-The value of a custom environment variable for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The value of a custom environment variable for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -2698,7 +2698,7 @@ The value of a custom environment variable for Config Server mongod containers (
 
 ### `sharding.configsvrReplSet.envFrom.ConfigMapRef.name`
 
-The name of a ConfigMap from where environment variables will be loaded for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a ConfigMap from where environment variables will be loaded for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -2706,7 +2706,7 @@ The name of a ConfigMap from where environment variables will be loaded for Conf
 
 ### `sharding.configsvrReplSet.envFrom.secretRef.name`
 
-The name of a Secret from where environment variables will be loaded for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a Secret from where environment variables will be loaded for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example     |
 | ---------- | ----------- |
@@ -2834,7 +2834,7 @@ The inline hook script that you can apply to the config server replica set Pods 
 
 ### `sharding.configsvrReplSet.sidecars.image`
 
-Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Config Server Pods.
+Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Config Server Pods.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -2842,7 +2842,7 @@ Image for the [custom sidecar container](https://docs.percona.com/percona-operat
 
 ### `sharding.configsvrReplSet.sidecars.command`
 
-Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Config Server Pods.
+Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Config Server Pods.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -2850,7 +2850,7 @@ Command for the [custom sidecar container](https://docs.percona.com/percona-oper
 
 ### `sharding.configsvrReplSet.sidecars.args`
 
-Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Config Server Pods.
+Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Config Server Pods.
 
 | Value type | Example                                                                           |
 | ---------- | --------------------------------------------------------------------------------- |
@@ -2858,7 +2858,7 @@ Command arguments for the [custom sidecar container](https://docs.percona.com/pe
 
 ### `sharding.configsvrReplSet.sidecars.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for Config Server Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for Config Server Pods.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -2866,7 +2866,7 @@ Name of the [custom sidecar container](https://docs.percona.com/percona-operator
 
 ### `sharding.configsvrReplSet.sidecarVolumes.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Config Server Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Config Server Pods.
 
 | Value type | Example          |
 | ---------- | ---------------- |
@@ -2874,7 +2874,7 @@ Name of the [custom sidecar container](https://docs.percona.com/percona-operator
 
 ### `sharding.configsvrReplSet.sidecarVolumes.nfs.server`
 
-The hostname of the NFS server that will provide remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Config Server Pods.
+The hostname of the NFS server that will provide remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Config Server Pods.
 
 | Value type | Example                                 |
 | ---------- | --------------------------------------- |
@@ -2882,7 +2882,7 @@ The hostname of the NFS server that will provide remote filesystem to the [custo
 
 ### `sharding.configsvrReplSet.sidecarVolumes.nfs.path`
 
-The path on the NFS server that will be provided as a remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) volume for Config Server Pods.
+The path on the NFS server that will be provided as a remote filesystem to the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) volume for Config Server Pods.
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -2978,7 +2978,7 @@ Specifies whether Service for config servers should [route internal traffic to c
 
 ### `sharding.configsvrReplSet.expose.externalTrafficPolicy`
 
-Specifies whether Service for config servers [should route external traffic](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip) to cluster-wide (`Cluster`) or to node-local (`Local`) endpoints. It [can influence the load balancing effectiveness](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#connecting-from-outside-kubernetes).
+Specifies whether Service for config servers [should route external traffic](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip) to cluster-wide (`Cluster`) or to node-local (`Local`) endpoints. It [can influence the load balancing effectiveness](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#connecting-from-outside-kubernetes).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2994,7 +2994,7 @@ DNS label prefix for automatically generated hostnames for each per-Pod Service 
 
 Note
 
-The Operator owns `external-dns.alpha.kubernetes.io/hostname` and `/ttl` on Services marked with `percona.com/external-dns-managed: "true"`. Customize those values through this section; do not edit the annotations on the Service directly. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#how-the-operator-manages-external-dns-annotations).
+The Operator owns `external-dns.alpha.kubernetes.io/hostname` and `/ttl` on Services marked with `percona.com/external-dns-managed: "true"`. Customize those values through this section; do not edit the annotations on the Service directly. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#how-the-operator-manages-external-dns-annotations).
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -3066,7 +3066,7 @@ The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/stora
 
 ### `sharding.configsvrReplSet.volumeSpec.persistentVolumeClaim.volumeAttributesClassName`
 
-The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html) to learn more.
+The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs bound to MongoDB Pods. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to learn more.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -3106,7 +3106,7 @@ Hostnames for [Kubernetes host aliases](https://kubernetes.io/docs/tasks/network
 
 ### `sharding.configsvrReplSet.splitHorizons.CFGREPLICASET-POD-NAME.external`
 
-External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster. The Operator does not add this name to TLS certificates.
+External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster. The Operator does not add this name to TLS certificates.
 
 | Value type | Example               |
 | ---------- | --------------------- |
@@ -3114,7 +3114,7 @@ External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-m
 
 ### `sharding.configsvrReplSet.splitHorizons.CFGREPLICASET-POD-NAME.external-2`
 
-External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster. The Operator does not add this name to TLS certificates.
+External URI for [Split-horizon](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster. The Operator does not add this name to TLS certificates.
 
 | Value type | Example                |
 | ---------- | ---------------------- |
@@ -3186,7 +3186,7 @@ Custom configuration options for mongos. Please refer to the [official manual](h
 
 ### `sharding.mongos.env.name`
 
-The name of a custom environment variable for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a custom environment variable for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -3194,7 +3194,7 @@ The name of a custom environment variable for mongos containers (available since
 
 ### `sharding.mongos.env.value`
 
-The value of a custom environment variable for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The value of a custom environment variable for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -3202,7 +3202,7 @@ The value of a custom environment variable for mongos containers (available sinc
 
 ### `sharding.mongos.envFrom.configMapRef.name`
 
-The name of a ConfigMap from where environment variables will be loaded for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a ConfigMap from where environment variables will be loaded for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -3210,7 +3210,7 @@ The name of a ConfigMap from where environment variables will be loaded for mong
 
 ### `sharding.mongos.envFrom.secretRef.name`
 
-The name of a Secret from where environment variables will be loaded for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a Secret from where environment variables will be loaded for mongos containers (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example     |
 | ---------- | ----------- |
@@ -3418,7 +3418,7 @@ The inline hook script that you can apply to the `mongos` Pods before the main p
 
 ### `sharding.mongos.sidecars.image`
 
-Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for mongos Pods.
+Image for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for mongos Pods.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -3426,7 +3426,7 @@ Image for the [custom sidecar container](https://docs.percona.com/percona-operat
 
 ### `sharding.mongos.sidecars.command`
 
-Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for mongos Pods.
+Command for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for mongos Pods.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -3434,7 +3434,7 @@ Command for the [custom sidecar container](https://docs.percona.com/percona-oper
 
 ### `sharding.mongos.sidecars.args`
 
-Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for mongos Pods.
+Command arguments for the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for mongos Pods.
 
 | Value type | Example                                                                           |
 | ---------- | --------------------------------------------------------------------------------- |
@@ -3442,7 +3442,7 @@ Command arguments for the [custom sidecar container](https://docs.percona.com/pe
 
 ### `sharding.mongos.sidecars.name`
 
-Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.html) for mongos Pods.
+Name of the [custom sidecar container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md) for mongos Pods.
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -3546,7 +3546,7 @@ Specifies whether Services for the mongos instances should [route internal traff
 
 ### `sharding.mongos.externalTrafficPolicy`
 
-Specifies whether Service for the mongos instances [should route external traffic](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip) to cluster-wide (`Cluster`) or to node-local (`Local`) endpoints. It [can influence the load balancing effectiveness](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#connecting-from-outside-kubernetes).
+Specifies whether Service for the mongos instances [should route external traffic](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/#preserving-the-client-source-ip) to cluster-wide (`Cluster`) or to node-local (`Local`) endpoints. It [can influence the load balancing effectiveness](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#connecting-from-outside-kubernetes).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -3562,7 +3562,7 @@ DNS label prefix for automatically generated hostnames for each per-Pod Service 
 
 Note
 
-The Operator owns `external-dns.alpha.kubernetes.io/hostname` and `/ttl` on Services marked with `percona.com/external-dns-managed: "true"`. Customize those values through this section; do not edit the annotations on the Service directly. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.html#how-the-operator-manages-external-dns-annotations).
+The Operator owns `external-dns.alpha.kubernetes.io/hostname` and `/ttl` on Services marked with `percona.com/external-dns-managed: "true"`. Customize those values through this section; do not edit the annotations on the Service directly. See [How the Operator manages External DNS annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#how-the-operator-manages-external-dns-annotations).
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -3602,7 +3602,7 @@ Hostnames for [Kubernetes host aliases](https://kubernetes.io/docs/tasks/network
 
 ### `sharding.mongos.logs.persistentVolumeClaim.annotations`
 
-The [Kubernetes annotations](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/) metadata for the [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) that stores mongos logs when [persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html#for-mongos-pods) is enabled.
+The [Kubernetes annotations](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/) metadata for the [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims) that stores mongos logs when [persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#for-mongos-pods) is enabled.
 
 | Value type | Example                                                               |
 | ---------- | --------------------------------------------------------------------- |
@@ -3626,7 +3626,7 @@ The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/stora
 
 ### `sharding.mongos.logs.persistentVolumeClaim.volumeAttributesClassName`
 
-The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs that store mongos logs. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.html) to learn more.
+The name of the [volumeAttributesClassName](https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/) used to modify the provisioned PVCs that store mongos logs. See [How to configure VolumeAttributesClass for Persistent Volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to learn more.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -3642,7 +3642,7 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 
 ### `sharding.mongos.logs.persistentVolumeClaim.resources.requests.storage`
 
-The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) size for the PVC that stores mongos logs. Required when the `sharding.mongos.logs.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per mongos Pod. See [Resize storage yourself](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.html#resize-storage-yourself) to change it.
+The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) size for the PVC that stores mongos logs. Required when the `sharding.mongos.logs.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per mongos Pod. See [Resize storage yourself](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-yourself) to change it.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -3650,7 +3650,7 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 
 ## Roles section
 
-The `roles` section in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options [to configure custom MongoDB user roles via the Custom Resource](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#create-users-via-custom-resource).
+The `roles` section in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options [to configure custom MongoDB user roles via the Custom Resource](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#create-users-via-custom-resource).
 
 ### `roles.role`
 
@@ -3726,7 +3726,7 @@ An array of roles (with names of the role and the database) from which this role
 
 ## Users section
 
-The `users` section in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options [to configure custom MongoDB users via the Custom Resource](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#create-users-via-custom-resource).
+The `users` section in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options [to configure custom MongoDB users via the Custom Resource](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#create-users-via-custom-resource).
 
 ### `users.name`
 
@@ -3746,7 +3746,7 @@ Database that the user authenticates against.
 
 ### `users.passwordSecretRef.name`
 
-Name of the secret that contains the user’s password. If `passwordSecretRef` is not present, password will be [generated automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.html#create-users-manually).
+Name of the secret that contains the user’s password. If `passwordSecretRef` is not present, password will be [generated automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md#create-users-manually).
 
 | Value type | Example            |
 | ---------- | ------------------ |
@@ -3946,7 +3946,7 @@ Number of consecutive unsuccessful tries of the readiness probe to be undertaken
 
 ### `backup.storages.STORAGE-NAME.main`
 
-Marks the storage as main. All other storages you define are added as profiles. The Operator saves backups to all storages but it saves oplog chunks for point-in-time recovery only to the main storage. You can define only one storage as main. Read more about [multiple storages for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.html).
+Marks the storage as main. All other storages you define are added as profiles. The Operator saves backups to all storages but it saves oplog chunks for point-in-time recovery only to the main storage. You can define only one storage as main. Read more about [multiple storages for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -3970,7 +3970,7 @@ Enable or disable verification of the storage server TLS certificate. Disabling 
 
 ### `backup.storages.STORAGE-NAME.s3.credentialsSecret`
 
-The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials).
+The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md#use-temporary-credentials).
 
 | Value type | Example                     |
 | ---------- | --------------------------- |
@@ -4058,7 +4058,7 @@ The URL of the S3-compatible storage to be used. It is required for Minio storag
 
 ### `backup.storages.STORAGE-NAME.s3.serverSideEncryption.kmsKeyID`
 
-The [ID of the key stored in the AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#kms_keys) used by the Operator for [backups server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html)
+The [ID of the key stored in the AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#kms_keys) used by the Operator for [backups server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md)
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4066,7 +4066,7 @@ The [ID of the key stored in the AWS KMS](https://docs.aws.amazon.com/kms/latest
 
 ### `backup.storages.STORAGE-NAME.s3.serverSideEncryption.sseAlgorithm`
 
-The key management mode used for [backups server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html) with the encryption keys stored in [AWS KMS](https://aws.amazon.com/kms/) - `aws:kms` is the only supported value for now.
+The key management mode used for [backups server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md) with the encryption keys stored in [AWS KMS](https://aws.amazon.com/kms/) - `aws:kms` is the only supported value for now.
 
 | Value type | Example   |
 | ---------- | --------- |
@@ -4074,7 +4074,7 @@ The key management mode used for [backups server-side encryption](https://docs.p
 
 ### `backup.storages.STORAGE-NAME.s3.serverSideEncryption.sseCustomerAlgorithm`
 
-The key management mode for [backups server-side encryption with customer-provided keys](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html) - `AES256` is the only supported value for now.
+The key management mode for [backups server-side encryption with customer-provided keys](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md) - `AES256` is the only supported value for now.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -4082,7 +4082,7 @@ The key management mode for [backups server-side encryption with customer-provid
 
 ### `backup.storages.STORAGE-NAME.s3.serverSideEncryption.sseCustomerKey`
 
-The locally-stored base64-encoded custom encryption key used by the Operator for [backups server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.html) on S3-compatible storages.
+The locally-stored base64-encoded custom encryption key used by the Operator for [backups server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md) on S3-compatible storages.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4090,7 +4090,7 @@ The locally-stored base64-encoded custom encryption key used by the Operator for
 
 ### `backup.storages.STORAGE-NAME.minio.insecureSkipTLSVerify`
 
-Disables verification of the storage server TLS certificate. This enables data upload to S3-compatible storage with a self-issued certificate bypassing TLS verification for private. Read more about [using custom CA certificates for S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.html#configure-tls-verification-with-custom-certificates-for-s3-storage)
+Disables verification of the storage server TLS certificate. This enables data upload to S3-compatible storage with a self-issued certificate bypassing TLS verification for private. Read more about [using custom CA certificates for S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md#configure-tls-verification-with-custom-certificates-for-s3-storage)
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4098,7 +4098,7 @@ Disables verification of the storage server TLS certificate. This enables data u
 
 ### `backup.storages.STORAGE-NAME.minio.credentialsSecret`
 
-The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. Starting with version 1.24.0, it also contains the `AWS_SESSION_TOKEN` key, if your storage gives you temporary credentials, for example through MinIO Security Token Service. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.html#use-temporary-credentials).
+The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. Starting with version 1.24.0, it also contains the `AWS_SESSION_TOKEN` key, if your storage gives you temporary credentials, for example through MinIO Security Token Service. See [Use temporary credentials](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md#use-temporary-credentials).
 
 | Value type | Example                        |
 | ---------- | ------------------------------ |
@@ -4146,7 +4146,7 @@ Defines whether to use HTTP or HTTPS protocol for communication with the S3 stor
 
 ### `backup.storages.STORAGE-NAME.minio.caBundle.name`
 
-The name of the Secret that stores custom TLS certificates for TLS communication with S3 storage. See [Configure TLS verification with custom certificates for S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.html#configure-tls-verification-with-custom-certificates-for-s3-storage) for more information.
+The name of the Secret that stores custom TLS certificates for TLS communication with S3 storage. See [Configure TLS verification with custom certificates for S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md#configure-tls-verification-with-custom-certificates-for-s3-storage) for more information.
 
 | Value type | Example           |
 | ---------- | ----------------- |
@@ -4154,7 +4154,7 @@ The name of the Secret that stores custom TLS certificates for TLS communication
 
 ### `backup.storages.STORAGE-NAME.minio.caBundle.key`
 
-The custom CA certificate for TLS communication with S3 storage. See [Configure TLS verification with custom certificates for S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.html#configure-tls-verification-with-custom-certificates-for-s3-storage) for more information.
+The custom CA certificate for TLS communication with S3 storage. See [Configure TLS verification with custom certificates for S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md#configure-tls-verification-with-custom-certificates-for-s3-storage) for more information.
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -4180,7 +4180,7 @@ The path to the data directory in the bucket. If undefined, backups are stored i
 
 The [Kubernetes Secret](https://kubernetes.io/docs/concepts/configuration/secret/) with GCS credentials (service account email and JSON private key, or HMAC keys).
 
-This option is optional. Omit it when you use [GKE Workload Identity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.html#automate-access-to-google-cloud-storage-using-workload-identity).
+This option is optional. Omit it when you use [GKE Workload Identity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md#automate-access-to-google-cloud-storage-using-workload-identity).
 
 If both a Secret and Workload Identity are available, a defined `credentialsSecret` takes precedence.
 
@@ -4227,7 +4227,7 @@ The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret
 - `AZURE_STORAGE_ACCOUNT_NAME` and `AZURE_STORAGE_ACCOUNT_KEY`, or
 - `AZURE_STORAGE_CONNECTION_STRING` (available starting with version 1.24.0).
 
-If the Secret has a connection string, the Operator uses it and ignores the other two keys. See [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.html).
+If the Secret has a connection string, the Operator uses it and ignores the other two keys. See [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.md).
 
 | Value type | Example                   |
 | ---------- | ------------------------- |
@@ -4259,7 +4259,7 @@ The [private endpoint URL](https://learn.microsoft.com/en-us/azure/private-link/
 
 ### `backup.storages.STORAGE-NAME.oss.credentialsSecret`
 
-The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `ALIBABA_ACCESS_KEY_ID` and `ALIBABA_ACCESS_KEY_SECRET` keys. See [Alibaba Cloud OSS storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html) for setup steps.
+The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `ALIBABA_ACCESS_KEY_ID` and `ALIBABA_ACCESS_KEY_SECRET` keys. See [Alibaba Cloud OSS storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md) for setup steps.
 
 | Value type | Example                      |
 | ---------- | ---------------------------- |
@@ -4347,7 +4347,7 @@ The base delay before the first retry. Later retries use exponential backoff up 
 
 ### `backup.storages.STORAGE-NAME.oss.serverSideEncryption.secretName`
 
-The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) that stores the encryption key for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html#server-side-encryption). It must contain the `SSE_CUSTOMER_KEY` key. Use either `secretName` or [`encryptionKeyId`](#backupstoragesstorage-nameossserversideencryptionencryptionkeyid).
+The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) that stores the encryption key for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md#server-side-encryption). It must contain the `SSE_CUSTOMER_KEY` key. Use either `secretName` or [`encryptionKeyId`](#backupstoragesstorage-nameossserversideencryptionencryptionkeyid).
 
 | Value type | Example                          |
 | ---------- | -------------------------------- |
@@ -4355,7 +4355,7 @@ The [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret
 
 ### `backup.storages.STORAGE-NAME.oss.serverSideEncryption.encryptionMethod`
 
-The encryption method used for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html#server-side-encryption). Supported value: `sse`.
+The encryption method used for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md#server-side-encryption). Supported value: `sse`.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4363,7 +4363,7 @@ The encryption method used for [OSS server-side encryption](https://docs.percona
 
 ### `backup.storages.STORAGE-NAME.oss.serverSideEncryption.encryptionAlgorithm`
 
-The encryption algorithm used for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html#server-side-encryption). Use `AES256` for OSS-managed keys (SSE-OSS) or `KMS` for Alibaba Cloud Key Management Service (SSE-KMS).
+The encryption algorithm used for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md#server-side-encryption). Use `AES256` for OSS-managed keys (SSE-OSS) or `KMS` for Alibaba Cloud Key Management Service (SSE-KMS).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4371,7 +4371,7 @@ The encryption algorithm used for [OSS server-side encryption](https://docs.perc
 
 ### `backup.storages.STORAGE-NAME.oss.serverSideEncryption.encryptionKeyId`
 
-The ID of the customer master key in [Alibaba Cloud Key Management Service](https://www.alibabacloud.com/help/en/kms/product-overview/what-is-key-management-service) used for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.html#server-side-encryption). Use either `encryptionKeyId` or [`secretName`](#backupstoragesstorage-nameossserversideencryptionsecretname).
+The ID of the customer master key in [Alibaba Cloud Key Management Service](https://www.alibabacloud.com/help/en/kms/product-overview/what-is-key-management-service) used for [OSS server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md#server-side-encryption). Use either `encryptionKeyId` or [`secretName`](#backupstoragesstorage-nameossserversideencryptionsecretname).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4491,7 +4491,7 @@ The number of concurrent upload requests. Increasing this value is not recommend
 
 ### `backup.volumeMounts.mountPath`
 
-Mount path for the [remote backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.html).
+Mount path for the [remote backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md).
 
 | Value type | Example     |
 | ---------- | ----------- |
@@ -4499,7 +4499,7 @@ Mount path for the [remote backup storage](https://docs.percona.com/percona-oper
 
 ### `backup.volumeMounts.name`
 
-Name of the [remote backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.html).
+Name of the [remote backup storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md).
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -4507,7 +4507,7 @@ Name of the [remote backup storage](https://docs.percona.com/percona-operator-fo
 
 ### `backup.pitr.enabled`
 
-Enables or disables [point-in-time-recovery functionality](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.html).
+Enables or disables [point-in-time-recovery functionality](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4553,11 +4553,11 @@ The Operator passes your list to PBM unchanged, in every version, and PBM uses i
 
 If you don’t set this option, PBM uses its default order: hidden members first, then secondaries, the primary last. Starting with version 1.24.0, the Operator adds no priorities of its own. In earlier versions, it gave priority 0.5 to the primary and to external members, so backups ran on the secondaries of the local cluster.
 
-**External members.** In [cross-site deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.html), an [external member](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.html) can make backups when a PBM agent runs next to it, for example when the cluster at the other site has backups enabled. Starting with version 1.24.0, these members rank the same as local secondaries, so a backup can run in the other cluster. To keep backups in one cluster, give its members a higher priority. Priorities break incremental backups, so you can’t combine the two.
+**External members.** In [cross-site deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.md), an [external member](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md) can make backups when a PBM agent runs next to it, for example when the cluster at the other site has backups enabled. Starting with version 1.24.0, these members rank the same as local secondaries, so a backup can run in the other cluster. To keep backups in one cluster, give its members a higher priority. Priorities break incremental backups, so you can’t combine the two.
 
 Warning
 
-Don’t set this option if you use [physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.html#physical-incremental-backups). The Operator applies your priorities, and PBM chooses the member for each increment by them. The next increment can then run on another member than the base backup of its chain, and that increment fails. If you have set or changed priorities, remove them and start a new chain with an `incremental-base` backup.
+Don’t set this option if you use [physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-incremental-backups). The Operator applies your priorities, and PBM chooses the member for each increment by them. The next increment can then run on another member than the base backup of its chain, and that increment fails. If you have set or changed priorities, remove them and start a new chain with an `incremental-base` backup.
 
 | Value type | Example                                         |
 | ---------- | ----------------------------------------------- |
@@ -4653,7 +4653,7 @@ Enables or disables this exact backup.
 
 ### `backup.tasks.schedule`
 
-The scheduled time to make a backup, specified in the [crontab format](https://en.wikipedia.org/wiki/Cron) . The Operator runs the schedule itself. Starting with version 1.24.0, it can create one catch-up backup after a restart if it missed a scheduled time. See [If the Operator misses a scheduled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.html#if-the-operator-misses-a-scheduled-backup) for the conditions and exceptions.
+The scheduled time to make a backup, specified in the [crontab format](https://en.wikipedia.org/wiki/Cron) . The Operator runs the schedule itself. Starting with version 1.24.0, it can create one catch-up backup after a restart if it missed a scheduled time. See [If the Operator misses a scheduled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md#if-the-operator-misses-a-scheduled-backup) for the conditions and exceptions.
 
 | Value type | Example       |
 | ---------- | ------------- |
@@ -4719,7 +4719,7 @@ The backup compression level ([higher values result in better but slower compres
 
 ### `backup.tasks.type`
 
-The backup type. Can be `logical` (default), `physical`, `incremental`, `incremental-base`, or `external` (PVC snapshot). See [backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html#backup-types).
+The backup type. Can be `logical` (default), `physical`, `incremental`, `incremental-base`, or `external` (PVC snapshot). See [backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#backup-types).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -4739,7 +4739,7 @@ The `logcollector` section contains configuration options for [Fluent Bit Log Co
 
 ### `logcollector.enabled`
 
-Enables or disables [persistent logging with Fluent Bit](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.html).
+Enables or disables [persistent logging with Fluent Bit](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -4763,7 +4763,7 @@ Additional configuration options (see [Fluent Bit official documentation](https:
 
 ### `logcollector.env.name`
 
-The name of a custom environment variable for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a custom environment variable for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example  |
 | ---------- | -------- |
@@ -4771,7 +4771,7 @@ The name of a custom environment variable for the log collector sidecar containe
 
 ### `logcollector.env.value`
 
-The value of a custom environment variable for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The value of a custom environment variable for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -4779,7 +4779,7 @@ The value of a custom environment variable for the log collector sidecar contain
 
 ### `logcollector.envFrom.configMapRef.name`
 
-The name of a ConfigMap from where environment variables will be loaded for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a ConfigMap from where environment variables will be loaded for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example        |
 | ---------- | -------------- |
@@ -4787,7 +4787,7 @@ The name of a ConfigMap from where environment variables will be loaded for the 
 
 ### `logcollector.envFrom.secretRef.name`
 
-The name of a Secret from where environment variables will be loaded for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.html).
+The name of a Secret from where environment variables will be loaded for the log collector sidecar container (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md).
 
 | Value type | Example     |
 | ---------- | ----------- |
@@ -4797,7 +4797,7 @@ The name of a Secret from where environment variables will be loaded for the log
 
 A custom [Kubernetes liveness probe](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes) for the `logs` (Fluent Bit) sidecar container. When not set, the container has no liveness probe. A `tcpSocket` or `httpGet` probe on port `2020` requires the Fluent Bit HTTP server to be enabled via `logcollector.configuration`:
 
-```
+```yaml
 logcollector:
   enabled: true
   configuration: |
@@ -4831,7 +4831,7 @@ How often to perform the readiness probe (in seconds)
 
 A custom [Kubernetes readiness probe](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes) for the `logs` (Fluent Bit) sidecar container. When not set, the container has no readiness probe. A `tcpSocket` or `httpGet` probe on port `2020` requires the Fluent Bit HTTP server to be enabled via `logcollector.configuration` (`HTTP_Server On` under `[SERVICE]`):
 
-```
+```yaml
 logcollector:
   enabled: true
   configuration: |

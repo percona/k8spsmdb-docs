@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7192,7 +7192,7 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Clone the repository with all manifests and source code:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator
 <span class="nb">cd</span><span class="w"> </span>percona-server-mongodb-operator
 </code></pre></div>
 </li>
@@ -7201,13 +7201,13 @@ window.addEventListener('afterprint', (event) => {
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Three data-bearing sites</label><label for="__tabbed_1_2">PSA architecture</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MAIN</span><span class="o">=</span>main
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MAIN</span><span class="o">=</span>main
 <span class="nb">export</span><span class="w"> </span><span class="nv">REPLICA1</span><span class="o">=</span>replica1
 <span class="nb">export</span><span class="w"> </span><span class="nv">REPLICA2</span><span class="o">=</span>replica2
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MAIN</span><span class="o">=</span>main
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MAIN</span><span class="o">=</span>main
 <span class="nb">export</span><span class="w"> </span><span class="nv">REPLICA</span><span class="o">=</span>replica
 <span class="nb">export</span><span class="w"> </span><span class="nv">ARBITER</span><span class="o">=</span>arbiter
 </code></pre></div>
@@ -7220,13 +7220,13 @@ window.addEventListener('afterprint', (event) => {
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">Three data-bearing sites</label><label for="__tabbed_2_2">PSA architecture</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$MAIN</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$MAIN</span>
 kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$REPLICA1</span>
 kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$REPLICA2</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$MAIN</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$MAIN</span>
 kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$REPLICA</span>
 kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$ARBITER</span>
 </code></pre></div>
@@ -7236,7 +7236,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span clas
 </li>
 <li>
 <p>Deploy the Operator in each namespace. Replace <code>&lt;namespace&gt;</code> with each value you exported:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 </ol>
@@ -7257,7 +7257,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span clas
 <li><a href="expose.html#controlling-hostnames-in-replset-configuration">Expose</a> the replica set Pod so other sites can reach it. For example, via MCS <code>svc.clusterset.local</code>, or by using an externally reachable Service type such as <code>LoadBalancer</code>/<code>NodePort</code> and matching hostnames in TLS certificates.</li>
 </ul>
 <p>The sample configuration looks like this:</p>
-<div class="highlight"><span class="filename">cr-main.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">cr-main.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main-cluster</span>
@@ -7285,12 +7285,12 @@ kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span clas
 </li>
 <li>
 <p>Deploy the Main site:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-main.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-main.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span>
 </code></pre></div>
 </li>
 <li>
 <p>Wait until the cluster reports <code>Ready</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>main-cluster<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span><span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>state:
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>main-cluster<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span><span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>state:
 </code></pre></div>
 <p>Expected output: <code>state: Ready</code>.</p>
 </li>
@@ -7299,7 +7299,7 @@ kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span clas
 <p>All replica set sites must share the same user credentials and TLS certificates. For this reason, export them from the main site and create the corresponding Secrets on the replica sites. Follow the steps in the <a href="replication-main.html#export-the-cluster-secrets-and-certificates-to-be-copied-from-main-to-replica">Export the Secrets</a> section.</p>
 <p>Also, update the namespace in each Secret to point to the target namespace. Depending on the topology you chose, the target namespaces are: <code>$REPLICA1</code>/<code>$REPLICA2</code> for the replica clusters, or <code>$REPLICA</code>/ <code>$ARBITER</code> for the PSA. </p>
 <p>Replace the <code>&lt;target-namespace&gt;</code>, <code>&lt;cluster-name&gt;-&lt;secret-name&gt;</code> placeholders as needed in the following command:</p>
-<div class="highlight"><pre><span></span><code>```bash
+<div class="language-text highlight"><pre><span></span><code>```bash
 sed -i.bak "s/namespace: $MAIN/namespace: $REPLICA/" "&lt;cluster-name&gt;-&lt;secret-name&gt;.yaml"
 ```
 </code></pre></div>
@@ -7354,7 +7354,7 @@ sed -i.bak "s/namespace: $MAIN/namespace: $REPLICA/" "&lt;cluster-name&gt;-&lt;s
 <ol>
 <li>
 <p>Apply the Secret files you prepared for that site:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica1-cluster-mongodb-encryption-key.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica1-cluster-mongodb-encryption-key.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica1-cluster-secrets.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica1-cluster-ssl-internal.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>replica1-cluster-ssl.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
@@ -7372,7 +7372,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <li>Expose the Pod the same way you exposed the Main site member</li>
 </ul>
 <p>Here’s the example configuration for the <code>replica1-cluster</code>:</p>
-<div class="highlight"><span class="filename">cr-replica1.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">cr-replica1.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">replica1-cluster</span>
@@ -7403,7 +7403,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 </li>
 <li>
 <p>Deploy the site:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-replica1.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-replica1.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$REPLICA1</span>
 </code></pre></div>
 </li>
 <li>
@@ -7413,7 +7413,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <h3 id="add-replica-sites-to-the-main-site">Add replica sites to the Main site<a data-markdown-ignore class="headerlink" href="#add-replica-sites-to-the-main-site" title="Permanent link">¶</a></h3>
 <p>On the Main site, register both Replica members under <code>replsets.externalNodes</code> as voting members (<code>votes: 1</code>, <code>priority: 1</code>).</p>
 <p>Specify endpoints as <code>&lt;pod-name&gt;.&lt;service-name&gt;.&lt;namespace&gt;.svc.cluster.local:27017</code> (the service name is typically <code>&lt;cluster-name&gt;-&lt;replset-name&gt;</code>). Confirm endpoint names with <code>kubectl get pods</code> and <code>kubectl get svc</code> on each site. If you use MCS or external hostnames, use those reachable names instead and include them in TLS certificates.</p>
-<div class="highlight"><span class="filename">cr-main.yaml</span><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">cr-main.yaml</span><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">externalNodes</span><span class="p">:</span>
@@ -7425,7 +7425,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <span class="w">    </span><span class="nt">priority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </code></pre></div>
 <p>Apply the updated Main site Custom Resource:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-main.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-main.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span>
 </code></pre></div>
 <h2 id="deploy-primary-secondary-arbiter-across-sites">Deploy Primary-Secondary-Arbiter across sites<a data-markdown-ignore class="headerlink" href="#deploy-primary-secondary-arbiter-across-sites" title="Permanent link">¶</a></h2>
 <p>Use this layout when you want <strong>two data-bearing sites</strong> and a third site that only participates in elections. This third site hosts the <a href="arbiter.html">arbiter</a> node that stores no data and cannot become primary.  The arbiter breaks election ties so the replica set keeps an odd number of voters.</p>
@@ -7470,7 +7470,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 Create the Secrets from the files you created for the <code>replica-cluster</code>.</p>
 <p>Use the <code>$REPLICA</code> namespace and the cluster name <code>replica-cluster</code>. Apply the corresponding Secret files, set <code>unmanaged: true</code>, <code>backup.enabled: false</code>, <code>replsets.size: 1</code>, and expose the Pod.</p>
 <p>The example configuration is:</p>
-<div class="highlight"><span class="filename">cr-replica.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">cr-replica.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">replica-cluster</span>
@@ -7503,7 +7503,7 @@ Create the Secrets from the files you created for the <code>replica-cluster</cod
 <ol>
 <li>
 <p>Apply the arbiter site Secrets:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>arbiter-cluster-mongodb-encryption-key.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>arbiter-cluster-mongodb-encryption-key.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>arbiter-cluster-secrets.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>arbiter-cluster-ssl-internal.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
 kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>arbiter-cluster-ssl.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
@@ -7522,7 +7522,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <li>Secrets created in the previous step</li>
 </ul>
 <p>Example configuration:</p>
-<div class="highlight"><span class="filename">cr-arbiter.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">cr-arbiter.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">arbiter-cluster</span>
@@ -7551,7 +7551,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-arbiter.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-arbiter.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ARBITER</span>
 </code></pre></div>
 <p>The arbiter Pod is named <code>{cluster}-{replset}-arbiter-0</code> (for example, <code>arbiter-cluster-rs0-arbiter-0</code>).</p>
 </li>
@@ -7563,7 +7563,7 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <li>The arbiter site’s <strong>arbiter Pod</strong> (not its data Pod) with <code>arbiterOnly: true</code>, <code>votes: 1</code>, and <code>priority: 0</code>.</li>
 </ul>
 <p>Specify the member’s endpoints in the format <code>&lt;pod-name&gt;.&lt;service-name&gt;.&lt;namespace&gt;.svc.cluster.local:27017</code> (the service name is typically <code>&lt;cluster-name&gt;-&lt;replset-name&gt;</code>). To get the endpoint, run <code>kubectl get psmdb</code> on each site and check the output.</p>
-<div class="highlight"><span class="filename">cr-main.yaml</span><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<div class="language-yaml highlight"><span class="filename">cr-main.yaml</span><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
 <span class="w">  </span><span class="nt">size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">  </span><span class="nt">externalNodes</span><span class="p">:</span>
@@ -7580,14 +7580,14 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <ol>
 <li>
 <p>Get the <code>databaseAdmin</code> password from the Main site:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>main-cluster-secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.data.MONGODB_DATABASE_ADMIN_PASSWORD}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>main-cluster-secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.data.MONGODB_DATABASE_ADMIN_PASSWORD}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode
 </code></pre></div>
 </li>
 <li>
 <p>Connect to the Main site Pod and list members:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>main-cluster-rs0-0<span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span>-u<span class="w"> </span>databaseAdmin<span class="w"> </span>-p<span class="w"> </span>&lt;dbAdminPassword&gt;
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$MAIN</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>main-cluster-rs0-0<span class="w"> </span>--<span class="w"> </span>mongosh<span class="w"> </span>-u<span class="w"> </span>databaseAdmin<span class="w"> </span>-p<span class="w"> </span>&lt;dbAdminPassword&gt;
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>rs.status().members
+<div class="language-text highlight"><pre><span></span><code>rs.status().members
 </code></pre></div>
 </li>
 </ol>

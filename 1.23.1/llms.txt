@@ -1,4 +1,4 @@
-# Percona Operator for MongoDB
+# Percona Operator for MongoDB 1.23.1
 
 > Percona Operator for MongoDB deploys and manages Percona Server for MongoDB replica sets and sharded clusters on Kubernetes, with backups, scaling, upgrades and monitoring.
 
@@ -6,205 +6,205 @@ Each page below is also available as markdown. For the documentation of all Perc
 
 ## Overview
 
-- [Welcome](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/index.md)
-- [Get help from Percona](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-help.md)
+- [Welcome](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/index.md): The Percona Operator for MongoDB runs and manages Percona Server for MongoDB inside Kubernetes for you. You describe the database you want (for example how many nodes, where to store backups), and…
+- [Get help from Percona](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-help.md): Our documentation guides are packed with information, but they can’t cover everything you need to know about Percona Operator for MongoDB. They also won’t cover every scenario you might come across.…
 
 ## About
 
-- [Design and architecture](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture.md)
-- [Who owns what](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-responsibilities.md)
-- [Operator responsibilities by area](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator-boundaries.md)
-- [How the Operator reacts to changes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-reconciliation.md)
-- [Key workflows](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-workflows.md)
-- [Health checks and probes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md)
-- [Comparison with other solutions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/compare.md)
-- [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md)
+- [Design and architecture](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture.md): This section explains how Percona Operator for MongoDB is built: what runs in your Kubernetes cluster, which component is responsible for what, and how the pieces interact. Read it to build a mental…
+- [Design and architecture: Who owns what](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-responsibilities.md): When something happens in the cluster, the question is which layer reacts: the Operator, Percona Server for MongoDB, Kubernetes, or you. This page answers it at a glance. For the detail of what you…
+- [Design and architecture: Operator responsibilities by area](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator-boundaries.md): For each area, this page lists what the Operator does, what you still do, and which manual actions can damage a running cluster. For the layers, the events that trigger each one, and a table of all…
+- [Design and architecture: How the Operator reacts to changes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-reconciliation.md): This page explains what the Operator does after you change the Custom Resource: when it acts, in which order, which changes restart Pods, and what the cluster status tells you while the change is…
+- [Design and architecture: Key workflows](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-workflows.md): This page describes the main workflows of the Operator step by step: how it builds and maintains the replica sets, what happens when a primary fails, and how backups, point-in-time recovery and…
+- [Design and architecture: Health checks and probes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md): Kubernetes decides whether a container is healthy by running probes: small checks it runs on a schedule. It acts on the results without asking the Operator or MongoDB:
+- [Comparison with other solutions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/compare.md): There are multiple ways to deploy and manage MongoDB in Kubernetes. Here we will focus on comparing the following open source solutions:
+- [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md): This page describes known limitations of Percona Operator for MongoDB. Understanding these constraints helps you plan deployments and avoid unexpected behavior.
 
 ## Features
 
-- [Features](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/features.md)
-- [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md)
-- [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md)
-- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md)
-- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
-- [Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.md)
-- [Monitoring and observability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring-observability.md)
-- [Search and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md)
-- [Data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md)
-- [Networking and external access](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md)
-- [Customization and extensibility](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/customization.md)
+- [Features](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/features.md): The Percona Operator for MongoDB is a Kubernetes-native controller that automatically manages the full lifecycle of Percona Server for MongoDB clusters. The Operator offloads your teams from manual…
+- [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md): The Operator runs Percona Server for MongoDB as a replica set. The topology you choose decides how many node failures the cluster survives, how it scales, and how clients reach it. This page explains…
+- [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md): The Operator uses Percona Backup for MongoDB (PBM) to back up and restore Percona Server for MongoDB. PBM runs as a sidecar in your database Pods.
+- [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md): MongoDB is built for distributed resilience — and Percona Operator for MongoDB unlocks that power across clusters and regions.
+- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md): A cluster rarely stays the size you first deployed it at. This page covers the three ways the Operator lets you change the size of a cluster - members, resources and disks - and which of them need…
+- [Security](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security.md): Securing a cluster comes down to four independent decisions: who may connect, how they prove it, how traffic is protected in transit, and how data is protected on disk. This page covers what you…
+- [Monitoring and observability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring-observability.md): Knowing that a cluster is healthy takes three different signals: database metrics and query performance, the state of the Kubernetes objects underneath, and the logs the components write. The…
+- [Search and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md): Percona Search for MongoDB is a search engine that enables you to run vector search and full-text search queries in Percona Server for MongoDB managed by the Operator.
+- [Data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md): Percona ClusterSync for MongoDB (PCSM) is a data migration and replication tool for MongoDB deployments. It clones existing data from source MongoDB deployment to target one and uses MongoDB change…
+- [Networking and external access](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md): The Operator provides entry points for accessing the database by client applications in several scenarios. In all cases, the cluster is exposed using regular Kubernetes Service objects, which the…
+- [Customization and extensibility](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/customization.md): The default Custom Resource is meant to be a good starting point, not a straitjacket. This page collects the ways to change the Operator’s behavior when your environment needs something the defaults…
 
 ## Try the Operator
 
-- [Try the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md)
-- [Quick install](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md)
-- [Connect and insert sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect.md)
-- [Take your first backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.md)
-- [Restore sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.md)
-- [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md)
-- [What&rsquo;s next for operators](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/what-next-operations.md)
+- [Try the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/quickstart.md): This section takes a cluster from nothing to running, monitored, and backed up. Follow it in order the first time; each step assumes the one before it.
+- [Quick install](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md): Percona Operator for MongoDB is a special type of controller introduced to automate deployment and management of Percona Server for MongoDB in Kubernetes. The Operator extends the Kubernetes API with…
+- [Connect and insert sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect.md): In this tutorial, you connect to the Percona Server for MongoDB cluster you deployed previously, then insert some sample data so later steps have something to work with.
+- [Take your first backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-tutorial.md): In this tutorial you will learn how to make a logical backup of your data manually. To learn more about backup types and storages, see Backup and restore.
+- [Restore sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-tutorial.md): Now that you have a backup, verify you can actually restore from it — this is worth confirming before you need it for real. In this tutorial you deliberately remove the sample data you inserted…
+- [Delete the Operator and database](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/delete.md): You may have different reasons to clean up your Kubernetes environment: moving from trial deployment to a production one, testing experimental configurations and the like. In either case, you need to…
+- [What&rsquo;s next for operators](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/what-next-operations.md): The cluster is running. These are the tasks that keep it running.
 
 ## Integrate your application
 
-- [Get a cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-a-cluster.md)
-- [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.md)
-- [Get credentials for your app](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.md)
-- [Connect from your laptop or CI](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-outside.md)
-- [Connection examples (Node, Python, Go)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.md)
-- [Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.md)
-- [What&rsquo;s next for developers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/what-next.md)
+- [Get a cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-a-cluster.md): You need a running Percona Server for MongoDB cluster before you can connect your application. Choose one of the options below.
+- [Connect your application](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-app.md): The Operator creates Kubernetes Secrets with ready-to-use MongoDB connection strings. Use those URIs in your application instead of building the connection string by hand. Any MongoDB driver accepts…
+- [Get credentials for your app](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-credentials.md): When the Operator creates a database cluster, it creates the Secret with the admin user credentials. This Secret is referenced in the .spec.secrets.users option in the Custom Resource. Read more…
+- [Connect from your laptop or CI](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect-from-outside.md): If your application runs outside the Kubernetes cluster (for example on your laptop, in a CI pipeline, or in another cluster), it cannot use the internal DNS names like…
+- [Connection examples (Node, Python, Go)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-examples.md): The examples below connect and run a simple operation with the official MongoDB drivers for Node.js, Python, and Go.
+- [Troubleshoot connection issues](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-connection.md): Use this page when your application cannot connect to Percona Server for MongoDB. For cluster or Operator issues (pods not starting, backups failing, and so on), see Troubleshooting.
+- [What&rsquo;s next for developers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/what-next.md): You have an application talking to the database. These are the things worth doing before you call it production-ready.
 
 ## Installation
 
-- [Single-namespace and multi-namespace deployment modes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.md)
-- [System requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md)
-- [Minikube](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.md)
-- [Google Kubernetes Engine (GKE)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md)
-- [Amazon Elastic Kubernetes Service (AWS EKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.md)
-- [Microsoft Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md)
-- [Rancher Kubernetes Engine (RKE2)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/rke2.md)
-- [From Helm charts](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md)
-- [Using manifests](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md)
-- [Install the database with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md)
-- [Install on OpenShift](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/openshift.md)
-- [Install in multi-namespace (cluster-wide) mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md)
-- [Install with OpenEverest](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/everest.md)
-- [Verify the cluster operation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/verify-cluster.md)
+- [Plan your installation: Single-namespace and multi-namespace deployment modes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.md): Before you install the Percona Operator for MongoDB, choose how it will be scoped: to a single Kubernetes namespace or to multiple namespaces. That choice determines which installation steps you…
+- [Plan your installation: System requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/System-Requirements.md): The Operator was developed and tested with Percona Server for MongoDB 7.0.43-23, 8.0.32-14 and 8.3.13-4. Other options may also work but have not been tested. The Operator 1.23.1 also uses Percona…
+- [Create a Kubernetes cluster: Minikube](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/minikube.md): This guide walks you through creating a local Kubernetes cluster with Minikube. Minikube runs Kubernetes on Linux, Windows, or macOS using a hypervisor (VirtualBox, KVM/QEMU, VMware Fusion, Hyper-V).…
+- [Create a Kubernetes cluster: Google Kubernetes Engine (GKE)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md): This guide walks you through creating a Kubernetes cluster on Google Kubernetes Engine (GKE). The document assumes some experience with the platform. For more information on the GKE, see the…
+- [Create a Kubernetes cluster: Amazon Elastic Kubernetes Service (AWS EKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.md): This guide walks you through creating a Kubernetes cluster on Amazon Elastic Kubernetes Service (EKS). The document assumes some experience with the platform. For more information on the EKS, see the…
+- [Create a Kubernetes cluster: Microsoft Azure Kubernetes Service (AKS)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md): This guide walks you through creating a Kubernetes cluster on Microsoft Azure Kubernetes Service (AKS). The document assumes some experience with the platform.
+- [Create a Kubernetes cluster: Rancher Kubernetes Engine (RKE2)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/rke2.md): This guide walks you through creating a Kubernetes cluster on Rancher Kubernetes Engine (RKE2). RKE2 is a CNCF-certified Kubernetes distribution that you can run standalone or manage with the Rancher…
+- [Install in a single namespace: From Helm charts](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md): Helm is the package manager for Kubernetes. A Helm chart is a package that contains all the necessary resources to deploy an application to a Kubernetes cluster.
+- [Install in a single namespace: Using manifests](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubernetes.md)
+- [Install in a single namespace: Install the database with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md): You can customize the configuration of Percona Server for MongoDB and install it with customized parameters.
+- [Install in a single namespace: Install on OpenShift](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/openshift.md): Percona Operator for MongoDB is a Red Hat Certified Operator. This means that Percona Operator is portable across hybrid clouds and fully supports the Red Hat OpenShift lifecycle.
+- [Install in multi-namespace (cluster-wide) mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md): This document walks you through installing the Operator and Percona Server for MongoDB in multi-namespace (cluster-wide) mode with default parameters.
+- [Install with OpenEverest](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/everest.md): OpenEverest is an open source cloud-native database platform and a CNCF Sandbox project that helps developers deploy code faster, scale deployments rapidly, and reduce database administration…
+- [Verify the cluster operation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/verify-cluster.md): Give the cluster a few minutes to initialize. Once kubectl get psmdb -n <namespace> shows the status as ready, you can connect to the database.
 
 ## Upgrade and version management
 
-- [Upgrade and version management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)
-- [How crVersion works](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md)
-- [Upgrade CRD and the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md)
+- [Upgrade and version management](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md): Use this page to understand how upgrades work, check compatibility before you start, and pick the right procedure.
+- [How crVersion works](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crversion.md): Use this page to understand what the Operator does with each crVersion value before you change it.
+- [Upgrade CRD and the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md): To update the Operator, you need to update the Custom Resource Definition (CRD) and the Operator deployment. Also we recommend to update the Kubernetes database cluster configuration by updating the…
 - [Upgrade the Operator and CRD manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.md)
-- [Upgrade the Operator and CRD with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md)
+- [Upgrade the Operator and CRD with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md): If you have installed the Operator using Helm, you can upgrade the Operator with the helm upgrade command.
 - [Upgrade the Operator and CRD on OpenShift via Operator Lifecycle Manager (OLM)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md)
-- [Apply security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.md)
+- [Apply security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.md): The Operator has access to your cluster’s credentials and other sensitive configuration. A vulnerability in the Operator image is a path to that data, even when your MongoDB cluster itself is fully…
 - [Upgrade Percona Server for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md)
 - [Upgrade to a specific version](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-set-version.md)
 - [Automatic minor upgrade to the latest / recommended version](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-automatic.md)
-- [Major version automated upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.md)
-- [Manual upgrades of Percona Server for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-manually.md)
+- [Major version automated upgrades](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-major.md): Major version upgrade is moving from the current major version to the next one. For example, from 8.0.x to 8.3.x.
+- [Manual upgrades of Percona Server for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-manually.md): The default and recommended way to upgrade the database cluster is using the Smart Update strategy. The Operator controls how objects are updated and restarts the Pods in a proper order during the…
 - [Upgrade Percona Server for MongoDB on OpenShift](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-openshift.md)
 
 ## User guides
 
-- [Sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md)
-- [Arbiter, non-voting and hidden nodes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md)
-- [Control Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md)
-- [Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md)
-- [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md)
-- [Configure storage for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md)
-- [Amazon S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md)
-- [MinIO and S3-compatible storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md)
-- [Google Cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md)
-- [Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.md)
-- [Alibaba Cloud OSS storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md)
-- [Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.md)
-- [Remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md)
-- [Enable point-in-time recovery (PITR)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md)
-- [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md)
-- [Scheduled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md)
-- [On-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md)
-- [Cancel a running backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md)
-- [Use PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md)
-- [Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md)
-- [Restore from a PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md)
-- [Enable server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md)
-- [Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md)
-- [Restore a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md)
-- [Multiple storages for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md)
-- [Delete the unneeded backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md)
-- [Plan your deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-plan-deployment.md)
-- [Multi-cluster Services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.md)
-- [Enable Multi-cluster Services on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md)
-- [Enable Multi-cluster Services on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-eks.md)
-- [Apply MCS to an existing cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-apply-mcs-existing.md)
-- [Configure Main site for replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md)
-- [Configure Replica site for replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-replica.md)
-- [Interconnect sites](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.md)
-- [Fail over workload to the Replica site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-failover.md)
-- [Backups with cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.md)
-- [Splitting replica set across multiple data centers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md)
-- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md)
-- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
-- [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)
-- [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md)
-- [Monitor the database with PMM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md)
-- [Monitor Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitor-kubernetes.md)
-- [Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md)
-- [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md)
-- [Manage users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/users.md)
-- [Application-level (unprivileged) users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md)
-- [System users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.md)
-- [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md)
-- [Manage system users with Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md)
-- [Configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md)
-- [Transport encryption (TLS/SSL)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md)
-- [Configure TLS using cert-manager](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md)
-- [Generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md)
-- [Update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md)
-- [Configure the TLS certificate management policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-management-policy.md)
-- [Disable TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.md)
-- [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md)
-- [Configure encryption using an encryption key Secret](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.md)
-- [without TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault.md)
-- [with TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault-tls.md)
-- [OpenLDAP integration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md)
-- [OIDC authentication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.md)
-- [Disable authentication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-disable.md)
-- [Disable localhost authentication bypass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-bypass-localhost.md)
-- [Configure search and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.md)
-- [Set up and use PCSM for data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md)
-- [Use backups to move an external database to Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-move-from-external-db.md)
-- [Change MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md)
-- [Percona Backup for MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options-pbm.md)
-- [Add sidecar containers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md)
-- [Extend startup logic (hook script)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/hookscript.md)
-- [Operator environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md)
-- [Cluster component environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-cluster.md)
-- [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md)
-- [Labels and annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.md)
-- [Configure concurrent reconciliation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/reconciliation-concurrency.md)
-- [Use a private registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md)
-- [Pause or resume the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.md)
+- [High availability and topology: Sharding](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md)
+- [High availability and topology: Arbiter, non-voting and hidden nodes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md): A Percona Server for MongoDB replica set is a group of mongod instances that hold the same data, so the cluster survives the loss of any single member. One member is primary and accepts all writes…
+- [High availability and topology: Control Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md): The Operator does a good job of automatically assigning new Pods to nodes to achieve balanced distribution across the cluster. There are situations when you must ensure that Pods land on specific…
+- [Backup and restore: Backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md): The Operator makes four types of backups with Percona Backup for MongoDB (PBM). They differ in what they copy, where the copy is stored and which restores they support. You choose the type with the…
+- [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md): Use this path when you are ready to set up backups and restores. To learn more about backup types, storage, or whether you need point-in-time recovery, start with Backup and restore.
+- [Configure storage for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage.md): Backup storage is defined in the backup.storages subsection of the Custom Resource, in the deploy/cr.yaml configuration file. Each entry needs a type, the settings for that type, and a way to…
+- [Backup and restore: Configure storage for backups: Amazon S3 storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-s3.md): To use Amazon S3 storage service for backups, you need the following:
+- [Backup and restore: Configure storage for backups: MinIO and S3-compatible storages](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-minio.md): Use the minio storage type for MinIO and other S3-compatible storages. It helps with connectivity and compatibility issues when your S3 implementation doesn’t support SigV4 or requires endpoint…
+- [Backup and restore: Configure storage for backups: Google Cloud storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-gcp.md): To use Google Cloud Storage (GCS) as an object store for backups, you need the following:
+- [Backup and restore: Configure storage for backups: Microsoft Azure Blob storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-azure.md): To store backups in Azure Blob storage, you create a Secret with your Azure Storage credentials and reference it in the backup.storages subsection of the Custom Resource.
+- [Backup and restore: Configure storage for backups: Alibaba Cloud OSS storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oss.md): If you operate in the Asia-Pacific or China region, or already run workloads on Alibaba Cloud, you can use Alibaba Cloud Object Storage Service (OSS) as the remote backup storage. This way you can…
+- [Backup and restore: Configure storage for backups: Oracle Cloud Infrastructure Object Storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-oci.md): To use Oracle Cloud Infrastructure (OCI) Object Storage as an object store for backups, you need the following:
+- [Backup and restore: Configure storage for backups: Remote file server](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-storage-filesystem.md): You can use the filesystem backup storage type to mount a remote file server to a local directory as a sidecar volume, and make Percona Backup for MongoDB use this directory as a storage for backups.
+- [Enable point-in-time recovery (PITR)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md): Point-in-time recovery rolls the cluster back to a specific date and time. The Operator restores a full backup, then applies oplog on top of it. For what PITR supports and when to use it, see…
+- [Backup and restore: Enable point-in-time recovery (PITR): Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md): Use this guide to run a point-in-time recovery (PITR): recover the cluster to a specific date and time, or to the latest restorable transaction. The Operator restores a backup, then replays oplog up…
+- [Backup and restore: Make a backup: Scheduled backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-scheduled.md): You can automate the backup process with scheduled backups. Define a schedule and the Operator runs backups automatically according to it. This provides reliability and efficiency to your backups…
+- [Backup and restore: Make a backup: On-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md): An on-demand backup is a backup that you start manually at any time. You create a Backup resource and the Operator uses it to make a backup. A backup can be any of the supported backup types.
+- [Backup and restore: Make a backup: Cancel a running backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-cancel.md): You can cancel a backup that is still in progress. For example, cancel it to free the cluster for maintenance or to stop a backup you started with the wrong storage or type. To cancel a backup, add…
+- [Use PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md): Starting with version 1.23.0, you can back up and restore using Kubernetes volume snapshots. A snapshot is a point-in-time copy of a Persistent Volume Claim created through the Volume Snapshot API.…
+- [Backup and restore: Use PVC snapshots: Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md): This guide provides step-by-step instructions for configuring and using Persistent Volume Claim (PVC) Snapshots with Percona Operator for MongoDB.
+- [Backup and restore: Use PVC snapshots: Restore from a PVC snapshot](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md): Once you configure PVC snapshots, you can use them for backups and restores.
+- [Backup and restore: Enable server-side encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-encryption.md): Encrypting database backups is done separately for physical and logical backups. Physical backups are encrypted if data-at-rest encryption is turned on. Logical backups need to be encrypted on the…
+- [Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md): You can restore a backup:
+- [Backup and restore: Restore from a backup: Restore a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md): You can restore a single collection from a full logical backup under a different database and/or collection name. The Operator remaps the namespace during the restore: the source collection stays in…
+- [Multiple storages for backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/multi-storage.md): You can define several storage locations for backups. The Operator treats one of them as the main storage and the rest as profiles:
+- [Backup and restore: Delete the unneeded backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md): You can delete backups in the following way:
+- [Disaster recovery and multi-site: Plan your deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-plan-deployment.md)
+- [Multi-cluster Services](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.md): Multi-cluster Services (MCS) is a cross-cluster discovery and invocation mechanism that uses the existing Service object.
+- [Disaster recovery and multi-site: Multi-cluster Services: Enable Multi-cluster Services on GKE](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-gke.md): This document provides instructions how to enable multi-cluster Services on GKE. To learn more about multi-cluster services concept, see Multi-cluster Services.
+- [Disaster recovery and multi-site: Multi-cluster Services: Enable Multi-cluster Services on EKS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs-eks.md): The AWS Cloud Map MCS Controller is an open-source Kubernetes controller that implements the Multi-Cluster Services API using AWS Cloud Map as the backend. It allows services exported from one…
+- [Disaster recovery and multi-site: Multi-cluster Services: Apply MCS to an existing cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-apply-mcs-existing.md): You can turn on MCS for the already-existing non-MCS cluster. To do this:
+- [Disaster recovery and multi-site: Deployment: Configure Main site for replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-main.md): This guide shows you how to set up the Main Percona Server for MongoDB site for a multi-cluster deployment. The steps focus on Kubernetes with multi-cluster Services enabled on Google Kubernetes…
+- [Disaster recovery and multi-site: Deployment: Configure Replica site for replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-replica.md): When the Operator creates a new cluster, a lot of things are happening, such as electing the Primary, generating certificates, and picking specific names. This should not happen on the Replica site.…
+- [Disaster recovery and multi-site: Deployment: Interconnect sites](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-interconnect.md): At this step, you should let the clusters know about each other and interconnect them for replication. To do so, you need to add the Replica site’s nodes as external nodes for the Main site. In the…
+- [Disaster recovery and multi-site: Deployment: Fail over workload to the Replica site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-failover.md): Failing over services to the Replica site ensures your applications remain available if the Main site needs maintenance or becomes unavailable. You might need to do this during planned maintenance…
+- [Disaster recovery and multi-site: Deployment: Backups with cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.md): Before the Operator version 1.19.0 Backups were supported for the primary (managed) cluster only. Now backups can be taken on primary and replica clusters.
+- [Disaster recovery and multi-site: Deployment: Splitting replica set across multiple data centers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md): Splitting a replica set over multiple Kubernetes clusters gives you a fault-tolerant system where members live in different data centers.
+- [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md): One of the great advantages brought by Kubernetes is the ease of an application scaling. Scaling a Deployment up or down ensures new Pods are created and set to available Kubernetes nodes.
+- [Scaling and storage: Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md): The Operator stores the database data, and optionally mongos logs and search indexes, on PersistentVolumeClaims (PVCs). When a volume runs out of space, you can make it bigger without downtime.
+- [Scaling and storage: Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md): Among the wide rage of volume types, supported by Kubernetes, there are two volume types which allow Pod containers to access part of the local filesystem on the node the emptyDir and hostPath.
+- [Scaling and storage: Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md): A VolumeAttributesClass is a Kubernetes resource that enables you to modify the attributes of an existing Persistent Volume (PV) without recreating it.
+- [Monitoring and observability: Monitor the database with PMM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitoring.md): In this section you will learn how to monitor the health of Percona Server for MongoDB with Percona Monitoring and Management (PMM).
+- [Monitoring and observability: Monitor Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/monitor-kubernetes.md): Monitoring the state of the database is crucial to timely identify and react to performance issues. Percona Monitoring and Management (PMM) solution enables you to do just that.
+- [Monitoring and observability: Logging: Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md): In a distributed Kubernetes environment, it’s often difficult to debug issues because logs are tied to the lifecycle of individual Pods and containers. If a Pod fails and restarts, its logs are lost…
+- [Monitoring and observability: Logging: Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md): logrotate is a tool to manage the log file growth. MongoDB logs can grow quickly. Without rotation, logs may fill the filesystem and disrupt the database. logrotate ensures predictable log retention…
+- [Manage users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/users.md): MongoDB user accounts within the cluster can be divided into two different groups:
+- [Security: Manage users: Application-level (unprivileged) users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/app-users.md): The Operator doesn’t create application-level (unprivileged) user accounts by default.
+- [Security: Manage users: System users](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users.md): To automate the deployment and management of cluster components, the Operator requires system-level MongoDB users.
+- [Security: Manage users: Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md): The Operator creates and maintains Kubernetes Secrets that contain ready-to-use MongoDB connection strings your applications need. This gives your developers and administrators a single, reliable…
+- [Manage system users with Vault](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault.md): You can integrate the Percona Server for MongoDB Operator with HashiCorp Vault to fetch and manage system user credentials.
+- [Security: Manage users: Manage system users with Vault: Configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/system-users-vault-setup.md): This document guides you through the configuration of the Operator and Vault for system user management. By default, the Operator and Vault communicate over an unencrypted HTTP protocol. You can…
+- [Transport encryption (TLS/SSL)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md): Percona Operator for MongoDB uses the Transport Layer Security (TLS) protocol to encrypt connections to and inside the cluster. Every party in a TLS connection presents its own certificate, so the…
+- [Security: Transport encryption (TLS/SSL): Configure TLS using cert-manager](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-manager.md): Export your namespace so the commands below can use it. Replace <namespace> with your value:
+- [Security: Transport encryption (TLS/SSL): Generate certificates manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md): You can generate TLS certificates manually instead of using the Operator’s automatic certificate generation. This approach gives you full control over certificate properties and is useful for…
+- [Security: Transport encryption (TLS/SSL): Update certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-update.md): How your TLS certificates are updated depends on how they were created:
+- [Security: Transport encryption (TLS/SSL): Configure the TLS certificate management policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-cert-management-policy.md): You can control how the Operator behaves when it cannot find TLS Secrets.
+- [Security: Transport encryption (TLS/SSL): Disable TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-disable.md): You can run Percona Server for MongoDB without TLS. For example, for testing or demonstration purposes. However, we recommend that you have the TLS protocol enabled.
+- [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md): Data-at-rest encryption ensures that data stored on disk remains protected even if the underlying storage is compromised. This process is transparent to your applications, meaning you don’t need to…
+- [Security: Data-at-rest encryption: Configure encryption using an encryption key Secret](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-keyfile.md): Data-at-rest encryption using a Kubernetes Secret allows you to securely store the encryption key used by Percona Server for MongoDB directly in your cluster, without relying on an external key…
+- [Security: Data-at-rest encryption: Configure encryption with HashiCorp Vault: without TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault.md): This guide walks you through deploying and configuring HashiCorp Vault to work with Percona Operator for MongoDB to enable data-at-rest encryption using HTTP protocol.
+- [Security: Data-at-rest encryption: Configure encryption with HashiCorp Vault: with TLS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption-vault-tls.md): This guide walks you through deploying and configuring HashiCorp Vault to work with Percona Operator for MongoDB to enable data-at-rest encryption using HTTPS protocol.
+- [Security: Authentication: OpenLDAP integration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ldap.md): Enterprises use LDAP services provided by software like OpenLDAP, Microsoft Active Directory, etc. to control information about users, systems, networks, services and applications and manage…
+- [Security: Authentication: OIDC authentication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/oidc.md): OpenID Connect (OIDC) is an identity authentication protocol built on top of the OAuth 2.0 framework. OIDC is designed to verify user identities and provide authentication, ensuring that users are…
+- [Security: Authentication: Disable authentication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-disable.md): You can disable authentication in Percona Server for MongoDB clusters. This is useful for development, testing, or migration scenarios where you need access to the database without authentication.
+- [Security: Authentication: Disable localhost authentication bypass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/auth-bypass-localhost.md): By default, you can connect to Percona Server for MongoDB from localhost without authentication to perform administrative actions such as creating the first user. This is called the localhost…
+- [Configure search and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-setup.md): This guide shows how to enable vector search on a cluster managed by Percona Operator for MongoDB, insert sample vector data, create a vector search index, and run a $vectorSearch query.
+- [Data migration: Set up and use PCSM for data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md): This tutorial shows how to configure Percona ClusterSync for MongoDB (PCSM) with the Operator, start replication from a source MongoDB deployment to an Operator-managed target cluster, and manage the…
+- [Data migration: Use backups to move an external database to Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-move-from-external-db.md): The Operator can restore a backup not only on the Kubernetes cluster where it was made, but on any Kubernetes-based environment running the Operator. Both sides use Percona Backup for MongoDB (PBM)…
+- [Customization and extensibility: Change MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options.md): When you deploy a new Percona Server for MongoDB cluster, the Operator spins it up with the set of defaults that ensure its correct operation. However, your application may need additional…
+- [Customization and extensibility: Percona Backup for MongoDB options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/options-pbm.md): The Operator configures Percona Backup for MongoDB (PBM) with the set of default parameters that ensure its correct operation. However, you may want to fine-tune PBM configuration to meet your…
+- [Customization and extensibility: Add sidecar containers](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sidecar.md): The Operator allows you to deploy additional (so-called sidecar) containers to the Pod. You can use this feature to run debugging tools, some specific monitoring solutions, etc.
+- [Customization and extensibility: Extend startup logic (hook script)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/hookscript.md): The Operator supports the hookScript feature that enables you to run custom shell scripts before MongoDB or PBM agent starts.
+- [Customization and extensibility: Environment variables: Operator environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-operator.md): You can configure the Percona Operator for MongoDB by setting environment variables in the Operator Deployment. This lets you tune logging, scope the namespaces that are watched, and adjust…
+- [Customization and extensibility: Environment variables: Cluster component environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-cluster.md): The Operator sets specific environment variables on cluster components to pass service metadata, authentication details, and integration settings. Use this page as a reference for what is injected by…
+- [Customization and extensibility: Environment variables: Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/env-vars-custom.md): Custom environment variables let you inject configuration without rebuilding container images. This is useful when you need to:
+- [Customization and extensibility: Labels and annotations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/annotations.md): Labels and annotations are rather similar but differ in purpose.
+- [Customization and extensibility: Configure concurrent reconciliation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/reconciliation-concurrency.md): Reconciliation is the process by which the Operator continuously compares the desired state with the actual state of the cluster. The desired state is defined in a Kubernetes custom resource, like…
+- [Customization and extensibility: Use a private registry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-registry.md): Using images from a private Docker registry may required for privacy, security or other reasons. In these cases, Percona Operator for MongoDB allows the use of a custom registry This following…
+- [Pause or resume the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.md): Pausing stops all database Pods and keeps the data. Clients can’t connect while the cluster is paused. Pause the cluster when you need it down for a while, for example during maintenance of the…
 
 ## Troubleshooting
 
-- [Troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md)
-- [Troubleshoot the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md)
-- [Troubleshoot Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md)
-- [Troubleshoot out-of-memory errors](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md)
-- [Exec into the container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md)
-- [Check the logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md)
-- [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md)
-- [Troubleshoot upgrades and crVersion](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.md)
-- [Special debug images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-images.md)
+- [Troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md): Use this page when something is wrong and you don’t know the cause yet. For example, the cluster doesn’t reach the ready state, Pods restart or don’t start, or clients can’t connect. Start with the…
+- [Troubleshoot the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md): Use this page when the Operator itself is the problem: the installation fails, the Operator Pod doesn’t run, the cluster gets no status or doesn’t react to your changes, or it stays in initializing.…
+- [Troubleshoot Pod scheduling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md): Use this page when kubectl get pods shows Pending for one or more database Pods.
+- [Troubleshoot out-of-memory errors](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md): Use this page when a container restarts with OOMKilled, or when the RESTARTS count of a Pod keeps growing and you suspect memory.
+- [Exec into the container](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-shell.md): If you want to examine the contents of a container “in place” using remote access to it, you can use the kubectl exec command. It allows you to run any command or just open an interactive shell…
+- [Check the logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-logs.md): Logs provide valuable information. It makes sense to check the logs of the database Pods and the Operator Pod. Following flags are helpful for checking the logs with the kubectl logs command:
+- [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md): You can troubleshoot failed backups or restores by checking the status of backup and restore objects, reviewing Percona Backup for MongoDB (PBM) agent logs, and verifying storage and cluster…
+- [Troubleshoot upgrades and crVersion](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.md): Use this page when a cluster misbehaves after an upgrade, after you changed crVersion, or after you re-applied a manifest. Find your symptom:
+- [Special debug images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-images.md): For the cases when Pods are failing for some reason or just show abnormal behavior, the Operator can be used with a special debug image of the Percona Server for MongoDB, which has the following…
 - [Storage resizing](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md)
 
 ## Reference
 
-- [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md)
-- [Backup resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-resource-options.md)
-- [Restore resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-options.md)
-- [ClusterSync options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-options.md)
-- [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md)
-- [Services and ports](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/services.md)
-- [Objects the Operator creates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/objects-created.md)
-- [Operator API](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/api.md)
-- [Certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md)
-- [Retrieve certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/image-query.md)
-- [Versions compatibility](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/versions.md)
+- [Custom Resource reference: Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md): The Operator uses Custom Resources (CRs) to manage the database cluster and related objects such as backups and restores. A CR defines the desired state of an object. The Operator reads the CR and…
+- [Custom Resource reference: Backup resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backup-resource-options.md): A Backup resource is a Kubernetes object that tells the Operator how to create and manage your database backups. The deploy/backup/backup.yaml file is a template for creating backup resources when…
+- [Custom Resource reference: Restore resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/restore-options.md): A Restore resource is a Kubernetes object that tells the Operator how to restore your database from a specific backup. The deploy/backup/restore.yaml file is a template for creating restore…
+- [Custom Resource reference: ClusterSync options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-options.md): A ClusterSync resource is a Kubernetes object that tells the Operator how to deploy and manage Percona ClusterSync for MongoDB (PCSM). The deploy/clustersync.yaml file is a template for creating the…
+- [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md): Status fields show the current state of a Custom Resource (CR). The Operator sets these fields in the .status section of a Custom Resource. You do not edit the status.
+- [Services and ports](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/services.md): The Operator creates Kubernetes Services so that applications reach the database and the cluster members find each other. This page lists every Service, the ports it publishes, and when it exists.
+- [Objects the Operator creates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/objects-created.md): This page lists what the Operator creates in your Kubernetes cluster for Percona Server for MongoDB, and which containers run in each Pod. Use it to size quotas, plan RBAC and storage, and to find an…
+- [Operator API](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/api.md): Percona Operator for MongoDB extends the Kubernetes API with Custom Resources (CRs). You manage database clusters the same way you manage other Kubernetes objects:
+- [Certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/images.md): This page lists Percona’s certified Docker images that you can use with Percona Operator for MongoDB.
+- [Certified images: Retrieve certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/image-query.md): When preparing for the upgrade, you must have the list of compatible images for a specific Operator version and the database version you wish to update to. You can either manually find the images in…
+- [Versions compatibility](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/versions.md): Versions of the cluster components and platforms tested with different Operator releases are shown below. Other version combinations may also work but have not been tested.
 - [Frequently asked questions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/faq.md)
-- [Glossary](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md)
-- [Telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md)
-- [Copyright and licensing information](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/copyright.md)
-- [Trademark policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/trademark-policy.md)
-- [Legal Notice](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/legal-notice.md)
+- [Glossary](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md): This page explains the Kubernetes and MongoDB terms used in the Operator documentation. The examples use a cluster named my-cluster-name with a replica set named rs0.
+- [Telemetry](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/telemetry.md): The Telemetry function enables the Operator to gather and send basic anonymous data to Percona, which helps us to determine where to focus the development and what is the uptake for each release of…
+- [Legal: Copyright and licensing information](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/copyright.md)
+- [Legal: Trademark policy](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/trademark-policy.md): This Trademark Policy is to ensure that users of Percona-branded products or services know that what they receive has really been developed, approved, tested and maintained by Percona. Trademarks…
+- [Legal Notice](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/legal-notice.md): You are interacting with an AI-powered chatbot that provides automated responses for general information about our IT services and software. Responses may be inaccurate or incomplete and do not…
 
-## Release notes
+## Optional
 
-- [Release notes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/index.md)
+- [Release notes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/index.md): Use the public roadmap to see what the team is working on next. For planned release windows, see the release timeline.
 - [Percona Operator for MongoDB 1.23.1 (2026-10-05)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.1.md)
 - [Percona Operator for MongoDB 1.23.0 (2026-07-23)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md)
 - [Percona Operator for MongoDB 1.22.0 (2026-02-25)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md)
@@ -232,8 +232,8 @@ Each page below is also available as markdown. For the documentation of all Perc
 - [Percona Kubernetes Operator for Percona Server for MongoDB 1.6.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.6.0.md)
 - [Percona Kubernetes Operator for Percona Server for MongoDB 1.5.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.5.0.md)
 - [Percona Kubernetes Operator for Percona Server for MongoDB 1.4.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.4.0.md)
-- [Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.3.0.md)
-- [Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.2.0.md)
-- [Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.1.0.md)
-- [Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.0.0.md)
+- [Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.3.0.md): Percona announces the Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0 release on December 11, 2019. This release is now the current GA release in the 1.3 series. Install the…
+- [Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.2.0.md): Percona announces the Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0 release on September 20, 2019. This release is now the current GA release in the 1.2 series. Install the…
+- [Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.1.0.md): Percona announces the general availability of Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0 on July 15, 2019. This release is now the current GA release in the 1.1 series. Install…
+- [Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.0.0.md): Percona announces the general availability of Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0 on May 29, 2019. This release is now the current GA release in the 1.0 series. Install…
 

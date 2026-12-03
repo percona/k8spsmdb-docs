@@ -132,7 +132,7 @@
             body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
             body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
             body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
-        </style></head>
+        </style><link rel="alternate" type="text/markdown" href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md"></head>
   
   
     
@@ -142,7 +142,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>.</div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"><div class="agent-hint" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap">For AI agents: an index of this documentation is at <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt" tabindex="-1">llms.txt</a>. This page as markdown: <a href="https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md" tabindex="-1">https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md</a>.</div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -7283,20 +7283,20 @@ window.addEventListener('afterprint', (event) => {
 </table>
 <p>Replace them with your values, if needed.</p>
 <p>Percona ClusterSync for MongoDB (PCSM) image and version used in this tutorial are:</p>
-<div class="highlight"><pre><span></span><code>percona/percona-clustersync-mongodb:1.1.0
+<div class="language-text highlight"><pre><span></span><code>percona/percona-clustersync-mongodb:1.1.0
 </code></pre></div>
 <h2 id="configuration">Configuration<a data-markdown-ignore class="headerlink" href="#configuration" title="Permanent link">¶</a></h2>
 <h3 id="1-prepare-the-environment">1. Prepare the environment<a data-markdown-ignore class="headerlink" href="#1-prepare-the-environment" title="Permanent link">¶</a></h3>
 <ol>
 <li>
 <p>Clone the Percona Operator repository to get access to sample manifests and configuration files:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator.git
+<div class="language-bash highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>v1.23.1<span class="w"> </span>https://github.com/percona/percona-server-mongodb-operator.git
 <span class="nb">cd</span><span class="w"> </span>percona-server-mongodb-operator
 </code></pre></div>
 </li>
 <li>
 <p>Set namespace as environment variable:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span><span class="s2">"psmdb-operator"</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span><span class="s2">"psmdb-operator"</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7305,12 +7305,12 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Create the namespace:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Deploy the Operator in it:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>deploy/bundle.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7322,12 +7322,12 @@ window.addEventListener('afterprint', (event) => {
 </li>
 <li>
 <p>Apply the configuration:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-source.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-source.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Wait for the cluster to report the <code>Ready</code> state</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
@@ -7336,18 +7336,18 @@ window.addEventListener('afterprint', (event) => {
 <ol>
 <li>
 <p>Find the Secret name referenced in your source cluster’s CR under <code>spec.secrets.users</code> and export it as environment variable. Run this command to check your cluster’s configuration:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SOURCESECRET</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-source-cluster<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.secrets.users}'</span><span class="k">)</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">SOURCESECRET</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-source-cluster<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.secrets.users}'</span><span class="k">)</span><span class="s2">"</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SOURCESECRET</span><span class="s2">"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>my-source-cluster-secrets
+<div class="language-text highlight"><pre><span></span><code>my-source-cluster-secrets
 </code></pre></div>
 </details>
 </li>
 <li>
 <p>Connect to the <code>mongos</code> Primary Pod as the <code>databaseAdmin</code> user:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-it<span class="w"> </span>my-source-cluster-mongos-0<span class="w"> </span>-c<span class="w"> </span>mongos<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-it<span class="w"> </span>my-source-cluster-mongos-0<span class="w"> </span>-c<span class="w"> </span>mongos<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
 mongosh<span class="w"> </span>admin<span class="w"> </span>-u<span class="w"> </span>databaseAdmin<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="nv">$SOURCESECRET</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.MONGODB_DATABASE_ADMIN_PASSWORD}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">'\n'</span><span class="k">)</span><span class="s2">"</span>
 </code></pre></div>
 <div class="admonition tip">
@@ -7357,7 +7357,7 @@ mongosh<span class="w"> </span>admin<span class="w"> </span>-u<span class="w"> <
 </li>
 <li>
 <p>Create the source user with these roles: <code>backup</code>, <code>clusterMonitor</code>, and <code>readAnyDatabase</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createUser</span><span class="p">({</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">createUser</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"pcsmSource"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"s3cretPassw0rd"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"backup"</span><span class="p">,</span><span class="w"> </span><span class="s2">"clusterMonitor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"readAnyDatabase"</span><span class="p">]</span>
@@ -7368,7 +7368,7 @@ mongosh<span class="w"> </span>admin<span class="w"> </span>-u<span class="w"> <
 <li>
 <p>Create the source credentials Secret in the <strong>same namespace</strong> as the target cluster and the ClusterSync CR. Use the <code>username</code> and <code>password</code> keys.</p>
 <p>Here’s the example file:</p>
-<div class="highlight"><span class="filename">source-credentials.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<div class="language-yaml highlight"><span class="filename">source-credentials.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-sync-source</span>
@@ -7378,7 +7378,7 @@ mongosh<span class="w"> </span>admin<span class="w"> </span>-u<span class="w"> <
 <span class="w">  </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3cretPassw0rd</span>
 </code></pre></div>
 <p>Apply it:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>source-credentials.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>source-credentials.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -7390,17 +7390,17 @@ mongosh<span class="w"> </span>admin<span class="w"> </span>-u<span class="w"> <
 <ul>
 <li>
 <p><strong>For a sharded cluster</strong>, use the <code>mongos</code> service as the endpoint. Run the following command to check the endpoint:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>mongos
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>mongos
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="highlight"><pre><span></span><code>my-source-cluster-mongos.psmdb-operator.svc.cluster.local:27017
+<div class="language-text highlight"><pre><span></span><code>my-source-cluster-mongos.psmdb-operator.svc.cluster.local:27017
 </code></pre></div>
 </details>
 </li>
 <li>
 <p><strong>For a replica set</strong>, the endpoint must include each replica set member’s Pod name in the format <code>&lt;pod&gt;.&lt;rs-service-name&gt;.&lt;namespace&gt;.svc.cluster.local:port</code> for each replica set member, separated by commas. For example:</p>
-<div class="highlight"><pre><span></span><code>my-source-cluster-rs0-0.psmdb-operator.svc.cluster.local:27017,
+<div class="language-text highlight"><pre><span></span><code>my-source-cluster-rs0-0.psmdb-operator.svc.cluster.local:27017,
 my-source-cluster-rs0-1.psmdb-operator.svc.cluster.local:27017,
 my-source-cluster-rs0-2.psmdb-operator.svc.cluster.local:27017
 </code></pre></div>
@@ -7411,7 +7411,7 @@ my-source-cluster-rs0-2.psmdb-operator.svc.cluster.local:27017
 </ol>
 <h3 id="5-deploy-the-target-cluster">5. Deploy the target cluster<a data-markdown-ignore class="headerlink" href="#5-deploy-the-target-cluster" title="Permanent link">¶</a></h3>
 <p>Deploy an Operator-managed Percona Server for MongoDB cluster that will receive the replicated data. Edit the <code>deploy/cr.yaml</code> file and change the <code>metadata.name</code> to <code>my-target-cluster</code>. Rename the file to differentiate the configurations.</p>
-<div class="highlight"><span class="filename">cr-target.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">cr-target.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDB</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-target-cluster</span>
@@ -7466,7 +7466,7 @@ my-source-cluster-rs0-2.psmdb-operator.svc.cluster.local:27017
 <span class="w">          </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="s">"1Gi"</span>
 </code></pre></div>
 <p>Apply the manifest and wait until the cluster is ready:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-target.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr-target.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-target-cluster<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-w
 </code></pre></div>
 <p>The cluster status must be <code>ready</code> before you create the Percona ClusterSync for MongoDB Custom Resource.</p>
@@ -7483,7 +7483,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> 
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Use a replica set connection string for the source. List replica set members, the replica set name and authentication database. If you use TLS, include TLS options too.</p>
-<div class="highlight"><span class="filename">clustersync-rs.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">clustersync-rs.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBClusterSync</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-sync</span>
@@ -7498,7 +7498,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> 
 </div>
 <div class="tabbed-block">
 <p>For sharded clusters, specify the <code>mongos</code> Service name for the source URI. See <a href="clustersync.html#sharding-support">Sharding support</a>.</p>
-<div class="highlight"><span class="filename">clustersync-sharded.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<div class="language-yaml highlight"><span class="filename">clustersync-sharded.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBClusterSync</span>
 <span class="nt">metadata</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-sync</span>
@@ -7514,21 +7514,21 @@ kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> 
 </div>
 </div>
 <p>Create the <code>PerconaServerMongoDBClusterSync</code> Custom Resource:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>clustersync-rs.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>clustersync-rs.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <h3 id="7-check-pcsm-status">7. Check PCSM status<a data-markdown-ignore class="headerlink" href="#7-check-pcsm-status" title="Permanent link">¶</a></h3>
 <p>To check the status of your Percona ClusterSync (PCSM), use the following command:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>This displays a summary table with the <code>MODE</code>, <code>STATE</code>, replication lag, the number of ready PCSM Pods and the active PCSM Pod.</p>
 <details class="example">
 <summary>Sample output</summary>
-<div class="no-copy highlight"><pre><span></span><code>NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
+<div class="language-text no-copy highlight"><pre><span></span><code>NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
 my-cluster-sync   my-target-cluster   running   running   2        1       my-cluster-sync-pcsm-6d9c7b8f5d-x2k8p   39m
 </code></pre></div>
 </details>
 <p>To get detailed information about a ClusterSync resource and see the replication status, use:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-clustersync<span class="w"> </span>&lt;cluster-sync-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-clustersync<span class="w"> </span>&lt;cluster-sync-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>Key fields to observe for replication status include:
 - <code>status.mode</code>: The desired state (<code>running</code>, <code>paused</code>, etc.)
@@ -7541,7 +7541,7 @@ my-cluster-sync   my-target-cluster   running   running   2        1       my-cl
 <ol>
 <li>
 <p>Insert some data into the source cluster:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">use</span><span class="w"> </span><span class="nx">test</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">use</span><span class="w"> </span><span class="nx">test</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">insertOne</span><span class="p">({</span><span class="w"> </span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">});</span>
 <span class="p">}</span>
@@ -7550,19 +7550,19 @@ my-cluster-sync   my-target-cluster   running   running   2        1       my-cl
 </li>
 <li>
 <p>Verify that data is replicated on the target. Connect to MongoDB on the target cluster and run:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">use</span><span class="w"> </span><span class="nx">test</span>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">use</span><span class="w"> </span><span class="nx">test</span>
 <span class="nx">db</span><span class="p">.</span><span class="nx">test</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">()</span>
 </code></pre></div>
 </li>
 </ol>
 <h3 id="pause-replication">Pause replication<a data-markdown-ignore class="headerlink" href="#pause-replication" title="Permanent link">¶</a></h3>
 <p>To pause replication, change the replication mode to <code>paused</code> in the Custom Resource. Since it is a running deployment, a recommended way is to patch it.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"mode":"paused"}}'</span>
 </code></pre></div>
 <h3 id="resume-replication">Resume replication<a data-markdown-ignore class="headerlink" href="#resume-replication" title="Permanent link">¶</a></h3>
 <p>To resume replication, change the replication mode to <code>running</code>.</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"mode":"running"}}'</span>
 </code></pre></div>
 <h3 id="finalize-the-replication">Finalize the replication<a data-markdown-ignore class="headerlink" href="#finalize-the-replication" title="Permanent link">¶</a></h3>
@@ -7570,12 +7570,12 @@ my-cluster-sync   my-target-cluster   running   running   2        1       my-cl
 <ol>
 <li>
 <p>Check the replication lag:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>When the <code>LAG(S)</code> value is acceptable and you are ready to complete the migration, run:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"mode":"finalized"}}'</span>
 </code></pre></div>
 </li>
@@ -7593,13 +7593,13 @@ my-cluster-sync   my-target-cluster   running   running   2        1       my-cl
 </ol>
 <h3 id="clean-up">Clean up<a data-markdown-ignore class="headerlink" href="#clean-up" title="Permanent link">¶</a></h3>
 <p>When you no longer need the ClusterSync record, remove it:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>This removes the PCSM Deployment and Operator-owned Secrets. The source credentials Secret and the MongoDB sync user on the target are not deleted automatically.</p>
 <h2 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
 <h3 id="pcsm-pod-is-not-ready">PCSM Pod is not ready<a data-markdown-ignore class="headerlink" href="#pcsm-pod-is-not-ready" title="Permanent link">¶</a></h3>
 <p>Check the Deployment and Pod:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>my-cluster-sync,app.kubernetes.io/component<span class="o">=</span>pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deploy,pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>my-cluster-sync,app.kubernetes.io/component<span class="o">=</span>pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>describe<span class="w"> </span>deploy<span class="w"> </span>my-cluster-sync-pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/my-cluster-sync-pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
@@ -7617,7 +7617,7 @@ kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/my-cluster-syn
 <ol>
 <li>
 <p>Check the error:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.error}{"\n"}'</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.error}{"\n"}'</span>
 </code></pre></div>
 </li>
 <li>
@@ -7627,7 +7627,7 @@ kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/my-cluster-syn
 <p>The Operator retries on its own and starts PCSM once the Secret is correct. See <a href="clustersync.html#tls-connections">TLS connections</a>.</p>
 <h3 id="status-shows-failed">Status shows <code>failed</code><a data-markdown-ignore class="headerlink" href="#status-shows-failed" title="Permanent link">¶</a></h3>
 <p>Inspect the error:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}{"\n"}{.status.error}{"\n"}'</span>
 </code></pre></div>
 <p>If <code>spec.mode</code> is <code>running</code>, the Operator retries with <code>pcsm resume --from-failure</code> for recoverable failures after initial sync.</p>
@@ -7635,7 +7635,7 @@ kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/my-cluster-syn
 <ol>
 <li>
 <p>Pause replication to stop retries:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"mode":"paused"}}'</span>
 </code></pre></div>
 </li>
@@ -7647,7 +7647,7 @@ kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/my-cluster-syn
 <p>Initial sync cannot be resumed after a hard failure. This includes a failover of the active PCSM instance during the clone: <code>status.error</code> then contains <code>initial clone interrupted by failover and is not resumable</code>. Recreate the ClusterSync CR to start over. See <a href="clustersync.html#limitations">Limitations</a>.</p>
 <h3 id="inspect-pcsm-from-inside-the-pod">Inspect PCSM from inside the Pod<a data-markdown-ignore class="headerlink" href="#inspect-pcsm-from-inside-the-pod" title="Permanent link">¶</a></h3>
 <p>For advanced troubleshooting on Operator <strong>1.24.0 or later</strong>, run the commands below in the active PCSM Pod. With more than one PCSM instance, a standby Pod refuses them with <code>not_active</code>. On Operator <strong>1.23.x</strong>, use <code>kubectl exec -it deploy/my-cluster-sync-pcsm -n $NAMESPACE -- pcsm status</code> instead.</p>
-<div class="highlight"><pre><span></span><code><span class="nv">ACTIVE_POD</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.activeInstance}'</span><span class="k">)</span>
+<div class="language-bash highlight"><pre><span></span><code><span class="nv">ACTIVE_POD</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-cluster-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.activeInstance}'</span><span class="k">)</span>
 kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span><span class="nv">$ACTIVE_POD</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>pcsm<span class="w"> </span>status
 </code></pre></div>
 <p>Use manual <code>pcsm</code> commands only when you need details beyond the Custom Resource status.</p>

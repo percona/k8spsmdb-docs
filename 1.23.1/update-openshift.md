@@ -4,25 +4,25 @@
 
 ## Before you begin
 
-- Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
-- Check [Considerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.html#considerations) for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.
+- Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
+- Check [Considerations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-operator.md#considerations) for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.
 
 ## Assumptions
 
 For the procedures in this tutorial, we assume that you have set up the Smart Update strategy to update the objects in your database cluster.
 
-Read more about the Smart Update strategy and other available ones in the [Upgrade strategies](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html#update-strategies) section.
+Read more about the Smart Update strategy and other available ones in the [Upgrade strategies](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies) section.
 
 ## Upgrading Percona Server for MongoDB
 
-1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to [the Operator upgrade guide](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.html).
+1. Check the version of the Operator you have in your Kubernetes environment. If you need to update it, refer to [the Operator upgrade guide](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md).
 
-1. Check the [Custom Resource](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html) manifest configuration to be the following:
+1. Check the [Custom Resource](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md) manifest configuration to be the following:
 
    - `spec.updateStrategy` option is set to `SmartUpdate`
    - `spec.upgradeOptions.apply` option is set to `Disabled` or `Never`.
 
-   ```
+   ```yaml
    ...
    spec:
      updateStrategy: SmartUpdate
@@ -33,13 +33,13 @@ Read more about the Smart Update strategy and other available ones in the [Upgra
 
 1. Find the **new** initial Operator installation image name (it had changed during the Operator upgrade) and other image names for the components of your cluster with the `kubectl get deploy` command:
 
-   ```
+   ```bash
    kubectl get deploy percona-server-mongodb-operator -o yaml
    ```
 
    Expected output
 
-   ```
+   ```text
    ...
    "image": "registry.connect.redhat.com/percona/percona-server-mongodb-operator-containers@sha256:5d29132a60b89e660ab738d463bcc0707a17be73dc955aa8da9e50bed4d9ad3e",
    ...
@@ -61,7 +61,7 @@ Read more about the Smart Update strategy and other available ones in the [Upgra
 
    **With PMM Client**
 
-   ```
+   ```bash
    kubectl patch psmdb my-cluster-name --type=merge --patch '{
        "spec": {
        "crVersion":"1.23.1",
@@ -74,7 +74,7 @@ Read more about the Smart Update strategy and other available ones in the [Upgra
 
    **Without PMM Client**
 
-   ```
+   ```bash
    kubectl patch psmdb my-cluster-name --type=merge --patch '{
        "spec": {
           "crVersion":"1.23.1",
@@ -88,4 +88,4 @@ Read more about the Smart Update strategy and other available ones in the [Upgra
 
 ## See also
 
-- [Choose your upgrade path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.html)
+- [Choose your upgrade path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md)

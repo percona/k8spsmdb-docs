@@ -2,11 +2,11 @@
 
 # Enable server-side encryption for backups
 
-Encrypting database backups is done separately for [physical and logical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.html). Physical backups are encrypted if [data-at-rest encryption is turned on](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html). Logical backups need to be encrypted on the cloud.
+Encrypting database backups is done separately for [physical and logical backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md). Physical backups are encrypted if [data-at-rest encryption is turned on](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md). Logical backups need to be encrypted on the cloud.
 
 There is a possibility to enable [server-side encryption](https://docs.percona.com/percona-backup-mongodb/details/storage-configuration.html#server-side-encryption) for backups stored on S3. Starting from the version 1.15.0, the Operator supports Server Side Encryption either with [AWS Key Management Service (KMS)](https://aws.amazon.com/kms/) , or just encrypt/decrypt backups with AES-256 encryption algorithm with any S3-compatible storage.
 
-To enable server-side encryption for backups, use [backup.storages.<storage-name>.s3.serverSideEncryption section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.html#backupstoragesstorage-names3serversideencryptionkmskeyid) in the `deploy/cr.yaml` configuration file.
+To enable server-side encryption for backups, use [backup.storages.<storage-name>.s3.serverSideEncryption section](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupstoragesstorage-names3serversideencryptionkmskeyid) in the `deploy/cr.yaml` configuration file.
 
 ## Encryption with keys stored in AWS KMS
 
@@ -16,7 +16,7 @@ To use the server-side AWS KMS encryption, specify the [ID of your customer-mana
 
 Set the following Custom Resource options in the `deploy/cr.yaml` configuration file:
 
-```
+```yaml
 backup:
   ...
   storages:
@@ -37,7 +37,7 @@ You can avoid storing your `kmsKeyID` in Custom Resource, and put it into a dedi
 
 deploy/sse-secret.yaml
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -51,13 +51,13 @@ Here `<kms_key_ID>` should be substituted with the [ID of your customer-managed 
 
 When the YAML file is ready, apply it to create the Secret:
 
-```
+```bash
 kubectl create -f deploy/sse-secret.yaml
 ```
 
 After creating the Secret, set the following Custom Resource options in the `deploy/cr.yaml` configuration file:
 
-```
+```yaml
 secrets:
   ...
   sse: my-cluster-name-sse
@@ -83,7 +83,7 @@ To use the server-side encryption with locally-stored keys, specify your encrypt
 
 Set the following Custom Resource options in the `deploy/cr.yaml` configuration file:
 
-```
+```yaml
 backup:
   ...
   storages:
@@ -105,7 +105,7 @@ You can avoid storing your encryption key in Custom Resource, and put it into a 
 
 deploy/sse-secret.yaml
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -119,13 +119,13 @@ Here `<your_encryption_key_in_base64>` should be substituted with the actual enc
 
 When the YAML file is ready, apply it to create the Secret:
 
-```
+```bash
 kubectl create -f deploy/sse-secret.yaml
 ```
 
 After creating the Secret, set the following Custom Resource options in the `deploy/cr.yaml` configuration file:
 
-```
+```yaml
 secrets:
   ...
   sse: my-cluster-name-sse
@@ -148,13 +148,13 @@ You can use the following command to get a base64-encoded string from a plain te
 
 **in Linux**
 
-```
+```bash
 echo -n 'plain-text-string' | base64 --wrap=0
 ```
 
 **in macOS**
 
-```
+```bash
 echo -n 'plain-text-string' | base64
 ```
 
@@ -162,7 +162,7 @@ echo -n 'plain-text-string' | base64
 
 Encryption failures are silent from the cluster’s side: an unencrypted backup completes exactly like an encrypted one. Take a backup and confirm it succeeds:
 
-```
+```bash
 export NAMESPACE=<namespace>
 kubectl apply -f deploy/backup/backup.yaml -n $NAMESPACE
 kubectl get psmdb-backup -n $NAMESPACE
@@ -172,4 +172,4 @@ Once the backup is `ready`, check the object in the bucket itself - in the AWS c
 
 ## See also
 
-- [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.html) - encrypt what you back up the same way you encrypt data at rest
+- [Data-at-rest encryption](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/encryption.md) - encrypt what you back up the same way you encrypt data at rest

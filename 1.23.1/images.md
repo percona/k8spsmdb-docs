@@ -4,9 +4,9 @@
 
 This page lists Percona’s certified Docker images that you can use with Percona Operator for MongoDB.
 
-To find images for a specific Operator version, see [Retrieve Percona certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/image-query.html).
+To find images for a specific Operator version, see [Retrieve Percona certified images](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/image-query.md).
 
-Starting with version 1.24.0, a release also has security-build tags. See [Operator security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.html).
+Starting with version 1.24.0, a release also has security-build tags. See [Operator security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.md).
 
 **Images released with the Operator version 1.23.1**:
 

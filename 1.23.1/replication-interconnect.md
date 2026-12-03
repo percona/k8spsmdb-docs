@@ -16,13 +16,13 @@ Set `arbiterOnly: true` with `votes: 1` and `priority: 0` on that `externalNodes
 
 The requirements to the site with the arbiter are the same as for the replica site.
 
-To learn how to deploy the site with the arbiter node, see [Deploy the Arbiter site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.html#deploy-the-arbiter-site).
+To learn how to deploy the site with the arbiter node, see [Deploy the Arbiter site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-multi-dc.md#deploy-the-arbiter-site).
 
 ## List the services
 
 Ensure that the nodes are exposed by listing the services. Run the following command on both clusters:
 
-```
+```bash
 kubectl get services
 ```
 
@@ -30,7 +30,7 @@ Sample output
 
 This is the sample output for the `main` cluster
 
-```
+```text
 gke-mcs-6i19n16iou    ClusterIP      34.118.226.213   <none>          27017/TCP         30m
 gke-mcs-7kc05t4an8    ClusterIP      34.118.232.25    <none>          27017/TCP         34m
 gke-mcs-8rnph5kn83    ClusterIP      34.118.232.15    <none>          27017/TCP         30m
@@ -62,12 +62,12 @@ main-cluster-rs0-2    ClusterIP      34.118.225.3     <none>          27017/TCP 
 
    - set `host` to the URL of the external replset instance. When exposed, a node has its own service, recognized by the domain name `<service-name>.<namespace>.svc.clusterset.local`
    - set `port` to the port number of the external node. If not set, the default `27017` port is used,
-   - set `priority` to define the [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the external node. The default priority for local members of the cluster is `2`. When you add external nodes, set the lower priority to avoid an unmanaged node being elected as a primary. A zero `0` priority adds the node as a [non-voting member](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.html#non-voting-nodes).
+   - set `priority` to define the [priority](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the external node. The default priority for local members of the cluster is `2`. When you add external nodes, set the lower priority to avoid an unmanaged node being elected as a primary. A zero `0` priority adds the node as a [non-voting member](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#non-voting-nodes).
    - set `votes` to the number of [votes](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) an external node can cast in a replica set election (`0` is default and should be used for non-voting members of the cluster).
 
    Here is an example:
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDB
    metadata:
@@ -127,7 +127,7 @@ main-cluster-rs0-2    ClusterIP      34.118.225.3     <none>          27017/TCP 
 
 1. Apply the changes:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr-main.yaml
    ```
 
@@ -135,7 +135,7 @@ main-cluster-rs0-2    ClusterIP      34.118.225.3     <none>          27017/TCP 
 
 1. Modify the `deploy/cr-replica.yaml` file of the Replica site and define the exposed nodes of the Main site in the `replsets.externalNodes` and `sharding.configsvrReplSet.externalNodes` subsections.
 
-   ```
+   ```yaml
    apiVersion: psmdb.percona.com/v1
    kind: PerconaServerMongoDB
    metadata:
@@ -172,7 +172,7 @@ main-cluster-rs0-2    ClusterIP      34.118.225.3     <none>          27017/TCP 
 
 1. Apply the configuration:
 
-   ```
+   ```bash
    kubectl apply -f deploy/cr-replica.yaml
    ```
 
@@ -180,21 +180,21 @@ main-cluster-rs0-2    ClusterIP      34.118.225.3     <none>          27017/TCP 
 
 Verify that the clusters are interconnected by connecting to one of them.
 
-1. Connect to one of the Pods directly using the credentials of the database admin user. Refer to [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html#retrieve-a-connection-string) for how to retrieve user credentials:
+1. Connect to one of the Pods directly using the credentials of the database admin user. Refer to [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md#retrieve-a-connection-string) for how to retrieve user credentials:
 
-   ```
+   ```bash
    kubectl exec -it main-cluster-rs0-0 -- mongosh -u databaseAdmin -p <dbAdminPassword>
    ```
 
 1. List replica set members:
 
-   ```
+   ```text
    rs.status().members
    ```
 
    Sample output
 
-   ```
+   ```text
    {
        _id: 0,
        name: 'main-cluster-rs0-0.psmdb.svc.clusterset.local:27017',
@@ -247,6 +247,8 @@ Verify that the clusters are interconnected by connecting to one of them.
 
 The members from both clusters appear in the list and the configuration looks like this:
 
+*Image: image*
+
 ## Next steps
 
-[Test services failover](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-failover.html)
+[Test services failover](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-failover.md)

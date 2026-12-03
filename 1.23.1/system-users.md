@@ -48,7 +48,7 @@ You can create your own Secret and reference it in the CR for your cluster in `s
 
 When you create the Secret object yourself, your YAML file should match the following simple format:
 
-```
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -82,13 +82,13 @@ Here’s how to do it:
 
    **Linux**
 
-   ```
+   ```bash
    echo -n "new_password" | base64 --wrap=0
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    echo -n "new_password" | base64
    ```
 
@@ -96,13 +96,13 @@ Here’s how to do it:
 
    **in Linux**
 
-   ```
+   ```bash
    kubectl patch secret/percona-server-mongodb-users -p '{"data":{"MONGODB_DATABASE_ADMIN_PASSWORD": "'$(echo -n new_password | base64 --wrap=0)'"}}'
    ```
 
    **in macOS**
 
-   ```
+   ```bash
    kubectl patch secret/percona-server-mongodb-users -p '{"data":{"MONGODB_DATABASE_ADMIN_PASSWORD": "'$(echo -n new_password | base64)'"}}'
    ```
 
@@ -120,7 +120,7 @@ In some situations, you may need to reproduce system users in a bare-bones Mongo
 
 gen_users.sh
 
-```
+```bash
 clusterAdminPass="clusterAdmin"
 userAdminPass="userAdmin"
 clusterMonitorPass="clusterMonitor"
@@ -182,6 +182,6 @@ Starting with Operator version 1.23.0, the Operator creates a `<cluster-name>-da
 
 The Operator updates this Secret when cluster topology, exposure settings, or the `databaseAdmin` password change. Do not edit it manually.
 
-Use this Secret to connect to the cluster or wire applications to MongoDB. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.html) for key names and usage examples.
+Use this Secret to connect to the cluster or wire applications to MongoDB. See [Connection secrets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connection-secrets.md) for key names and usage examples.
 
 Connection string Secrets are created for `databaseAdmin` only. Other system users do not have dedicated connection string Secrets.
