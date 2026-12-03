@@ -154,6 +154,10 @@ plugins:
   # https://pypi.org/project/mkdocs-htmlproofer-plugin/
   #    htmlproofer: {}
   section-index: {}
+  # Point canonical URLs and the sitemap of every version at /latest/
+  # so search engines index the latest docs.
+  mike:
+    canonical_version: latest
   # llms.txt, llms-full.txt and a .md copy of every page, for AI agents.
   # percona-llmstxt fills in the sections (from nav), base_url and the rest.
   llmstxt:
