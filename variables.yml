@@ -4,7 +4,7 @@
 
 commandName: 'kubectl'
 clusterName: 'my-cluster-name'
-release: '1.23.1'
+release: '1.24.0'
 apiversion: '1'
 
 # Percona Software for MongoDB images
@@ -42,6 +42,7 @@ year: '2026'
 # Release dates
 
 date:
+  1_24_0: 2026-12-10
   1_23_1: 2026-10-05
   1_23_0: 2026-07-23
   1_22_0: 2026-02-25
