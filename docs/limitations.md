@@ -12,12 +12,40 @@ This requirement is stricter than the [AVX requirement for MongoDB 5.0 and later
 
 ## Backups and restores
 
-* Point-in-time recovery and selective restore are not available for [PVC snapshot backups](backups-pvc-snapshots.md) (type `external`).
-* When you delete an incremental base backup, Percona Backup for MongoDB also deletes all increments that derived from it from the backup storage. The `percona.com/delete-backup` finalizer applies to the base backup and is ignored for increments. This means that the Operator deletes the Backup resource for the base incremental backup but the Backup resources for increments remain because the Operator doesn't control their deletion.
-* [Physical incremental backups](backups-types.md#physical-incremental-backups) must run on the member that made the base backup of their chain. If you set [backup priorities](operator.md#backupconfigurationbackupoptionspriority), the Operator applies them, and an increment can run on another member and fail. Starting with version 1.24.0, the Operator sets no priorities of its own.
+Each backup type has its own limits. To compare what the types support, see [Compare the backup types](backups-types.md#compare-the-backup-types).
+
+### All backups
+
+* Only one backup runs at a time. A backup waits while another backup or a restore runs, or while a ClusterSync replicates into the cluster. See [On-demand backup](architecture-workflows.md#on-demand-backup) for how the Operator schedules backups.
+* Point-in-time recovery and server-side encryption apply only to backups taken after you enable them. See [Configure backups](backups-configure.md).
+
+### Logical backups
+
+--8<-- "backups-types.md:logicalbackupnotes"
+
+### Physical backups
+
+--8<-- "backups-types.md:physicalbackupnotes"
+
+### Physical incremental backups
+
+Physical incremental backups are in tech preview.
+
+--8<-- "backups-types.md:incrementalbackupnotes"
+
+### PVC snapshot backups
+
+PVC snapshot backups are in tech preview.
+
+--8<-- "backups-types.md:snapshotbackupnotes"
+
+### Restores
+
+* Every restore causes downtime. Physical, physical incremental and PVC snapshot restores delete and recreate all database Pods. See [Downtime to expect](backups-restore.md#downtime-to-expect).
 * Restoring a collection under a different name is supported only on replica set clusters for unsharded collections from a full logical backup. It is not supported on sharded clusters. See [Restore a collection under a different name](backups-restore-new-name.md#limitations).
 * Selective restores have additional constraints in Percona Backup for MongoDB. See the [selective restore limitations :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/known-limitations.html#selective-backups-and-restores).
 * After a failed restore, the Operator cannot guarantee data consistency because it does not know at which stage the failure happened. See [Restore from a backup](backups-restore.md).
+* In cross-site deployments, you can't run restores on unmanaged clusters. See [Backups with cross-site replication](replication-backups.md).
 
 ## Multi-cluster and multi-region deployments
 
