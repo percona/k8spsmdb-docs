@@ -102,6 +102,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 12. Starting with version 1.24.0, the Operator no longer sets backup priorities in the PBM configuration. PBM chooses the member for backups by its defaults: hidden members first, then secondaries, the primary last. This keeps incremental backups on the member of the base backup. In [cross-site deployments](replication-backups.md), backups can now also run on external members. To choose the members yourself, see [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). However, don't use priorities with incremental backups to prevent them from failing.
 
+12. Starting with version 1.24.0, the default [log rotation](logrotate.md) configuration rotates logs on clusters with TLS, compresses rotated logs, and limits the `mongod.log.<timestamp>` files. The `logrotate` sidecar also runs every hour instead of once a day. The new configuration takes effect when you set `crVersion` to `1.24.0`. On the first run, the sidecar compresses your existing `mongod.log.<timestamp>` files, deletes the ones older than 7 days, and keeps at most 7. If you set `logcollector.logrotate.configuration`, update it from the new default configuration. A configuration based on an earlier default connects without TLS and cannot rotate `mongod.log` when `tls.mode` is `requireTLS`. See [Override the default logrotate configuration](logrotate.md#override-the-default-logrotate-configuration).
+
 ## Update guides
 
 [Update manually](update-crd-manual.md){.md-button}
