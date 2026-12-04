@@ -158,3 +158,7 @@ Notable constraints:
 ## Next steps
 
 [Set up and use PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md)
+
+## See also
+
+- [Upgrade PCSM from 0.9.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-upgrade.md) if your ClusterSync was created with an Operator version earlier than 1.24.0

@@ -98,6 +98,10 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 1. Starting with version 1.24.0, the Operator no longer sets backup priorities in the PBM configuration. PBM chooses the member for backups by its defaults: hidden members first, then secondaries, the primary last. This keeps incremental backups on the member of the base backup. In [cross-site deployments](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.md), backups can now also run on external members. To choose the members yourself, see [`backup.configuration.backupOptions.priority`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupconfigurationbackupoptionspriority). However, don’t use priorities with incremental backups to prevent them from failing.
 
+1. The Operator version 1.24.0 provides Percona ClusterSync for MongoDB (PCSM) 1.1.0, which stores the replication state on the target cluster in a different format and must not reuse the state that PCSM 0.9.0 created. Upgrading the Operator doesn’t change a ClusterSync that runs PCSM 0.9.0, and it keeps replicating. When you raise the target cluster’s `crVersion` to 1.24.0, the Operator restarts the PCSM Pod once with new settings, and PCSM 0.9.0 continues the sync.
+
+   To move to PCSM 1.1.0, run `pcsm reset` yourself, then start a new sync with a full initial clone, as described in [Upgrade PCSM from 0.9.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-upgrade.md). You do this once. Later PCSM upgrades keep the replication state and don’t need a reset.
+
 ## Update guides
 
 [Update manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.md) [Update via Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md) [Update via OLM (OpenShift)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md)

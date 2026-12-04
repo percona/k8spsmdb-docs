@@ -79,6 +79,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 - [Upgrade the Operator and CRD manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.md)
 - [Upgrade the Operator and CRD with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md): If you have installed the Operator using Helm, you can upgrade the Operator with the helm upgrade command.
 - [Upgrade the Operator and CRD on OpenShift via Operator Lifecycle Manager (OLM)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md)
+- [Upgrade PCSM from 0.9.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-upgrade.md): Percona Operator for MongoDB 1.24.0 uses Percona ClusterSync for MongoDB (PCSM) 1.1.0. If you created a ClusterSync with an earlier Operator version, it runs PCSM 0.9.0. Upgrade it to use high…
 - [Apply security builds](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/security-builds.md): The Operator has access to your cluster’s credentials and other sensitive configuration. A vulnerability in the Operator image is a path to that data, even when your MongoDB cluster itself is fully…
 - [Upgrade Percona Server for MongoDB](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md)
 - [Upgrade to a specific version](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-minor-set-version.md)

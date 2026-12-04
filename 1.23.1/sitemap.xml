@@ -181,6 +181,10 @@
          <lastmod>2026-12-04</lastmod>
     </url>
     <url>
+         <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync-upgrade.html</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync.html</loc>
          <lastmod>2026-12-04</lastmod>
     </url>

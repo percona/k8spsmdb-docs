@@ -1803,6 +1803,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1977,6 +1979,26 @@
   
   
     <li class="md-nav__item">
+      <a href="clustersync-upgrade.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade PCSM from 0.9.0
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
       <a href="security-builds.html" class="md-nav__link">
         
   
@@ -2014,7 +2036,7 @@
     <li class="md-nav__item md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_4" >
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_8_5" >
         
           
           
@@ -2029,14 +2051,14 @@
 
             </a>
             
-              <label class="md-nav__link " for="__nav_8_4">
+              <label class="md-nav__link " for="__nav_8_5">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
             <span class="md-nav__icon md-icon"></span>
             Upgrade Percona Server for MongoDB
           </label>
@@ -7099,10 +7121,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
-  <a href="#security-builds" class="md-nav__link">
+  <a href="#clustersync-upgrade" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.3 Apply security builds
+        8.3 Upgrade PCSM from 0.9.0
       
     </span>
   </a>
@@ -7110,10 +7132,21 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
-  <a href="#section-8-4" class="md-nav__link">
+  <a href="#security-builds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        8.4 Upgrade Percona Server for MongoDB
+        8.4 Apply security builds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-8-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Upgrade Percona Server for MongoDB
       
     </span>
   </a>
@@ -7926,7 +7959,7 @@ window.addEventListener('afterprint', (event) => {
 
 <h1>Percona Operator for MongoDB deploys and manages Percona Server for MongoDB replica sets and sharded clusters on Kubernetes, with backups, scaling, upgrades and monitoring.</h1>
  
-<h2> 1.23.1 (October 5, 2026)</h2></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">1 Welcome</a></li><li><a href="#get-help">2 Get help from Percona</a></li><li><a href="#section-3">3 About</a><ul><li><a href="#section-3-1">3.1 Design and architecture</a></li><li><a href="#compare">3.2 Comparison with other solutions</a></li><li><a href="#limitations">3.3 Known limitations</a></li></ul></li><li><a href="#section-4">4 Features</a><ul><li><a href="#ha-topology">4.1 High availability and topology</a></li><li><a href="#backups">4.2 Backup and restore</a></li><li><a href="#replication">4.3 Disaster recovery and multi-site</a></li><li><a href="#scaling-about">4.4 Scaling and storage</a></li><li><a href="#security">4.5 Security</a></li><li><a href="#monitoring-observability">4.6 Monitoring and observability</a></li><li><a href="#search-overview">4.7 Search and vector search</a></li><li><a href="#clustersync">4.8 Data migration</a></li><li><a href="#expose">4.9 Networking and external access</a></li><li><a href="#customization">4.10 Customization and extensibility</a></li></ul></li><li><a href="#section-5">5 Try the Operator</a><ul><li><a href="#kubectl">5.1 Quick install</a></li><li><a href="#connect">5.2 Connect and insert sample data</a></li><li><a href="#backup-tutorial">5.3 Take your first backup</a></li><li><a href="#restore-tutorial">5.4 Restore sample data</a></li><li><a href="#delete">5.5 Delete the Operator and database</a></li><li><a href="#what-next-operations">5.6 What&rsquo;s next for operators</a></li></ul></li><li><a href="#section-6">6 Integrate your application</a><ul><li><a href="#get-a-cluster">6.1 Get a cluster</a></li><li><a href="#connect-from-app">6.2 Connect your application</a></li><li><a href="#app-credentials">6.3 Get credentials for your app</a></li><li><a href="#connect-from-outside">6.4 Connect from your laptop or CI</a></li><li><a href="#connection-examples">6.5 Connection examples (Node, Python, Go)</a></li><li><a href="#troubleshoot-connection">6.6 Troubleshoot connection issues</a></li><li><a href="#what-next">6.7 What&rsquo;s next for developers</a></li></ul></li><li><a href="#section-7">7 Installation</a><ul><li><a href="#section-7-1">7.1 Plan your installation</a></li><li><a href="#section-7-2">7.2 Create a Kubernetes cluster</a></li><li><a href="#section-7-3">7.3 Install in a single namespace</a></li><li><a href="#cluster-wide">7.4 Install in multi-namespace (cluster-wide) mode</a></li><li><a href="#everest">7.5 Install with OpenEverest</a></li><li><a href="#verify-cluster">7.6 Verify the cluster operation</a></li></ul></li><li><a href="#section-8">8 Upgrade and version management</a><ul><li><a href="#update-crversion">8.1 How crVersion works</a></li><li><a href="#section-8-2">8.2 Upgrade CRD and the Operator</a></li><li><a href="#security-builds">8.3 Apply security builds</a></li><li><a href="#section-8-4">8.4 Upgrade Percona Server for MongoDB</a></li></ul></li><li><a href="#section-9">9 User guides</a><ul><li><a href="#section-9-1">9.1 High availability and topology</a></li><li><a href="#section-9-2">9.2 Backup and restore</a></li><li><a href="#section-9-3">9.3 Disaster recovery and multi-site</a></li><li><a href="#section-9-4">9.4 Scaling and storage</a></li><li><a href="#section-9-5">9.5 Monitoring and observability</a></li><li><a href="#section-9-6">9.6 Security</a></li><li><a href="#search-setup">9.7 Configure search and vector search</a></li><li><a href="#section-9-8">9.8 Data migration</a></li><li><a href="#section-9-9">9.9 Customization and extensibility</a></li><li><a href="#pause">9.10 Pause or resume the cluster</a></li></ul></li><li><a href="#section-10">10 Troubleshooting</a><ul><li><a href="#troubleshoot-operator">10.1 Troubleshoot the Operator</a></li><li><a href="#debug-scheduling">10.2 Troubleshoot Pod scheduling</a></li><li><a href="#debug-oom">10.3 Troubleshoot out-of-memory errors</a></li><li><a href="#debug-shell">10.4 Exec into the container</a></li><li><a href="#debug-logs">10.5 Check the logs</a></li><li><a href="#debug-backup-restore">10.6 Troubleshoot backups and restores</a></li><li><a href="#debug-upgrade">10.7 Troubleshoot upgrades and crVersion</a></li><li><a href="#debug-images">10.8 Special debug images</a></li><li><a href="#debug-storage">10.9 Storage resizing</a></li></ul></li><li><a href="#section-11">11 Reference</a><ul><li><a href="#section-11-1">11.1 Custom Resource reference</a></li><li><a href="#cr-statuses">11.2 Custom resource statuses</a></li><li><a href="#services">11.3 Services and ports</a></li><li><a href="#objects-created">11.4 Objects the Operator creates</a></li><li><a href="#api">11.5 Operator API</a></li><li><a href="#section-11-6">11.6 Certified images</a></li><li><a href="#versions">11.7 Versions compatibility</a></li><li><a href="#faq">11.8 Frequently asked questions</a></li><li><a href="#glossary">11.9 Glossary</a></li><li><a href="#telemetry">11.10 Telemetry</a></li><li><a href="#section-11-11">11.11 Legal</a></li></ul></li><li><a href="#section-12">12 Release notes</a><ul><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.1">12.1 Percona Operator for MongoDB 1.23.1 (2026-10-05)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.0">12.2 Percona Operator for MongoDB 1.23.0 (2026-07-23)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.22.0">12.3 Percona Operator for MongoDB 1.22.0 (2026-02-25)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.2">12.4 Percona Operator for MongoDB 1.21.2 (2026-01-12)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.1">12.5 Percona Operator for MongoDB 1.21.1 (2025-10-30)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.0">12.6 Percona Operator for MongoDB 1.21.0 (2025-10-20)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.1">12.7 Percona Operator for MongoDB 1.20.1 (2025-06-04)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.0">12.8 Percona Operator for MongoDB 1.20.0 (2025-05-19)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.1">12.9 Percona Operator for MongoDB 1.19.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.0">12.10 Percona Operator for MongoDB 1.19.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.18.0">12.11 Percona Operator for MongoDB 1.18.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.17.0">12.12 Percona Operator for MongoDB 1.17.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.2">12.13 Percona Operator for MongoDB 1.16.2</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.1">12.14 Percona Operator for MongoDB 1.16.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.0">12.15 Percona Operator for MongoDB 1.16.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.15.0">12.16 Percona Operator for MongoDB 1.15.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.14.0">12.17 Percona Operator for MongoDB 1.14.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.13.0">12.18 Percona Operator for MongoDB 1.13.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.12.0">12.19 Percona Operator for MongoDB 1.12.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.11.0">12.20 Percona Distribution for MongoDB Operator 1.11.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.10.0">12.21 Percona Distribution for MongoDB Operator 1.10.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.9.0">12.22 Percona Distribution for MongoDB Operator 1.9.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.8.0">12.23 Percona Kubernetes Operator for Percona Server for MongoDB 1.8.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.7.0">12.24 Percona Kubernetes Operator for Percona Server for MongoDB 1.7.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.6.0">12.25 Percona Kubernetes Operator for Percona Server for MongoDB 1.6.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.5.0">12.26 Percona Kubernetes Operator for Percona Server for MongoDB 1.5.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.4.0">12.27 Percona Kubernetes Operator for Percona Server for MongoDB 1.4.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.3.0">12.28 Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.2.0">12.29 Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.1.0">12.30 Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.0.0">12.31 Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0</a></li></ul></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><html><head></head><body><h1 id="index-percona-operator-for-mongodb">Percona Operator for MongoDB<a class="headerlink" href="#index-percona-operator-for-mongodb" title="Permanent link">¶</a></h1>
+<h2> 1.23.1 (October 5, 2026)</h2></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">1 Welcome</a></li><li><a href="#get-help">2 Get help from Percona</a></li><li><a href="#section-3">3 About</a><ul><li><a href="#section-3-1">3.1 Design and architecture</a></li><li><a href="#compare">3.2 Comparison with other solutions</a></li><li><a href="#limitations">3.3 Known limitations</a></li></ul></li><li><a href="#section-4">4 Features</a><ul><li><a href="#ha-topology">4.1 High availability and topology</a></li><li><a href="#backups">4.2 Backup and restore</a></li><li><a href="#replication">4.3 Disaster recovery and multi-site</a></li><li><a href="#scaling-about">4.4 Scaling and storage</a></li><li><a href="#security">4.5 Security</a></li><li><a href="#monitoring-observability">4.6 Monitoring and observability</a></li><li><a href="#search-overview">4.7 Search and vector search</a></li><li><a href="#clustersync">4.8 Data migration</a></li><li><a href="#expose">4.9 Networking and external access</a></li><li><a href="#customization">4.10 Customization and extensibility</a></li></ul></li><li><a href="#section-5">5 Try the Operator</a><ul><li><a href="#kubectl">5.1 Quick install</a></li><li><a href="#connect">5.2 Connect and insert sample data</a></li><li><a href="#backup-tutorial">5.3 Take your first backup</a></li><li><a href="#restore-tutorial">5.4 Restore sample data</a></li><li><a href="#delete">5.5 Delete the Operator and database</a></li><li><a href="#what-next-operations">5.6 What&rsquo;s next for operators</a></li></ul></li><li><a href="#section-6">6 Integrate your application</a><ul><li><a href="#get-a-cluster">6.1 Get a cluster</a></li><li><a href="#connect-from-app">6.2 Connect your application</a></li><li><a href="#app-credentials">6.3 Get credentials for your app</a></li><li><a href="#connect-from-outside">6.4 Connect from your laptop or CI</a></li><li><a href="#connection-examples">6.5 Connection examples (Node, Python, Go)</a></li><li><a href="#troubleshoot-connection">6.6 Troubleshoot connection issues</a></li><li><a href="#what-next">6.7 What&rsquo;s next for developers</a></li></ul></li><li><a href="#section-7">7 Installation</a><ul><li><a href="#section-7-1">7.1 Plan your installation</a></li><li><a href="#section-7-2">7.2 Create a Kubernetes cluster</a></li><li><a href="#section-7-3">7.3 Install in a single namespace</a></li><li><a href="#cluster-wide">7.4 Install in multi-namespace (cluster-wide) mode</a></li><li><a href="#everest">7.5 Install with OpenEverest</a></li><li><a href="#verify-cluster">7.6 Verify the cluster operation</a></li></ul></li><li><a href="#section-8">8 Upgrade and version management</a><ul><li><a href="#update-crversion">8.1 How crVersion works</a></li><li><a href="#section-8-2">8.2 Upgrade CRD and the Operator</a></li><li><a href="#clustersync-upgrade">8.3 Upgrade PCSM from 0.9.0</a></li><li><a href="#security-builds">8.4 Apply security builds</a></li><li><a href="#section-8-5">8.5 Upgrade Percona Server for MongoDB</a></li></ul></li><li><a href="#section-9">9 User guides</a><ul><li><a href="#section-9-1">9.1 High availability and topology</a></li><li><a href="#section-9-2">9.2 Backup and restore</a></li><li><a href="#section-9-3">9.3 Disaster recovery and multi-site</a></li><li><a href="#section-9-4">9.4 Scaling and storage</a></li><li><a href="#section-9-5">9.5 Monitoring and observability</a></li><li><a href="#section-9-6">9.6 Security</a></li><li><a href="#search-setup">9.7 Configure search and vector search</a></li><li><a href="#section-9-8">9.8 Data migration</a></li><li><a href="#section-9-9">9.9 Customization and extensibility</a></li><li><a href="#pause">9.10 Pause or resume the cluster</a></li></ul></li><li><a href="#section-10">10 Troubleshooting</a><ul><li><a href="#troubleshoot-operator">10.1 Troubleshoot the Operator</a></li><li><a href="#debug-scheduling">10.2 Troubleshoot Pod scheduling</a></li><li><a href="#debug-oom">10.3 Troubleshoot out-of-memory errors</a></li><li><a href="#debug-shell">10.4 Exec into the container</a></li><li><a href="#debug-logs">10.5 Check the logs</a></li><li><a href="#debug-backup-restore">10.6 Troubleshoot backups and restores</a></li><li><a href="#debug-upgrade">10.7 Troubleshoot upgrades and crVersion</a></li><li><a href="#debug-images">10.8 Special debug images</a></li><li><a href="#debug-storage">10.9 Storage resizing</a></li></ul></li><li><a href="#section-11">11 Reference</a><ul><li><a href="#section-11-1">11.1 Custom Resource reference</a></li><li><a href="#cr-statuses">11.2 Custom resource statuses</a></li><li><a href="#services">11.3 Services and ports</a></li><li><a href="#objects-created">11.4 Objects the Operator creates</a></li><li><a href="#api">11.5 Operator API</a></li><li><a href="#section-11-6">11.6 Certified images</a></li><li><a href="#versions">11.7 Versions compatibility</a></li><li><a href="#faq">11.8 Frequently asked questions</a></li><li><a href="#glossary">11.9 Glossary</a></li><li><a href="#telemetry">11.10 Telemetry</a></li><li><a href="#section-11-11">11.11 Legal</a></li></ul></li><li><a href="#section-12">12 Release notes</a><ul><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.1">12.1 Percona Operator for MongoDB 1.23.1 (2026-10-05)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.0">12.2 Percona Operator for MongoDB 1.23.0 (2026-07-23)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.22.0">12.3 Percona Operator for MongoDB 1.22.0 (2026-02-25)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.2">12.4 Percona Operator for MongoDB 1.21.2 (2026-01-12)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.1">12.5 Percona Operator for MongoDB 1.21.1 (2025-10-30)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.0">12.6 Percona Operator for MongoDB 1.21.0 (2025-10-20)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.1">12.7 Percona Operator for MongoDB 1.20.1 (2025-06-04)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.0">12.8 Percona Operator for MongoDB 1.20.0 (2025-05-19)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.1">12.9 Percona Operator for MongoDB 1.19.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.0">12.10 Percona Operator for MongoDB 1.19.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.18.0">12.11 Percona Operator for MongoDB 1.18.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.17.0">12.12 Percona Operator for MongoDB 1.17.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.2">12.13 Percona Operator for MongoDB 1.16.2</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.1">12.14 Percona Operator for MongoDB 1.16.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.0">12.15 Percona Operator for MongoDB 1.16.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.15.0">12.16 Percona Operator for MongoDB 1.15.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.14.0">12.17 Percona Operator for MongoDB 1.14.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.13.0">12.18 Percona Operator for MongoDB 1.13.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.12.0">12.19 Percona Operator for MongoDB 1.12.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.11.0">12.20 Percona Distribution for MongoDB Operator 1.11.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.10.0">12.21 Percona Distribution for MongoDB Operator 1.10.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.9.0">12.22 Percona Distribution for MongoDB Operator 1.9.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.8.0">12.23 Percona Kubernetes Operator for Percona Server for MongoDB 1.8.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.7.0">12.24 Percona Kubernetes Operator for Percona Server for MongoDB 1.7.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.6.0">12.25 Percona Kubernetes Operator for Percona Server for MongoDB 1.6.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.5.0">12.26 Percona Kubernetes Operator for Percona Server for MongoDB 1.5.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.4.0">12.27 Percona Kubernetes Operator for Percona Server for MongoDB 1.4.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.3.0">12.28 Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.2.0">12.29 Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.1.0">12.30 Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.0.0">12.31 Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0</a></li></ul></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><html><head></head><body><h1 id="index-percona-operator-for-mongodb">Percona Operator for MongoDB<a class="headerlink" href="#index-percona-operator-for-mongodb" title="Permanent link">¶</a></h1>
 <p>The Percona Operator for MongoDB runs and manages Percona Server for MongoDB inside Kubernetes for you. You describe the database you want (for example how many nodes, where to store backups), and the Operator keeps the cluster running that way: it creates the right pods, handles failures, and applies upgrades when you ask for them.</p>
 <p><strong>Why use it?</strong> You get a production-ready MongoDB cluster on Kubernetes without wiring every detail yourself. The Operator handles provisioning, scaling, backups, and high availability so you can focus on building your application or operating the platform.</p>
 <p><a class="md-button" href="#index-get-started">Get started <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"></path></svg></span></a>
@@ -10636,7 +10669,11 @@ reconfigure client applications to point to the target cluster.</p>
 <li>External authentication (LDAP, Kerberos, AWS IAM) is not supported for PCSM connections.</li>
 </ul>
 <h2 aria-level="3" id="clustersync-next-steps">Next steps<a class="headerlink" href="#clustersync-next-steps" title="Permanent link">¶</a></h2>
-<p><a class="md-button" href="#clustersync-setup">Set up and use PCSM</a></p></body></html></section><section class="print-page" id="expose" heading-number="4.9"><html><head></head><body><h1 aria-level="2" id="expose-networking-and-external-access">Networking and external access<a class="headerlink" href="#expose-networking-and-external-access" title="Permanent link">¶</a></h1>
+<p><a class="md-button" href="#clustersync-setup">Set up and use PCSM</a></p>
+<h2 aria-level="3" id="clustersync-see-also">See also<a class="headerlink" href="#clustersync-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#clustersync-upgrade">Upgrade PCSM from 0.9.0</a> if your ClusterSync was created with an Operator version earlier than 1.24.0</li>
+</ul></body></html></section><section class="print-page" id="expose" heading-number="4.9"><html><head></head><body><h1 aria-level="2" id="expose-networking-and-external-access">Networking and external access<a class="headerlink" href="#expose-networking-and-external-access" title="Permanent link">¶</a></h1>
 <p>The Operator provides entry points for accessing the database by client applications in several scenarios. In all cases, the cluster is exposed using regular Kubernetes <a href="https://kubernetes.io/docs/concepts/services-networking/service/">Service objects  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, which the Operator configures.</p>
 <p>This document describes how to use <a href="#operator">Custom Resource manifest options</a> to expose clusters deployed with the Operator. </p>
 <h2 aria-level="3" id="expose-choose-how-to-expose-your-cluster">Choose how to expose your cluster<a class="headerlink" href="#expose-choose-how-to-expose-your-cluster" title="Permanent link">¶</a></h2>
@@ -14033,7 +14070,187 @@ However, OLM doesn’t modify the <code>PerconaServerMongoDB</code> Custom Resou
 </li>
 </ol>
 <h2 aria-level="4" id="update-crd-olm-next-steps">Next steps<a class="headerlink" href="#update-crd-olm-next-steps" title="Permanent link">¶</a></h2>
-<p><a class="md-button" href="#update-openshift">Upgrade the database</a></p></body></html></section></section><section class="print-page" id="security-builds" heading-number="8.3"><html><head></head><body><h1 aria-level="2" id="security-builds-operator-security-builds">Operator security builds<a class="headerlink" href="#security-builds-operator-security-builds" title="Permanent link">¶</a></h1>
+<p><a class="md-button" href="#update-openshift">Upgrade the database</a></p></body></html></section></section><section class="print-page" id="clustersync-upgrade" heading-number="8.3"><html><head></head><body><h1 aria-level="2" id="clustersync-upgrade-upgrade-pcsm-from-090-to-110">Upgrade PCSM from 0.9.0 to 1.1.0<a class="headerlink" href="#clustersync-upgrade-upgrade-pcsm-from-090-to-110" title="Permanent link">¶</a></h1>
+<p>Percona Operator for MongoDB 1.24.0 uses Percona ClusterSync for MongoDB (PCSM) 1.1.0. If you created a ClusterSync with an earlier Operator version, it runs PCSM 0.9.0. Upgrade it to use <a href="#clustersync-high-availability">high availability</a> and the other improvements of PCSM 1.x.</p>
+<p>You do this upgrade once. PCSM 1.0.0 changed the format of the replication state that PCSM stores on the target cluster, and PCSM 1.x must not reuse the state that PCSM 0.9.0 created. To upgrade, stop PCSM, delete the stored state with the <code>pcsm reset</code> command, and start PCSM with a new version. PCSM then starts a new sync with a full initial clone. Later PCSM upgrades keep the replication state and don’t need a reset. See <a href="https://docs.percona.com/percona-clustersync-for-mongodb/upgrade.html">Upgrade Percona ClusterSync for MongoDB in the PCSM documentation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
+<p>The Operator doesn’t run <code>pcsm reset</code> for you, so you run it yourself from a temporary Pod with the new PCSM image.</p>
+<div class="admonition tip">
+<p class="admonition-title">Migrations close to cutover</p>
+<p>If the ClusterSync is a migration that is close to cutover, consider finishing it with PCSM 0.9.0 instead: <a href="#clustersync-setup-finalize-the-replication">finalize the replication</a> and delete the ClusterSync. A new migration that you start with the Operator 1.24.0 uses PCSM 1.1.0 from the beginning.</p>
+<p>When you create the new ClusterSync on the same target, the PCSM Pod can restart for up to a minute with the <code>live pre-0.10.0 PCSM instance detected</code> message before it starts the sync. To avoid this, run steps 2 to 4 of this procedure before you create the new ClusterSync.</p>
+</div>
+<h2 aria-level="3" id="clustersync-upgrade-before-you-start">Before you start<a class="headerlink" href="#clustersync-upgrade-before-you-start" title="Permanent link">¶</a></h2>
+<ul>
+<li>The Operator and the CRDs are upgraded to version 1.24.0. See <a href="#update-operator">Upgrade the Operator and CRD</a>.</li>
+<li>You have <code>jq</code> installed. Otherwise, install it.</li>
+<li>You planned for a new initial clone. Replication stops from the moment you stop PCSM until the new clone finishes, and the new clone takes about as long as the first one. The initial clone <a href="#clustersync-limitations">can’t resume</a> if it’s interrupted.</li>
+<li>You know that the new sync replaces the data on the target. PCSM drops and recreates the target collections that it replicates. Save any data on the target that you need to keep.</li>
+<li>
+<p>You exported the names of your ClusterSync, its target cluster and their namespace:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_1"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<span class="nb">export</span><span class="w"> </span><span class="nv">CLUSTERSYNC_NAME</span><span class="o">=</span>&lt;clustersync-name&gt;
+<span class="nb">export</span><span class="w"> </span><span class="nv">TARGET_CLUSTER</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.clusterName}'</span><span class="k">)</span>
+</code></pre></div>
+</li>
+<li>
+<p>You set the new PCSM image in the <code>PCSM_IMAGE</code> variable. Steps 2 and 5 of the upgrade flow use it. This command takes the repository of your current PCSM 0.9.0 image and sets the 1.1.0 tag, so the image comes from the same registry. If you pull images from a private registry, the 1.1.0 image must be available there:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_2"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PCSM_IMAGE</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>-pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.template.spec.containers[0].image}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/:[^:/]*$//'</span><span class="k">)</span>:1.1.0
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$PCSM_IMAGE</span>
+</code></pre></div>
+<p>Check the output, for example <code>percona/percona-clustersync-mongodb:1.1.0</code>. If you refer to images by digest, set <code>PCSM_IMAGE</code> yourself.</p>
+</li>
+<li>
+<p>You saved the ClusterSync configuration, so you can restore it if something goes wrong:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span>&gt;<span class="w"> </span>clustersync-backup.yaml
+</code></pre></div>
+</li>
+</ul>
+<h2 aria-level="3" class="power-number" id="clustersync-upgrade-upgrade-pcsm">Upgrade PCSM<a class="headerlink" href="#clustersync-upgrade-upgrade-pcsm" title="Permanent link">¶</a></h2>
+<p>Run the steps one after another, without other changes to the ClusterSync or the target cluster in between. A change that affects the PCSM Pod makes the Operator update the PCSM Deployment and start the PCSM 0.9.0 Pod again. Examples of changes are: the ClusterSync <code>image</code>, <code>size</code>, <code>pcsmConfig</code>, <code>resources</code>, <code>env</code>, labels, annotations or scheduling options, or the target cluster’s <code>crVersion</code>, TLS mode or TLS certificates.</p>
+<ol>
+<li>
+<p>Stop PCSM by scaling its Deployment to zero:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>-pcsm<span class="w"> </span>--replicas<span class="o">=</span><span class="m">0</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p>Wait until the PCSM Pod is gone:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_5"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span>delete<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>,app.kubernetes.io/component<span class="o">=</span>pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--timeout<span class="o">=</span>120s
+</code></pre></div>
+<p>The Operator keeps the Deployment at zero replicas until you change the ClusterSync image in step 5. Until then, <code>kubectl get psmdb-clustersync</code> shows the last state that PCSM reported, not the current one.</p>
+</li>
+<li>
+<p>Create a temporary Pod that runs the PCSM 1.1.0 image. You will use this Pod to reset PCSM with the new version. The <code>pcsm reset</code> command also removes the data that PCSM 0.9.0 left on the target.</p>
+<p>The following command reuses the <code>PCSM_IMAGE</code> value and copies the other Pod settings from the PCSM Deployment. As a result, the temporary Pod gets the same connection string, TLS files, image pull Secrets, security contexts and scheduling options as PCSM. The Pod runs <code>sleep</code> instead of the PCSM server, so that you can run <code>pcsm reset</code> in it:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_6"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deployment<span class="w"> </span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>-pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>--arg<span class="w"> </span>image<span class="w"> </span><span class="s2">"</span><span class="nv">$PCSM_IMAGE</span><span class="s2">"</span><span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  apiVersion: "v1",</span>
+<span class="s1">  kind: "Pod",</span>
+<span class="s1">  metadata: {name: "pcsm-reset"},</span>
+<span class="s1">  spec: (.spec.template.spec</span>
+<span class="s1">    | .restartPolicy = "Never"</span>
+<span class="s1">    | .terminationGracePeriodSeconds = 0</span>
+<span class="s1">    | .containers = [.containers[0]</span>
+<span class="s1">        | .image = $image</span>
+<span class="s1">        | .command = ["sleep", "infinity"]</span>
+<span class="s1">        | del(.args, .livenessProbe, .readinessProbe, .ports)])</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>apply<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-f<span class="w"> </span>-
+</code></pre></div>
+<p>Wait until the Pod is ready:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_7"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready<span class="w"> </span>pod/pcsm-reset<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--timeout<span class="o">=</span>120s
+</code></pre></div>
+</li>
+<li>
+<p>Delete the stored PCSM state on the target cluster. If PCSM connects to the target with TLS, the command first builds the certificate file that the connection string refers to, as the PCSM Pod does:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_8"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pcsm-reset<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s1">'if [ -f /etc/mongodb-ssl/tls.key ]; then cat /etc/mongodb-ssl/tls.key /etc/mongodb-ssl/tls.crt &gt; /tmp/tls.pem; fi; pcsm reset'</span>
+</code></pre></div>
+<details class="example">
+<summary>Expected output</summary>
+<p>The output ends with a log line that contains <code>OK: reset all</code>.</p>
+</details>
+</li>
+<li>
+<p>Delete the temporary Pod:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_9"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>pcsm-reset<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Set the new PCSM image in the ClusterSync:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_10"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="s2">"{\"spec\":{\"image\":\"</span><span class="nv">$PCSM_IMAGE</span><span class="s2">\"}}"</span>
+</code></pre></div>
+<p>The Operator updates the PCSM Deployment with the new image and scales it back to <code>spec.size</code>, which is <code>1</code> for a ClusterSync that ran PCSM 0.9.0.</p>
+<p>If the ClusterSync already has this image, the patch reports <code>(no change)</code> and the Deployment stays at zero replicas. Scale it back yourself:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_11"><pre><span></span><code>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>-pcsm<span class="w"> </span>--replicas<span class="o">=</span><span class="m">1</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Start the new sync. Run <code>pcsm start</code> in the PCSM Pod with the same namespace filters as in the ClusterSync. To see them, run:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_12"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.excludeNamespaces}{"\n"}'</span>
+</code></pre></div>
+<p>Wait until the PCSM Pod is ready, then start the sync. Replace <code>&lt;db1.*&gt;,&lt;db2.collection&gt;</code> with your filters, separated by commas:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_13"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Ready<span class="w"> </span>pod<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>,app.kubernetes.io/component<span class="o">=</span>pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--timeout<span class="o">=</span>300s
+kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/<span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>-pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>pcsm<span class="w"> </span>start<span class="w"> </span>--exclude-namespaces<span class="w"> </span><span class="s2">"&lt;db1.*&gt;,&lt;db2.collection&gt;"</span>
+</code></pre></div>
+<p>If the ClusterSync has no filters, run <code>pcsm start</code> without options. Without the <code>--exclude-namespaces</code> option, PCSM replicates all namespaces, including the ones that the ClusterSync excludes.</p>
+<details class="note">
+<summary>Alternative: recreate the ClusterSync instead of steps 5 and 6</summary>
+<p>After step 4, you can delete the ClusterSync and create it again with the new image. The Operator then starts the new sync itself, with the namespace filters from the ClusterSync. This also works if the ClusterSync already has the new image.</p>
+<ol>
+<li>
+<p>Delete the ClusterSync:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_14"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Edit <code>clustersync-backup.yaml</code>: remove the <code>status</code> section, remove <code>resourceVersion</code>, <code>uid</code> and <code>creationTimestamp</code> from <code>metadata</code>, and set <code>spec.image</code> to the value of <code>$PCSM_IMAGE</code>.</p>
+</li>
+<li>
+<p>Create the ClusterSync:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_15"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>clustersync-backup.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+</ol>
+</details>
+</li>
+</ol>
+<h2 aria-level="3" id="clustersync-upgrade-verify-the-upgrade">Verify the upgrade<a class="headerlink" href="#clustersync-upgrade-verify-the-upgrade" title="Permanent link">¶</a></h2>
+<p>Check the ClusterSync status:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_16"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p><code>STATE</code> is <code>running</code>, and the PCSM Pod runs the new image:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span><span class="si">${</span><span class="nv">CLUSTERSYNC_NAME</span><span class="si">}</span>,app.kubernetes.io/component<span class="o">=</span>pcsm<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.items[*].spec.containers[0].image}'</span>
+</code></pre></div>
+<p><code>STATE</code> is <code>running</code> from the start of the initial clone, so it doesn’t show that the clone has finished. To check that, run:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span><span class="nv">$CLUSTERSYNC_NAME</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.initialSync.completed}'</span>
+</code></pre></div>
+<p>The output is <code>true</code> after the clone. PCSM first runs the initial clone, then replicates changes. To follow the progress, run <code>pcsm status</code> in the PCSM Pod, as described in <a href="#clustersync-setup-inspect-pcsm-from-inside-the-pod">Inspect PCSM from inside the Pod</a>.</p>
+<h2 aria-level="3" id="clustersync-upgrade-troubleshooting">Troubleshooting<a class="headerlink" href="#clustersync-upgrade-troubleshooting" title="Permanent link">¶</a></h2>
+<h3 aria-level="4" id="clustersync-upgrade-state-stays-idle-after-the-upgrade"><code>STATE</code> stays <code>idle</code> after the upgrade<a class="headerlink" href="#clustersync-upgrade-state-stays-idle-after-the-upgrade" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> the PCSM Pod with the new image is ready, but <code>STATE</code> stays <code>idle</code>.</p>
+<p><strong>Cause:</strong> the new sync hasn’t started. After the reset, PCSM waits for a <code>start</code> command, and the Operator doesn’t send it for a ClusterSync that already started a sync once.</p>
+<p><strong>Fix:</strong> run step 6.</p>
+<h3 aria-level="4" id="clustersync-upgrade-the-temporary-pod-doesnt-start">The temporary Pod doesn’t start<a class="headerlink" href="#clustersync-upgrade-the-temporary-pod-doesnt-start" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> step 2 doesn’t create the Pod, or <code>kubectl wait</code> times out. Check the Pod:</p>
+<div class="language-bash highlight" id="clustersync-upgrade-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>pcsm-reset<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p><strong>Cause and fix:</strong></p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deployments.apps "&lt;name&gt;-pcsm" not found</code>, and no Pod is created</td>
+<td><code>CLUSTERSYNC_NAME</code> is empty or wrong</td>
+<td>Set <code>CLUSTERSYNC_NAME</code> to the name of your ClusterSync and repeat step 2</td>
+</tr>
+<tr>
+<td><code>ErrImagePull</code> or <code>ImagePullBackOff</code></td>
+<td>The image in <code>PCSM_IMAGE</code> doesn’t exist, or your registry needs credentials that the PCSM Pod doesn’t have</td>
+<td>Push the PCSM 1.1.0 image to your registry, check <code>echo $PCSM_IMAGE</code>, then delete the Pod and repeat step 2. The Pod uses the image pull Secrets of the PCSM Pod, set in the ClusterSync <code>imagePullSecrets</code> option</td>
+</tr>
+<tr>
+<td><code>pods "pcsm-reset" is forbidden: violates PodSecurity "restricted:latest"</code> when you create the Pod</td>
+<td>The namespace enforces a Pod Security Standard that the PCSM Pod settings don’t meet, for example because the standard was turned on after PCSM started</td>
+<td>The Pod copies the security contexts of the PCSM Pod. Set <code>podSecurityContext</code> and <code>containerSecurityContext</code> in the ClusterSync so that they meet the standard, then start again from step 1</td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="4" id="clustersync-upgrade-the-pcsm-090-pod-starts-again-before-the-reset">The PCSM 0.9.0 Pod starts again before the reset<a class="headerlink" href="#clustersync-upgrade-the-pcsm-090-pod-starts-again-before-the-reset" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> after step 1, a PCSM Pod with the 0.9.0 image appears again.</p>
+<p><strong>Cause:</strong> a change to the ClusterSync or the target cluster changed the PCSM Pod, for example <code>pcsmConfig</code>, <code>resources</code>, or the target cluster’s <code>crVersion</code> or TLS certificates, and the Operator updated the PCSM Deployment.</p>
+<p><strong>Fix:</strong> delete the temporary Pod if it exists, and repeat the procedure from step 1.</p>
+<h3 aria-level="4" id="clustersync-upgrade-the-pcsm-pod-restarts-with-live-pre-0100-pcsm-instance-detected">The PCSM Pod restarts with <code>live pre-0.10.0 PCSM instance detected</code><a class="headerlink" href="#clustersync-upgrade-the-pcsm-pod-restarts-with-live-pre-0100-pcsm-instance-detected" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> after the ClusterSync image changes to 1.1.0, the PCSM Pod restarts, and its log shows <code>live pre-0.10.0 PCSM instance detected on target cluster; stop it and run 'pcsm reset' before upgrading</code>.</p>
+<p><strong>Cause:</strong> the image was changed without steps 1 to 4. The state of PCSM 0.9.0 is still on the target cluster. After about 35 seconds, PCSM 1.1.0 starts with this state, which isn’t supported.</p>
+<p><strong>Fix:</strong> follow the procedure from step 1. In step 5, the image is already set, so scale the Deployment back with <code>kubectl scale</code>, as described in that step.</p>
+<p>For other PCSM problems, see <a href="#clustersync-setup-troubleshooting">Troubleshooting</a> in the PCSM tutorial.</p>
+<h2 aria-level="3" id="clustersync-upgrade-next-steps">Next steps<a class="headerlink" href="#clustersync-upgrade-next-steps" title="Permanent link">¶</a></h2>
+<p>After the new sync is <code>running</code>, you can run PCSM with <a href="#clustersync-high-availability">high availability</a> by setting <code>spec.size</code> to <code>2</code> or more.</p>
+<p><a class="md-button" href="#clustersync-high-availability">Configure high availability</a></p></body></html></section><section class="print-page" id="security-builds" heading-number="8.4"><html><head></head><body><h1 aria-level="2" id="security-builds-operator-security-builds">Operator security builds<a class="headerlink" href="#security-builds-operator-security-builds" title="Permanent link">¶</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Version added: 1.24.0</p>
 </div>
@@ -14096,7 +14313,7 @@ However, OLM doesn’t modify the <code>PerconaServerMongoDB</code> Custom Resou
 <h2 aria-level="3" id="security-builds-see-also">See also<a class="headerlink" href="#security-builds-see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="#update-operator">Upgrade the Operator and CRD</a></li>
-</ul></body></html></section><section class='print-page md-section' id='section-8-4' heading-number='8.4'><h1 aria-level="2">Upgrade Percona Server for MongoDB<a class='headerlink' href='#section-8-4' title='Permanent link'></a></h1><section class="print-page" id="update-minor-set-version" heading-number="8.4.1"><html><head></head><body><h1 aria-level="3" id="update-minor-set-version-upgrade-to-a-specific-version">Upgrade to a specific version<a class="headerlink" href="#update-minor-set-version-upgrade-to-a-specific-version" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class='print-page md-section' id='section-8-5' heading-number='8.5'><h1 aria-level="2">Upgrade Percona Server for MongoDB<a class='headerlink' href='#section-8-5' title='Permanent link'></a></h1><section class="print-page" id="update-minor-set-version" heading-number="8.5.1"><html><head></head><body><h1 aria-level="3" id="update-minor-set-version-upgrade-to-a-specific-version">Upgrade to a specific version<a class="headerlink" href="#update-minor-set-version-upgrade-to-a-specific-version" title="Permanent link">¶</a></h1>
 <h2 aria-level="4" id="update-minor-set-version-before-you-begin">Before you begin<a class="headerlink" href="#update-minor-set-version-before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -14178,7 +14395,7 @@ problematic version combinations.</li>
 <ul>
 <li><a href="#update">Choose your upgrade path</a></li>
 <li><a href="#cr-statuses-perconaservermongodb-status">Custom resource statuses</a></li>
-</ul></body></html></section><section class="print-page" id="update-minor-automatic" heading-number="8.4.2"><html><head></head><body><h1 aria-level="3" id="update-minor-automatic-automatic-minor-upgrade-to-the-latest-recommended-version">Automatic minor upgrade to the latest / recommended version<a class="headerlink" href="#update-minor-automatic-automatic-minor-upgrade-to-the-latest-recommended-version" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="update-minor-automatic" heading-number="8.5.2"><html><head></head><body><h1 aria-level="3" id="update-minor-automatic-automatic-minor-upgrade-to-the-latest-recommended-version">Automatic minor upgrade to the latest / recommended version<a class="headerlink" href="#update-minor-automatic-automatic-minor-upgrade-to-the-latest-recommended-version" title="Permanent link">¶</a></h1>
 <h2 aria-level="4" id="update-minor-automatic-before-you-begin">Before you begin<a class="headerlink" href="#update-minor-automatic-before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -14295,7 +14512,7 @@ another more conservative schedule when the upgrade is complete.</p>
 <ul>
 <li><a href="#update">Choose your upgrade path</a></li>
 <li><a href="#cr-statuses-perconaservermongodb-status">Custom resource statuses</a> - with automatic upgrades, <code>status.mongoVersion</code> and <code>status.mongoImage</code> show the target version as soon as the upgrade starts. To confirm the upgrade finished, check that <code>status.state</code> is <code>ready</code> and all Pods run the new image</li>
-</ul></body></html></section><section class="print-page" id="update-major" heading-number="8.4.3"><html><head></head><body><h1 aria-level="3" id="update-major-major-version-automated-upgrades">Major version automated upgrades<a class="headerlink" href="#update-major-major-version-automated-upgrades" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="update-major" heading-number="8.5.3"><html><head></head><body><h1 aria-level="3" id="update-major-major-version-automated-upgrades">Major version automated upgrades<a class="headerlink" href="#update-major-major-version-automated-upgrades" title="Permanent link">¶</a></h1>
 <p>Major version upgrade is moving from the current major version to the next one. For example, from 8.0.x to 8.3.x.</p>
 <p>It is a more complicated task than a minor version upgrade because it might potentially affect how data is stored and how
 applications interact with the database (in case of some API changes). Therefore, we recommend to test the major version upgrade on a staging environment first.</p>
@@ -14352,7 +14569,7 @@ MongoDB versions can be found in
 <h2 aria-level="4" id="update-major-see-also">See also<a class="headerlink" href="#update-major-see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="#update">Choose your upgrade path</a></li>
-</ul></body></html></section><section class="print-page" id="update-manually" heading-number="8.4.4"><html><head></head><body><h1 aria-level="3" id="update-manually-manual-upgrades-of-percona-server-for-mongodb">Manual upgrades of Percona Server for MongoDB<a class="headerlink" href="#update-manually-manual-upgrades-of-percona-server-for-mongodb" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="update-manually" heading-number="8.5.4"><html><head></head><body><h1 aria-level="3" id="update-manually-manual-upgrades-of-percona-server-for-mongodb">Manual upgrades of Percona Server for MongoDB<a class="headerlink" href="#update-manually-manual-upgrades-of-percona-server-for-mongodb" title="Permanent link">¶</a></h1>
 <p>The default and recommended way to upgrade the database cluster is using the Smart Update strategy. The Operator controls how objects are updated and restarts the Pods in a proper order during the database upgrade or for other events that require the cluster update. To these events belong ConfigMap updates, password rotation or changing resource values.</p>
 <p>In some cases running an automatic upgrade of Percona Server for MongoDB
 is not an option. For example, if the database upgrade impacts your application, you may want to have a full control over the upgrade process. </p>
@@ -14503,7 +14720,7 @@ my-cluster-name-rs0-2   1/1     Running   0          3m33s
 <h2 aria-level="4" id="update-manually-see-also">See also<a class="headerlink" href="#update-manually-see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="#update">Choose your upgrade path</a></li>
-</ul></body></html></section><section class="print-page" id="update-openshift" heading-number="8.4.5"><html><head></head><body><h1 aria-level="3" id="update-openshift-upgrade-percona-server-for-mongodb-on-openshift">Upgrade Percona Server for MongoDB on OpenShift<a class="headerlink" href="#update-openshift-upgrade-percona-server-for-mongodb-on-openshift" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="update-openshift" heading-number="8.5.5"><html><head></head><body><h1 aria-level="3" id="update-openshift-upgrade-percona-server-for-mongodb-on-openshift">Upgrade Percona Server for MongoDB on OpenShift<a class="headerlink" href="#update-openshift-upgrade-percona-server-for-mongodb-on-openshift" title="Permanent link">¶</a></h1>
 <h2 aria-level="4" id="update-openshift-before-you-begin">Before you begin<a class="headerlink" href="#update-openshift-before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -47731,51 +47948,60 @@ applications or code.</p>
 .print-site-enumerate-headings [id="update-crd-olm"] h4 { counter-increment: counter-8-2-3-h4 }
 .print-site-enumerate-headings [id="update-crd-olm"] > h1:before { content: '8.2.3 ' }
 .print-site-enumerate-headings [id="section-8-2"] > h1:before { content: '8.2 ' }
-.print-site-enumerate-headings [id="security-builds"] h2:before { content: '8.3.' counter(counter-8-3-h2) ' ' }
-.print-site-enumerate-headings [id="security-builds"] h2 { counter-reset: counter-8-3-h3 counter-8-3-h4 counter-8-3-h5; counter-increment: counter-8-3-h2 }
-.print-site-enumerate-headings [id="security-builds"] h3:before { content: '8.3.' counter(counter-8-3-h2) '.' counter(counter-8-3-h3) ' ' }
-.print-site-enumerate-headings [id="security-builds"] h3 { counter-reset: counter-8-3-h4 counter-8-3-h5; counter-increment: counter-8-3-h3 }
-.print-site-enumerate-headings [id="security-builds"] h4:before { content: '8.3.' counter(counter-8-3-h2) '.' counter(counter-8-3-h3) '.' counter(counter-8-3-h4) ' ' }
-.print-site-enumerate-headings [id="security-builds"] h4 { counter-reset: counter-8-3-h5; counter-increment: counter-8-3-h4 }
-.print-site-enumerate-headings [id="security-builds"] h5:before { content: '8.3.' counter(counter-8-3-h2) '.' counter(counter-8-3-h3) '.' counter(counter-8-3-h4) '.' counter(counter-8-3-h5) ' ' }
-.print-site-enumerate-headings [id="security-builds"] h5 { counter-increment: counter-8-3-h5 }
-.print-site-enumerate-headings [id="security-builds"] > h1:before { content: '8.3 ' }
-.print-site-enumerate-headings [id="update-minor-set-version"] h2:before { content: '8.4.1.' counter(counter-8-4-1-h2) ' ' }
-.print-site-enumerate-headings [id="update-minor-set-version"] h2 { counter-reset: counter-8-4-1-h3 counter-8-4-1-h4; counter-increment: counter-8-4-1-h2 }
-.print-site-enumerate-headings [id="update-minor-set-version"] h3:before { content: '8.4.1.' counter(counter-8-4-1-h2) '.' counter(counter-8-4-1-h3) ' ' }
-.print-site-enumerate-headings [id="update-minor-set-version"] h3 { counter-reset: counter-8-4-1-h4; counter-increment: counter-8-4-1-h3 }
-.print-site-enumerate-headings [id="update-minor-set-version"] h4:before { content: '8.4.1.' counter(counter-8-4-1-h2) '.' counter(counter-8-4-1-h3) '.' counter(counter-8-4-1-h4) ' ' }
-.print-site-enumerate-headings [id="update-minor-set-version"] h4 { counter-increment: counter-8-4-1-h4 }
-.print-site-enumerate-headings [id="update-minor-set-version"] > h1:before { content: '8.4.1 ' }
-.print-site-enumerate-headings [id="update-minor-automatic"] h2:before { content: '8.4.2.' counter(counter-8-4-2-h2) ' ' }
-.print-site-enumerate-headings [id="update-minor-automatic"] h2 { counter-reset: counter-8-4-2-h3 counter-8-4-2-h4; counter-increment: counter-8-4-2-h2 }
-.print-site-enumerate-headings [id="update-minor-automatic"] h3:before { content: '8.4.2.' counter(counter-8-4-2-h2) '.' counter(counter-8-4-2-h3) ' ' }
-.print-site-enumerate-headings [id="update-minor-automatic"] h3 { counter-reset: counter-8-4-2-h4; counter-increment: counter-8-4-2-h3 }
-.print-site-enumerate-headings [id="update-minor-automatic"] h4:before { content: '8.4.2.' counter(counter-8-4-2-h2) '.' counter(counter-8-4-2-h3) '.' counter(counter-8-4-2-h4) ' ' }
-.print-site-enumerate-headings [id="update-minor-automatic"] h4 { counter-increment: counter-8-4-2-h4 }
-.print-site-enumerate-headings [id="update-minor-automatic"] > h1:before { content: '8.4.2 ' }
-.print-site-enumerate-headings [id="update-major"] h2:before { content: '8.4.3.' counter(counter-8-4-3-h2) ' ' }
-.print-site-enumerate-headings [id="update-major"] h2 { counter-reset: counter-8-4-3-h3 counter-8-4-3-h4; counter-increment: counter-8-4-3-h2 }
-.print-site-enumerate-headings [id="update-major"] h3:before { content: '8.4.3.' counter(counter-8-4-3-h2) '.' counter(counter-8-4-3-h3) ' ' }
-.print-site-enumerate-headings [id="update-major"] h3 { counter-reset: counter-8-4-3-h4; counter-increment: counter-8-4-3-h3 }
-.print-site-enumerate-headings [id="update-major"] h4:before { content: '8.4.3.' counter(counter-8-4-3-h2) '.' counter(counter-8-4-3-h3) '.' counter(counter-8-4-3-h4) ' ' }
-.print-site-enumerate-headings [id="update-major"] h4 { counter-increment: counter-8-4-3-h4 }
-.print-site-enumerate-headings [id="update-major"] > h1:before { content: '8.4.3 ' }
-.print-site-enumerate-headings [id="update-manually"] h2:before { content: '8.4.4.' counter(counter-8-4-4-h2) ' ' }
-.print-site-enumerate-headings [id="update-manually"] h2 { counter-reset: counter-8-4-4-h3 counter-8-4-4-h4; counter-increment: counter-8-4-4-h2 }
-.print-site-enumerate-headings [id="update-manually"] h3:before { content: '8.4.4.' counter(counter-8-4-4-h2) '.' counter(counter-8-4-4-h3) ' ' }
-.print-site-enumerate-headings [id="update-manually"] h3 { counter-reset: counter-8-4-4-h4; counter-increment: counter-8-4-4-h3 }
-.print-site-enumerate-headings [id="update-manually"] h4:before { content: '8.4.4.' counter(counter-8-4-4-h2) '.' counter(counter-8-4-4-h3) '.' counter(counter-8-4-4-h4) ' ' }
-.print-site-enumerate-headings [id="update-manually"] h4 { counter-increment: counter-8-4-4-h4 }
-.print-site-enumerate-headings [id="update-manually"] > h1:before { content: '8.4.4 ' }
-.print-site-enumerate-headings [id="update-openshift"] h2:before { content: '8.4.5.' counter(counter-8-4-5-h2) ' ' }
-.print-site-enumerate-headings [id="update-openshift"] h2 { counter-reset: counter-8-4-5-h3 counter-8-4-5-h4; counter-increment: counter-8-4-5-h2 }
-.print-site-enumerate-headings [id="update-openshift"] h3:before { content: '8.4.5.' counter(counter-8-4-5-h2) '.' counter(counter-8-4-5-h3) ' ' }
-.print-site-enumerate-headings [id="update-openshift"] h3 { counter-reset: counter-8-4-5-h4; counter-increment: counter-8-4-5-h3 }
-.print-site-enumerate-headings [id="update-openshift"] h4:before { content: '8.4.5.' counter(counter-8-4-5-h2) '.' counter(counter-8-4-5-h3) '.' counter(counter-8-4-5-h4) ' ' }
-.print-site-enumerate-headings [id="update-openshift"] h4 { counter-increment: counter-8-4-5-h4 }
-.print-site-enumerate-headings [id="update-openshift"] > h1:before { content: '8.4.5 ' }
-.print-site-enumerate-headings [id="section-8-4"] > h1:before { content: '8.4 ' }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h2:before { content: '8.3.' counter(counter-8-3-h2) ' ' }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h2 { counter-reset: counter-8-3-h3 counter-8-3-h4 counter-8-3-h5; counter-increment: counter-8-3-h2 }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h3:before { content: '8.3.' counter(counter-8-3-h2) '.' counter(counter-8-3-h3) ' ' }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h3 { counter-reset: counter-8-3-h4 counter-8-3-h5; counter-increment: counter-8-3-h3 }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h4:before { content: '8.3.' counter(counter-8-3-h2) '.' counter(counter-8-3-h3) '.' counter(counter-8-3-h4) ' ' }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h4 { counter-reset: counter-8-3-h5; counter-increment: counter-8-3-h4 }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h5:before { content: '8.3.' counter(counter-8-3-h2) '.' counter(counter-8-3-h3) '.' counter(counter-8-3-h4) '.' counter(counter-8-3-h5) ' ' }
+.print-site-enumerate-headings [id="clustersync-upgrade"] h5 { counter-increment: counter-8-3-h5 }
+.print-site-enumerate-headings [id="clustersync-upgrade"] > h1:before { content: '8.3 ' }
+.print-site-enumerate-headings [id="security-builds"] h2:before { content: '8.4.' counter(counter-8-4-h2) ' ' }
+.print-site-enumerate-headings [id="security-builds"] h2 { counter-reset: counter-8-4-h3 counter-8-4-h4 counter-8-4-h5; counter-increment: counter-8-4-h2 }
+.print-site-enumerate-headings [id="security-builds"] h3:before { content: '8.4.' counter(counter-8-4-h2) '.' counter(counter-8-4-h3) ' ' }
+.print-site-enumerate-headings [id="security-builds"] h3 { counter-reset: counter-8-4-h4 counter-8-4-h5; counter-increment: counter-8-4-h3 }
+.print-site-enumerate-headings [id="security-builds"] h4:before { content: '8.4.' counter(counter-8-4-h2) '.' counter(counter-8-4-h3) '.' counter(counter-8-4-h4) ' ' }
+.print-site-enumerate-headings [id="security-builds"] h4 { counter-reset: counter-8-4-h5; counter-increment: counter-8-4-h4 }
+.print-site-enumerate-headings [id="security-builds"] h5:before { content: '8.4.' counter(counter-8-4-h2) '.' counter(counter-8-4-h3) '.' counter(counter-8-4-h4) '.' counter(counter-8-4-h5) ' ' }
+.print-site-enumerate-headings [id="security-builds"] h5 { counter-increment: counter-8-4-h5 }
+.print-site-enumerate-headings [id="security-builds"] > h1:before { content: '8.4 ' }
+.print-site-enumerate-headings [id="update-minor-set-version"] h2:before { content: '8.5.1.' counter(counter-8-5-1-h2) ' ' }
+.print-site-enumerate-headings [id="update-minor-set-version"] h2 { counter-reset: counter-8-5-1-h3 counter-8-5-1-h4; counter-increment: counter-8-5-1-h2 }
+.print-site-enumerate-headings [id="update-minor-set-version"] h3:before { content: '8.5.1.' counter(counter-8-5-1-h2) '.' counter(counter-8-5-1-h3) ' ' }
+.print-site-enumerate-headings [id="update-minor-set-version"] h3 { counter-reset: counter-8-5-1-h4; counter-increment: counter-8-5-1-h3 }
+.print-site-enumerate-headings [id="update-minor-set-version"] h4:before { content: '8.5.1.' counter(counter-8-5-1-h2) '.' counter(counter-8-5-1-h3) '.' counter(counter-8-5-1-h4) ' ' }
+.print-site-enumerate-headings [id="update-minor-set-version"] h4 { counter-increment: counter-8-5-1-h4 }
+.print-site-enumerate-headings [id="update-minor-set-version"] > h1:before { content: '8.5.1 ' }
+.print-site-enumerate-headings [id="update-minor-automatic"] h2:before { content: '8.5.2.' counter(counter-8-5-2-h2) ' ' }
+.print-site-enumerate-headings [id="update-minor-automatic"] h2 { counter-reset: counter-8-5-2-h3 counter-8-5-2-h4; counter-increment: counter-8-5-2-h2 }
+.print-site-enumerate-headings [id="update-minor-automatic"] h3:before { content: '8.5.2.' counter(counter-8-5-2-h2) '.' counter(counter-8-5-2-h3) ' ' }
+.print-site-enumerate-headings [id="update-minor-automatic"] h3 { counter-reset: counter-8-5-2-h4; counter-increment: counter-8-5-2-h3 }
+.print-site-enumerate-headings [id="update-minor-automatic"] h4:before { content: '8.5.2.' counter(counter-8-5-2-h2) '.' counter(counter-8-5-2-h3) '.' counter(counter-8-5-2-h4) ' ' }
+.print-site-enumerate-headings [id="update-minor-automatic"] h4 { counter-increment: counter-8-5-2-h4 }
+.print-site-enumerate-headings [id="update-minor-automatic"] > h1:before { content: '8.5.2 ' }
+.print-site-enumerate-headings [id="update-major"] h2:before { content: '8.5.3.' counter(counter-8-5-3-h2) ' ' }
+.print-site-enumerate-headings [id="update-major"] h2 { counter-reset: counter-8-5-3-h3 counter-8-5-3-h4; counter-increment: counter-8-5-3-h2 }
+.print-site-enumerate-headings [id="update-major"] h3:before { content: '8.5.3.' counter(counter-8-5-3-h2) '.' counter(counter-8-5-3-h3) ' ' }
+.print-site-enumerate-headings [id="update-major"] h3 { counter-reset: counter-8-5-3-h4; counter-increment: counter-8-5-3-h3 }
+.print-site-enumerate-headings [id="update-major"] h4:before { content: '8.5.3.' counter(counter-8-5-3-h2) '.' counter(counter-8-5-3-h3) '.' counter(counter-8-5-3-h4) ' ' }
+.print-site-enumerate-headings [id="update-major"] h4 { counter-increment: counter-8-5-3-h4 }
+.print-site-enumerate-headings [id="update-major"] > h1:before { content: '8.5.3 ' }
+.print-site-enumerate-headings [id="update-manually"] h2:before { content: '8.5.4.' counter(counter-8-5-4-h2) ' ' }
+.print-site-enumerate-headings [id="update-manually"] h2 { counter-reset: counter-8-5-4-h3 counter-8-5-4-h4; counter-increment: counter-8-5-4-h2 }
+.print-site-enumerate-headings [id="update-manually"] h3:before { content: '8.5.4.' counter(counter-8-5-4-h2) '.' counter(counter-8-5-4-h3) ' ' }
+.print-site-enumerate-headings [id="update-manually"] h3 { counter-reset: counter-8-5-4-h4; counter-increment: counter-8-5-4-h3 }
+.print-site-enumerate-headings [id="update-manually"] h4:before { content: '8.5.4.' counter(counter-8-5-4-h2) '.' counter(counter-8-5-4-h3) '.' counter(counter-8-5-4-h4) ' ' }
+.print-site-enumerate-headings [id="update-manually"] h4 { counter-increment: counter-8-5-4-h4 }
+.print-site-enumerate-headings [id="update-manually"] > h1:before { content: '8.5.4 ' }
+.print-site-enumerate-headings [id="update-openshift"] h2:before { content: '8.5.5.' counter(counter-8-5-5-h2) ' ' }
+.print-site-enumerate-headings [id="update-openshift"] h2 { counter-reset: counter-8-5-5-h3 counter-8-5-5-h4; counter-increment: counter-8-5-5-h2 }
+.print-site-enumerate-headings [id="update-openshift"] h3:before { content: '8.5.5.' counter(counter-8-5-5-h2) '.' counter(counter-8-5-5-h3) ' ' }
+.print-site-enumerate-headings [id="update-openshift"] h3 { counter-reset: counter-8-5-5-h4; counter-increment: counter-8-5-5-h3 }
+.print-site-enumerate-headings [id="update-openshift"] h4:before { content: '8.5.5.' counter(counter-8-5-5-h2) '.' counter(counter-8-5-5-h3) '.' counter(counter-8-5-5-h4) ' ' }
+.print-site-enumerate-headings [id="update-openshift"] h4 { counter-increment: counter-8-5-5-h4 }
+.print-site-enumerate-headings [id="update-openshift"] > h1:before { content: '8.5.5 ' }
+.print-site-enumerate-headings [id="section-8-5"] > h1:before { content: '8.5 ' }
 .print-site-enumerate-headings [id="section-8"] > h1:before { content: '8 ' }
 .print-site-enumerate-headings [id="sharding"] h2:before { content: '9.1.1.' counter(counter-9-1-1-h2) ' ' }
 .print-site-enumerate-headings [id="sharding"] h2 { counter-reset: counter-9-1-1-h3 counter-9-1-1-h4; counter-increment: counter-9-1-1-h2 }
