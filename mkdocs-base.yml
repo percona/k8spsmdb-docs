@@ -264,6 +264,7 @@ nav:
             - update-crd-manual.md
             - update-crd-helm.md
             - update-crd-olm.md
+        - "Upgrade PCSM from 0.9.0": clustersync-upgrade.md
         - Apply security builds: security-builds.md
         - Upgrade Percona Server for MongoDB: 
           - update-db.md
