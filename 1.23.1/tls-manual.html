@@ -7213,6 +7213,15 @@ with your value:</p>
 <span class="s">  }</span>
 <span class="s">EOF</span>
 </code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Service per Pod for <code>mongos</code></p>
+<p>If you set <code>sharding.mongos.expose.servicePerPod</code> to <code>true</code>, also add the hostnames of the per-Pod <code>mongos</code> Services to the <code>hosts</code> lists in this step and in step 7. For example, for 3 <code>mongos</code> Pods, generate the names and paste the output into the lists, for example after the <code>"${CLUSTER_NAME}-mongos.${NAMESPACE}.svc.cluster.local",</code> line. Each line of the output ends with a comma, so don’t paste it at the end of a list:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'"%s",\n'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-mongos-</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-mongos-</span><span class="nv">$i</span><span class="s2">.</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-mongos-</span><span class="nv">$i</span><span class="s2">.</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">.svc.cluster.local"</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>See <a href="TLS.html#hostnames-in-the-certificates">Hostnames in the certificates</a>.</p>
+</div>
 </li>
 <li>
 <p>Bundle the server certificate with the CA certificate:</p>
@@ -7521,7 +7530,7 @@ X509v3 Extended Key Usage:
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 12:00:03 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 15:32:13 UTC">December 4, 2026</span>
       
         <br>
         Created:

@@ -2513,9 +2513,9 @@ The Operator owns the External DNS annotations it generates. The rules are:
 
 ## Service per Pod
 
-To make all database Pods accessible, Percona Operator for MongoDB can assign a [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) to each Pod. This Service per Pod option allows your application to handle Cursor tracking instead of relying on a single Service. This solves the problem of `CursorNotFound` errors that occur when a Service transparently cycles between mongos instances while your client is still iterating a cursor on a large collection.
+In a sharded cluster, the Operator can create a [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) for each `mongos` Pod instead of one shared `mongos` Service. Your application can then connect to a specific `mongos` instance and handle cursor tracking itself. This solves the problem of `CursorNotFound` errors that occur when a shared Service transparently cycles between `mongos` instances while your client is still iterating a cursor on a large collection.
 
-This feature can be enabled for both sharded and non-sharded clusters by setting the [sharding.mongos.expose.servicePerPod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposeserviceperpod) Custom Resource option to `true` in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file.
+To enable it, set the [sharding.mongos.expose.servicePerPod](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposeserviceperpod) Custom Resource option to `true` in the [deploy/cr.yaml](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file.
 
 If this feature is enabled with the `expose.type: NodePort`, the created Services look like this:
 
@@ -2526,6 +2526,12 @@ my-cluster-name-mongos-0   NodePort       10.38.158.103   <none>         27017:3
 my-cluster-name-mongos-1   NodePort       10.38.155.250   <none>         27017:31389/TCP              12s
 ...
 ```
+
+Starting with version 1.24.0, the certificates that the Operator issues include the per-Pod `mongos` Service hostnames, such as `my-cluster-name-mongos-0.<namespace>.svc.cluster.local`. Clients that verify hostnames can connect to these Services over TLS. This requires `crVersion` 1.24.0 or later. When you enable `servicePerPod`, or scale `mongos` to more Pods than the certificate covers, the Operator re-issues the certificates and all Pods, including `mongos`, restart once. For legacy Operator-generated certificates, this requires the `<cluster-name>-ca-cert` Secret. If it is absent, regenerate the certificates; if the new certificates use a different CA, update client trust. While you enable `servicePerPod`, the cluster status can briefly show `error` until the `mongos` Pods restart with the new certificates. If you provide your own certificates, add these hostnames yourself. See [Hostnames in the certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#hostnames-in-the-certificates).
+
+Note
+
+Replica sets don’t have this option. When you set [`replsets.expose.enabled`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsexposeenabled) to `true`, the Operator always creates a Service for each replica set Pod. See [Connecting from outside Kubernetes](#connecting-from-outside-kubernetes).
 
 ## Controlling hostnames in replset configuration
 
@@ -16963,6 +16969,35 @@ To use TLS for external traffic, you need to additionally configure your client 
 
 For clients outside of your Kubernetes-based environment, you must also [expose your cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md).
 
+## Hostnames in the certificates
+
+When the Operator issues certificates either itself or through cert-manager, it lists the hostnames that clients and cluster members use in the certificate’s Subject Alternative Names (SANs). A client that verifies hostnames accepts the connection only if the hostname it connects to is in this list. The list includes:
+
+- `localhost`
+- The Services of each replica set, the config server replica set and `mongos`, with and without the namespace and the `svc.cluster.local` suffix, plus wildcards for the Pods behind them. For example `*.my-cluster-name-rs0.<namespace>.svc.cluster.local`
+- The Service names and wildcards with the namespace and the [multi-cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-mcs.md) DNS suffix, `svc.clusterset.local` by default. For example `my-cluster-name-rs0.<namespace>.svc.clusterset.local`, plus `*.<namespace>.svc.clusterset.local`. The Operator adds these names even if multi-cluster deployment is turned off
+- Hostnames from [split-horizon DNS](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md#exposing-replica-set-with-split-horizon-dns), if you configure it
+- The `mongot` Services, if you [enable full-text and vector search](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/search-overview.md)
+- Starting with `crVersion` 1.24.0, the per-Pod `mongos` Services, when [`sharding.mongos.expose.servicePerPod`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#shardingmongosexposeserviceperpod) is `true`. The Services are `<cluster-name>-mongos-<N>`, `<cluster-name>-mongos-<N>.<namespace>`, `<cluster-name>-mongos-<N>.<namespace>.svc.cluster.local` and `<cluster-name>-mongos-<N>.<namespace>.svc.clusterset.local` for each `mongos` Pod. The wildcards don’t match these names, because the per-Pod Services aren’t subdomains of the `mongos` Service.
+
+If you [generate certificates yourself](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/tls-manual.md), add the same hostnames to your certificates.
+
+The certificates don’t include the per-Pod Services that the Operator creates when you [expose replica set Pods](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md), such as `<cluster-name>-rs0-<N>.<namespace>.svc.cluster.local`. Clients that verify hostnames can’t connect through these Services.
+
+Warning
+
+Don’t enable `servicePerPod` for `mongos` if `crVersion` is earlier than 1.24.0 and `tls.allowInvalidCertificates` is `false`. The certificates then don’t include the per-Pod `mongos` hostnames, the Operator can’t connect to `mongos`, and the cluster stays in the `error` state. To fix it, set `crVersion` to 1.24.0. For legacy Operator-generated certificates, this repair requires the `<cluster-name>-ca-cert` Secret. If it is absent, regenerate the certificates; if the new certificates use a different CA, update client trust.
+
+### When the Operator re-issues certificates
+
+Starting with version 1.24.0, the Operator re-issues a certificate only when a hostname that the cluster needs is missing from it. For example, it re-issues the certificates when you enable `servicePerPod` for `mongos`, or when you scale `mongos` to more Pods than the certificate covers. With `SmartUpdate`, a re-issued certificate triggers one rolling restart of all Pods. The `mongos`-first restart order applies when `tls.allowInvalidCertificates` is `false`; in that case, `mongos` restarts before the config server replica set and the other replica sets. The same rule applies to other hostnames: the Operator re-issues the certificates when you add a replica set, split-horizon hostnames or search, but not when you remove them.
+
+For legacy Operator-generated certificates, automatic re-issuance requires the `<cluster-name>-ca-cert` Secret. If it is absent, regenerate the certificates; if the new certificates use a different CA, update client trust.
+
+The Operator doesn’t remove hostnames that are no longer needed. When you scale `mongos` down, the certificates stay the same and no Pods restart. When you scale back up to a size the certificate already covers, no Pods restart either. The next time the Operator re-issues the certificates for another reason, the new certificates contain only the hostnames that the cluster needs at that moment.
+
+This applies only to certificates that the Operator issues, itself or through cert-manager. The Operator doesn’t change certificates that you provide.
+
 # Configure TLS using cert-manager
 
 Export your namespace so the commands below can use it. Replace `<namespace>` with your value:
@@ -17342,6 +17377,18 @@ Replace `my-cluster-name` and `my-namespace` with your actual cluster name and n
    EOF
    ```
 
+   Service per Pod for `mongos`
+
+   If you set `sharding.mongos.expose.servicePerPod` to `true`, also add the hostnames of the per-Pod `mongos` Services to the `hosts` lists in this step and in step 7. For example, for 3 `mongos` Pods, generate the names and paste the output into the lists, for example after the `"${CLUSTER_NAME}-mongos.${NAMESPACE}.svc.cluster.local",` line. Each line of the output ends with a comma, so don’t paste it at the end of a list:
+
+   ```bash
+   for i in 0 1 2; do
+     printf '"%s",\n' "${CLUSTER_NAME}-mongos-$i" "${CLUSTER_NAME}-mongos-$i.${NAMESPACE}" "${CLUSTER_NAME}-mongos-$i.${NAMESPACE}.svc.cluster.local"
+   done
+   ```
+
+   See [Hostnames in the certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#hostnames-in-the-certificates).
+
 1. Bundle the server certificate with the CA certificate:
 
    ```bash
@@ -17684,6 +17731,7 @@ How your TLS certificates are updated depends on how they were created:
 *Image: image*
 
 - Certificates manually generated by you are not renewed automatically. It is your responsibility to timely update them. Use the steps in the following sections for how to do it.
+- The Operator also re-issues the certificates it manages when a hostname that the cluster needs is missing from them, for example after you enable `servicePerPod` for `mongos`. For legacy Operator-generated certificates, this requires the `<cluster-name>-ca-cert` Secret. If it is absent, regenerate the certificates; if the new certificates use a different CA, update client trust. See [When the Operator re-issues certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#when-the-operator-re-issues-certificates).
 
 If [PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md) replicates data into this cluster, updating its certificates restarts the PCSM Pods. A restart during the initial clone stops the sync. Plan certificate updates after the clone finishes. See [TLS connections](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md#tls-connections).
 
@@ -28494,7 +28542,7 @@ The [IP address type](https://kubernetes.io/docs/concepts/services-networking/se
 
 ### `sharding.mongos.expose.servicePerPod`
 
-If set to `true`, a separate ClusterIP Service is created for each mongos instance.
+If set to `true`, a separate ClusterIP Service is created for each mongos instance. Starting with version 1.24.0, the certificates that the Operator issues include the hostnames of these Services. See [Hostnames in the certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#hostnames-in-the-certificates).
 
 | Value type | Example |
 | ---------- | ------- |

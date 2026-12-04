@@ -3538,7 +3538,7 @@ The [IP address type](https://kubernetes.io/docs/concepts/services-networking/se
 
 ### `sharding.mongos.expose.servicePerPod`
 
-If set to `true`, a separate ClusterIP Service is created for each mongos instance.
+If set to `true`, a separate ClusterIP Service is created for each mongos instance. Starting with version 1.24.0, the certificates that the Operator issues include the hostnames of these Services. See [Hostnames in the certificates](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/TLS.md#hostnames-in-the-certificates).
 
 | Value type | Example |
 | ---------- | ------- |
