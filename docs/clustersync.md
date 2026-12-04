@@ -174,3 +174,7 @@ Notable constraints:
 ## Next steps
 
 [Set up and use PCSM](clustersync-setup.md){.md-button}
+
+## See also
+
+* [Upgrade PCSM from 0.9.0](clustersync-upgrade.md) if your ClusterSync was created with an Operator version earlier than 1.24.0
