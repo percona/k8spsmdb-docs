@@ -7147,6 +7147,7 @@ window.addEventListener('afterprint', (event) => {
 <h1 id="health-checks-and-probes">Health checks and probes<a data-markdown-ignore class="headerlink" href="#health-checks-and-probes" title="Permanent link">¶</a></h1>
 <p>Kubernetes decides whether a container is healthy by running <em>probes</em>: small checks it runs on a schedule. It acts on the results without asking the Operator or MongoDB:</p>
 <ul>
+<li>The <strong>startup probe</strong> decides whether a container has <em>started</em>. Kubernetes runs the next probes only after it passes. When it fails too many times in a row, the kubelet restarts the container.</li>
 <li>The <strong>readiness probe</strong> decides whether a Pod is <em>ready</em>. Only a ready Pod receives traffic through a Service: Kubernetes adds it to the endpoints of the Services that select it and removes it when the probe fails. Ready Pods also count as available and let the next Pod of a <a data-preview="" href="glossary.html#statefulset">StatefulSet</a> start.</li>
 <li>The <strong>liveness probe</strong> decides whether a container is <em>alive</em>. When it fails, the kubelet restarts the container.</li>
 </ul>
@@ -7157,8 +7158,9 @@ window.addEventListener('afterprint', (event) => {
 <p>For a database, this means Kubernetes keeps its own opinion about which members are healthy, and it restarts <code>mongod</code> when that opinion says so. Many behaviors that look surprising, such as a member that restarts in a loop, a node drain that never finishes, or a cluster stuck in <code>initializing</code>, come from the probes. This page explains what the probes check and who acts on their result.</p>
 <p>The examples use a cluster named <code>my-cluster-name</code>.</p>
 <h2 id="what-the-probes-check">What the probes check<a data-markdown-ignore class="headerlink" href="#what-the-probes-check" title="Permanent link">¶</a></h2>
-<p>The Operator sets the probes for the <code>mongod</code> and <code>mongos</code> containers. Both run the <code>mongodb-healthcheck</code> tool from the Operator image. The tool connects to the local server as the <code>clusterMonitor</code> <a href="system-users.html">system user</a> and runs a command.</p>
+<p>The Operator sets the probes for the <code>mongod</code> and <code>mongos</code> containers. Both run the <code>mongodb-healthcheck</code> tool from the Operator image. The tool connects to the local server as the <code>clusterMonitor</code> <a href="system-users.html">system user</a> and runs a command. The startup probe is the exception: it doesn’t log in.</p>
 <h3 id="mongod-pods"><code>mongod</code> Pods<a data-markdown-ignore class="headerlink" href="#mongod-pods" title="Permanent link">¶</a></h3>
+<p><strong>Startup.</strong> Starting with version 1.24.0, the probe checks that <code>mongod</code> accepts connections. It doesn’t log in, because the system users may not exist yet. Until it passes, Kubernetes doesn’t run the readiness and liveness probes, so a <code>mongod</code> that needs a long time to start isn’t restarted. With the default settings, <code>mongod</code> has 24 hours to start.</p>
 <p><strong>Readiness.</strong> The probe first opens a TCP connection to the <code>mongod</code> port. Then it logs in and reads the member state with <code>replSetGetStatus</code>. The Pod is ready when the member is:</p>
 <ul>
 <li><code>PRIMARY</code>, <code>SECONDARY</code> or <code>ARBITER</code>.</li>
@@ -7169,10 +7171,9 @@ window.addEventListener('afterprint', (event) => {
 <ul>
 <li>is <code>PRIMARY</code>, <code>SECONDARY</code> or <code>ARBITER</code>;</li>
 <li>has no replica set configuration yet, which is normal before the Operator initializes the replica set;</li>
-<li>is <code>RECOVERING</code> or <code>ROLLBACK</code>: the member is busy, and a restart wouldn’t help;</li>
-<li>is <code>STARTUP</code> or <code>STARTUP2</code> and runs an initial sync, for as long as the sync takes.</li>
+<li>is <code>STARTUP</code>, <code>STARTUP2</code>, <code>RECOVERING</code> or <code>ROLLBACK</code>: the member is busy, for example with an initial sync or with applying the oplog, and a restart wouldn’t help.</li>
 </ul>
-<p>A member that is <code>STARTUP</code> or <code>STARTUP2</code> without an initial sync gets 30 seconds plus 60 seconds for every GB of its oplog. After that, the probe fails. The probe also fails when the member is <code>DOWN</code>, <code>REMOVED</code> or in an unknown state.</p>
+<p>The probe fails when the member is <code>DOWN</code>, <code>REMOVED</code> or in an unknown state.</p>
 <p><strong>Special cases.</strong> Two files in the container make both probes pass, whatever the state:</p>
 <table>
 <thead>
@@ -7239,11 +7240,20 @@ window.addEventListener('afterprint', (event) => {
 <tr>
 <td><code>mongod</code></td>
 <td>Liveness</td>
-<td>90 s</td>
+<td>60 s</td>
+<td>30 s</td>
 <td>10 s</td>
-<td>5 s</td>
-<td>12</td>
+<td>4</td>
 <td>about 2 minutes, counted after the initial delay</td>
+</tr>
+<tr>
+<td><code>mongod</code></td>
+<td>Startup</td>
+<td>0 s</td>
+<td>10 s</td>
+<td>10 s</td>
+<td>8640</td>
+<td>24 hours</td>
 </tr>
 <tr>
 <td><code>mongos</code></td>
@@ -7257,15 +7267,15 @@ window.addEventListener('afterprint', (event) => {
 <tr>
 <td><code>mongos</code></td>
 <td>Liveness</td>
-<td>90 s</td>
+<td>60 s</td>
+<td>30 s</td>
 <td>10 s</td>
-<td>5 s</td>
-<td>12</td>
+<td>4</td>
 <td>about 2 minutes, counted after the initial delay</td>
 </tr>
 </tbody>
 </table>
-<p>Non-voting and hidden members inherit the settings of their replica set unless you set their own.</p>
+<p>The readiness and liveness probes of <code>mongod</code> start only after its startup probe passes. Non-voting, hidden members and the arbiter inherit the settings of their replica set. You can set your own ones for non-voting and hidden members.</p>
 <h2 id="who-acts-on-readiness">Who acts on readiness<a data-markdown-ignore class="headerlink" href="#who-acts-on-readiness" title="Permanent link">¶</a></h2>
 <p>A Pod’s readiness is read by several parties, each for its own purpose:</p>
 <pre class="mermaid"><code>flowchart LR
@@ -7301,24 +7311,27 @@ window.addEventListener('afterprint', (event) => {
 <h2 id="what-this-means-for-users">What this means for users<a data-markdown-ignore class="headerlink" href="#what-this-means-for-users" title="Permanent link">¶</a></h2>
 <p>The probes act on their own, and they don’t know what you are doing on the member. Keep them in mind in these situations:</p>
 <ul>
+<li><strong>A slow start.</strong> After a crash or a restore, <code>mongod</code> can need a long time to recover before it accepts connections. The startup probe waits for up to 24 hours, so Kubernetes doesn’t restart it meanwhile. The Pod stays not ready, and its events show <code>Startup probe failed</code> until <code>mongod</code> accepts connections. Follow the progress in the <code>mongod</code> log.</li>
+<li><strong>A start that hangs.</strong> If <code>mongod</code> hangs before it accepts connections, the kubelet restarts the container only after 24 hours. To restart it sooner, lower <code>startupProbe.failureThreshold</code>.</li>
 <li><strong>A long initial sync.</strong> The liveness probe tolerates an initial sync of any length. The member stays not ready until the sync completes, so it blocks node drains and the Smart Update meanwhile.</li>
 <li><strong>A member that fell too far behind.</strong> It stays <code>RECOVERING</code>. The liveness probe passes, so Kubernetes doesn’t restart it, but it stays not ready. It blocks node drains, the start of the Pods after it, and the Smart Update until it gets a full copy of the data.</li>
 <li><strong>A network partition.</strong> A member that loses contact with the majority becomes a secondary, which is still ready and alive. Kubernetes doesn’t restart it, and it rejoins when the network comes back.</li>
-<li><strong>A slow or stalled server.</strong> If <code>mongod</code> doesn’t answer the liveness probe within 5 seconds, 12 times in a row, the container is restarted. Common causes are a stalled disk, CPU throttling by the container’s CPU limit, and an overloaded server. Check the Pod events for <code>Liveness probe failed</code> before you look for a crash in the <code>mongod</code> log.</li>
+<li><strong>A slow or stalled server.</strong> If <code>mongod</code> doesn’t answer the liveness probe within 10 seconds, 4 times in a row, the container is restarted. Common causes are a stalled disk, CPU throttling by the container’s CPU limit, and an overloaded server. Check the Pod events for <code>Liveness probe failed</code> before you look for a crash in the <code>mongod</code> log.</li>
 <li><strong>The <code>clusterMonitor</code> user.</strong> Every probe logs in as <code>clusterMonitor</code>. If you change its password directly in MongoDB instead of in the users Secret, drop it, or lock it, the liveness probe fails on every data-bearing member. The kubelets restart containers independently, potentially at the same time, which can make the replica set unavailable. Change system user passwords only through the Secret. See <a href="system-users.html">System users</a>.</li>
 <li><strong>Manual maintenance on a running member.</strong> If you stop <code>mongod</code> or remove the member from the replica set, the liveness probe fails within about 2 minutes and the container restarts. To work on a member without <code>mongod</code> running, use the <code>sleep-forever</code> file. See <a href="debug-shell.html#avoid-the-restart-on-fail-loop-for-percona-server-for-mongodb-containers">Avoid the restart-on-fail loop</a>.</li>
 <li><strong>A Pod that stays not ready.</strong> It blocks node drains, the start of the Pods after it, the Smart Update, and everything that waits for a <code>ready</code> cluster.</li>
 </ul>
 <h2 id="tune-the-probes">Tune the probes<a data-markdown-ignore class="headerlink" href="#tune-the-probes" title="Permanent link">¶</a></h2>
-<p>Change the probe settings in the <a data-preview="" href="glossary.html#custom-resource">Custom Resource</a> with the <code>livenessProbe</code> and <code>readinessProbe</code> subsections of <code>replsets</code>, <code>replsets.nonvoting</code>, <code>replsets.hidden</code>, <code>sharding.configsvrReplSet</code> and <code>sharding.mongos</code>. See <a href="operator.html#replsetslivenessprobefailurethreshold">Custom Resource options</a>.</p>
+<p>Change the probe settings in the <a data-preview="" href="glossary.html#custom-resource">Custom Resource</a> with the <code>startupProbe</code>, <code>livenessProbe</code> and <code>readinessProbe</code> subsections of <code>replsets</code>, <code>replsets.nonvoting</code>, <code>replsets.hidden</code> and <code>sharding.configsvrReplSet</code>. <code>sharding.mongos</code> has only <code>livenessProbe</code> and <code>readinessProbe</code>. See <a href="operator.html#replsetslivenessprobefailurethreshold">Custom Resource options</a>.</p>
 <ul>
 <li>Probe settings are part of the Pod template. Changing them restarts the Pods with your <a href="architecture-reconciliation.html#update-strategies">update strategy</a>.</li>
 <li>If heavy load makes the liveness probe time out, raise <code>livenessProbe.timeoutSeconds</code> or <code>failureThreshold</code> rather than turning the probe off.</li>
-<li><code>livenessProbe.initialDelaySeconds</code> also limits how long the Smart Update waits for each restarted Pod. Raise it if your members need more than 90 seconds to start and become ready.</li>
+<li>If your members can need more than 24 hours to start, raise <code>startupProbe.failureThreshold</code>. Options you don’t set keep their defaults.</li>
+<li><code>livenessProbe.initialDelaySeconds</code> also limits how long the Smart Update waits for each restarted Pod. Raise it if your members need more than 60 seconds to start and become ready.</li>
 </ul>
 <h2 id="where-to-look-if-probes-fail">Where to look if probes fail<a data-markdown-ignore class="headerlink" href="#where-to-look-if-probes-fail" title="Permanent link">¶</a></h2>
 <ul>
-<li><code>kubectl describe pod my-cluster-name-rs0-0</code> shows the probe settings and, under <code>Events</code>, the <code>Readiness probe failed</code> and <code>Liveness probe failed</code> messages with the reason the tool reported.</li>
+<li><code>kubectl describe pod my-cluster-name-rs0-0</code> shows the probe settings and, under <code>Events</code>, the <code>Startup probe failed</code>, <code>Readiness probe failed</code> and <code>Liveness probe failed</code> messages with the reason the tool reported.</li>
 <li><code>kubectl get pod my-cluster-name-rs0-0</code> shows the restart count. If the events contain <code>Container mongod failed liveness probe, will be restarted</code>, the kubelet restarted the container; it was not a <code>mongod</code> crash.</li>
 <li><code>kubectl get events --sort-by=.lastTimestamp | grep -i probe</code> lists probe failures across the cluster.</li>
 <li><code>kubectl get endpoints my-cluster-name-rs0</code> shows which members are ready.</li>
@@ -7338,7 +7351,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 15:27:38 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:05:18 UTC">December 4, 2026</span>
       
         <br>
         Created:

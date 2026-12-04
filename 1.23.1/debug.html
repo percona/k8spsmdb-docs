@@ -6989,6 +6989,12 @@ percona-server-mongodb-operator-665cd69f9b-xg5dl   1/1     Running   0          
 <td>See <a href="architecture-probes.html#where-to-look-if-probes-fail">Health checks and probes</a></td>
 </tr>
 <tr>
+<td>Pod is <code>Running</code> but not ready after a restart; events show <code>Startup probe failed</code></td>
+<td><code>kubectl logs &lt;pod-name&gt; -n &lt;namespace&gt; -c logs</code>; without the log collector, use the database container (<code>mongod</code>, <code>mongod-nv</code>, <code>mongod-hidden</code> or <code>mongod-arbiter</code>)</td>
+<td><strong>MongoDB</strong>: <code>mongod</code> is still starting, for example recovering after a crash. Kubernetes waits up to 24 hours by default</td>
+<td>Wait, and follow the progress in the <code>mongod</code> log. See <a href="architecture-probes.html#what-this-means-for-users">Health checks and probes</a></td>
+</tr>
+<tr>
 <td>No primary; writes fail; Operator logs show <code>FULL CLUSTER CRASH</code></td>
 <td>Operator logs, <code>rs.status()</code> on a remaining member</td>
 <td><strong>MongoDB</strong>: the replica set lost its majority. The Operator rewrites the configuration</td>
@@ -7134,7 +7140,7 @@ percona-server-mongodb-operator-665cd69f9b-xg5dl   1/1     Running   0          
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 15:27:38 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:05:18 UTC">December 4, 2026</span>
       
         <br>
         Created:

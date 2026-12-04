@@ -6597,6 +6597,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#replsetsstartupprobefailurethreshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.startupProbe.failureThreshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsstartupprobeperiodseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.startupProbe.periodSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsstartupprobetimeoutseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.startupProbe.timeoutSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#replsetscontainersecuritycontext" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8995,6 +9028,39 @@
     <span class="md-ellipsis">
       
         sharding.configsvrReplSet.readinessProbe.timeoutSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetstartupprobefailurethreshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.startupProbe.failureThreshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetstartupprobeperiodseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.startupProbe.periodSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetstartupprobetimeoutseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.startupProbe.timeoutSeconds
       
     </span>
   </a>
@@ -14814,6 +14880,39 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#replsetsstartupprobefailurethreshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.startupProbe.failureThreshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsstartupprobeperiodseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.startupProbe.periodSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsstartupprobetimeoutseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.startupProbe.timeoutSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#replsetscontainersecuritycontext" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -17212,6 +17311,39 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <span class="md-ellipsis">
       
         sharding.configsvrReplSet.readinessProbe.timeoutSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetstartupprobefailurethreshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.startupProbe.failureThreshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetstartupprobeperiodseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.startupProbe.periodSeconds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetstartupprobetimeoutseconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.startupProbe.timeoutSeconds
       
     </span>
   </a>
@@ -22131,7 +22263,7 @@ authentication. If this value is set, the Operator uses the provided token to au
 </tbody>
 </table>
 <h3 id="replsetslivenessprobestartupdelayseconds"><code>replsets.livenessProbe.startupDelaySeconds</code><a data-markdown-ignore class="headerlink" href="#replsetslivenessprobestartupdelayseconds" title="Permanent link">¶</a></h3>
-<p>Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.</p>
+<p>Deprecated. Starting with version 1.23.0, this option has no effect. To give <code>mongod</code> more time to start, use <a href="#replsetsstartupprobefailurethreshold"><code>replsets.startupProbe.failureThreshold</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -22223,6 +22355,54 @@ authentication. If this value is set, the Operator uses the provided token to au
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
 <td><code>2</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsstartupprobefailurethreshold"><code>replsets.startupProbe.failureThreshold</code><a data-markdown-ignore class="headerlink" href="#replsetsstartupprobefailurethreshold" title="Permanent link">¶</a></h3>
+<p>Number of consecutive failed tries of the <a href="architecture-probes.html#mongod-pods">startup probe</a> before the kubelet restarts the <code>mongod</code> container. The startup probe checks that <code>mongod</code> accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives <code>mongod</code> 24 hours to start. Non-voting, hidden members and the arbiter inherit the startup probe of their replica set unless you set <code>replsets.nonvoting.startupProbe</code> or <code>replsets.hidden.startupProbe</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>8640</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsstartupprobeperiodseconds"><code>replsets.startupProbe.periodSeconds</code><a data-markdown-ignore class="headerlink" href="#replsetsstartupprobeperiodseconds" title="Permanent link">¶</a></h3>
+<p>How often to perform the <a href="architecture-probes.html#mongod-pods">startup probe</a>, in seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsstartupprobetimeoutseconds"><code>replsets.startupProbe.timeoutSeconds</code><a data-markdown-ignore class="headerlink" href="#replsetsstartupprobetimeoutseconds" title="Permanent link">¶</a></h3>
+<p>Number of seconds after which the <a href="architecture-probes.html#mongod-pods">startup probe</a> times out.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>10</code></td>
 </tr>
 </tbody>
 </table>
@@ -25632,7 +25812,7 @@ options for Percona Server for MondoDB <a href="sharding.html">sharding</a>.</p>
 </tbody>
 </table>
 <h3 id="shardingconfigsvrreplsetlivenessprobestartupdelayseconds"><code>sharding.configsvrReplSet.livenessProbe.startupDelaySeconds</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetlivenessprobestartupdelayseconds" title="Permanent link">¶</a></h3>
-<p>Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.</p>
+<p>Deprecated. Starting with version 1.23.0, this option has no effect. To give <code>mongod</code> more time to start, use <a href="#shardingconfigsvrreplsetstartupprobefailurethreshold"><code>sharding.configsvrReplSet.startupProbe.failureThreshold</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -25724,6 +25904,54 @@ options for Percona Server for MondoDB <a href="sharding.html">sharding</a>.</p>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
 <td><code>2</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetstartupprobefailurethreshold"><code>sharding.configsvrReplSet.startupProbe.failureThreshold</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetstartupprobefailurethreshold" title="Permanent link">¶</a></h3>
+<p>Number of consecutive failed tries of the <a href="architecture-probes.html#mongod-pods">startup probe</a> before the kubelet restarts the <code>mongod</code> container. The startup probe checks that <code>mongod</code> accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives <code>mongod</code> 24 hours to start.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>8640</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetstartupprobeperiodseconds"><code>sharding.configsvrReplSet.startupProbe.periodSeconds</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetstartupprobeperiodseconds" title="Permanent link">¶</a></h3>
+<p>How often to perform the <a href="architecture-probes.html#mongod-pods">startup probe</a>, in seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>10</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetstartupprobetimeoutseconds"><code>sharding.configsvrReplSet.startupProbe.timeoutSeconds</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetstartupprobetimeoutseconds" title="Permanent link">¶</a></h3>
+<p>Number of seconds after which the <a href="architecture-probes.html#mongod-pods">startup probe</a> times out.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
+<td><code>10</code></td>
 </tr>
 </tbody>
 </table>
@@ -26795,7 +27023,7 @@ options for Percona Server for MondoDB <a href="sharding.html">sharding</a>.</p>
 </tbody>
 </table>
 <h3 id="shardingmongoslivenessprobestartupdelayseconds"><code>sharding.mongos.livenessProbe.startupDelaySeconds</code><a data-markdown-ignore class="headerlink" href="#shardingmongoslivenessprobestartupdelayseconds" title="Permanent link">¶</a></h3>
-<p>Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.</p>
+<p>Deprecated. Starting with version 1.23.0, this option has no effect.</p>
 <table>
 <thead>
 <tr>
@@ -29956,7 +30184,7 @@ Percona Server for MongoDB backups.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 09:26:20 UTC">December 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:05:18 UTC">December 4, 2026</span>
       
         <br>
         Created:

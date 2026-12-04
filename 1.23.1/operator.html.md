@@ -1003,7 +1003,7 @@ Number of seconds after which the [liveness probe](https://kubernetes.io/docs/ta
 
 ### `replsets.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`replsets.startupProbe.failureThreshold`](#replsetsstartupprobefailurethreshold).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -1048,6 +1048,30 @@ Number of seconds after which the [readiness probe](https://kubernetes.io/docs/t
 | Value type | Example |
 | ---------- | ------- |
 | int        | `2`     |
+
+### `replsets.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start. Non-voting, hidden members and the arbiter inherit the startup probe of their replica set unless you set `replsets.nonvoting.startupProbe` or `replsets.hidden.startupProbe`.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `8640`  |
+
+### `replsets.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#mongod-pods), in seconds.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `10`    |
+
+### `replsets.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#mongod-pods) times out.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `10`    |
 
 ### `replsets.containerSecurityContext`
 
@@ -2746,7 +2770,7 @@ Number of seconds after which the [liveness probe](https://kubernetes.io/docs/ta
 
 ### `sharding.configsvrReplSet.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`sharding.configsvrReplSet.startupProbe.failureThreshold`](#shardingconfigsvrreplsetstartupprobefailurethreshold).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -2791,6 +2815,30 @@ Number of seconds after which the [readiness probe](https://kubernetes.io/docs/t
 | Value type | Example |
 | ---------- | ------- |
 | int        | `2`     |
+
+### `sharding.configsvrReplSet.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `8640`  |
+
+### `sharding.configsvrReplSet.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#mongod-pods), in seconds.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `10`    |
+
+### `sharding.configsvrReplSet.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-probes.md#mongod-pods) times out.
+
+| Value type | Example |
+| ---------- | ------- |
+| int        | `10`    |
 
 ### `sharding.configsvrReplSet.containerSecurityContext`
 
@@ -3330,7 +3378,7 @@ Number of seconds after which the [liveness probe](https://kubernetes.io/docs/ta
 
 ### `sharding.mongos.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect.
 
 | Value type | Example |
 | ---------- | ------- |

@@ -6851,6 +6851,9 @@ window.addEventListener('afterprint', (event) => {
 <p>Starting with version 1.24.0, the Operator can <a href="scaling-storage-resize.html#shrink-storage">shrink storage</a>. Shrinking is turned off by default, so the upgrade doesn’t change the volumes. If you manage the cluster with Argo CD or another GitOps tool and use automatic resizing, the storage size in the Custom Resource can be smaller than the actual PVC size. Turning on shrinking then shrinks the volumes to the size in the Custom Resource. Before you turn it on, configure Argo CD as described in <a href="scaling-storage-resize.html#use-automatic-resizing-with-argo-cd">Use automatic resizing with Argo CD</a> and check that the sizes match.</p>
 </li>
 <li>
+<p>Starting with version 1.24.0, the <code>mongod</code> containers have a <a href="architecture-probes.html#mongod-pods">startup probe</a>, and the liveness probe no longer restarts a member that is in <code>STARTUP</code> or <code>STARTUP2</code>. The database Pods get the new probes when you set <code>crVersion</code> to <code>1.24.0</code>. If you raised <code>livenessProbe.failureThreshold</code> only to protect slow-starting members, you can return it to the default. Before resetting <code>livenessProbe.initialDelaySeconds</code>, check how long your members need to become ready: this option also sets the <a href="architecture-reconciliation.html#how-smart-update-works">Smart Update wait limit</a>, so a larger value may still be needed.</p>
+</li>
+<li>
 <p>Starting with version 1.24.0, the Operator no longer sets backup priorities in the PBM configuration. PBM chooses the member for backups by its defaults: hidden members first, then secondaries, the primary last. This keeps incremental backups on the member of the base backup. In <a href="replication-backups.html">cross-site deployments</a>, backups can now also run on external members. To choose the members yourself, see <a href="operator.html#backupconfigurationbackupoptionspriority"><code>backup.configuration.backupOptions.priority</code></a>. However, don’t use priorities with incremental backups to prevent them from failing.</p>
 </li>
 </ol>
@@ -6863,7 +6866,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 09:26:20 UTC">December 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:05:18 UTC">December 4, 2026</span>
       
         <br>
         Created:
