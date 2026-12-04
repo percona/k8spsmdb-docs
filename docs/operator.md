@@ -102,6 +102,22 @@ Enables or disables [volume expansion](scaling-storage-resize.md#resize-storage-
 | ----------- | ---------- |
 | :material-toggle-switch-outline: boolean     | `false`  |
 
+### `storageScaling.enableVolumeShrink`
+
+Enables or disables [shrinking storage](scaling-storage-resize.md#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `false`  |
+
+### `storageScaling.shrinkOpts.maxDiskUsagePercent`
+
+The maximum disk usage on any Pod, as a percentage of the new, smaller size. If the usage is higher, the Operator rejects the shrink. Minimum value is 1, maximum is 99. Default value is 80. Available starting with version 1.24.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `80`        |
+
 ### `storageScaling.enableExternalAutoscaling`
 
 Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Use an external autoscaler](scaling-storage-resize.md#use-an-external-autoscaler)
@@ -1001,7 +1017,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `replsets.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`replsets.startupProbe.failureThreshold`](#replsetsstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1046,6 +1062,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `replsets.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start. Non-voting, hidden members and the arbiter inherit the startup probe of their replica set unless you set `replsets.nonvoting.startupProbe` or `replsets.hidden.startupProbe`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `replsets.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `replsets.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `replsets.containerSecurityContext`
 
@@ -2804,7 +2844,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.configsvrReplSet.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`sharding.configsvrReplSet.startupProbe.failureThreshold`](#shardingconfigsvrreplsetstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2849,6 +2889,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `sharding.configsvrReplSet.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `sharding.configsvrReplSet.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `sharding.configsvrReplSet.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `sharding.configsvrReplSet.containerSecurityContext`
 
@@ -3395,7 +3459,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.mongos.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4047,7 +4111,7 @@ Enable or disable verification of the storage server TLS certificate. Disabling 
 
 ### `backup.storages.STORAGE-NAME.s3.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4175,7 +4239,7 @@ Disables verification of the storage server TLS certificate. This enables data u
 
 ### `backup.storages.STORAGE-NAME.minio.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the  `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. Starting with version 1.24.0, it also contains the `AWS_SESSION_TOKEN` key, if your storage gives you temporary credentials, for example through MinIO Security Token Service. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4625,7 +4689,17 @@ The point-in-time-recovery chunks compression level ([higher values result in be
 
 ### `backup.configuration.backupOptions.priority`
 
-The list of mongod nodes and their priority for making backups.
+The list of `mongod` members and their priority for making backups. In each replica set, PBM makes the backup on the member with the highest priority. Only members with a running PBM agent count. See [Adjust node priority for backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/backup-priority.html).
+
+The Operator passes your list to PBM unchanged, in every version, and PBM uses it for every backup, incremental ones included. Members you don't list get priority 1.0, the same as secondaries. This includes the primary and hidden members, which then lose their default order.
+
+If you don't set this option, PBM uses its default order: hidden members first, then secondaries, the primary last. Starting with version 1.24.0, the Operator adds no priorities of its own. In earlier versions, it gave priority 0.5 to the primary and to external members, so backups ran on the secondaries of the local cluster.
+
+**External members.** In [cross-site deployments](replication-backups.md), an [external member](replication-main.md) can make backups when a PBM agent runs next to it, for example when the cluster at the other site has backups enabled. Starting with version 1.24.0, these members rank the same as local secondaries, so a backup can run in the other cluster. To keep backups in one cluster, give its members a higher priority. Priorities break incremental backups, so you can't combine the two.
+
+!!! warning
+
+    Don't set this option if you use [physical incremental backups](backups-types.md#physical-incremental-backups). The Operator applies your priorities, and PBM chooses the member for each increment by them. The next increment can then run on another member than the base backup of its chain, and that increment fails. If you have set or changed priorities, remove them and start a new chain with an `incremental-base` backup.
 
 | Value type  | Example    |
 | ----------- | ---------- |

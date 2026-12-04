@@ -16,7 +16,7 @@ To configure scheduled backups, modify the `backups` section of the [deploy/cr.y
     * `storageName` - specify the name of your [already configured storage](backups-storage.md). Omit for PVC snapshot (`external`) tasks.
     * `volumeSnapshotClass` - specify the `VolumeSnapshotClass` name when `type` is `external`. See [Configure PVC snapshots](backups-pvc-setup.md) how to check if `VolumeSnapshotClass` exists in your cluster and how to add it if it doesn't.
     * `retention` - configure the retention policy: how many backups to keep before the Operator removes older ones. This setting is optional. It applies to base incremental backups but is ignored for increments. See [Configure backup retention](backups-delete.md#configure-backup-retention) for the fields and their behavior.
-    * `type` - specify what [type of backup](backups.md#backup-types) to make. If you leave it empty, the Operator makes a **logical** backup by default.
+    * `type` - specify what [type of backup](backups-types.md) to make. If you leave it empty, the Operator makes a **logical** backup by default.
 
 **Examples**
 
@@ -81,7 +81,8 @@ To configure scheduled backups, modify the `backups` section of the [deploy/cr.y
     To run incremental backups, consider the following:
 
     1. You must use the same storage for the base backup and subsequent incremental ones
-    2. The `percona.com/delete-backup` finalizer and the [`backup.tasks.retention`](operator.md#backuptasksretentiontype) settings are considered for incremental base backups but are ignored for increments. This means that when a base backup is deleted, PBM deletes all increments that derive from it.
+    2. Don't set [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). If you set priorities, the Operator applies them, and the next increment can run on another member than the base backup and fail.
+    3. The `percona.com/delete-backup` finalizer and the [`backup.tasks.retention`](operator.md#backuptasksretentiontype) settings are considered for incremental base backups but are ignored for increments. This means that when a base backup is deleted, PBM deletes all increments that derive from it.
 
        There is the limitation that the Backup resource for the base incremental backup is deleted but the Backup resources for increments remain in the Operator. This is because the Operator doesn't control their deletion outsourcing this task to PBM. This limitation will be fixed in future releases.
 
