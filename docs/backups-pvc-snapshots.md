@@ -35,6 +35,7 @@ If you already know you want snapshots, go to [Configure PVC snapshots](backups-
 ## Limitations
 
 * Point-in-time recovery and selective restore are not available for `external` backups.
+* If the cluster has a [separate journal volume](storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren't included in the backup.
 
 ## Backup and restore flow
 

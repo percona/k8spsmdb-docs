@@ -925,7 +925,7 @@ The [Kubernetes nodeSelector  :octicons-link-external-16:](https://kubernetes.io
 
 ### `replsets.storage.engine`
 
-Sets the storage.engine option <https://docs.mongodb.com/manual/reference/configuration-options/#storage.engine>\`_ for the Replica Set nodes.
+Sets the [Storage engine](https://www.mongodb.com/docs/manual/core/storage-engines/) for the Replica Set nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1600,6 +1600,22 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of non-voting members. Required when the `replsets.nonvoting.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of non-voting members. Required when the `replsets.nonvoting.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 ### `replsets.hidden.enabled`
 
 Enable or disable creation of [Replica Set hidden instances](arbiter.md#hidden-nodes) within the cluster.
@@ -1832,6 +1848,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.hidden.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of hidden members. Required when the `replsets.hidden.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.hidden.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of hidden members. Required when the `replsets.hidden.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
 ### `replsets.arbiter.enabled`
 
 Enable or disable creation of [Replica Set Arbiter  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/replica-set-arbiter/) nodes within the cluster.
@@ -2047,6 +2080,55 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
+
+
+### `replsets.journalStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores the WiredTiger journal of replica set members, mounted at `/data/db/journal`. Starting with version 1.24.0, setting `journalStorage` moves the WiredTiger journal off the data volume. Can't be removed once set. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.journalStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores the WiredTiger journal of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of replica set members. Required when the `replsets.journalStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.logStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores `mongod` logs of replica set members, mounted at `/data/db/logs`. Starting with version 1.24.0, setting `logStorage` moves `mongod` logs off the data volume. Requires the log collector. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.logStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores `mongod` logs of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of replica set members. Required when the `replsets.logStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 
 ### `replsets.hostAliases.ip`
 
@@ -3216,6 +3298,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
+
+
+### `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of config server replica set members. Required when the `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of config server replica set members. Required when the `sharding.configsvrReplSet.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 
 ### `sharding.configsvrReplSet.hostAliases.ip`
 
