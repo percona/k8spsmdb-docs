@@ -6838,7 +6838,9 @@ window.addEventListener('afterprint', (event) => {
 </ol>
 <h2 id="limitations">Limitations<a data-markdown-ignore class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
-<li>Point-in-time recovery and selective restore are not available for <code>external</code> backups.</li>
+<li>You need a CSI driver with the Volume Snapshot API and a <code>VolumeSnapshotClass</code>. See <a href="backups-pvc-snapshots.html#requirements">PVC snapshots</a>.</li>
+<li>You still need backup storage: PBM saves the backup metadata there.</li>
+<li>PVC snapshot backups don’t support point-in-time recovery or selective restore.</li>
 </ul>
 <h2 id="backup-and-restore-flow">Backup and restore flow<a data-markdown-ignore class="headerlink" href="#backup-and-restore-flow" title="Permanent link">¶</a></h2>
 <p>PBM treats snapshot backups as type <code>external</code>. For what the Operator and PBM do during backup and restore, see <a href="backups.html#from-pvc-snapshot-external-backup">How backup and restore work</a>.</p>
@@ -6852,7 +6854,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 09:26:20 UTC">December 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 11:08:44 UTC">December 7, 2026</span>
       
         <br>
         Created:

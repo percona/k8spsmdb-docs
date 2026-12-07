@@ -1330,12 +1330,48 @@ This requirement is stricter than the [AVX requirement for MongoDB 5.0 and later
 
 ## Backups and restores
 
-- Point-in-time recovery and selective restore are not available for [PVC snapshot backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md) (type `external`).
-- When you delete an incremental base backup, Percona Backup for MongoDB also deletes all increments that derived from it from the backup storage. The `percona.com/delete-backup` finalizer applies to the base backup and is ignored for increments. This means that the Operator deletes the Backup resource for the base incremental backup but the Backup resources for increments remain because the Operator doesn’t control their deletion.
-- [Physical incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#physical-incremental-backups) must run on the member that made the base backup of their chain. If you set [backup priorities](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupconfigurationbackupoptionspriority), the Operator applies them, and an increment can run on another member and fail. Starting with version 1.24.0, the Operator sets no priorities of its own.
+Each backup type has its own limits. To compare what the types support, see [Compare the backup types](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md#compare-the-backup-types).
+
+### All backups
+
+- Only one backup runs at a time. A backup waits while another backup or a restore runs, or while a ClusterSync replicates into the cluster. See [On-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/architecture-workflows.md#on-demand-backup) for how the Operator schedules backups.
+- Point-in-time recovery and server-side encryption apply only to backups taken after you enable them. See [Configure backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-configure.md).
+
+### Logical backups
+
+- Logical backups support [point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md), [selective restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#selective-restore) and [restoring a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md).
+- Logical backups made with Operator versions earlier than 1.9.0 are incompatible with later versions. Take a new backup after you upgrade from such a version.
+
+### Physical backups
+
+- Physical backups support [point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md) starting with version [1.15.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.md).
+- A physical restore restarts all database Pods, and the cluster is unavailable until it finishes. See [How backup and restore work](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#how-backup-and-restore-work) and [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#downtime-to-expect).
+
+### Physical incremental backups
+
+Physical incremental backups are in tech preview.
+
+- Start every chain with an `incremental-base` backup, and keep the base and the increments on the same storage.
+- Incremental backups support [point-in-time recovery](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr.md): PBM uses the latest base or increment before the target time.
+- PBM makes all backups of a chain on the member that made the base backup. If that member is gone, start a new chain with a new `incremental-base` backup. Do the same after a restore.
+- Don’t set [`backup.configuration.backupOptions.priority`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#backupconfigurationbackupoptionspriority). If you set priorities, the Operator applies them, and the next increment can run on another member than the base backup and fail. Starting with version 1.24.0, the Operator sets no priorities of its own, so increments stay on the member of the base backup.
+- Deleting the base backup deletes all its increments from storage. The Backup resources of the increments stay in the cluster until you delete them. See [Retention and incremental backups](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-delete.md#retention-and-incremental-backups).
+
+### PVC snapshot backups
+
+PVC snapshot backups are in tech preview.
+
+- You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
+- You still need backup storage: PBM saves the backup metadata there.
+- PVC snapshot backups don’t support point-in-time recovery or selective restore.
+
+### Restores
+
+- Every restore causes downtime. Physical, physical incremental and PVC snapshot restores delete and recreate all database Pods. See [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#downtime-to-expect).
 - Restoring a collection under a different name is supported only on replica set clusters for unsharded collections from a full logical backup. It is not supported on sharded clusters. See [Restore a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md#limitations).
 - Selective restores have additional constraints in Percona Backup for MongoDB. See the [selective restore limitations](https://docs.percona.com/percona-backup-mongodb/features/known-limitations.html#selective-backups-and-restores) .
 - After a failed restore, the Operator cannot guarantee data consistency because it does not know at which stage the failure happened. See [Restore from a backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md).
+- In cross-site deployments, you can’t run restores on unmanaged clusters. See [Backups with cross-site replication](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication-backups.md).
 
 ## Multi-cluster and multi-region deployments
 
@@ -10508,7 +10544,9 @@ If you already know you want snapshots, go to [Configure PVC snapshots](https://
 
 ## Limitations
 
-- Point-in-time recovery and selective restore are not available for `external` backups.
+- You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
+- You still need backup storage: PBM saves the backup metadata there.
+- PVC snapshot backups don’t support point-in-time recovery or selective restore.
 
 ## Backup and restore flow
 
@@ -11252,13 +11290,16 @@ Once the backup is `ready`, check the object in the bucket itself - in the AWS c
 
 # Restore from a backup
 
-You can restore a backup:
+Use this page to restore a logical, physical or physical incremental backup. Restores from PVC snapshot backups have their own steps. Find the steps for your [backup type](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-types.md) and restore:
 
-- [onto the cluster that produced it](#restore-on-the-same-cluster)
-- [into a different Kubernetes environment](#restore-on-a-new-cluster)
-- [into a cluster with different replica set names](#with-different-replica-set-names)
+| Backup type               | Same cluster                                                                                                                                              | New cluster                                                                                                                                   | Point in time                                                                                                      | Selected databases or collections                                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logical                   | [Restore on the same cluster](#restore-on-the-same-cluster)                                                                                               | [Restore on a new cluster](#restore-on-a-new-cluster)                                                                                         | [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md) | [Selective restore](#selective-restore), or [a collection under a different name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore-new-name.md) |
+| Physical                  | [Restore on the same cluster](#restore-on-the-same-cluster)                                                                                               | [Restore on a new cluster](#restore-on-a-new-cluster)                                                                                         | [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md) | Not supported                                                                                                                                                               |
+| Physical incremental      | [Restore on the same cluster](#restore-on-the-same-cluster)                                                                                               | [Restore on a new cluster](#restore-on-a-new-cluster)                                                                                         | [Restore to a point in time](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pitr-restore.md) | Not supported                                                                                                                                                               |
+| PVC snapshot (`external`) | [In-place restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md#make-an-in-place-restore-from-a-pvc-snapshot-backup) | [Restore to a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md#make-a-restore-to-a-new-cluster) | Not supported                                                                                                      | Not supported                                                                                                                                                               |
 
-Compare these options in [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#restore-options).
+To restore into a cluster whose replica sets have other names, see [With different replica set names](#with-different-replica-set-names). To compare the restore options, see [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md#restore-options). For all backup and restore limitations, see [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md#backups-and-restores).
 
 Every restore is a `PerconaServerMongoDBRestore` object, created from the [`deploy/backup/restore.yaml`](https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/backup/restore.yaml) manifest.
 

@@ -9617,13 +9617,45 @@ and when to expect it in the
 <p>Starting with Operator version <a href="#rn-kubernetes-operator-for-psmongodb-rn1.22.0">1.22.0</a>, the Operator image is based on <a href="https://catalog.redhat.com/software/base-images">Red Hat Universal Base Image (UBI) 10 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. RHEL 10 / UBI 10 requires the <strong>x86-64-v3</strong> CPU microarchitecture on <code>amd64</code> hosts. That level includes AVX2, BMI1, BMI2, and FMA (roughly Intel Haswell 2013 or newer, or AMD Excavator 2015 or newer).</p>
 <p>This requirement is stricter than the <a href="https://docs.percona.com/percona-server-for-mongodb/8.0/system-requirements.html">AVX requirement for MongoDB 5.0 and later <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. Older hosts such as Sandy Bridge-class CPUs may meet the MongoDB AVX requirement but still fail with UBI 10.</p>
 <h2 aria-level="3" id="limitations-backups-and-restores">Backups and restores<a class="headerlink" href="#limitations-backups-and-restores" title="Permanent link">¶</a></h2>
+<p>Each backup type has its own limits. To compare what the types support, see <a href="#backups-types-compare-the-backup-types">Compare the backup types</a>.</p>
+<h3 aria-level="4" id="limitations-all-backups">All backups<a class="headerlink" href="#limitations-all-backups" title="Permanent link">¶</a></h3>
 <ul>
-<li>Point-in-time recovery and selective restore are not available for <a href="#backups-pvc-snapshots">PVC snapshot backups</a> (type <code>external</code>).</li>
-<li>When you delete an incremental base backup, Percona Backup for MongoDB also deletes all increments that derived from it from the backup storage. The <code>percona.com/delete-backup</code> finalizer applies to the base backup and is ignored for increments. This means that the Operator deletes the Backup resource for the base incremental backup but the Backup resources for increments remain because the Operator doesn’t control their deletion.</li>
-<li><a href="#backups-types-physical-incremental-backups">Physical incremental backups</a> must run on the member that made the base backup of their chain. If you set <a href="#operator-backupconfigurationbackupoptionspriority">backup priorities</a>, the Operator applies them, and an increment can run on another member and fail. Starting with version 1.24.0, the Operator sets no priorities of its own.</li>
+<li>Only one backup runs at a time. A backup waits while another backup or a restore runs, or while a ClusterSync replicates into the cluster. See <a href="#architecture-workflows-on-demand-backup">On-demand backup</a> for how the Operator schedules backups.</li>
+<li>Point-in-time recovery and server-side encryption apply only to backups taken after you enable them. See <a href="#backups-configure">Configure backups</a>.</li>
+</ul>
+<h3 aria-level="4" id="limitations-logical-backups">Logical backups<a class="headerlink" href="#limitations-logical-backups" title="Permanent link">¶</a></h3>
+<ul>
+<li>Logical backups support <a href="#backups-pitr">point-in-time recovery</a>, <a href="#backups-restore-selective-restore">selective restore</a> and <a href="#backups-restore-new-name">restoring a collection under a different name</a>.</li>
+<li>Logical backups made with Operator versions earlier than 1.9.0 are incompatible with later versions. Take a new backup after you upgrade from such a version.</li>
+</ul>
+<h3 aria-level="4" id="limitations-physical-backups">Physical backups<a class="headerlink" href="#limitations-physical-backups" title="Permanent link">¶</a></h3>
+<ul>
+<li>Physical backups support <a href="#backups-pitr">point-in-time recovery</a> starting with version <a href="#rn-kubernetes-operator-for-psmongodb-rn1.15.0">1.15.0</a>.</li>
+<li>A physical restore restarts all database Pods, and the cluster is unavailable until it finishes. See <a href="#backups-how-backup-and-restore-work">How backup and restore work</a> and <a href="#backups-restore-downtime-to-expect">Downtime to expect</a>.</li>
+</ul>
+<h3 aria-level="4" id="limitations-physical-incremental-backups">Physical incremental backups<a class="headerlink" href="#limitations-physical-incremental-backups" title="Permanent link">¶</a></h3>
+<p>Physical incremental backups are in tech preview.</p>
+<ul>
+<li>Start every chain with an <code>incremental-base</code> backup, and keep the base and the increments on the same storage.</li>
+<li>Incremental backups support <a href="#backups-pitr">point-in-time recovery</a>: PBM uses the latest base or increment before the target time.</li>
+<li>PBM makes all backups of a chain on the member that made the base backup. If that member is gone, start a new chain with a new <code>incremental-base</code> backup. Do the same after a restore.</li>
+<li>Don’t set <a href="#operator-backupconfigurationbackupoptionspriority"><code>backup.configuration.backupOptions.priority</code></a>. If you set priorities, the Operator applies them, and the next increment can run on another member than the base backup and fail. Starting with version 1.24.0, the Operator sets no priorities of its own, so increments stay on the member of the base backup.</li>
+<li>Deleting the base backup deletes all its increments from storage. The Backup resources of the increments stay in the cluster until you delete them. See <a href="#backups-delete-retention-and-incremental-backups">Retention and incremental backups</a>.</li>
+</ul>
+<h3 aria-level="4" id="limitations-pvc-snapshot-backups">PVC snapshot backups<a class="headerlink" href="#limitations-pvc-snapshot-backups" title="Permanent link">¶</a></h3>
+<p>PVC snapshot backups are in tech preview.</p>
+<ul>
+<li>You need a CSI driver with the Volume Snapshot API and a <code>VolumeSnapshotClass</code>. See <a href="#backups-pvc-snapshots-requirements">PVC snapshots</a>.</li>
+<li>You still need backup storage: PBM saves the backup metadata there.</li>
+<li>PVC snapshot backups don’t support point-in-time recovery or selective restore.</li>
+</ul>
+<h3 aria-level="4" id="limitations-restores">Restores<a class="headerlink" href="#limitations-restores" title="Permanent link">¶</a></h3>
+<ul>
+<li>Every restore causes downtime. Physical, physical incremental and PVC snapshot restores delete and recreate all database Pods. See <a href="#backups-restore-downtime-to-expect">Downtime to expect</a>.</li>
 <li>Restoring a collection under a different name is supported only on replica set clusters for unsharded collections from a full logical backup. It is not supported on sharded clusters. See <a href="#backups-restore-new-name-limitations">Restore a collection under a different name</a>.</li>
 <li>Selective restores have additional constraints in Percona Backup for MongoDB. See the <a href="https://docs.percona.com/percona-backup-mongodb/features/known-limitations.html#selective-backups-and-restores">selective restore limitations <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</li>
 <li>After a failed restore, the Operator cannot guarantee data consistency because it does not know at which stage the failure happened. See <a href="#backups-restore">Restore from a backup</a>.</li>
+<li>In cross-site deployments, you can’t run restores on unmanaged clusters. See <a href="#replication-backups">Backups with cross-site replication</a>.</li>
 </ul>
 <h2 aria-level="3" id="limitations-multi-cluster-and-multi-region-deployments">Multi-cluster and multi-region deployments<a class="headerlink" href="#limitations-multi-cluster-and-multi-region-deployments" title="Permanent link">¶</a></h2>
 <ul>

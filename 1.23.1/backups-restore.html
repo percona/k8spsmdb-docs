@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="You can restore a backup:">
+        <meta name="description" content="Use this page to restore a logical, physical or physical incremental backup. Restores from PVC snapshot backups have their own steps. Find the steps for your backup type and restore:">
       
       
         <meta name="author" content="Percona LLC">
@@ -6924,13 +6924,49 @@ window.addEventListener('afterprint', (event) => {
 
 
 <h1 id="restore-from-a-backup">Restore from a backup<a data-markdown-ignore class="headerlink" href="#restore-from-a-backup" title="Permanent link">¶</a></h1>
-<p>You can restore a backup:</p>
-<ul>
-<li><a href="#restore-on-the-same-cluster">onto the cluster that produced it</a> </li>
-<li><a href="#restore-on-a-new-cluster">into a different Kubernetes environment</a></li>
-<li><a href="#with-different-replica-set-names">into a cluster with different replica set names</a> </li>
-</ul>
-<p>Compare these options in <a href="backups.html#restore-options">Backup and restore</a>.</p>
+<p>Use this page to restore a logical, physical or physical incremental backup. Restores from PVC snapshot backups have their own steps. Find the steps for your <a href="backups-types.html">backup type</a> and restore:</p>
+<table>
+<thead>
+<tr>
+<th>Backup type</th>
+<th>Same cluster</th>
+<th>New cluster</th>
+<th>Point in time</th>
+<th>Selected databases or collections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical</td>
+<td><a href="#restore-on-the-same-cluster">Restore on the same cluster</a></td>
+<td><a href="#restore-on-a-new-cluster">Restore on a new cluster</a></td>
+<td><a href="backups-pitr-restore.html">Restore to a point in time</a></td>
+<td><a href="#selective-restore">Selective restore</a>, or <a href="backups-restore-new-name.html">a collection under a different name</a></td>
+</tr>
+<tr>
+<td>Physical</td>
+<td><a href="#restore-on-the-same-cluster">Restore on the same cluster</a></td>
+<td><a href="#restore-on-a-new-cluster">Restore on a new cluster</a></td>
+<td><a href="backups-pitr-restore.html">Restore to a point in time</a></td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Physical incremental</td>
+<td><a href="#restore-on-the-same-cluster">Restore on the same cluster</a></td>
+<td><a href="#restore-on-a-new-cluster">Restore on a new cluster</a></td>
+<td><a href="backups-pitr-restore.html">Restore to a point in time</a></td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>PVC snapshot (<code>external</code>)</td>
+<td><a href="backups-pvc-usage.html#make-an-in-place-restore-from-a-pvc-snapshot-backup">In-place restore</a></td>
+<td><a href="backups-pvc-usage.html#make-a-restore-to-a-new-cluster">Restore to a new cluster</a></td>
+<td>Not supported</td>
+<td>Not supported</td>
+</tr>
+</tbody>
+</table>
+<p>To restore into a cluster whose replica sets have other names, see <a href="#with-different-replica-set-names">With different replica set names</a>. To compare the restore options, see <a href="backups.html#restore-options">Backup and restore</a>. For all backup and restore limitations, see <a href="limitations.html#backups-and-restores">Known limitations</a>.</p>
 <p>Every restore is a <code>PerconaServerMongoDBRestore</code> object, created from the
 <a href="https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/deploy/backup/restore.yaml"><code>deploy/backup/restore.yaml</code>  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> manifest.</p>
 <h2 id="downtime-to-expect">Downtime to expect<a data-markdown-ignore class="headerlink" href="#downtime-to-expect" title="Permanent link">¶</a></h2>
@@ -7278,7 +7314,7 @@ names, and document counts for your largest collections, against what you expect
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 23, 2026 13:50:07 UTC">November 23, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 11:08:44 UTC">December 7, 2026</span>
       
         <br>
         Created:

@@ -2,806 +2,806 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/index.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/System-Requirements.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/TLS.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/aks.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/annotations.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/api.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/app-credentials.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/app-users.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/arbiter.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/architecture-probes.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/architecture-reconciliation.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/architecture-responsibilities.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/architecture-workflows.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/architecture.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/auth-bypass-localhost.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/auth-disable.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backup-resource-options.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backup-tutorial.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-cancel.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-configure.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-delete.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-encryption.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-move-from-external-db.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-ondemand.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-pitr-restore.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-pitr.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-pvc-setup.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-pvc-snapshots.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-pvc-usage.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-restore-new-name.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-restore.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-scheduled.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-azure.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-filesystem.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-gcp.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-minio.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-oci.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-oss.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage-s3.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-storage.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups-types.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/backups.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/cluster-wide.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync-options.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync-setup.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync-upgrade.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/compare.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/connect-from-app.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/connect-from-outside.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/connect.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/connection-examples.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/connection-secrets.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/constraints.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/copyright.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/cr-statuses.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/custom-install.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/custom-registry.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/customization.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-backup-restore.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-images.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-logs.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-oom.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-scheduling.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-shell.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-storage.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug-upgrade.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/debug.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/delete.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/eks.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/encryption-keyfile.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/encryption-vault-tls.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/encryption-vault.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/encryption.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/env-vars-cluster.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/env-vars-custom.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/env-vars-operator.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/everest.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/expose.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/faq.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/features.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/get-a-cluster.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/get-help.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/gke.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/glossary.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/ha-topology.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/helm.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/hookscript.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/image-query.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/images.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/kubectl.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/kubernetes.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/ldap.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/legal-notice.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/limitations.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/logrotate.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/minikube.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/monitor-kubernetes.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/monitoring-observability.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/monitoring.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/multi-storage.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/namespace-mode.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/objects-created.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/oidc.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/openshift.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/operator-boundaries.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/operator.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/options-pbm.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/options.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/pause.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/persistent-logging.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/quickstart.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/reconciliation-concurrency.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-apply-mcs-existing.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-backups.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-failover.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-interconnect.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-main.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-mcs-eks.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-mcs-gke.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-mcs.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-multi-dc.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-plan-deployment.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication-replica.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/replication.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/restore-options.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/restore-tutorial.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/rke2.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/scaling-about.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/scaling-storage-resize.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/scaling.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/search-overview.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/search-setup.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/security-builds.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/security.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/services.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/sharding.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/sidecar.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/storage.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/system-users-vault-setup.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/system-users-vault.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/system-users.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/telemetry.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/tls-cert-management-policy.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/tls-cert-manager.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/tls-disable.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/tls-manual.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/tls-update.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/trademark-policy.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/troubleshoot-connection.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/troubleshoot-operator.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-crd-helm.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-crd-manual.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-crd-olm.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-crversion.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-db.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-major.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-manually.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-minor-automatic.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-minor-set-version.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-openshift.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update-operator.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/update.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/users.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/verify-cluster.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/versions.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/volume-attributes-class.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/what-next-operations.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/what-next.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/index.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.0.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.1.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.10.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.11.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.12.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.13.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.14.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.16.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.16.1.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.16.2.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.17.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.18.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.19.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.19.1.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.2.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.20.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.20.1.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.21.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.21.1.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.21.2.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.1.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.3.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.4.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.5.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.6.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.7.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.8.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
     <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/RN/Kubernetes-Operator-for-PSMONGODB-RN1.9.0.html</loc>
-         <lastmod>2026-12-04</lastmod>
+         <lastmod>2026-12-07</lastmod>
     </url>
 </urlset>

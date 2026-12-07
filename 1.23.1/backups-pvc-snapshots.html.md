@@ -36,7 +36,9 @@ If you already know you want snapshots, go to [Configure PVC snapshots](https://
 
 ## Limitations
 
-- Point-in-time recovery and selective restore are not available for `external` backups.
+- You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
+- You still need backup storage: PBM saves the backup metadata there.
+- PVC snapshot backups don’t support point-in-time recovery or selective restore.
 
 ## Backup and restore flow
 
