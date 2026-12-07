@@ -100,6 +100,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 11. Starting with version 1.24.0, the Operator no longer sets backup priorities in the PBM configuration. PBM chooses the member for backups by its defaults: hidden members first, then secondaries, the primary last. This keeps incremental backups on the member of the base backup. In [cross-site deployments](replication-backups.md), backups can now also run on external members. To choose the members yourself, see [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). However, don't use priorities with incremental backups to prevent them from failing.
 
+12. Starting with version 1.24.0, the Operator logs in to Vault with a service account that you create in the cluster namespace. If you manage system users with Vault and use Kubernetes service account authentication, prepare Vault and your clusters before you upgrade the Operator. Otherwise, the Operator stops reading system user passwords from Vault after the upgrade. For the steps, see [Vault authentication with a dedicated service account](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md#vault-authentication-with-a-dedicated-service-account-for-system-user-management) in the release notes.
+
 ## Update guides
 
 [Update manually](update-crd-manual.md){.md-button}
