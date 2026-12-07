@@ -53,7 +53,7 @@ This release adds Percona Server for MongoDB 8.3, storage resizing and shrinking
 
 Read this section before you set `crVersion` to 1.24.0.
 
-### Create the Percona Backup for MongoDB client certificate before you upgrade
+### Create the Percona Backup for MongoDB client certificate 
 
 Starting with version 1.24.0, the Operator and the backup agents connect to the database with their own client certificate. If you put your own TLS certificates in `secrets.ssl` and backups are enabled, create that Secret before you set `crVersion` to 1.24.0. Otherwise the cluster goes to the `error` state. The Pods keep running, but the Operator does not apply other changes until the Secret exists.
 
@@ -61,7 +61,7 @@ If the Operator or cert-manager manages your certificates, you do not create thi
 
 See [Generate TLS certificates manually](../tls-manual.md#the-cluster-stops-reconciling-after-you-provide-your-own-certificates) for the steps, and [A dedicated TLS certificate for backup connections](#a-dedicated-tls-certificate-for-backup-connections) for what changed.
 
-### Reset a Percona ClusterSync for MongoDB 0.9.0 sync before you upgrade
+### Reset a Percona ClusterSync for MongoDB 0.9.0 sync 
 
 Operator 1.24.0 uses Percona ClusterSync for MongoDB 1.1.0. Version 1.x cannot continue a sync that 0.9.0 started, so changing the image is not enough.
 
@@ -74,6 +74,36 @@ The Operator stops setting backup priorities, and Percona Backup for MongoDB use
 ### Return liveness probe timing to the defaults
 
 The database Pods get a startup probe. If you raised `livenessProbe.failureThreshold` or `livenessProbe.initialDelaySeconds` so that slow-starting members are not restarted, return those values to the defaults.
+
+### Vault authentication with a dedicated service account for system user management
+
+Starting with version 1.24.0, the Operator logs in to Vault with a service account that you create in the cluster namespace. This applies if you manage system users with Vault and use [Kubernetes  service account authentication](../system-users-vault-setup.md#kubernetes-service-account-authentication), which means `spec.vault.syncUsers.tokenSecret` isn't set. Clusters that use `tokenSecret` aren't affected.
+
+To keep password sync working during the upgrade, prepare Vault and your clusters before you upgrade the Operator:
+
+1. Apply the CRDs and RBAC of version `1.24.0`. The new RBAC allows the Operator to request tokens for service accounts. If you manage the Operator RBAC yourself, allow `create` on the `serviceaccounts/token` resource.
+2. Create a service account in each cluster namespace:
+
+    ```bash
+    kubectl create serviceaccount vault-sync -n <cluster-namespace>
+    ```
+  
+3. Update the Vault role so that both the current and the new Operator can log in. Add the new service account to the role, keep the Operator service account, and clear the audience. `vault write` replaces the whole role, so check its current settings with `vault read auth/kubernetes/role/operator` and keep them. For example:
+   
+   ```bash
+    vault write auth/kubernetes/role/operator \
+      bound_service_account_names=percona-server-mongodb-operator,vault-sync \
+      bound_service_account_namespaces=<cluster-namespace> \
+      policies=operator \
+      audience="" \
+      ttl=1h
+   ```
+
+4. Set `spec.vault.syncUsers.serviceAccountName` to the service account from step 2 in the Custom Resource of each cluster. The current Operator ignores this option and keeps syncing passwords.
+5. Upgrade the Operator. It now logs in to Vault with the new service account.
+6. Check that the Operator log shows no Vault login errors and that a password you change in Vault reaches the cluster.
+7. When all clusters that use this Vault role run with the new Operator, remove the Operator service account from the role and set `audience` to `vault`. See step 4 of [Kubernetes Service Account authentication](../system-users-vault-setup.md#kubernetes-service-account-authentication).
+8. Set `crVersion` to 1.24.0 last. This restarts the database Pods. Starting with this `crVersion`, the Operator stops reconciling the cluster if `serviceAccountName` isn't set or the service account doesn't exist.
 
 ## Release Highlights
 
@@ -234,9 +264,6 @@ If you manage Kubernetes clusters with Rancher Manager, you can install Percona 
 See our [documentation](../rancher.md) for step-by-step instructions.
 
 ## Deprecation, rename and removal
-
-
-
 
 * Percona Monitoring and Management (PMM) 2 is no longer supported. Move monitoring to [PMM 3 :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/).
 * Percona Server for MongoDB 6.0 is no longer supported. Move those clusters to 7.0, 8.0, or 8.3 before you upgrade the Operator.
