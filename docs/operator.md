@@ -636,10 +636,18 @@ The Vault path where system user credentials are stored.
 | ----------- | ---------- |
 | :material-code-string: string     | `psmdb/operator/{namespace}/my-cluster-name/users` |
 
+### `vault.syncUsers.serviceAccountName`
+
+The service account in the cluster namespace that the Operator uses for Vault Kubernetes authentication. The Operator requests a short-lived token for this service account with the audience `vault`. Ensure the Vault role is bound to this service account and has `audience=vault`. Required when `vault.syncUsers.tokenSecret` is not set. With `crVersion` 1.24.0 or later, the Operator doesn't reconcile the cluster until this field is set. See [Kubernetes Service Account authentication](system-users-vault-setup.md#kubernetes-service-account-authentication).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `vault-sync` |
+
 ### `vault.syncUsers.tokenSecret`
 
 The Kubernetes Secret that contains a Vault token for token-based
-authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set and authentication with Kubernetes service account is also enabled, the Operator will use its service account with Vault Kubernetes authentication. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for `vault.reinitInterval`.
+authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set, the Operator uses Vault Kubernetes authentication with the service account named in `vault.syncUsers.serviceAccountName`. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for `vault.reinitInterval`.
 
 | Value type  | Example    |
 | ----------- | ---------- |
