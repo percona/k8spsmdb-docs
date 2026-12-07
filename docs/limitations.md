@@ -67,7 +67,7 @@ See [Exposing the cluster](expose.md).
 ## Storage
 
 * Volume expansion depends on the storage class. A `StorageClass` without `allowVolumeExpansion: true` can't grow its volumes. See [Resize storage](scaling-storage-resize.md#before-you-start).
-* Kubernetes can't shrink a PVC. Starting with version 1.24.0, the Operator can shrink storage by replacing the volumes one member at a time, with a full initial sync for each member. Shrinking is turned off by default. It needs a replica set with at least two members and can't be stopped once it starts. See [Shrink storage](scaling-storage-resize.md#shrink-storage).
+* Kubernetes can't shrink a PVC. Starting with version 1.24.0, the Operator can do it for you. It can shrink storage by replacing the volumes one member at a time, with a full initial sync for each member. Shrinking is turned off by default. 
 * You can't shrink search volumes.
 * Automatic resizing uses the same threshold, `growthStep` and `maxSize` for all volume types. See [Resize storage automatically](scaling-storage-resize.md#resize-storage-automatically).
 * Don't use the Operator's automatic resizing together with an external autoscaler. See [Use an external autoscaler](scaling-storage-resize.md#use-an-external-autoscaler).

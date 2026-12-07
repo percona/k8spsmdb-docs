@@ -2,9 +2,9 @@
 
 !!! note "Version added: [1.24.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)"
 
-By default, each replica set member has one Persistent Volume Claim (PVC) where it stores the database data, the WiredTiger journal and the logs. 
+By default, each replica set member stores the database data, the WiredTiger journal and the logs on one Persistent Volume Claim (PVC). 
 
-You can move the journal and logs to separate PVCs. This enables you to achieve the following:
+You can move the journal and the logs to PVCs of their own. This enables you to achieve the following:
 
 * **Journal on its own volume.** The WiredTiger journal is the write-ahead log that MongoDB uses to recover after a crash, so every write reaches it first. Put it on faster storage than the data, or size it on its own. See [Journaling in the MongoDB documentation :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/journaling/). Journal PVC requires WiredTiger as the storage engine and is not supported for In-Memory storage engine.
 * **Logs on their own volume.** Growing logs can't fill the data volume, and you can size and resize them separately.
@@ -18,27 +18,29 @@ Both options are opt-in. If you don't set them, the Operator keeps using the sin
 | `/data/db/journal` | `journalStorage` | `mongod-journal-<statefulset-name>-<N>` | The WiredTiger journal |
 | `/data/db/logs` | `logStorage` | `mongod-logs-<statefulset-name>-<N>` | The `mongod` log, the log that the [log collector](persistent-logging.md) writes and its rotated files, and the audit log if it's written to this directory |
 
-The data files and the diagnostic data in `diagnostic.data` stay on the data PVC.
+Everything else, including the data files and the diagnostic data in `diagnostic.data`, stays on the data volume. To move more files to the log volume, see [Store more files on the log volume](#store-more-files-on-the-log-volume).
 
-The audit log goes to `/data/db/logs` if you set `auditLog.destination: file` without a `path`, or with a `path` in this directory. The Operator doesn't rotate or delete audit log files, so size the log volume for them or turn on [automatic resizing](scaling-storage-resize.md#resize-storage-automatically).
+### Where you can add the volumes
 
-You can configure journal and logs volumes for each replica set member type: regular data nodes, non-voting, hidden and config server replica set for a cluster. For each member type, you can set the storage options individually:
+You set the journal and log volumes separately for each member type, so each type can have its own sizes and storage classes:
 
-* `replsets.journalStorage` and `replsets.logStorage`
-* `replsets.nonvoting.journalStorage` and `replsets.nonvoting.logStorage`
-* `replsets.hidden.journalStorage` and `replsets.hidden.logStorage`
-* `sharding.configsvrReplSet.journalStorage` and `sharding.configsvrReplSet.logStorage`
+* `replsets.journalStorage` and `replsets.logStorage` for the regular members of a replica set
+* `replsets.nonvoting.journalStorage` and `replsets.nonvoting.logStorage` for non-voting members
+* `replsets.hidden.journalStorage` and `replsets.hidden.logStorage` for hidden members
+* `sharding.configsvrReplSet.journalStorage` and `sharding.configsvrReplSet.logStorage` for the config server replica set
 
 Arbiters store no data and get no extra volumes. For `mongos` logs, see [Persistent logging](persistent-logging.md#for-mongos-pods).
 
-Note that once you configured journal PVCs, you cannot remove them. On the first start, an init container copies the existing journal from the data PVC to the new PVC and the data stays there. However, you can enable and disable logs PVCs.
+### Adding the journal volume is one-way
+
+You can add and remove the log volume at any time. Once you add the journal volume, you can't remove it. When you add it to a running cluster, an init container copies the existing journal from the data volume to the new volume before `mongod` starts.
 
 ## Before you start
 
 * The Operator version is 1.24.0 and Percona Server for MongoDB cluster has `crVersion` 1.24.0 or later.
 * For `logStorage`, the [log collector](persistent-logging.md#configure-log-collector) is enabled: `logcollector.enabled: true`.
-* For `journalStorage`, the data volume is a PVC, not `emptyDir` or `hostPath`, and the storage engine is WiredTiger.
-* For a running cluster, `updateStrategy` is `SmartUpdate`. The Operator recreates the StatefulSet to add the volumes, and only Smart Update can restart the Pods with them. See [Update strategies](update.md#update-strategies).
+* For `journalStorage`, the storage engine is WiredTiger and the data volume is a PVC, not `emptyDir` or `hostPath`.
+* For a running cluster, `updateStrategy` is `SmartUpdate`. The Operator recreates the StatefulSet to add the volumes, and only Smart Update restarts the Pods with them. See [Update strategies](update.md#update-strategies).
 * You decided that you want a separate journal for good. You can't remove `journalStorage` later, only make the journal volume bigger. You can remove `logStorage`.
 
 ## Configure separate volumes for a new cluster
@@ -76,16 +78,10 @@ For a new cluster, apply the file. The Pods start with all three volumes.
 
 ## Add separate volumes to a running cluster {.power-number}
 
-1. Check the update strategy of the cluster:
+1. Check the update strategy of the cluster.The output must be `SmartUpdate` or empty:
 
     ```bash
     kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.updateStrategy}{"\n"}'
-    ```
-
-    If the output is `SmartUpdate` or empty, the cluster already uses Smart Update. Otherwise, set it:
-
-    ```bash
-    kubectl patch psmdb <cluster-name> -n <namespace> --type=merge -p '{"spec":{"updateStrategy":"SmartUpdate"}}'
     ```
 
 2. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes). 
@@ -105,15 +101,15 @@ For a new cluster, apply the file. The Pods start with all three volumes.
     kubectl get psmdb <cluster-name> -n <namespace>
     ```
 
-5. After you add `logStorage`, the Operator doesn't move or delete old log files. They stay on the data volume under the new mount point, where `mongod` can't see them, and they can take up to several gigabytes. 
-   
-    You may want to delete these old log files. If backups are enabled, delete them through the `backup-agent` container, which mounts the data volume without the log volume. Run the command for each Pod:
+5. After you added `logStorage`, delete the old log files from the data volume. The Operator doesn't move or delete them. `logrotate` can't reach them because it mounts only the new log volume. They stay hidden under the new mount point and can take several gigabytes.
+
+    If backups are enabled, delete them through the `backup-agent` container, which mounts the data volume without the log volume. Run this for each Pod:
 
     ```bash
     kubectl exec <pod-name> -n <namespace> -c backup-agent -- sh -c 'rm -f /data/db/logs/mongod.log* /data/db/logs/mongod.full.log* /data/db/logs/audit*'
     ```
 
-    Without backups, mount the data PVC in a temporary Pod on the same node to delete the files.
+    Without backups, mount the data PVC in a temporary Pod on the same node.
 
 ## Verify the volumes
 
@@ -144,6 +140,29 @@ For a new cluster, apply the file. The Pods start with all three volumes.
         journal migrated to /mnt/journal
         ```
 
+## Store more files on the log volume
+
+Any file that `mongod` writes to `/data/db/logs` is stored on the log volume. Point these files there in the `configuration` subsection of each member type:
+
+* **Audit log.** Set `auditLog.destination: file`, and leave `auditLog.path` unset or set it to a path in `/data/db/logs`.
+* **Diagnostic data.** Set the `diagnosticDataCollectionDirectoryPath` parameter to a path in `/data/db/logs`. `mongod` creates the directory. You can delete the old `diagnostic.data` on the data volume.
+
+```yaml
+spec:
+  replsets:
+  - name: rs0
+    configuration: |
+      auditLog:
+        destination: file
+        format: JSON
+      setParameter:
+        diagnosticDataCollectionDirectoryPath: /data/db/logs/diagnostic.data
+```
+
+Size the log volume for these files. The diagnostic data limits itself to 250 MB, or 500 MB starting with Percona Server for MongoDB 8.3. Audit logs grow until you rotate them, because the Operator doesn't rotate or delete them.
+
+The log collector and `logrotate` sidecars see the same directory. To collect a file there, add a Fluent Bit input with [`logcollector.configuration`](persistent-logging.md#configure-log-collector). To rotate it, for example the audit log, add a rule with [`logcollector.logrotate.extraConfig`](logrotate.md#add-extra-logrotate-configuration).
+
 ## Resize the volumes
 
 The journal and log volumes resize like the data volume. Automatic resizing grows the volumes of one type in one StatefulSet: if a log volume of an `rs0` Pod crosses the threshold, all log volumes of `rs0` grow, and the other volumes keep their size. You can't shrink the journal and log volumes. See [Resize storage](scaling-storage-resize.md).
@@ -167,7 +186,10 @@ To turn off the log collector, remove `logStorage` first. The Operator rejects a
 ## Backups and restores
 
 * **Physical backups** include the journal, and a physical restore restores it to the journal volume. Log volumes keep their content.
-* **PVC snapshot backups** also take a snapshot of the journal volume, named `<snapshot-name>-journal`. The backup status lists it in `status.snapshots[].journalSnapshotName`. Log volumes aren't snapshotted. To restore such a backup, the target cluster must have `journalStorage` for the same member types. See [PVC snapshots](backups-pvc-snapshots.md).
+* **PVC snapshot backups** also take a snapshot of the journal volume, named `<snapshot-name>-journal`. The backup status lists it in `status.snapshots[].journalSnapshotName`. The StorageClass of the journal volume must use the same CSI driver in its `provisioner` field, as the data volume and the VolumeSnapshotClass. To restore such a backup, the target cluster must have `journalStorage` for the same member types. See [PVC snapshots](backups-pvc-snapshots.md).
+    
+    Log volumes aren't snapshotted. 
+
 * **Logical backups** don't change.
 
 ## Limitations
