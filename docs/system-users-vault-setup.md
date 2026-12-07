@@ -445,7 +445,7 @@ Here's how to do it:
 
 The errors appear only in the Operator log. The cluster status doesn't show them.
 
-If `serviceAccountName` isn't set or the service account doesn't exist and the cluster uses `crVersion` 1.24.0 or later, the Operator also stops reconciling the cluster. The cluster stays in the `initializing` state until you fix the error. With the other causes, the Operator keeps reconciling the cluster but doesn't read passwords from Vault.
+If `serviceAccountName` isn't set or the service account doesn't exist and the cluster uses `crVersion` 1.24.0 or later, the Operator also stops reconciling the cluster. The cluster stays in the `initializing` state until you fix the error. With the other causes, the Operator keeps reconciling the cluster without reading passwords from Vault only if a user Secret already exists; otherwise, reconciliation is also blocked.
 
 If you change the Vault role or Kubernetes settings of a working setup, the error can appear only at the next Vault login. By default, the Operator logs in to Vault every 30 minutes. See [`vault.reinitInterval`](operator.md#vaultreinitinterval).
 
