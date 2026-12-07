@@ -1,12 +1,15 @@
 # Restore from a backup
 
-You can restore a backup:
+Use this page to restore a logical, physical or physical incremental backup. Restores from PVC snapshot backups have their own steps. Find the steps for your [backup type](backups-types.md) and restore:
 
-* [onto the cluster that produced it](#restore-on-the-same-cluster) 
-* [into a different Kubernetes environment](#restore-on-a-new-cluster)
-* [into a cluster with different replica set names](#with-different-replica-set-names) 
-  
-Compare these options in [Backup and restore](backups.md#restore-options).
+| Backup type | Same cluster | New cluster | Point in time | Selected databases or collections |
+| --- | --- | --- | --- | --- |
+| Logical | [Restore on the same cluster](#restore-on-the-same-cluster) | [Restore on a new cluster](#restore-on-a-new-cluster) | [Restore to a point in time](backups-pitr-restore.md) | [Selective restore](#selective-restore), or [a collection under a different name](backups-restore-new-name.md) |
+| Physical | [Restore on the same cluster](#restore-on-the-same-cluster) | [Restore on a new cluster](#restore-on-a-new-cluster) | [Restore to a point in time](backups-pitr-restore.md) | Not supported |
+| Physical incremental | [Restore on the same cluster](#restore-on-the-same-cluster) | [Restore on a new cluster](#restore-on-a-new-cluster) | [Restore to a point in time](backups-pitr-restore.md) | Not supported |
+| PVC snapshot (`external`) | [In-place restore](backups-pvc-usage.md#make-an-in-place-restore-from-a-pvc-snapshot-backup) | [Restore to a new cluster](backups-pvc-usage.md#make-a-restore-to-a-new-cluster) | Not supported | Not supported |
+
+To restore into a cluster whose replica sets have other names, see [With different replica set names](#with-different-replica-set-names). To compare the restore options, see [Backup and restore](backups.md#restore-options). For all backup and restore limitations, see [Known limitations](limitations.md#backups-and-restores).
 
 Every restore is a `PerconaServerMongoDBRestore` object, created from the
 [`deploy/backup/restore.yaml`  :octicons-link-external-16:](https://github.com/percona/percona-server-mongodb-operator/blob/v{{release}}/deploy/backup/restore.yaml) manifest.

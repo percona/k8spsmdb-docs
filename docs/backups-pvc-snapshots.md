@@ -34,7 +34,7 @@ If you already know you want snapshots, go to [Configure PVC snapshots](backups-
 
 ## Limitations
 
-* Point-in-time recovery and selective restore are not available for `external` backups.
+--8<-- "backups-types.md:snapshotbackupnotes"
 
 ## Backup and restore flow
 
