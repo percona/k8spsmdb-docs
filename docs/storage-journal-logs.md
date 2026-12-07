@@ -78,10 +78,16 @@ For a new cluster, apply the file. The Pods start with all three volumes.
 
 ## Add separate volumes to a running cluster {.power-number}
 
-1. Check the update strategy of the cluster.The output must be `SmartUpdate` or empty:
+1. Check the update strategy of the cluster. The output must be `SmartUpdate` or empty:
 
     ```bash
     kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.updateStrategy}{"\n"}'
+    ```
+
+    If the output is different, set the update strategy:
+
+    ```bash
+    kubectl patch psmdb <cluster-name> -n <namespace> --type=merge -p '{"spec":{"updateStrategy":"SmartUpdate"}}'
     ```
 
 2. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes). 
