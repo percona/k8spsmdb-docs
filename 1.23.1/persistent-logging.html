@@ -6984,7 +6984,7 @@ window.addEventListener('afterprint', (event) => {
 <p>Logs are also streamed to standard output, making them accessible via the <code>kubectl logs</code> command for quick troubleshooting. For example, to view MongoDB logs, run:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>logs
 </code></pre></div>
-<p>A <code>logrotate</code> sidecar container runs next to the <code>logs</code> container and rotates the collected log file. By default, logs are rotated daily, stored for 7 days and are deleted afterwards. See <a href="logrotate.html">Log rotation</a> for details.</p>
+<p>A <code>logrotate</code> sidecar container runs next to the <code>logs</code> container and rotates the collected log file. By default, the sidecar runs every hour and rotates the file once a day or when it is larger than 500 MB. It keeps 7 rotated copies and compresses all but the newest one. See <a href="logrotate.html">Log rotation</a> for details.</p>
 <p>Logs of all other containers in the Pods are ephemeral, meaning they will not persist after a Pod restart.</p>
 <h2 id="what-gets-collected">What gets collected<a data-markdown-ignore class="headerlink" href="#what-gets-collected" title="Permanent link">¶</a></h2>
 <h3 id="for-replica-set-and-config-server-pods">For replica set and config server Pods<a data-markdown-ignore class="headerlink" href="#for-replica-set-and-config-server-pods" title="Permanent link">¶</a></h3>
@@ -7038,7 +7038,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 14:13:48 UTC">December 8, 2026</span>
       
         <br>
         Created:

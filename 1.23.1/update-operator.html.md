@@ -102,6 +102,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
    To move to PCSM 1.1.0, run `pcsm reset` yourself, then start a new sync with a full initial clone, as described in [Upgrade PCSM from 0.9.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-upgrade.md). You do this once. Later PCSM upgrades keep the replication state and don’t need a reset.
 
+1. Starting with version 1.24.0, the default [log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) configuration rotates logs on clusters with TLS, compresses rotated logs, and limits the `mongod.log.<timestamp>` files. The `logrotate` sidecar also runs every hour instead of once a day. The new configuration takes effect when you set `crVersion` to `1.24.0`. On the first run, the sidecar compresses your existing `mongod.log.<timestamp>` files, deletes the ones older than 7 days, and keeps at most 7. If you set `logcollector.logrotate.configuration`, update it from the new default configuration. A configuration based on an earlier default connects without TLS and cannot rotate `mongod.log` when `tls.mode` is `requireTLS`. See [Override the default logrotate configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md#override-the-default-logrotate-configuration).
+
 ## Update guides
 
 [Update manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.md) [Update via Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md) [Update via OLM (OpenShift)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md)

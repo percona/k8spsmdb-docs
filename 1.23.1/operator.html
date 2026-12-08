@@ -30485,7 +30485,7 @@ Percona Server for MongoDB backups.</p>
 </tbody>
 </table>
 <h3 id="logcollectorlogrotateconfiguration"><code>logcollector.logrotate.configuration</code><a data-markdown-ignore class="headerlink" href="#logcollectorlogrotateconfiguration" title="Permanent link">¶</a></h3>
-<p>Overrides the default logrotate configuration used by the log collector sidecar container.</p>
+<p>Replaces the default logrotate configuration used by the <code>logrotate</code> sidecar container. You must provide the full configuration. See <a href="logrotate.html#override-the-default-logrotate-configuration">Override the default logrotate configuration</a>.</p>
 <table>
 <thead>
 <tr>
@@ -30517,7 +30517,7 @@ Percona Server for MongoDB backups.</p>
 </tbody>
 </table>
 <h3 id="logcollectorlogrotateschedule"><code>logcollector.logrotate.schedule</code><a data-markdown-ignore class="headerlink" href="#logcollectorlogrotateschedule" title="Permanent link">¶</a></h3>
-<p>The scheduled time to rotate logs, specified in the <a href="https://en.wikipedia.org/wiki/Cron">crontab format  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. The default is <code>0 0 * * *</code> (midnight).</p>
+<p>How often the <code>logrotate</code> sidecar runs, specified in the <a href="https://en.wikipedia.org/wiki/Cron">crontab format  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. The default is <code>0 * * * *</code>, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See <a href="logrotate.html#set-a-custom-schedule">Log rotation</a>.</p>
 <table>
 <thead>
 <tr>
@@ -30528,7 +30528,7 @@ Percona Server for MongoDB backups.</p>
 <tbody>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
-<td><code>0 0 * * *</code></td>
+<td><code>0 * * * *</code></td>
 </tr>
 </tbody>
 </table>
@@ -30665,7 +30665,7 @@ Percona Server for MongoDB backups.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 14:13:48 UTC">December 8, 2026</span>
       
         <br>
         Created:

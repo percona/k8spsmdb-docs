@@ -5006,7 +5006,7 @@ How often to perform the readiness probe (in seconds)
 
 ### `logcollector.logrotate.configuration`
 
-Overrides the default logrotate configuration used by the log collector sidecar container.
+Replaces the default logrotate configuration used by the `logrotate` sidecar container. You must provide the full configuration. See [Override the default logrotate configuration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md#override-the-default-logrotate-configuration).
 
 | Value type | Example |
 | ---------- | ------- |
@@ -5022,11 +5022,11 @@ References a ConfigMap or a Secret containing additional logrotate configuration
 
 ### `logcollector.logrotate.schedule`
 
-The scheduled time to rotate logs, specified in the [crontab format](https://en.wikipedia.org/wiki/Cron) . The default is `0 0 * * *` (midnight).
+How often the `logrotate` sidecar runs, specified in the [crontab format](https://en.wikipedia.org/wiki/Cron) . The default is `0 * * * *`, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md#set-a-custom-schedule).
 
 | Value type | Example     |
 | ---------- | ----------- |
-| string     | `0 0 * * *` |
+| string     | `0 * * * *` |
 
 ### `logcollector.logrotate.livenessProbe`
 

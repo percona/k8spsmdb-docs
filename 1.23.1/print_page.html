@@ -14398,6 +14398,9 @@ flowchart TB
 <p>The Operator version 1.24.0 provides Percona ClusterSync for MongoDB (PCSM) 1.1.0, which stores the replication state on the target cluster in a different format and must not reuse the state that PCSM 0.9.0 created. Upgrading the Operator doesn’t change a ClusterSync that runs PCSM 0.9.0, and it keeps replicating. When you raise the target cluster’s <code>crVersion</code> to 1.24.0, the Operator restarts the PCSM Pod once with new settings, and PCSM 0.9.0 continues the sync. </p>
 <p>To move to PCSM 1.1.0, run <code>pcsm reset</code> yourself, then start a new sync with a full initial clone, as described in <a href="#clustersync-upgrade">Upgrade PCSM from 0.9.0</a>. You do this once. Later PCSM upgrades keep the replication state and don’t need a reset.</p>
 </li>
+<li>
+<p>Starting with version 1.24.0, the default <a href="#logrotate">log rotation</a> configuration rotates logs on clusters with TLS, compresses rotated logs, and limits the <code>mongod.log.&lt;timestamp&gt;</code> files. The <code>logrotate</code> sidecar also runs every hour instead of once a day. The new configuration takes effect when you set <code>crVersion</code> to <code>1.24.0</code>. On the first run, the sidecar compresses your existing <code>mongod.log.&lt;timestamp&gt;</code> files, deletes the ones older than 7 days, and keeps at most 7. If you set <code>logcollector.logrotate.configuration</code>, update it from the new default configuration. A configuration based on an earlier default connects without TLS and cannot rotate <code>mongod.log</code> when <code>tls.mode</code> is <code>requireTLS</code>. See <a href="#logrotate-override-the-default-logrotate-configuration">Override the default logrotate configuration</a>.</p>
+</li>
 </ol>
 <h2 aria-level="3" id="update-operator-update-guides">Update guides<a class="headerlink" href="#update-operator-update-guides" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="#update-crd-manual">Update manually</a>
@@ -23150,7 +23153,7 @@ vmagent-vm-k8s-stack-victoria-metrics-k8s-stack-55fd8fc4fbcxwhx   2/2     Runnin
 <p>Logs are also streamed to standard output, making them accessible via the <code>kubectl logs</code> command for quick troubleshooting. For example, to view MongoDB logs, run:</p>
 <div class="language-bash highlight" id="persistent-logging-__highlight_1"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-c<span class="w"> </span>logs
 </code></pre></div>
-<p>A <code>logrotate</code> sidecar container runs next to the <code>logs</code> container and rotates the collected log file. By default, logs are rotated daily, stored for 7 days and are deleted afterwards. See <a href="#logrotate">Log rotation</a> for details.</p>
+<p>A <code>logrotate</code> sidecar container runs next to the <code>logs</code> container and rotates the collected log file. By default, the sidecar runs every hour and rotates the file once a day or when it is larger than 500 MB. It keeps 7 rotated copies and compresses all but the newest one. See <a href="#logrotate">Log rotation</a> for details.</p>
 <p>Logs of all other containers in the Pods are ephemeral, meaning they will not persist after a Pod restart.</p>
 <h2 aria-level="5" id="persistent-logging-what-gets-collected">What gets collected<a class="headerlink" href="#persistent-logging-what-gets-collected" title="Permanent link">¶</a></h2>
 <h3 aria-level="6" id="persistent-logging-for-replica-set-and-config-server-pods">For replica set and config server Pods<a class="headerlink" href="#persistent-logging-for-replica-set-and-config-server-pods" title="Permanent link">¶</a></h3>
@@ -23200,27 +23203,24 @@ vmagent-vm-k8s-stack-victoria-metrics-k8s-stack-55fd8fc4fbcxwhx   2/2     Runnin
 <li><a href="#delete-delete-the-database-cluster">Delete the database cluster</a></li>
 </ul></body></html></section><section class="print-page" id="logrotate" heading-number="9.5.3.2"><html><head></head><body><h1 aria-level="4" id="logrotate-log-rotation">Log rotation<a class="headerlink" href="#logrotate-log-rotation" title="Permanent link">¶</a></h1>
 <p><code>logrotate</code> is a tool to manage the log file growth. MongoDB logs can grow quickly. Without rotation, logs may fill the filesystem and disrupt the database. <code>logrotate</code> ensures predictable log retention and disk usage.</p>
-<p>When <a href="#persistent-logging">log collection</a> is enabled, <code>logrotate</code> runs in a <code>logrotate</code> sidecar container next to the MongoDB container. Each Pod gets its own <code>logrotate</code> sidecar, which rotates the log file of that Pod:</p>
+<p>When <a href="#persistent-logging">log collection</a> is enabled, <code>logrotate</code> runs in a <code>logrotate</code> sidecar container next to the MongoDB container. Each Pod gets its own <code>logrotate</code> sidecar, which rotates the log files of that Pod. This applies to replica set and config server Pods. Starting with Operator version 1.23.1, the <code>logrotate</code> sidecar also runs in <code>mongos</code> Pods.</p>
+<h2 aria-level="5" id="logrotate-how-log-rotation-works">How log rotation works<a class="headerlink" href="#logrotate-how-log-rotation-works" title="Permanent link">¶</a></h2>
+<p>Each Pod keeps two kinds of log files in <code>/data/db/logs</code>:</p>
 <ul>
-<li>replica set and config server Pods: <code>/data/db/logs/mongod.full.log</code></li>
-<li><code>mongos</code> Pods: <code>/data/db/logs/mongos.full.log</code> (starting with Operator version 1.23.1)</li>
+<li><code>mongod.full.log</code>, or <code>mongos.full.log</code> in <code>mongos</code> Pods. The log collector writes it. <code>logrotate</code> copies and truncates this file and keeps the copies as <code>mongod.full.log.1</code>, <code>mongod.full.log.2.gz</code> and so on.</li>
+<li><code>mongod.log</code>, or <code>mongos.log</code> in <code>mongos</code> Pods. The database server writes it. When the server gets the <code>logRotate</code> command, it renames the file to <code>mongod.log.&lt;timestamp&gt;</code> and starts a new one.</li>
 </ul>
-<p>Both log files are rotated under the same default policy. By default, <code>logrotate</code> in Percona Operator for MongoDB works as follows:</p>
+<p>By default, the <code>logrotate</code> sidecar runs every hour. On each run, it checks whether <code>mongod.full.log</code> is due for rotation: a day has passed since the last rotation, or the file is larger than 500 MB. It skips missing and empty files. When the file is due, the sidecar does the following. In <code>mongos</code> Pods, it does the same with the <code>mongos</code> files.</p>
+<ol>
+<li>Rotates <code>mongod.full.log</code> and keeps 7 rotated copies. The newest copy stays uncompressed so that you can read it. Older copies are compressed with gzip, and the oldest one is deleted.</li>
+<li>Connects to the local <code>mongod</code> or <code>mongos</code> as the <code>clusterAdmin</code> <a href="#system-users">system user</a> and runs <code>db.adminCommand({ logRotate: 1 })</code>. The server then starts a new <code>mongod.log</code> or <code>mongos.log</code>.</li>
+<li>If the command succeeds, cleans up the <code>mongod.log.&lt;timestamp&gt;</code> files: deletes files older than 7 days, keeps at most 7 files, and compresses them. An uncompressed file larger than 500 MiB is shortened to its last 500 MiB before compression.</li>
+</ol>
+<p>When the sidecar connects to the server:</p>
 <ul>
-<li>Rotates the log file daily.</li>
-<li>If the log file exceeds 100 MB, it will be rotated on the next run, regardless of the schedule.</li>
-<li>Keeps up to 7 rotated log files.</li>
-<li>Skips missing or empty log files.</li>
-<li>Leaves rotated logs uncompressed.</li>
-<li>Copies the current file to the rotated file and then truncates this file to zero in place. </li>
-<li>Ensures pre-rotation scripts run only once per rotation with <code>sharedscripts</code>.</li>
-<li>
-<p>Before rotating, performs the following in the <code>prerotate</code> script:</p>
-</li>
-<li>
-<p>Runs the <code>db.adminCommand({ logRotate: 1 })</code> command against the local <code>mongod</code> or <code>mongos</code> instance so that it closes its current log and starts a new one.</p>
-</li>
-<li>Deletes any <code>mongod.log.*</code> files (for <code>mongod</code>) or <code>mongos.log.*</code> files (for <code>mongos</code>) in <code>/data/db/logs/</code> that are older than 7 days.</li>
+<li>If the cluster uses <a href="#tls">TLS</a>, the sidecar connects with TLS and the cluster certificates. It checks the server certificate against the certificate authority unless <code>tls.allowInvalidCertificates</code> is <code>true</code>. It doesn’t check the host name, because it connects to <code>localhost</code>.</li>
+<li>It reads the <code>clusterAdmin</code> password from the users Secret on every run. After you change the password, rotation keeps working without a restart.</li>
+<li>If the <code>logRotate</code> command fails, the sidecar logs an error and <code>logrotate</code> exits with an error. <code>mongod.full.log</code> is still rotated. See <a href="#logrotate-troubleshooting">Troubleshooting</a>.</li>
 </ul>
 <h2 aria-level="5" id="logrotate-configure-log-rotation">Configure log rotation<a class="headerlink" href="#logrotate-configure-log-rotation" title="Permanent link">¶</a></h2>
 <p>You can customize log rotation if you need different retention, size limits, or want to rotate additional files (for example, audit logs). This gives you predictable disk usage and keeps compliance or troubleshooting logs available for as long as you need.</p>
@@ -23232,13 +23232,15 @@ vmagent-vm-k8s-stack-victoria-metrics-k8s-stack-55fd8fc4fbcxwhx   2/2     Runnin
 </ul>
 <p>Regardless of the method you use, after you apply the new configuration, the Operator will restart the database Pods.</p>
 <h3 aria-level="6" id="logrotate-override-the-default-logrotate-configuration">Override the default logrotate configuration<a class="headerlink" href="#logrotate-override-the-default-logrotate-configuration" title="Permanent link">¶</a></h3>
-<p>Use the <code>logcollector.logrotate.configuration</code> section in the Custom Resource to completely override the default <code>logrotate</code> settings. For example, you can configure it to rotate logs when their size is between 100 KB (minimum) and 200 MB (maximum).</p>
+<p>Use the <code>logcollector.logrotate.configuration</code> section in the Custom Resource to replace the default <code>logrotate</code> configuration completely, for example to keep more copies or to rotate at a smaller size.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <ol>
 <li>
-<p>You must provide the full <code>logrotate</code> configuration because the Operator replaces the default configuration with the one you provide.
-Refer to the <a href="https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/build/logcollector/logrotate/logrotate.conf">default configuration</a> to see the built-in logrotate rules and use it as a guide for your custom settings.</p>
+<p>You must provide the full <code>logrotate</code> configuration because the Operator replaces the default configuration with the one you provide. Refer to the <a href="https://github.com/percona/percona-server-mongodb-operator/blob/v1.23.1/build/logcollector/logrotate/logrotate.conf">default configuration <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> to see the built-in logrotate rules and use it as a guide for your custom settings.</p>
+</li>
+<li>
+<p>Keep the <code>postrotate</code> block unchanged. It runs the <code>logRotate</code> command with the TLS settings and credentials of the cluster, reports failures, and cleans up the <code>mongod.log.&lt;timestamp&gt;</code> files. Without it, <code>mongod.log</code> keeps growing. The block calls the <code>mongodb-log-retention.sh</code> script, which the Operator adds to the database Pods starting with <code>crVersion</code> 1.24.0. If you explicitly set <code>initImage</code>, use an Operator image compatible with <code>crVersion</code> that includes this helper; see <a href="#update-crversion-init-image">Init image</a>.</p>
 </li>
 <li>
 <p>The <code>logcollector.logrotate.configuration</code> option is a single cluster-wide setting: the same configuration is used by the <code>logrotate</code> sidecars in replica set, config server, and <code>mongos</code> Pods. It fully replaces the built-in configuration, including the <code>mongos.full.log</code> rules.</p>
@@ -23246,44 +23248,86 @@ Refer to the <a href="https://github.com/percona/percona-server-mongodb-operator
 </li>
 </ol>
 </div>
-<p>Here’s an example configuration:</p>
+<p>This example keeps 14 rotated copies and rotates files larger than 200 MB. It also keeps 14 <code>mongod.log.&lt;timestamp&gt;</code> files for 14 days: <code>MAX_COUNT</code> and <code>DAYS</code> set the count and the age for the cleanup script, and <code>MAX_FILE_KIB</code> sets the size limit of an uncompressed file in KiB. The changed lines are highlighted:</p>
 <div class="language-yaml highlight" id="logrotate-__highlight_1"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">logcollector</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">logrotate</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">        </span><span class="no">/data/db/logs/mongod.full.log {</span>
 <span class="w">           </span><span class="no">daily</span>
-<span class="w">           </span><span class="no">minsize 100K</span>
-<span class="w">           </span><span class="no">maxsize 200M</span>
-<span class="w">           </span><span class="no">rotate 7</span>
-<span class="w">           </span><span class="no">missingok</span>
-<span class="w">           </span><span class="no">nocompress</span>
+<span class="hll"><span class="w">           </span><span class="no">maxsize 200M</span>
+</span><span class="hll"><span class="w">           </span><span class="no">rotate 14</span>
+</span><span class="w">           </span><span class="no">missingok</span>
+<span class="w">           </span><span class="no">compress</span>
+<span class="w">           </span><span class="no">delaycompress</span>
 <span class="w">           </span><span class="no">notifempty</span>
 <span class="w">           </span><span class="no">copytruncate</span>
 <span class="w">           </span><span class="no">sharedscripts</span>
-<span class="w">           </span><span class="no">prerotate</span>
-<span class="w">               </span><span class="no"># rotate mongod.log using 'db.adminCommand({ logRotate: 1 })'</span>
-<span class="w">               </span><span class="no">mongosh "mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/admin" \</span>
-<span class="w">                       </span><span class="no">--eval 'db.adminCommand({ logRotate: 1 })'</span>
-<span class="w">               </span><span class="no">find /data/db/logs/ -type f -name 'mongod.log.*' -mtime +7 -delete</span>
+<span class="w">           </span><span class="no">postrotate</span>
+<span class="w">               </span><span class="no">export HOME=/tmp</span>
+<span class="w">               </span><span class="no">if [ -d /etc/users-secret ]; then</span>
+<span class="w">                   </span><span class="no">MONGODB_USER=$(cat /etc/users-secret/MONGODB_CLUSTER_ADMIN_USER_ESCAPED) || exit 1</span>
+<span class="w">                   </span><span class="no">MONGODB_PASSWORD=$(cat /etc/users-secret/MONGODB_CLUSTER_ADMIN_PASSWORD_ESCAPED) || exit 1</span>
+<span class="w">               </span><span class="no">fi</span>
+<span class="w">               </span><span class="no">uri="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/admin?directConnection=true"</span>
+<span class="w">               </span><span class="no">tls_pem=</span>
+<span class="w">               </span><span class="no">tls_allow_invalid=</span>
+<span class="w">               </span><span class="no">if [ "${MONGODB_TLS_ENABLED:-false}" = true ]; then</span>
+<span class="w">                   </span><span class="no">tls_dir=/etc/mongodb-ssl</span>
+<span class="w">                   </span><span class="no">if [ "${MONGODB_TLS_INSECURE:-false}" = true ]; then</span>
+<span class="w">                       </span><span class="no">tls_allow_invalid=--tlsAllowInvalidCertificates</span>
+<span class="w">                   </span><span class="no">fi</span>
+<span class="w">                   </span><span class="no">tls_pem=/tmp/logrotate-mongosh.pem</span>
+<span class="w">                   </span><span class="no">umask 077</span>
+<span class="w">                   </span><span class="no">cat "$tls_dir/tls.key" "$tls_dir/tls.crt" &gt;"$tls_pem" || exit 1</span>
+<span class="w">               </span><span class="no">fi</span>
+<span class="w">               </span><span class="no">if ! mongosh "$uri" \</span>
+<span class="w">                   </span><span class="no">${tls_pem:+--tls --tlsAllowInvalidHostnames $tls_allow_invalid --tlsCAFile "$tls_dir/ca.crt" --tlsCertificateKeyFile "$tls_pem"} \</span>
+<span class="w">                   </span><span class="no">--eval 'db.adminCommand({ logRotate: 1 })'; then</span>
+<span class="w">                   </span><span class="no">echo 'ERROR: failed to rotate mongod.log with mongosh' &gt;&amp;2</span>
+<span class="w">                   </span><span class="no">exit 1</span>
+<span class="w">               </span><span class="no">fi</span>
+<span class="hll"><span class="w">               </span><span class="no">LOG_PATH=/data/db/logs/mongod.log MAX_FILE_KIB=512000 MAX_COUNT=14 DAYS=14 \</span>
+</span><span class="w">                   </span><span class="no">bash /opt/percona/logcollector/logrotate/mongodb-log-retention.sh || exit 1</span>
 <span class="w">           </span><span class="no">endscript</span>
 <span class="w">        </span><span class="no">}</span>
 
 <span class="w">        </span><span class="no">/data/db/logs/mongos.full.log {</span>
 <span class="w">           </span><span class="no">daily</span>
-<span class="w">           </span><span class="no">minsize 100K</span>
-<span class="w">           </span><span class="no">maxsize 200M</span>
-<span class="w">           </span><span class="no">rotate 7</span>
-<span class="w">           </span><span class="no">missingok</span>
-<span class="w">           </span><span class="no">nocompress</span>
+<span class="hll"><span class="w">           </span><span class="no">maxsize 200M</span>
+</span><span class="hll"><span class="w">           </span><span class="no">rotate 14</span>
+</span><span class="w">           </span><span class="no">missingok</span>
+<span class="w">           </span><span class="no">compress</span>
+<span class="w">           </span><span class="no">delaycompress</span>
 <span class="w">           </span><span class="no">notifempty</span>
 <span class="w">           </span><span class="no">copytruncate</span>
 <span class="w">           </span><span class="no">sharedscripts</span>
-<span class="w">           </span><span class="no">prerotate</span>
-<span class="w">               </span><span class="no"># rotate mongos.log using 'db.adminCommand({ logRotate: 1 })'</span>
-<span class="w">               </span><span class="no">mongosh "mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/admin" \</span>
-<span class="w">                       </span><span class="no">--eval 'db.adminCommand({ logRotate: 1 })'</span>
-<span class="w">               </span><span class="no">find /data/db/logs/ -type f -name 'mongos.log.*' -mtime +7 -delete</span>
+<span class="w">           </span><span class="no">postrotate</span>
+<span class="w">               </span><span class="no">export HOME=/tmp</span>
+<span class="w">               </span><span class="no">if [ -d /etc/users-secret ]; then</span>
+<span class="w">                   </span><span class="no">MONGODB_USER=$(cat /etc/users-secret/MONGODB_CLUSTER_ADMIN_USER_ESCAPED) || exit 1</span>
+<span class="w">                   </span><span class="no">MONGODB_PASSWORD=$(cat /etc/users-secret/MONGODB_CLUSTER_ADMIN_PASSWORD_ESCAPED) || exit 1</span>
+<span class="w">               </span><span class="no">fi</span>
+<span class="w">               </span><span class="no">uri="mongodb://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_HOST}:${MONGODB_PORT}/admin"</span>
+<span class="w">               </span><span class="no">tls_pem=</span>
+<span class="w">               </span><span class="no">tls_allow_invalid=</span>
+<span class="w">               </span><span class="no">if [ "${MONGODB_TLS_ENABLED:-false}" = true ]; then</span>
+<span class="w">                   </span><span class="no">tls_dir=/etc/mongodb-ssl</span>
+<span class="w">                   </span><span class="no">if [ "${MONGODB_TLS_INSECURE:-false}" = true ]; then</span>
+<span class="w">                       </span><span class="no">tls_allow_invalid=--tlsAllowInvalidCertificates</span>
+<span class="w">                   </span><span class="no">fi</span>
+<span class="w">                   </span><span class="no">tls_pem=/tmp/logrotate-mongosh.pem</span>
+<span class="w">                   </span><span class="no">umask 077</span>
+<span class="w">                   </span><span class="no">cat "$tls_dir/tls.key" "$tls_dir/tls.crt" &gt;"$tls_pem" || exit 1</span>
+<span class="w">               </span><span class="no">fi</span>
+<span class="w">               </span><span class="no">if ! mongosh "$uri" \</span>
+<span class="w">                   </span><span class="no">${tls_pem:+--tls --tlsAllowInvalidHostnames $tls_allow_invalid --tlsCAFile "$tls_dir/ca.crt" --tlsCertificateKeyFile "$tls_pem"} \</span>
+<span class="w">                   </span><span class="no">--eval 'db.adminCommand({ logRotate: 1 })'; then</span>
+<span class="w">                   </span><span class="no">echo 'ERROR: failed to rotate mongos.log with mongosh' &gt;&amp;2</span>
+<span class="w">                   </span><span class="no">exit 1</span>
+<span class="w">               </span><span class="no">fi</span>
+<span class="hll"><span class="w">               </span><span class="no">LOG_PATH=/data/db/logs/mongos.log MAX_FILE_KIB=512000 MAX_COUNT=14 DAYS=14 \</span>
+</span><span class="w">                   </span><span class="no">bash /opt/percona/logcollector/logrotate/mongodb-log-retention.sh || exit 1</span>
 <span class="w">           </span><span class="no">endscript</span>
 <span class="w">        </span><span class="no">}</span>
 </code></pre></div>
@@ -23349,7 +23393,7 @@ Refer to the <a href="https://github.com/percona/percona-server-mongodb-operator
 </li>
 </ol>
 <h3 aria-level="6" id="logrotate-set-a-custom-schedule">Set a custom schedule<a class="headerlink" href="#logrotate-set-a-custom-schedule" title="Permanent link">¶</a></h3>
-<p>Starting with version 1.22.0, the default logrotate schedule changed from running once per hour to running once per day.</p>
+<p>By default, the <code>logrotate</code> sidecar runs every hour, at the start of the hour: <code>0 * * * *</code>. On each run, the rotation rules decide whether a file is rotated: by default, once a day or when the file is larger than 500 MB. If you run the sidecar less often, it also checks the file size less often, and files can grow past the limit.</p>
 <p>Use the <code>logcollector.logrotate.schedule</code> option in the Custom Resource to set a custom rotation schedule. The value is a five-field <a href="https://en.wikipedia.org/wiki/Cron">crontab expression  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>: minute, hour, day of month, month, and day of week. For example, set the new rotation time to 2:15 a.m. every Sunday:</p>
 <div class="language-yaml highlight" id="logrotate-__highlight_7"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">logcollector</span><span class="p">:</span>
@@ -23359,8 +23403,25 @@ Refer to the <a href="https://github.com/percona/percona-server-mongodb-operator
 <p>Apply the configuration:</p>
 <div class="language-bash highlight" id="logrotate-__highlight_8"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
+<h2 aria-level="5" id="logrotate-troubleshooting">Troubleshooting<a class="headerlink" href="#logrotate-troubleshooting" title="Permanent link">¶</a></h2>
+<h3 aria-level="6" id="logrotate-mongodlog-keeps-growing"><code>mongod.log</code> keeps growing<a class="headerlink" href="#logrotate-mongodlog-keeps-growing" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> <code>mongod.log</code> or <code>mongos.log</code> in <code>/data/db/logs</code> keeps growing, and no new <code>mongod.log.&lt;timestamp&gt;</code> files appear. The <code>logrotate</code> container logs show <code>ERROR: failed to rotate mongod.log with mongosh</code> or <code>ERROR: failed to rotate mongos.log with mongosh</code>.</p>
+<p><strong>Cause:</strong> the <code>logRotate</code> command fails. A common cause is a custom <code>logrotate.configuration</code> based on the default configuration of an earlier Operator version. It doesn’t connect with TLS and doesn’t read the current password from the users Secret.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Check the <code>logrotate</code> container logs for the reason:</p>
+<div class="language-bash highlight" id="logrotate-__highlight_9"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>logrotate<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+</code></pre></div>
+</li>
+<li>
+<p>If you set <code>logcollector.logrotate.configuration</code>, remove any old <code>prerotate</code> blocks that run <code>logRotate</code> and add the <code>postrotate</code> blocks from the new default configuration, replacing any existing rotation <code>postrotate</code> blocks. See <a href="#logrotate-override-the-default-logrotate-configuration">Override the default logrotate configuration</a>.</p>
+</li>
+<li>If the logs show an authentication error, check the <code>clusterAdmin</code> user in the users Secret. See <a href="#system-users">System users</a>.</li>
+</ol>
 <h2 aria-level="5" id="logrotate-see-also">See also<a class="headerlink" href="#logrotate-see-also" title="Permanent link">¶</a></h2>
 <ul>
+<li><a href="#persistent-logging">Log collection</a></li>
 <li><a href="#scaling-about">Scaling and storage</a></li>
 <li><a href="#security">Security</a></li>
 </ul></body></html></section></section></section><section class='print-page md-section' id='section-9-6' heading-number='9.6'><h1 aria-level="2">Security<a class='headerlink' href='#section-9-6' title='Permanent link'></a></h1><section class="print-page" id="users" heading-number="9.6.1"><html><head></head><body><h1 aria-level="3" id="users-about-application-and-system-users">About application and system users<a class="headerlink" href="#users-about-application-and-system-users" title="Permanent link">¶</a></h1>
@@ -42650,7 +42711,7 @@ Percona Server for MongoDB backups.</p>
 </tbody>
 </table>
 <h3 aria-level="5" id="operator-logcollectorlogrotateconfiguration"><code>logcollector.logrotate.configuration</code><a class="headerlink" href="#operator-logcollectorlogrotateconfiguration" title="Permanent link">¶</a></h3>
-<p>Overrides the default logrotate configuration used by the log collector sidecar container.</p>
+<p>Replaces the default logrotate configuration used by the <code>logrotate</code> sidecar container. You must provide the full configuration. See <a href="#logrotate-override-the-default-logrotate-configuration">Override the default logrotate configuration</a>.</p>
 <table>
 <thead>
 <tr>
@@ -42682,7 +42743,7 @@ Percona Server for MongoDB backups.</p>
 </tbody>
 </table>
 <h3 aria-level="5" id="operator-logcollectorlogrotateschedule"><code>logcollector.logrotate.schedule</code><a class="headerlink" href="#operator-logcollectorlogrotateschedule" title="Permanent link">¶</a></h3>
-<p>The scheduled time to rotate logs, specified in the <a href="https://en.wikipedia.org/wiki/Cron">crontab format  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. The default is <code>0 0 * * *</code> (midnight).</p>
+<p>How often the <code>logrotate</code> sidecar runs, specified in the <a href="https://en.wikipedia.org/wiki/Cron">crontab format  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. The default is <code>0 * * * *</code>, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See <a href="#logrotate-set-a-custom-schedule">Log rotation</a>.</p>
 <table>
 <thead>
 <tr>
@@ -42693,7 +42754,7 @@ Percona Server for MongoDB backups.</p>
 <tbody>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
-<td><code>0 0 * * *</code></td>
+<td><code>0 * * * *</code></td>
 </tr>
 </tbody>
 </table>

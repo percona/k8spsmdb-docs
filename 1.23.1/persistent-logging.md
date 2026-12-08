@@ -16,7 +16,7 @@ Logs are also streamed to standard output, making them accessible via the `kubec
 kubectl logs my-cluster-name-rs0-0 -c logs
 ```
 
-A `logrotate` sidecar container runs next to the `logs` container and rotates the collected log file. By default, logs are rotated daily, stored for 7 days and are deleted afterwards. See [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) for details.
+A `logrotate` sidecar container runs next to the `logs` container and rotates the collected log file. By default, the sidecar runs every hour and rotates the file once a day or when it is larger than 500 MB. It keeps 7 rotated copies and compresses all but the newest one. See [Log rotation](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md) for details.
 
 Logs of all other containers in the Pods are ephemeral, meaning they will not persist after a Pod restart.
 
