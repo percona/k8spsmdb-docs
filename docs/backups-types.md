@@ -91,6 +91,7 @@ A PVC snapshot backup uses Kubernetes volume snapshots. PBM prepares the databas
 * You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](backups-pvc-snapshots.md#requirements).
 * You still need backup storage: PBM saves the backup metadata there.
 * PVC snapshot backups don't support point-in-time recovery or selective restore.
+* If the cluster has a [separate journal volume](storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren't included in the backup.
 
 --8<-- [end:snapshotbackupnotes]
 
