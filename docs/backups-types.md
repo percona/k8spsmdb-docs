@@ -32,8 +32,12 @@ A logical backup reads the documents of every collection through MongoDB and upl
 
 **Keep in mind:**
 
+--8<-- [start:logicalbackupnotes]
+
 * Logical backups support [point-in-time recovery](backups-pitr.md), [selective restore](backups-restore.md#selective-restore) and [restoring a collection under a different name](backups-restore-new-name.md).
 * Logical backups made with Operator versions earlier than 1.9.0 are incompatible with later versions. Take a new backup after you upgrade from such a version.
+
+--8<-- [end:logicalbackupnotes]
 
 See [Logical backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/logical.html) for how PBM makes them.
 
@@ -45,8 +49,12 @@ A physical backup copies the MongoDB data files from each replica set to the bac
 
 **Keep in mind:**
 
+--8<-- [start:physicalbackupnotes]
+
 * Physical backups support [point-in-time recovery](backups-pitr.md) starting with version [1.15.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.md).
 * A physical restore restarts all database Pods, and the cluster is unavailable until it finishes. See [How backup and restore work](backups.md#how-backup-and-restore-work) and [Downtime to expect](backups-restore.md#downtime-to-expect).
+
+--8<-- [end:physicalbackupnotes]
 
 See [Physical backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/physical.html) for how PBM makes them.
 
@@ -58,11 +66,15 @@ An incremental backup chain starts with a full copy of the data files, the `incr
 
 **Keep in mind:**
 
+--8<-- [start:incrementalbackupnotes]
+
 * Start every chain with an `incremental-base` backup, and keep the base and the increments on the same storage.
 * Incremental backups support [point-in-time recovery](backups-pitr.md): PBM uses the latest base or increment before the target time.
 * PBM makes all backups of a chain on the member that made the base backup. If that member is gone, start a new chain with a new `incremental-base` backup. Do the same after a restore.
 * Don't set [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). If you set priorities, the Operator applies them, and the next increment can run on another member than the base backup and fail. Starting with version 1.24.0, the Operator sets no priorities of its own, so increments stay on the member of the base backup.
 * Deleting the base backup deletes all its increments from storage. The Backup resources of the increments stay in the cluster until you delete them. See [Retention and incremental backups](backups-delete.md#retention-and-incremental-backups).
+
+--8<-- [end:incrementalbackupnotes]
 
 See [Incremental backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/incremental-backup.html) for how PBM makes them.
 
@@ -74,9 +86,14 @@ A PVC snapshot backup uses Kubernetes volume snapshots. PBM prepares the databas
 
 **Keep in mind:**
 
+--8<-- [start:snapshotbackupnotes]
+
 * You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](backups-pvc-snapshots.md#requirements).
 * You still need backup storage: PBM saves the backup metadata there.
 * PVC snapshot backups don't support point-in-time recovery or selective restore.
+* If the cluster has a [separate journal volume](storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren't included in the backup.
+
+--8<-- [end:snapshotbackupnotes]
 
 See [PVC snapshots](backups-pvc-snapshots.md) for how the Operator makes and restores them, then [Configure PVC snapshots](backups-pvc-setup.md) to set them up. See [External backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/backup-external.html) for how PBM prepares the database.
 

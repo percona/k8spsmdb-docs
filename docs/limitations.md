@@ -12,12 +12,40 @@ This requirement is stricter than the [AVX requirement for MongoDB 5.0 and later
 
 ## Backups and restores
 
-* Point-in-time recovery and selective restore are not available for [PVC snapshot backups](backups-pvc-snapshots.md) (type `external`).
-* When you delete an incremental base backup, Percona Backup for MongoDB also deletes all increments that derived from it from the backup storage. The `percona.com/delete-backup` finalizer applies to the base backup and is ignored for increments. This means that the Operator deletes the Backup resource for the base incremental backup but the Backup resources for increments remain because the Operator doesn't control their deletion.
-* [Physical incremental backups](backups-types.md#physical-incremental-backups) must run on the member that made the base backup of their chain. If you set [backup priorities](operator.md#backupconfigurationbackupoptionspriority), the Operator applies them, and an increment can run on another member and fail. Starting with version 1.24.0, the Operator sets no priorities of its own.
+Each backup type has its own limits. To compare what the types support, see [Compare the backup types](backups-types.md#compare-the-backup-types).
+
+### All backups
+
+* Only one backup runs at a time. A backup waits while another backup or a restore runs, or while a ClusterSync replicates into the cluster. See [On-demand backup](architecture-workflows.md#on-demand-backup) for how the Operator schedules backups.
+* Point-in-time recovery and server-side encryption apply only to backups taken after you enable them. See [Configure backups](backups-configure.md).
+
+### Logical backups
+
+--8<-- "backups-types.md:logicalbackupnotes"
+
+### Physical backups
+
+--8<-- "backups-types.md:physicalbackupnotes"
+
+### Physical incremental backups
+
+Physical incremental backups are in tech preview.
+
+--8<-- "backups-types.md:incrementalbackupnotes"
+
+### PVC snapshot backups
+
+PVC snapshot backups are in tech preview.
+
+--8<-- "backups-types.md:snapshotbackupnotes"
+
+### Restores
+
+* Every restore causes downtime. Physical, physical incremental and PVC snapshot restores delete and recreate all database Pods. See [Downtime to expect](backups-restore.md#downtime-to-expect).
 * Restoring a collection under a different name is supported only on replica set clusters for unsharded collections from a full logical backup. It is not supported on sharded clusters. See [Restore a collection under a different name](backups-restore-new-name.md#limitations).
 * Selective restores have additional constraints in Percona Backup for MongoDB. See the [selective restore limitations :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/known-limitations.html#selective-backups-and-restores).
 * After a failed restore, the Operator cannot guarantee data consistency because it does not know at which stage the failure happened. See [Restore from a backup](backups-restore.md).
+* In cross-site deployments, you can't run restores on unmanaged clusters. See [Backups with cross-site replication](replication-backups.md).
 
 ## Multi-cluster and multi-region deployments
 
@@ -35,6 +63,23 @@ Split horizon DNS has these MongoDB constraints:
 * You must set horizons for all Pods of a replica set, or for none of them
 
 See [Exposing the cluster](expose.md).
+
+## Storage
+
+* Volume expansion depends on the storage class. A `StorageClass` without `allowVolumeExpansion: true` can't grow its volumes. See [Resize storage](scaling-storage-resize.md#before-you-start).
+* Kubernetes can't shrink a PVC. Starting with version 1.24.0, the Operator can do it for you. It can shrink storage by replacing the volumes one member at a time, with a full initial sync for each member. Shrinking is turned off by default. 
+* You can't shrink search volumes.
+* Automatic resizing uses the same threshold, `growthStep` and `maxSize` for all volume types. See [Resize storage automatically](scaling-storage-resize.md#resize-storage-automatically).
+* Don't use the Operator's automatic resizing together with an external autoscaler. See [Use an external autoscaler](scaling-storage-resize.md#use-an-external-autoscaler).
+* With Argo CD or a similar GitOps tool, automatic resizing conflicts with the size in Git unless you configure the tool to ignore it. See [Use automatic resizing with Argo CD](scaling-storage-resize.md#use-automatic-resizing-with-argo-cd).
+
+### Separate journal and log volumes
+
+Starting with version 1.24.0, you can store the WiredTiger journal and the `mongod` logs on volumes of their own. These volumes have the following limitations:
+
+--8<-- "storage-journal-logs.md:journallogslimitations"
+
+See [Use separate volumes for the journal and logs](storage-journal-logs.md) for how to add and remove these volumes.
 
 ## Search and vector search
 

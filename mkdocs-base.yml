@@ -264,6 +264,7 @@ nav:
             - update-crd-manual.md
             - update-crd-helm.md
             - update-crd-olm.md
+        - "Upgrade PCSM from 0.9.0": clustersync-upgrade.md
         - Apply security builds: security-builds.md
         - Upgrade Percona Server for MongoDB: 
           - update-db.md
@@ -324,6 +325,7 @@ nav:
         - Scaling and storage:
             - scaling.md
             - "Resize storage": scaling-storage-resize.md
+            - "Separate volumes for the journal and logs": storage-journal-logs.md
             - "Manage local storage": storage.md
             - "Configure VolumeAttributesClass": volume-attributes-class.md
         - Monitoring and observability:

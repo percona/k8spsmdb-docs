@@ -34,6 +34,8 @@ Find your volume in the table to see where its size is set and since which Opera
 | Database data of replica sets and the config server replica set | `mongod-data-<statefulset-name>-<N>` | `replsets.volumeSpec`, `sharding.configsvrReplSet.volumeSpec`, `replsets.nonvoting.volumeSpec`, `replsets.hidden.volumeSpec` | 1.16.0 | 1.22.0 | 1.24.0 |
 | `mongos` logs | `mongos-logs-<cluster-name>-mongos-<N>` | `sharding.mongos.logs.persistentVolumeClaim` | 1.23.1 | 1.24.0 | 1.24.0 |
 | Search indexes | `mongot-data-<cluster-name>-<replset-name>-search-0` | `search.storage`, or `replsets.search.storage` for one replica set or shard | 1.24.0 | 1.24.0 | Not supported |
+| WiredTiger journal | `mongod-journal-<statefulset-name>-<N>` | `journalStorage` of the replica set, member type or config server replica set. See [Use separate volumes for the journal and logs](storage-journal-logs.md) | 1.24.0 | 1.24.0 | Not supported |
+| `mongod` logs | `mongod-logs-<statefulset-name>-<N>` | `logStorage` of the replica set, member type or config server replica set | 1.24.0 | 1.24.0 | Not supported |
 
 ### Database data volumes
 
@@ -255,6 +257,8 @@ If you use search, set `triggerThresholdPercent` below 90. Search becomes read-o
 | Database data | `mongod` container, `/data/db` | The `volumeSpec` of the replica set or member type | All volumes of the replica set |
 | `mongos` logs | `mongos` container, `/data/db/logs` | `sharding.mongos.logs.persistentVolumeClaim` | The log volumes of all `mongos` Pods |
 | Search indexes | `mongot` container, `/data/mongot` | `replsets.<replset-name>.search.storage`. See [Search volumes](#search-volumes) | The search volume of that replica set or shard |
+| WiredTiger journal | `mongod` container, `/data/db/journal` | The `journalStorage` of the replica set or member type | The journal volumes of the replica set or member type |
+| `mongod` logs | `mongod` container, `/data/db/logs` | The `logStorage` of the replica set or member type | The log volumes of the replica set or member type |
 
 ### Check the resize status
 
@@ -322,6 +326,14 @@ spec:
     - .spec.replsets[].search.storage.persistentVolumeClaim.resources.requests.storage
     - .spec.sharding.configsvrReplSet.volumeSpec.persistentVolumeClaim.resources.requests.storage
     - .spec.sharding.mongos.logs.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].logStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].hidden.journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].hidden.logStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage
   syncPolicy:
     syncOptions:
     - RespectIgnoreDifferences=true
