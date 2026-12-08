@@ -239,6 +239,31 @@ kubectl exec -it <pod-name> -c mongod -n $NAMESPACE -- ls -la /data/db/pbm-resto
 
 PBM keeps only the latest restore logs because it cleans up the data directory during the process.
 
+### A restore with `backupSource` can't find the backup
+
+When you restore from another cluster's backup with `backupSource`, PBM may fail to find the backup. You see one of these symptoms:
+
+* The restore doesn't progress, and the Operator log repeats this message:
+
+    ```{.text .no-copy}
+    backup not found in PBM metadata. we need to resync...
+    ```
+
+* The restore goes to the `error` state with an error like this (S3-compatible storage):
+
+    ```{.text .no-copy}
+    failed to validate restore: failed to validate backup: validate backup in storage: get backup metadata from storage: get from store: get file stat: ...
+    ```
+
+Both mean that PBM looks for the backup in a location other than the one in `destination`. The most common cause is a missing prefix: the `destination` path includes a prefix, for example `s3://my-bucket/my-prefix/2025-11-19T12:00:09Z`, but the storage configuration doesn't set it. The Operator takes only the backup name from `destination` and connects to the storage using the storage configuration, so PBM looks for the backup in the bucket root.
+
+To fix it, make sure that:
+
+* `bucket` and `prefix` in `backupSource.s3` (or in the storage referenced by `storageName`) match the bucket and prefix in `destination`
+* the Secret in `credentialsSecret` exists in the namespace of the Restore object and grants read access to the bucket
+
+Then delete the Restore object, whether it is stuck or failed, and create it again. See [Restore from a backup with a prefix in a bucket path](backups-restore.md#restore-from-a-backup-with-a-prefix-in-a-bucket-path).
+
 ### All Pods terminate when a physical or snapshot restore starts
 
 Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the `mongos` and arbiter Pods. This is expected, and you don't need to take any action. See [Downtime to expect](backups-restore.md#downtime-to-expect).
