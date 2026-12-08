@@ -79,6 +79,7 @@ A PVC snapshot backup uses Kubernetes volume snapshots. PBM prepares the databas
 - You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
 - You still need backup storage: PBM saves the backup metadata there.
 - PVC snapshot backups don’t support point-in-time recovery or selective restore.
+- If the cluster has a [separate journal volume](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren’t included in the backup.
 
 See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md) for how the Operator makes and restores them, then [Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md) to set them up. See [External backups in the PBM documentation](https://docs.percona.com/percona-backup-mongodb/usage/backup-external.html) for how PBM prepares the database.
 

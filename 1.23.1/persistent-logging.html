@@ -3414,6 +3414,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3458,6 +3460,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -6966,7 +6988,7 @@ window.addEventListener('afterprint', (event) => {
 <p>Logs of all other containers in the Pods are ephemeral, meaning they will not persist after a Pod restart.</p>
 <h2 id="what-gets-collected">What gets collected<a data-markdown-ignore class="headerlink" href="#what-gets-collected" title="Permanent link">¶</a></h2>
 <h3 id="for-replica-set-and-config-server-pods">For replica set and config server Pods<a data-markdown-ignore class="headerlink" href="#for-replica-set-and-config-server-pods" title="Permanent link">¶</a></h3>
-<p>Fluent Bit gathers logs from the <code>mongod</code> container and saves them to the <code>/data/db/logs/mongod.full.log</code> file. The file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration.</p>
+<p>Fluent Bit gathers logs from the <code>mongod</code> container and saves them to the <code>/data/db/logs/mongod.full.log</code> file. By default, the file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration. Alternatively, you can store the logs on a PVC of their own starting with Operator version 1.24.0, so that they can’t fill the data volume. See <a href="storage-journal-logs.html">Use separate volumes for the journal and logs</a>.</p>
 <h3 id="for-mongos-pods">For mongos Pods<a data-markdown-ignore class="headerlink" href="#for-mongos-pods" title="Permanent link">¶</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.1.html">1.23.1</a></p>
@@ -7016,7 +7038,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 26, 2026 09:46:14 UTC">November 26, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

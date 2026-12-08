@@ -826,6 +826,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#separate-journal-and-log-volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate journal and log volumes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#search-and-vector-search" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3620,6 +3648,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3664,6 +3694,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -6961,6 +7011,34 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Storage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#separate-journal-and-log-volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Separate journal and log volumes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#search-and-vector-search" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7140,6 +7218,7 @@ window.addEventListener('afterprint', (event) => {
 <li>You need a CSI driver with the Volume Snapshot API and a <code>VolumeSnapshotClass</code>. See <a href="backups-pvc-snapshots.html#requirements">PVC snapshots</a>.</li>
 <li>You still need backup storage: PBM saves the backup metadata there.</li>
 <li>PVC snapshot backups don’t support point-in-time recovery or selective restore.</li>
+<li>If the cluster has a <a href="storage-journal-logs.html">separate journal volume</a>, the backup also takes a snapshot of it, and the cluster you restore to needs <code>journalStorage</code> for the same member types. Separate log volumes aren’t included in the backup.</li>
 </ul>
 <h3 id="restores">Restores<a data-markdown-ignore class="headerlink" href="#restores" title="Permanent link">¶</a></h3>
 <ul>
@@ -7164,6 +7243,24 @@ window.addEventListener('afterprint', (event) => {
 <li>You must set horizons for all Pods of a replica set, or for none of them</li>
 </ul>
 <p>See <a href="expose.html">Exposing the cluster</a>.</p>
+<h2 id="storage">Storage<a data-markdown-ignore class="headerlink" href="#storage" title="Permanent link">¶</a></h2>
+<ul>
+<li>Volume expansion depends on the storage class. A <code>StorageClass</code> without <code>allowVolumeExpansion: true</code> can’t grow its volumes. See <a href="scaling-storage-resize.html#before-you-start">Resize storage</a>.</li>
+<li>Kubernetes can’t shrink a PVC. Starting with version 1.24.0, the Operator can do it for you. It can shrink storage by replacing the volumes one member at a time, with a full initial sync for each member. Shrinking is turned off by default. </li>
+<li>You can’t shrink search volumes.</li>
+<li>Automatic resizing uses the same threshold, <code>growthStep</code> and <code>maxSize</code> for all volume types. See <a href="scaling-storage-resize.html#resize-storage-automatically">Resize storage automatically</a>.</li>
+<li>Don’t use the Operator’s automatic resizing together with an external autoscaler. See <a href="scaling-storage-resize.html#use-an-external-autoscaler">Use an external autoscaler</a>.</li>
+<li>With Argo CD or a similar GitOps tool, automatic resizing conflicts with the size in Git unless you configure the tool to ignore it. See <a href="scaling-storage-resize.html#use-automatic-resizing-with-argo-cd">Use automatic resizing with Argo CD</a>.</li>
+</ul>
+<h3 id="separate-journal-and-log-volumes">Separate journal and log volumes<a data-markdown-ignore class="headerlink" href="#separate-journal-and-log-volumes" title="Permanent link">¶</a></h3>
+<p>Starting with version 1.24.0, you can store the WiredTiger journal and the <code>mongod</code> logs on volumes of their own. These volumes have the following limitations:</p>
+<ul>
+<li>You can’t remove a journal volume once you added it.</li>
+<li>You can’t shrink the journal and log volumes.</li>
+<li>The Operator doesn’t rotate or delete audit log files on the log volume.</li>
+<li>The Operator doesn’t delete old log files or log PVCs when you add or remove the log volume.</li>
+</ul>
+<p>See <a href="storage-journal-logs.html">Use separate volumes for the journal and logs</a> for how to add and remove these volumes.</p>
 <h2 id="search-and-vector-search">Search and vector search<a data-markdown-ignore class="headerlink" href="#search-and-vector-search" title="Permanent link">¶</a></h2>
 <p>Percona Search for MongoDB is in the tech preview stage. Notable limits include:</p>
 <ul>
@@ -7194,7 +7291,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 11:08:44 UTC">December 7, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

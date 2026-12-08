@@ -3544,6 +3544,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3588,6 +3590,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -7067,6 +7089,7 @@ window.addEventListener('afterprint', (event) => {
 <li>You need a CSI driver with the Volume Snapshot API and a <code>VolumeSnapshotClass</code>. See <a href="backups-pvc-snapshots.html#requirements">PVC snapshots</a>.</li>
 <li>You still need backup storage: PBM saves the backup metadata there.</li>
 <li>PVC snapshot backups don’t support point-in-time recovery or selective restore.</li>
+<li>If the cluster has a <a href="storage-journal-logs.html">separate journal volume</a>, the backup also takes a snapshot of it, and the cluster you restore to needs <code>journalStorage</code> for the same member types. Separate log volumes aren’t included in the backup.</li>
 </ul>
 <p>See <a href="backups-pvc-snapshots.html">PVC snapshots</a> for how the Operator makes and restores them, then <a href="backups-pvc-setup.html">Configure PVC snapshots</a> to set them up. See <a href="https://docs.percona.com/percona-backup-mongodb/usage/backup-external.html">External backups in the PBM documentation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for how PBM prepares the database.</p>
 <h2 id="next-steps">Next steps<a data-markdown-ignore class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
@@ -7082,7 +7105,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 11:08:44 UTC">December 7, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

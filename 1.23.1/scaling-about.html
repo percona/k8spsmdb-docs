@@ -3550,6 +3550,8 @@ which of them need planning before you deploy.">
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3594,6 +3596,26 @@ which of them need planning before you deploy.">
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -6987,7 +7009,10 @@ which of them need planning before you deploy.</p>
 <a href="scaling.html">Horizontal and vertical scaling</a>.</p>
 <h2 id="storage">Storage<a data-markdown-ignore class="headerlink" href="#storage" title="Permanent link">¶</a></h2>
 <p>Each data-bearing member gets its own persistent volume, defined in
-<code>replsets.volumeSpec</code>. The storage class you pick decides what you can do with that
+<code>replsets.volumeSpec</code>. By default, this volume holds the data, the WiredTiger journal and
+the logs. Starting with version 1.24.0, you can move the journal, the logs or both to
+volumes of their own, for example to put the journal on faster storage. See
+<a href="storage-journal-logs.html">Use separate volumes for the journal and logs</a>. The storage class you pick decides what you can do with that
 volume later, so it is worth choosing deliberately rather than falling back to the
 cluster default: whether it can be <a href="scaling-storage-resize.html">resized</a> as data grows, and
 whether it supports <a href="backups-pvc-snapshots.html">PVC snapshots</a> for backups. For
@@ -7053,7 +7078,7 @@ expansion - check the PVC events.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

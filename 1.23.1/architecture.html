@@ -3416,6 +3416,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3460,6 +3462,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -6962,7 +6984,7 @@ window.addEventListener('afterprint', (event) => {
   P0 -- "oplog replication" --&gt; P1
   P0 -- "oplog replication" --&gt; P2
   RS -- "backup-agent containers" --&gt; ST[("Backup storage")]</code></pre>
-<p>Each <code>mongod</code> Pod has its own <a data-preview="" href="glossary.html#pvc">PersistentVolumeClaim</a> for the data directory and, when backups are enabled, a <code>backup-agent</code> sidecar container with the PBM agent. Any data-bearing voting member can become the primary. The diagram shows <code>my-cluster-name-rs0-0</code> as the primary only as an example.</p>
+<p>Each <code>mongod</code> Pod has its own <a data-preview="" href="glossary.html#pvc">PersistentVolumeClaim</a> for the data directory. Optionally, it can have separate PVCs for the journal and the logs (see <a href="storage-journal-logs.html">Use separate volumes for the journal and logs</a>). When backups are enabled, it also has a <code>backup-agent</code> sidecar container with the PBM agent. Any data-bearing voting member can become the primary. The diagram shows <code>my-cluster-name-rs0-0</code> as the primary only as an example.</p>
 <h3 id="sharded-cluster">Sharded cluster<a data-markdown-ignore class="headerlink" href="#sharded-cluster" title="Permanent link">¶</a></h3>
 <pre class="mermaid"><code>flowchart LR
   C[Clients] --&gt; S["Service&lt;br/&gt;my-cluster-name-mongos"]
@@ -7064,7 +7086,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 15:27:38 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

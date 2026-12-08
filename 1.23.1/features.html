@@ -3414,6 +3414,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3458,6 +3460,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -6803,6 +6825,7 @@ window.addEventListener('afterprint', (event) => {
 <li><strong>Horizontal scaling</strong> — <a href="scaling.html">Add replica set members</a> or scale <a href="sharding.html">shards and mongos</a> when sharding is enabled.</li>
 <li><strong>Vertical scaling</strong> — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.</li>
 <li><strong>Storage scaling</strong> — <a href="scaling-storage-resize.html">Expand PersistentVolumeClaims</a> for database volumes when your storage class supports it, or <a href="scaling-storage-resize.html#shrink-storage">shrink them</a> to cut storage costs after your data size decreases.</li>
+<li><strong>Separate journal and log volumes</strong> — <a href="storage-journal-logs.html">Store the WiredTiger journal and the logs on dedicated volumes</a>. For example, to put the journal on faster storage.</li>
 <li><strong>Pod placement</strong> — Use <a href="constraints.html">affinity and anti-affinity</a> to control which nodes run MongoDB Pods, arbiters, or mongos.</li>
 </ul>
 <h3 id="security-and-compliance">Security and compliance<a data-markdown-ignore class="headerlink" href="#security-and-compliance" title="Permanent link">¶</a></h3>
@@ -6832,7 +6855,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

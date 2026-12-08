@@ -48,6 +48,7 @@ PVC snapshot backups are in tech preview.
 - You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
 - You still need backup storage: PBM saves the backup metadata there.
 - PVC snapshot backups don’t support point-in-time recovery or selective restore.
+- If the cluster has a [separate journal volume](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren’t included in the backup.
 
 ### Restores
 
@@ -73,6 +74,26 @@ Split horizon DNS has these MongoDB constraints:
 - You must set horizons for all Pods of a replica set, or for none of them
 
 See [Exposing the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md).
+
+## Storage
+
+- Volume expansion depends on the storage class. A `StorageClass` without `allowVolumeExpansion: true` can’t grow its volumes. See [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#before-you-start).
+- Kubernetes can’t shrink a PVC. Starting with version 1.24.0, the Operator can do it for you. It can shrink storage by replacing the volumes one member at a time, with a full initial sync for each member. Shrinking is turned off by default.
+- You can’t shrink search volumes.
+- Automatic resizing uses the same threshold, `growthStep` and `maxSize` for all volume types. See [Resize storage automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-automatically).
+- Don’t use the Operator’s automatic resizing together with an external autoscaler. See [Use an external autoscaler](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#use-an-external-autoscaler).
+- With Argo CD or a similar GitOps tool, automatic resizing conflicts with the size in Git unless you configure the tool to ignore it. See [Use automatic resizing with Argo CD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#use-automatic-resizing-with-argo-cd).
+
+### Separate journal and log volumes
+
+Starting with version 1.24.0, you can store the WiredTiger journal and the `mongod` logs on volumes of their own. These volumes have the following limitations:
+
+- You can’t remove a journal volume once you added it.
+- You can’t shrink the journal and log volumes.
+- The Operator doesn’t rotate or delete audit log files on the log volume.
+- The Operator doesn’t delete old log files or log PVCs when you add or remove the log volume.
+
+See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md) for how to add and remove these volumes.
 
 ## Search and vector search
 

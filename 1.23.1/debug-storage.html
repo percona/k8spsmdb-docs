@@ -3412,6 +3412,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3456,6 +3458,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -5136,6 +5158,17 @@
     <span class="md-ellipsis">
       
         Search PVC does not grow automatically
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#journal-or-log-pvc-doesnt-grow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journal or log PVC doesn’t grow
       
     </span>
   </a>
@@ -6888,6 +6921,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-or-log-pvc-doesnt-grow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journal or log PVC doesn’t grow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pvc-resize-is-one-way" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7114,6 +7158,14 @@ window.addEventListener('afterprint', (event) => {
 <li>The <code>lastError</code> field in <code>.status.storageAutoscaling</code> for the <code>mongot-data-&lt;cluster-name&gt;-&lt;replset-name&gt;-search-0</code> PVC. See <a href="scaling-storage-resize.html#resize-storage-automatically">Resize storage automatically</a>.</li>
 </ul>
 <p>If you changed the default <code>search.storage</code> size and a search PVC didn’t follow, check whether its replica set has its own <code>replsets.&lt;replset-name&gt;.search.storage</code> value. The Operator adds it during automatic resizing, and it replaces the default size for this replica set. See <a href="scaling-storage-resize.html#search-volumes">Search volumes</a>.</p>
+<h2 id="journal-or-log-pvc-doesnt-grow">Journal or log PVC doesn’t grow<a data-markdown-ignore class="headerlink" href="#journal-or-log-pvc-doesnt-grow" title="Permanent link">¶</a></h2>
+<p>If a <code>mongod-journal-*</code> or <code>mongod-logs-*</code> PVC keeps its size, check the following:</p>
+<ul>
+<li><code>storageScaling.enableVolumeScaling</code> is <code>true</code>. When it’s <code>false</code>, the Operator ignores a bigger size in <code>journalStorage</code> or <code>logStorage</code> without an error, so the size in the Custom Resource and the PVC size differ.</li>
+<li>For automatic resizing, <code>storageScaling.autoscaling.enabled</code> is <code>true</code>, and the PVC didn’t reach <code>autoscaling.maxSize</code>. The same limit applies to all PVCs.</li>
+<li>The <code>lastError</code> field in <code>.status.storageAutoscaling</code> for the PVC. See <a href="scaling-storage-resize.html#check-the-resize-status">Check the resize status</a>.</li>
+</ul>
+<p>See <a href="storage-journal-logs.html">Use separate volumes for the journal and logs</a> for how these volumes work.</p>
 <h2 id="pvc-resize-is-one-way">PVC resize is one-way<a data-markdown-ignore class="headerlink" href="#pvc-resize-is-one-way" title="Permanent link">¶</a></h2>
 <p>PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Starting with version 1.24.0, the Operator can recreate the PVCs for you, one member at a time. See <a href="scaling-storage-resize.html#shrink-storage">Shrink storage</a>. Make sure you have a backup before you shrink. See <a href="backups.html">Backup and restore</a>.</p>
 <h2 id="storage-shrinking">Storage shrinking<a data-markdown-ignore class="headerlink" href="#storage-shrinking" title="Permanent link">¶</a></h2>
@@ -7153,7 +7205,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

@@ -197,7 +197,7 @@ flowchart LR
   RS -- "backup-agent containers" --> ST[("Backup storage")]
 ```
 
-Each `mongod` Pod has its own [PersistentVolumeClaim](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md#pvc) for the data directory and, when backups are enabled, a `backup-agent` sidecar container with the PBM agent. Any data-bearing voting member can become the primary. The diagram shows `my-cluster-name-rs0-0` as the primary only as an example.
+Each `mongod` Pod has its own [PersistentVolumeClaim](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/glossary.md#pvc) for the data directory. Optionally, it can have separate PVCs for the journal and the logs (see [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md)). When backups are enabled, it also has a `backup-agent` sidecar container with the PBM agent. Any data-bearing voting member can become the primary. The diagram shows `my-cluster-name-rs0-0` as the primary only as an example.
 
 ### Sharded cluster
 
@@ -1364,6 +1364,7 @@ PVC snapshot backups are in tech preview.
 - You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
 - You still need backup storage: PBM saves the backup metadata there.
 - PVC snapshot backups don’t support point-in-time recovery or selective restore.
+- If the cluster has a [separate journal volume](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren’t included in the backup.
 
 ### Restores
 
@@ -1389,6 +1390,26 @@ Split horizon DNS has these MongoDB constraints:
 - You must set horizons for all Pods of a replica set, or for none of them
 
 See [Exposing the cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/expose.md).
+
+## Storage
+
+- Volume expansion depends on the storage class. A `StorageClass` without `allowVolumeExpansion: true` can’t grow its volumes. See [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#before-you-start).
+- Kubernetes can’t shrink a PVC. Starting with version 1.24.0, the Operator can do it for you. It can shrink storage by replacing the volumes one member at a time, with a full initial sync for each member. Shrinking is turned off by default.
+- You can’t shrink search volumes.
+- Automatic resizing uses the same threshold, `growthStep` and `maxSize` for all volume types. See [Resize storage automatically](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#resize-storage-automatically).
+- Don’t use the Operator’s automatic resizing together with an external autoscaler. See [Use an external autoscaler](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#use-an-external-autoscaler).
+- With Argo CD or a similar GitOps tool, automatic resizing conflicts with the size in Git unless you configure the tool to ignore it. See [Use automatic resizing with Argo CD](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#use-automatic-resizing-with-argo-cd).
+
+### Separate journal and log volumes
+
+Starting with version 1.24.0, you can store the WiredTiger journal and the `mongod` logs on volumes of their own. These volumes have the following limitations:
+
+- You can’t remove a journal volume once you added it.
+- You can’t shrink the journal and log volumes.
+- The Operator doesn’t rotate or delete audit log files on the log volume.
+- The Operator doesn’t delete old log files or log PVCs when you add or remove the log volume.
+
+See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md) for how to add and remove these volumes.
 
 ## Search and vector search
 
@@ -1457,6 +1478,7 @@ Scale your database infrastructure as demand grows:
 - **Horizontal scaling** — [Add replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md) or scale [shards and mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md) when sharding is enabled.
 - **Vertical scaling** — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.
 - **Storage scaling** — [Expand PersistentVolumeClaims](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) for database volumes when your storage class supports it, or [shrink them](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#shrink-storage) to cut storage costs after your data size decreases.
+- **Separate journal and log volumes** — [Store the WiredTiger journal and the logs on dedicated volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md). For example, to put the journal on faster storage.
 - **Pod placement** — Use [affinity and anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md) to control which nodes run MongoDB Pods, arbiters, or mongos.
 
 ### Security and compliance
@@ -1805,7 +1827,7 @@ Horizontal and vertical scaling are covered in [Horizontal and vertical scaling]
 
 ## Storage
 
-Each data-bearing member gets its own persistent volume, defined in `replsets.volumeSpec`. The storage class you pick decides what you can do with that volume later, so it is worth choosing deliberately rather than falling back to the cluster default: whether it can be [resized](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) as data grows, and whether it supports [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md) for backups. For node-local volumes instead of a cluster-provisioned PVC - `emptyDir` and `hostPath` - see [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md).
+Each data-bearing member gets its own persistent volume, defined in `replsets.volumeSpec`. By default, this volume holds the data, the WiredTiger journal and the logs. Starting with version 1.24.0, you can move the journal, the logs or both to volumes of their own, for example to put the journal on faster storage. See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md). The storage class you pick decides what you can do with that volume later, so it is worth choosing deliberately rather than falling back to the cluster default: whether it can be [resized](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) as data grows, and whether it supports [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md) for backups. For node-local volumes instead of a cluster-provisioned PVC - `emptyDir` and `hostPath` - see [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md).
 
 ### Growing volumes
 
@@ -7694,6 +7716,7 @@ A PVC snapshot backup uses Kubernetes volume snapshots. PBM prepares the databas
 - You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
 - You still need backup storage: PBM saves the backup metadata there.
 - PVC snapshot backups don’t support point-in-time recovery or selective restore.
+- If the cluster has a [separate journal volume](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren’t included in the backup.
 
 See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md) for how the Operator makes and restores them, then [Configure PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md) to set them up. See [External backups in the PBM documentation](https://docs.percona.com/percona-backup-mongodb/usage/backup-external.html) for how PBM prepares the database.
 
@@ -10547,6 +10570,7 @@ If you already know you want snapshots, go to [Configure PVC snapshots](https://
 - You need a CSI driver with the Volume Snapshot API and a `VolumeSnapshotClass`. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
 - You still need backup storage: PBM saves the backup metadata there.
 - PVC snapshot backups don’t support point-in-time recovery or selective restore.
+- If the cluster has a [separate journal volume](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md), the backup also takes a snapshot of it, and the cluster you restore to needs `journalStorage` for the same member types. Separate log volumes aren’t included in the backup.
 
 ## Backup and restore flow
 
@@ -13719,11 +13743,13 @@ AllowVolumeExpansion: true
 
 Find your volume in the table to see where its size is set and since which Operator version each way of resizing works. To shrink volumes, see [Shrink storage](#shrink-storage).
 
-| Volume                                                          | PVC name                                             | Where you set the size                                                                                                       | Resize yourself | Resize automatically | Shrink        |
-| --------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------- | ------------- |
-| Database data of replica sets and the config server replica set | `mongod-data-<statefulset-name>-<N>`                 | `replsets.volumeSpec`, `sharding.configsvrReplSet.volumeSpec`, `replsets.nonvoting.volumeSpec`, `replsets.hidden.volumeSpec` | 1.16.0          | 1.22.0               | 1.24.0        |
-| `mongos` logs                                                   | `mongos-logs-<cluster-name>-mongos-<N>`              | `sharding.mongos.logs.persistentVolumeClaim`                                                                                 | 1.23.1          | 1.24.0               | 1.24.0        |
-| Search indexes                                                  | `mongot-data-<cluster-name>-<replset-name>-search-0` | `search.storage`, or `replsets.search.storage` for one replica set or shard                                                  | 1.24.0          | 1.24.0               | Not supported |
+| Volume                                                          | PVC name                                             | Where you set the size                                                                                                                                                                                                   | Resize yourself | Resize automatically | Shrink        |
+| --------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- | -------------------- | ------------- |
+| Database data of replica sets and the config server replica set | `mongod-data-<statefulset-name>-<N>`                 | `replsets.volumeSpec`, `sharding.configsvrReplSet.volumeSpec`, `replsets.nonvoting.volumeSpec`, `replsets.hidden.volumeSpec`                                                                                             | 1.16.0          | 1.22.0               | 1.24.0        |
+| `mongos` logs                                                   | `mongos-logs-<cluster-name>-mongos-<N>`              | `sharding.mongos.logs.persistentVolumeClaim`                                                                                                                                                                             | 1.23.1          | 1.24.0               | 1.24.0        |
+| Search indexes                                                  | `mongot-data-<cluster-name>-<replset-name>-search-0` | `search.storage`, or `replsets.search.storage` for one replica set or shard                                                                                                                                              | 1.24.0          | 1.24.0               | Not supported |
+| WiredTiger journal                                              | `mongod-journal-<statefulset-name>-<N>`              | `journalStorage` of the replica set, member type or config server replica set. See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md) | 1.24.0          | 1.24.0               | Not supported |
+| `mongod` logs                                                   | `mongod-logs-<statefulset-name>-<N>`                 | `logStorage` of the replica set, member type or config server replica set                                                                                                                                                | 1.24.0          | 1.24.0               | Not supported |
 
 ### Database data volumes
 
@@ -13938,11 +13964,13 @@ If you use search, set `triggerThresholdPercent` below 90. Search becomes read-o
 
 ### How the Operator resizes each volume type
 
-| Volume         | Where the Operator measures the usage | Where it saves the new size                                                     | Which volumes grow                             |
-| -------------- | ------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Database data  | `mongod` container, `/data/db`        | The `volumeSpec` of the replica set or member type                              | All volumes of the replica set                 |
-| `mongos` logs  | `mongos` container, `/data/db/logs`   | `sharding.mongos.logs.persistentVolumeClaim`                                    | The log volumes of all `mongos` Pods           |
-| Search indexes | `mongot` container, `/data/mongot`    | `replsets.<replset-name>.search.storage`. See [Search volumes](#search-volumes) | The search volume of that replica set or shard |
+| Volume             | Where the Operator measures the usage  | Where it saves the new size                                                     | Which volumes grow                                    |
+| ------------------ | -------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Database data      | `mongod` container, `/data/db`         | The `volumeSpec` of the replica set or member type                              | All volumes of the replica set                        |
+| `mongos` logs      | `mongos` container, `/data/db/logs`    | `sharding.mongos.logs.persistentVolumeClaim`                                    | The log volumes of all `mongos` Pods                  |
+| Search indexes     | `mongot` container, `/data/mongot`     | `replsets.<replset-name>.search.storage`. See [Search volumes](#search-volumes) | The search volume of that replica set or shard        |
+| WiredTiger journal | `mongod` container, `/data/db/journal` | The `journalStorage` of the replica set or member type                          | The journal volumes of the replica set or member type |
+| `mongod` logs      | `mongod` container, `/data/db/logs`    | The `logStorage` of the replica set or member type                              | The log volumes of the replica set or member type     |
 
 ### Check the resize status
 
@@ -14010,6 +14038,14 @@ spec:
     - .spec.replsets[].search.storage.persistentVolumeClaim.resources.requests.storage
     - .spec.sharding.configsvrReplSet.volumeSpec.persistentVolumeClaim.resources.requests.storage
     - .spec.sharding.mongos.logs.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].logStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].hidden.journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.replsets[].hidden.logStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage
+    - .spec.sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage
   syncPolicy:
     syncOptions:
     - RespectIgnoreDifferences=true
@@ -14210,6 +14246,272 @@ To resize volumes with your own autoscaler, set `storageScaling.enableExternalAu
 - [Troubleshooting storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md) if a volume doesn’t grow
 - [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md) to change IOPS or throughput of the volumes
 - [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)
+
+# Use separate volumes for the journal and logs
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+By default, each replica set member stores the database data, the WiredTiger journal and the logs on one Persistent Volume Claim (PVC).
+
+You can move the journal and the logs to PVCs of their own. This enables you to achieve the following:
+
+- **Journal on its own volume.** The WiredTiger journal is the write-ahead log that MongoDB uses to recover after a crash, so every write reaches it first. Put it on faster storage than the data, or size it on its own. See [Journaling in the MongoDB documentation](https://www.mongodb.com/docs/manual/core/journaling/) . Journal PVC requires WiredTiger as the storage engine and is not supported for In-Memory storage engine.
+- **Logs on their own volume.** Growing logs can’t fill the data volume, and you can size and resize them separately.
+
+Both options are opt-in. If you don’t set them, the Operator keeps using the single PVC, also after the upgrade.
+
+## What moves to the new volumes
+
+| Directory          | Option           | PVC name                                | Content                                                                                                                                                                                                                  |
+| ------------------ | ---------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/data/db/journal` | `journalStorage` | `mongod-journal-<statefulset-name>-<N>` | The WiredTiger journal                                                                                                                                                                                                   |
+| `/data/db/logs`    | `logStorage`     | `mongod-logs-<statefulset-name>-<N>`    | The `mongod` log, the log that the [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md) writes and its rotated files, and the audit log if it’s written to this directory |
+
+Everything else, including the data files and the diagnostic data in `diagnostic.data`, stays on the data volume. To move more files to the log volume, see [Store more files on the log volume](#store-more-files-on-the-log-volume).
+
+### Where you can add the volumes
+
+You set the journal and log volumes separately for each member type, so each type can have its own sizes and storage classes:
+
+- `replsets.journalStorage` and `replsets.logStorage` for the regular members of a replica set
+- `replsets.nonvoting.journalStorage` and `replsets.nonvoting.logStorage` for non-voting members
+- `replsets.hidden.journalStorage` and `replsets.hidden.logStorage` for hidden members
+- `sharding.configsvrReplSet.journalStorage` and `sharding.configsvrReplSet.logStorage` for the config server replica set
+
+Arbiters store no data and get no extra volumes. For `mongos` logs, see [Persistent logging](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#for-mongos-pods).
+
+### Adding the journal volume is one-way
+
+You can add and remove the log volume at any time. Once you add the journal volume, you can’t remove it. When you add it to a running cluster, an init container copies the existing journal from the data volume to the new volume before `mongod` starts.
+
+## Before you start
+
+- The Operator version is 1.24.0 and Percona Server for MongoDB cluster has `crVersion` 1.24.0 or later.
+- For `logStorage`, the [log collector](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#configure-log-collector) is enabled: `logcollector.enabled: true`.
+- For `journalStorage`, the storage engine is WiredTiger and the data volume is a PVC, not `emptyDir` or `hostPath`.
+- For a running cluster, `updateStrategy` is `SmartUpdate`. The Operator recreates the StatefulSet to add the volumes, and only Smart Update restarts the Pods with them. See [Update strategies](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#update-strategies).
+- You decided that you want a separate journal for good. You can’t remove `journalStorage` later, only make the journal volume bigger. You can remove `logStorage`.
+
+## Configure separate volumes for a new cluster
+
+Add `journalStorage`, `logStorage` or both to a member type in the `deploy/cr.yaml` file. `resources.requests.storage` is required. `accessModes` defaults to `ReadWriteOnce`. `storageClassName` can differ from the data volume, for example a faster class for the journal:
+
+```yaml
+spec:
+  crVersion: 1.24.0
+  updateStrategy: SmartUpdate
+  logcollector:
+    enabled: true
+  replsets:
+  - name: rs0
+    size: 3
+    volumeSpec:
+      persistentVolumeClaim:
+        resources:
+          requests:
+            storage: 10Gi
+    journalStorage:
+      persistentVolumeClaim:
+        storageClassName: <fast-storage-class>
+        resources:
+          requests:
+            storage: 2Gi
+    logStorage:
+      persistentVolumeClaim:
+        resources:
+          requests:
+            storage: 2Gi
+```
+
+For a new cluster, apply the file. The Pods start with all three volumes.
+
+## Add separate volumes to a running cluster
+
+1. Check the update strategy of the cluster. The output must be `SmartUpdate` or empty:
+
+   ```bash
+   kubectl get psmdb <cluster-name> -n <namespace> -o jsonpath='{.spec.updateStrategy}{"\n"}'
+   ```
+
+   If the output is different, set the update strategy:
+
+   ```bash
+   kubectl patch psmdb <cluster-name> -n <namespace> --type=merge -p '{"spec":{"updateStrategy":"SmartUpdate"}}'
+   ```
+
+1. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes).
+
+1. Apply the Custom Resource.
+
+   ```bash
+   kubectl apply -f deploy/cr.yaml -n <namespace>
+   ```
+
+   The Operator recreates the StatefulSet with the new volumes and keeps the data PVCs. Then it restarts the members one at a time, starting with the lowest Pod index. When the primary’s turn comes, the Operator steps it down first. If a member that hasn’t restarted yet becomes the new primary, the Operator steps that member down too when it reaches it. So expect at least one primary election and at most one per member. Applications lose their connection to the primary for a few seconds each time.
+
+   For the journal, the `journal-migration` init container copies the existing journal from the data volume to the new volume before `mongod` starts.
+
+1. Wait until the cluster is `ready`:
+
+   ```bash
+   kubectl get psmdb <cluster-name> -n <namespace>
+   ```
+
+1. After you added `logStorage`, delete the old log files from the data volume. The Operator doesn’t move or delete them. `logrotate` can’t reach them because it mounts only the new log volume. They stay hidden under the new mount point and can take several gigabytes.
+
+   If backups are enabled, delete them through the `backup-agent` container, which mounts the data volume without the log volume. Run this for each Pod:
+
+   ```bash
+   kubectl exec <pod-name> -n <namespace> -c backup-agent -- sh -c 'rm -f /data/db/logs/mongod.log* /data/db/logs/mongod.full.log* /data/db/logs/audit*'
+   ```
+
+   Without backups, mount the data PVC in a temporary Pod on the same node.
+
+## Verify the volumes
+
+1. List the new PVCs:
+
+   ```bash
+   kubectl get pvc -n <namespace> | grep -E 'mongod-(journal|logs)-'
+   ```
+
+1. Check that the `mongod` container uses them:
+
+   ```bash
+   kubectl exec <pod-name> -n <namespace> -c mongod -- df -h /data/db /data/db/journal /data/db/logs
+   ```
+
+   Each path shows a different device.
+
+1. For the journal, check the copy:
+
+   ```bash
+   kubectl logs <pod-name> -n <namespace> -c journal-migration
+   ```
+
+   Expected output
+
+   ```text
+   migrating journal from /data/db/journal to /mnt/journal
+   journal migrated to /mnt/journal
+   ```
+
+## Store more files on the log volume
+
+Any file that `mongod` writes to `/data/db/logs` is stored on the log volume. Point these files there in the `configuration` subsection of each member type:
+
+- **Audit log.** Set `auditLog.destination: file`, and leave `auditLog.path` unset or set it to a path in `/data/db/logs`.
+- **Diagnostic data.** Set the `diagnosticDataCollectionDirectoryPath` parameter to a path in `/data/db/logs`. `mongod` creates the directory. You can delete the old `diagnostic.data` on the data volume.
+
+```yaml
+spec:
+  replsets:
+  - name: rs0
+    configuration: |
+      auditLog:
+        destination: file
+        format: JSON
+      setParameter:
+        diagnosticDataCollectionDirectoryPath: /data/db/logs/diagnostic.data
+```
+
+Size the log volume for these files. The diagnostic data limits itself to 250 MB, or 500 MB starting with Percona Server for MongoDB 8.3. Audit logs grow until you rotate them, because the Operator doesn’t rotate or delete them.
+
+The log collector and `logrotate` sidecars see the same directory. To collect a file there, add a Fluent Bit input with [`logcollector.configuration`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/persistent-logging.md#configure-log-collector). To rotate it, for example the audit log, add a rule with [`logcollector.logrotate.extraConfig`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/logrotate.md#add-extra-logrotate-configuration).
+
+## Resize the volumes
+
+The journal and log volumes resize like the data volume. Automatic resizing grows the volumes of one type in one StatefulSet: if a log volume of an `rs0` Pod crosses the threshold, all log volumes of `rs0` grow, and the other volumes keep their size. You can’t shrink the journal and log volumes. See [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
+
+## Remove the log volume
+
+1. Remove `logStorage` from the Custom Resource and apply it. The cluster must use Smart Update.
+
+   The Operator recreates the StatefulSet and restarts the members one at a time, primary last. The logs go back to the data volume.
+
+1. Delete the old log PVCs. The Operator keeps them with the logs they hold, and uses them again if you add `logStorage` later:
+
+   ```bash
+   kubectl delete pvc mongod-logs-<statefulset-name>-<N> -n <namespace>
+   ```
+
+To turn off the log collector, remove `logStorage` first. The Operator rejects a log volume without the log collector.
+
+**You can’t remove the journal volume.**
+
+## Backups and restores
+
+- **Physical backups** include the journal, and a physical restore restores it to the journal volume. Log volumes keep their content.
+
+- **PVC snapshot backups** also take a snapshot of the journal volume, named `<snapshot-name>-journal`. The backup status lists it in `status.snapshots[].journalSnapshotName`. The StorageClass of the journal volume must use the same CSI driver in its `provisioner` field, as the data volume and the VolumeSnapshotClass. To restore such a backup, the target cluster must have `journalStorage` for the same member types. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md).
+
+  Log volumes aren’t snapshotted.
+
+- **Logical backups** don’t change.
+
+## Limitations
+
+- You can’t remove a journal volume once you added it.
+- You can’t shrink the journal and log volumes.
+- The Operator doesn’t rotate or delete audit log files on the log volume.
+- The Operator doesn’t delete old log files or log PVCs when you add or remove the log volume.
+
+## Troubleshooting
+
+### The cluster goes to `error` with `wrong psmdb options`
+
+**Symptom:** after you add an option, the cluster state is `error`, and `status.message` shows one of the following errors.
+
+**Cause and fix:**
+
+| Error                                                                   | Cause                                       | Fix                                                      |
+| ----------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------- |
+| `dedicated storage requires crVersion 1.24.0 or newer`                  | `crVersion` is older than 1.24.0            | Set `crVersion` to 1.24.0 or later                       |
+| `logStorage requires the log collector to be enabled`                   | The log collector is off                    | Set `logcollector.enabled: true`, or remove `logStorage` |
+| `journalStorage is not supported with the inMemory storage engine`      | `storage.engine` is `inMemory`              | Remove `journalStorage`                                  |
+| `journalStorage requires the data volume to be a persistentVolumeClaim` | The data volume is `emptyDir` or `hostPath` | Remove `journalStorage`                                  |
+
+### The cluster goes to `error` with `requires updateStrategy SmartUpdate`
+
+**Symptom:** `status.message` shows `adding or removing log or journal storage on running pods requires updateStrategy SmartUpdate`. The Pods keep running without the new volume.
+
+**Cause:** the cluster uses `RollingUpdate` or `OnDelete`.
+
+**Fix:** set `updateStrategy` to `SmartUpdate`. The Operator then adds the volume.
+
+### The cluster goes to `error` with `journalStorage can't be disabled`
+
+**Symptom:** after you remove `journalStorage`, `status.message` shows `journalStorage can't be disabled on a running statefulset`. The Pods keep running.
+
+**Cause:** the journal lives on its own volume, and the Operator doesn’t move it back.
+
+**Fix:** add `journalStorage` back to the Custom Resource with its current size.
+
+### A Pod doesn’t start after you add the journal volume
+
+**Symptom:** a Pod stays in `Init:Error` or `Init:CrashLoopBackOff`, and `kubectl logs <pod-name> -n <namespace> -c journal-migration` shows `size mismatch for <file>, keeping the original journal`.
+
+**Cause:** the copy of the journal to the new volume didn’t match the original. The init container keeps the journal on the data volume and stops, so `mongod` doesn’t start with an incomplete journal.
+
+**Fix:**
+
+1. Check that the journal volume has free space and that the storage works: `kubectl describe pvc mongod-journal-<statefulset-name>-<N> -n <namespace>`.
+1. Delete the Pod to run the copy again: `kubectl delete pod <pod-name> -n <namespace>`.
+1. If the copy keeps failing, contact [Percona support](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/get-help.md). The other members keep running, and the replica set stays available while it has a majority.
+
+### A restore fails with `backup has a journal snapshot`
+
+**Symptom:** a restore from a PVC snapshot backup fails with `backup has a journal snapshot for replset <replset-name> but statefulset <statefulset-name> has no journalStorage`.
+
+**Cause:** the backup was taken with a separate journal volume, and the target cluster has none.
+
+**Fix:** add `journalStorage` to the target cluster, wait until it’s `ready`, and start the restore again.
+
+For other storage problems, see [Troubleshoot storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md).
+
+## Next steps
+
+[Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
 
 # Local Storage support for the Percona Operator for MongoDB
 
@@ -14936,7 +15238,7 @@ Logs of all other containers in the Pods are ephemeral, meaning they will not pe
 
 ### For replica set and config server Pods
 
-Fluent Bit gathers logs from the `mongod` container and saves them to the `/data/db/logs/mongod.full.log` file. The file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration.
+Fluent Bit gathers logs from the `mongod` container and saves them to the `/data/db/logs/mongod.full.log` file. By default, the file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration. Alternatively, you can store the logs on a PVC of their own starting with Operator version 1.24.0, so that they can’t fill the data volume. See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
 
 ### For mongos Pods
 
@@ -24987,6 +25289,16 @@ Starting with version 1.24.0, the Operator also grows the PVCs that store the se
 
 If you changed the default `search.storage` size and a search PVC didn’t follow, check whether its replica set has its own `replsets.<replset-name>.search.storage` value. The Operator adds it during automatic resizing, and it replaces the default size for this replica set. See [Search volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#search-volumes).
 
+## Journal or log PVC doesn’t grow
+
+If a `mongod-journal-*` or `mongod-logs-*` PVC keeps its size, check the following:
+
+- `storageScaling.enableVolumeScaling` is `true`. When it’s `false`, the Operator ignores a bigger size in `journalStorage` or `logStorage` without an error, so the size in the Custom Resource and the PVC size differ.
+- For automatic resizing, `storageScaling.autoscaling.enabled` is `true`, and the PVC didn’t reach `autoscaling.maxSize`. The same limit applies to all PVCs.
+- The `lastError` field in `.status.storageAutoscaling` for the PVC. See [Check the resize status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#check-the-resize-status).
+
+See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md) for how these volumes work.
+
 ## PVC resize is one-way
 
 PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Starting with version 1.24.0, the Operator can recreate the PVCs for you, one member at a time. See [Shrink storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#shrink-storage). Make sure you have a backup before you shrink. See [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md).
@@ -25956,7 +26268,7 @@ The [Kubernetes nodeSelector](https://kubernetes.io/docs/concepts/configuration/
 
 ### `replsets.storage.engine`
 
-Sets the storage.engine option <https://docs.mongodb.com/manual/reference/configuration-options/#storage.engine>\`\_ for the Replica Set nodes.
+Sets the [Storage engine](https://www.mongodb.com/docs/manual/core/storage-engines/) for the Replica Set nodes.
 
 | Value type | Example      |
 | ---------- | ------------ |
@@ -26630,7 +26942,22 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 | ---------- | ------- |
 | string     | `3Gi`   |
 
-### `replsets.hidden.enabled`
+### `replsets.nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of non-voting members. Required when the `replsets.nonvoting.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
+
+### `replsets.nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of non-voting members. Required when the `replsets.nonvoting.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type                    | Example |
+| ----------------------------- | ------- |
+| string                        | `2Gi`   |
+| ### `replsets.hidden.enabled` |         |
 
 Enable or disable creation of [Replica Set hidden instances](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/arbiter.md#hidden-nodes) within the cluster.
 
@@ -26862,6 +27189,22 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 | ---------- | ------- |
 | string     | `3Gi`   |
 
+### `replsets.hidden.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of hidden members. Required when the `replsets.hidden.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
+
+### `replsets.hidden.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of hidden members. Required when the `replsets.hidden.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
+
 ### `replsets.arbiter.enabled`
 
 Enable or disable creation of [Replica Set Arbiter](https://docs.mongodb.com/manual/core/replica-set-arbiter/) nodes within the cluster.
@@ -27077,6 +27420,54 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 | Value type | Example |
 | ---------- | ------- |
 | string     | `3Gi`   |
+
+### `replsets.journalStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores the WiredTiger journal of replica set members, mounted at `/data/db/journal`. Starting with version 1.24.0, setting `journalStorage` moves the WiredTiger journal off the data volume. Can’t be removed once set. See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example    |
+| ---------- | ---------- |
+| string     | `standard` |
+
+### `replsets.journalStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores the WiredTiger journal of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type | Example               |
+| ---------- | --------------------- |
+| array      | `[ "ReadWriteOnce" ]` |
+
+### `replsets.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of replica set members. Required when the `replsets.journalStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
+
+### `replsets.logStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores `mongod` logs of replica set members, mounted at `/data/db/logs`. Starting with version 1.24.0, setting `logStorage` moves `mongod` logs off the data volume. Requires the log collector. See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example    |
+| ---------- | ---------- |
+| string     | `standard` |
+
+### `replsets.logStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores `mongod` logs of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type | Example               |
+| ---------- | --------------------- |
+| array      | `[ "ReadWriteOnce" ]` |
+
+### `replsets.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of replica set members. Required when the `replsets.logStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
 
 ### `replsets.hostAliases.ip`
 
@@ -28180,6 +28571,22 @@ The [Kubernetes Persistent Volume](https://kubernetes.io/docs/concepts/storage/p
 | Value type | Example |
 | ---------- | ------- |
 | string     | `3Gi`   |
+
+### `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of config server replica set members. Required when the `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
+
+### `sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of config server replica set members. Required when the `sharding.configsvrReplSet.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2Gi`   |
 
 ### `sharding.configsvrReplSet.hostAliases.ip`
 

@@ -16,7 +16,7 @@
         <link rel="prev" href="scaling.html">
       
       
-        <link rel="next" href="storage.html">
+        <link rel="next" href="storage-journal-logs.html">
       
       
         
@@ -3416,6 +3416,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -3803,6 +3805,26 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -7444,6 +7466,22 @@ window.addEventListener('afterprint', (event) => {
 <td>1.24.0</td>
 <td>Not supported</td>
 </tr>
+<tr>
+<td>WiredTiger journal</td>
+<td><code>mongod-journal-&lt;statefulset-name&gt;-&lt;N&gt;</code></td>
+<td><code>journalStorage</code> of the replica set, member type or config server replica set. See <a href="storage-journal-logs.html">Use separate volumes for the journal and logs</a></td>
+<td>1.24.0</td>
+<td>1.24.0</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td><code>mongod</code> logs</td>
+<td><code>mongod-logs-&lt;statefulset-name&gt;-&lt;N&gt;</code></td>
+<td><code>logStorage</code> of the replica set, member type or config server replica set</td>
+<td>1.24.0</td>
+<td>1.24.0</td>
+<td>Not supported</td>
+</tr>
 </tbody>
 </table>
 <h3 id="database-data-volumes">Database data volumes<a data-markdown-ignore class="headerlink" href="#database-data-volumes" title="Permanent link">¶</a></h3>
@@ -7678,6 +7716,18 @@ window.addEventListener('afterprint', (event) => {
 <td><code>replsets.&lt;replset-name&gt;.search.storage</code>. See <a href="#search-volumes">Search volumes</a></td>
 <td>The search volume of that replica set or shard</td>
 </tr>
+<tr>
+<td>WiredTiger journal</td>
+<td><code>mongod</code> container, <code>/data/db/journal</code></td>
+<td>The <code>journalStorage</code> of the replica set or member type</td>
+<td>The journal volumes of the replica set or member type</td>
+</tr>
+<tr>
+<td><code>mongod</code> logs</td>
+<td><code>mongod</code> container, <code>/data/db/logs</code></td>
+<td>The <code>logStorage</code> of the replica set or member type</td>
+<td>The log volumes of the replica set or member type</td>
+</tr>
 </tbody>
 </table>
 <h3 id="check-the-resize-status">Check the resize status<a data-markdown-ignore class="headerlink" href="#check-the-resize-status" title="Permanent link">¶</a></h3>
@@ -7752,6 +7802,14 @@ window.addEventListener('afterprint', (event) => {
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].search.storage.persistentVolumeClaim.resources.requests.storage</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.sharding.configsvrReplSet.volumeSpec.persistentVolumeClaim.resources.requests.storage</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.sharding.mongos.logs.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].journalStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].logStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].hidden.journalStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.replsets[].hidden.logStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.spec.sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage</span>
 <span class="w">  </span><span class="nt">syncPolicy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">syncOptions</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RespectIgnoreDifferences=true</span>
@@ -7920,7 +7978,7 @@ kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
       
         <br>
         Created:

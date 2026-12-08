@@ -3418,6 +3418,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3462,6 +3464,26 @@
   
   <span class="md-ellipsis">
     Resize storage
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="storage-journal-logs.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Separate volumes for the journal and logs
   </span>
   
 
@@ -6841,6 +6863,7 @@ window.addEventListener('afterprint', (event) => {
 <li>You need a CSI driver with the Volume Snapshot API and a <code>VolumeSnapshotClass</code>. See <a href="backups-pvc-snapshots.html#requirements">PVC snapshots</a>.</li>
 <li>You still need backup storage: PBM saves the backup metadata there.</li>
 <li>PVC snapshot backups don’t support point-in-time recovery or selective restore.</li>
+<li>If the cluster has a <a href="storage-journal-logs.html">separate journal volume</a>, the backup also takes a snapshot of it, and the cluster you restore to needs <code>journalStorage</code> for the same member types. Separate log volumes aren’t included in the backup.</li>
 </ul>
 <h2 id="backup-and-restore-flow">Backup and restore flow<a data-markdown-ignore class="headerlink" href="#backup-and-restore-flow" title="Permanent link">¶</a></h2>
 <p>PBM treats snapshot backups as type <code>external</code>. For what the Operator and PBM do during backup and restore, see <a href="backups.html#from-pvc-snapshot-external-backup">How backup and restore work</a>.</p>
