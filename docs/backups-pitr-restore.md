@@ -93,6 +93,14 @@ Use this path when you restore into a different Kubernetes environment and there
 
 PBM must know where the backup and oplog live. Define storage in the Restore object, or pre-configure it on the target cluster and reference it by name.
 
+!!! warning "The target cluster needs write access to the source storage"
+
+    For a point-in-time restore, the Operator makes the source storage the target's PBM main storage for the duration of the restore, and PBM resyncs it. During the resync, PBM deletes and re-creates the `.pbm.init` file in the backup path of the source storage. This applies to both ways of defining storage below.
+
+    So the credentials the target cluster uses for the source storage need write access, not only read access. For S3, allow `s3:PutObject` and `s3:DeleteObject` on `.pbm.init` in addition to `s3:ListBucket` and `s3:GetObject`. With read-only credentials, the restore fails with `get backup meta: not found`.
+
+    If the source cluster still runs and writes backups to the same storage, it may briefly see the storage as not initialized while PBM re-creates `.pbm.init`. Restoring a backup without point-in-time recovery needs only read access.
+
 If the target replica set names differ from the source, add `replsetRemapping`. See [Restore to a new cluster with different replica set names](backups-restore.md#with-different-replica-set-names).
 
 ### Storage defined in the Restore object
