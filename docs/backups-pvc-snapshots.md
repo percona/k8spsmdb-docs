@@ -22,11 +22,17 @@ If you already know you want snapshots, go to [Configure PVC snapshots](backups-
         volumesnapshotclasses.snapshot.storage.k8s.iovolumesnapshotcontents.snapshot.storage.k8s.io volumesnapshots.snapshot.storage.k8s.io
         ```
 
-3. At least one `VolumeSnapshotClass` must exist and match the storage class used by your data volumes:
+3. At least one `VolumeSnapshotClass` must exist, and its `driver` must match the `provisioner` of every StorageClass used by the data and journal volumes being snapshotted. This includes the data volumes of all replica sets, the config server replica set and [journal volumes](storage-journal-logs.md) if you use them. Separate log volumes aren't snapshotted and don't need to use this driver. A VolumeSnapshotClass can snapshot only the volumes that its own CSI driver created. For example, the `pd.csi.storage.gke.io` driver can't snapshot volumes of a StorageClass with the in-tree `kubernetes.io/gce-pd` provisioner.
+
+    Compare the drivers and the provisioners. List the StorageClass of each cluster volume, then the provisioners of the StorageClasses and the drivers of the VolumeSnapshotClasses:
 
     ```bash
+    kubectl get pvc -n $NAMESPACE -o custom-columns=NAME:.metadata.name,STORAGECLASS:.spec.storageClassName
+    kubectl get storageclass -o custom-columns=NAME:.metadata.name,PROVISIONER:.provisioner
     kubectl get volumesnapshotclasses
     ```
+
+    If they don't match, the backup fails with `cannot find CSI PersistentVolumeSource`. See [Troubleshoot backups and restores](debug-backup-restore.md#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested).
 
     Refer to the [Add a VolumeSnapshotClass](backups-pvc-setup.md#add-a-volumesnapshotclass) for the steps.
 
