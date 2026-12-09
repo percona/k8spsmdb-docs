@@ -165,10 +165,15 @@ Use this approach if you haven't defined storage in the target cluster's `cr.yam
           s3:
             credentialsSecret: my-cluster-name-backup-s3
             region: us-west-2
+            bucket: S3-BUCKET-NAME
             endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
         ```
 
-        For S3-compatible storage, `destination` has three parts: the `s3://` prefix, the bucket name, and the backup name. For Azure Blob storage, skip the prefix and use your container name as the bucket.
+        For S3-compatible storage, `destination` has the format `s3://<bucket>/<prefix>/<backup-name>`, where `<prefix>` is present only if the source cluster stores backups under a prefix (a folder) in the bucket. Other storage types use other formats, for example `gs://` or `azure://`. The `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster shows the full path, including the prefix.
+
+        !!! note
+
+            The Operator takes only the backup name from `destination`. It connects to the storage using the storage configuration keys. If the backup is stored under a prefix, set the same prefix in the storage configuration, for example `backupSource.s3.prefix`. Otherwise PBM looks for the backup in the bucket root, and the restore doesn't progress or fails. See [Restore from a backup with a prefix in a bucket path](#restore-from-a-backup-with-a-prefix-in-a-bucket-path) and [Troubleshoot backups and restores](debug-backup-restore.md#a-restore-with-backupsource-cant-find-the-backup).
 
 2. Apply the configuration to start the restore:
 
@@ -252,9 +257,9 @@ For point-in-time recovery on a new cluster, see [Restore to a point in time](ba
 
 ## Restore from a backup with a prefix in a bucket path
 
-If you defined a prefix (a folder) in your backup bucket, specify it in the `spec.backupSource` subsection of the restore configuration.
+If you defined a prefix (a folder) in your backup bucket, specify it in the `spec.backupSource` subsection of the restore configuration. The prefix must appear in two places: in the `destination` path and in the storage `prefix` option. Including the prefix only in `destination` is not enough.
 
-For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-example-bucket`, and you want to restore the logical backup `2025-05-19T07:23:46Z`. The pull path to this backup is `"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"`. Your restore configuration looks like this:
+For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-example-bucket`, and you want to restore the logical backup `2025-05-19T07:23:46Z`. The full path to this backup is `"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"`. Your restore configuration looks like this:
 
 === "Storage defined in a Restore object" 
 
@@ -271,7 +276,7 @@ For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-e
         s3:
           credentialsSecret: my-cluster-name-backup-s3
           region: us-east-1
-          bucket: backup-testing
+          bucket: my-example-bucket
           prefix: my-prefix
     ```
 
