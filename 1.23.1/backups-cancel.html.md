@@ -18,7 +18,7 @@ You cancel on-demand and scheduled backups in the same way. Read [How cancellati
 ## Before you start
 
 - The Operator is version 1.24.0 or later.
-- The backup isn’t finished. Its status is empty, `waiting`, `requested` or `running`. The annotation has no effect on a `ready`, `error` or `canceled` backup.
+- The backup isn’t finished. Its status is empty, `waiting`, `requested` or `running`. The annotation has no effect on a `ready`, `error` or `canceled` backup. If a PVC snapshot backup is in the `error` state and `pbm status` still shows it as running, cancel it in PBM instead. See [A PVC snapshot backup fails with `cannot find CSI PersistentVolumeSource`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested).
 
 Export your namespace. Replace `<namespace>` with your value:
 

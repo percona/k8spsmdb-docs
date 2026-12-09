@@ -161,6 +161,73 @@ You can also run PBM diagnostics inside the container. See [Exec into the contai
 1. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
 1. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-ondemand.md).
 
+### A PVC snapshot backup fails with `cannot find CSI PersistentVolumeSource` and new backups stay `requested`
+
+**Symptom:** a PVC snapshot backup stays in the `running` state for about 5 minutes and then goes to the `error` state. Its `status.error` shows:
+
+```text
+reconcile snapshots: snapshot error: Failed to create snapshot content with error cannot find CSI PersistentVolumeSource for volume pvc-<uid>
+```
+
+`pvc-<uid>` is the name of a PersistentVolume. To find its PVC, run `kubectl get pv pvc-<uid> -o jsonpath='{.spec.claimRef.name}'`.
+
+The next backup you start stays in the `requested` state and never starts. Backups after it, including scheduled and logical backups, stay in the `waiting` state with the `BackupLease` reason. The `pbm status` output still shows the failed backup as running:
+
+```text
+Currently running:
+==================
+Snapshot backup "2026-12-04T16:45:35Z", started at 2026-12-04T16:45:35Z. Status: copyReady. [op id: 6b12ee2feaf2c4a09c171a26]
+```
+
+**Cause:** one of the cluster volumes uses a StorageClass whose `provisioner` the VolumeSnapshotClass driver doesn’t support. This can be a data volume or a [journal volume](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md). For example, the in-tree `kubernetes.io/gce-pd` provisioner with the `pd.csi.storage.gke.io` driver. Kubernetes can’t create the snapshot. The Operator marks the backup `error`, but doesn’t stop it in Percona Backup for MongoDB (PBM). PBM keeps the backup open and holds its lock, so it rejects all later backups.
+
+The `percona.com/cancel-backup` annotation doesn’t help here, because it has no effect on a backup in the `error` state.
+
+**Fix:**
+
+1. Check that PBM still runs the failed backup. Use the `backup-agent` container of any database Pod of the cluster:
+
+   ```bash
+   kubectl exec <pod-name> -n $NAMESPACE -c backup-agent -- pbm status
+   ```
+
+1. Cancel the backup in PBM:
+
+   ```bash
+   kubectl exec <pod-name> -n $NAMESPACE -c backup-agent -- pbm cancel-backup
+   ```
+
+   The command prints `Backup cancellation has started` even if no backup runs.
+
+1. Run `pbm status` again and check that the `Currently running` section shows `(none)`. PBM lists the canceled backup with the `canceled` status.
+
+1. If the cluster has scheduled PVC snapshot backups, set `enabled: false` for these tasks in `backup.tasks` and apply the Custom Resource. Otherwise, new scheduled backups fail in the same way until you fix the mismatch.
+
+1. Delete all Backup objects in the `waiting` state first and wait until they are gone. Then delete the Backup object in the `requested` state.
+
+   ```bash
+   kubectl get psmdb-backup -n $NAMESPACE
+   kubectl delete psmdb-backup <backup-name> -n $NAMESPACE
+   ```
+
+   Deleting a backup in the `requested` state takes about 2 minutes.
+
+1. Delete the failed Backup object and its VolumeSnapshot objects. The Operator doesn’t delete the snapshots of a failed backup, and some of them can be ready snapshots that use storage. The snapshot names start with the backup name:
+
+   ```bash
+   kubectl delete psmdb-backup <failed-backup-name> -n $NAMESPACE
+   kubectl get volumesnapshot -n $NAMESPACE | grep <failed-backup-name>
+   kubectl delete volumesnapshot <snapshot-name> -n $NAMESPACE
+   ```
+
+1. Fix the mismatch before you start a new snapshot backup. See [PVC snapshot requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements). You can’t change the StorageClass of an existing volume.
+
+1. If the StorageClass `provisioner` is a CSI driver that supports snapshots, create a VolumeSnapshotClass with this driver and use it in `volumeSnapshotClass` of your backups. See [Add a VolumeSnapshotClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-setup.md#add-a-volumesnapshotclass).
+
+1. If the volume uses an in-tree provisioner such as `kubernetes.io/gce-pd`, creating a VolumeSnapshotClass isn’t sufficient: migrate the data to snapshot-capable CSI-backed PVCs before retrying snapshot backups, for example by [restoring a logical or physical backup on a new cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-on-a-new-cluster) configured with suitable storage. Until then, keep scheduled PVC snapshot backups disabled and use logical or physical backups instead.
+
+1. Start a new backup and turn the scheduled tasks back on if you turned them off. See [Use PVC snapshots for backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-usage.md).
+
 ## Restores
 
 ### Check restore status

@@ -18615,7 +18615,7 @@ backup1   my-cluster-name   s3-us-west   s3://my-bucket/2025-09-23T10:34:59Z   l
 <h2 aria-level="5" id="backups-cancel-before-you-start">Before you start<a class="headerlink" href="#backups-cancel-before-you-start" title="Permanent link">¶</a></h2>
 <ul>
 <li>The Operator is version 1.24.0 or later.</li>
-<li>The backup isn’t finished. Its status is empty, <code>waiting</code>, <code>requested</code> or <code>running</code>. The annotation has no effect on a <code>ready</code>, <code>error</code> or <code>canceled</code> backup.</li>
+<li>The backup isn’t finished. Its status is empty, <code>waiting</code>, <code>requested</code> or <code>running</code>. The annotation has no effect on a <code>ready</code>, <code>error</code> or <code>canceled</code> backup. If a PVC snapshot backup is in the <code>error</code> state and <code>pbm status</code> still shows it as running, cancel it in PBM instead. See <a href="#debug-backup-restore-a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">A PVC snapshot backup fails with <code>cannot find CSI PersistentVolumeSource</code></a>.</li>
 </ul>
 <p>Export your namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
 <div class="language-bash highlight" id="backups-cancel-__highlight_1"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
@@ -18738,9 +18738,13 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>volumesnapshot<sp
 </details>
 </li>
 <li>
-<p>At least one <code>VolumeSnapshotClass</code> must exist and match the storage class used by your data volumes:</p>
-<div class="language-bash highlight" id="backups-pvc-snapshots-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
+<p>At least one <code>VolumeSnapshotClass</code> must exist, and its <code>driver</code> must match the <code>provisioner</code> of every StorageClass used by the data and journal volumes being snapshotted. This includes the data volumes of all replica sets, the config server replica set and <a href="#storage-journal-logs">journal volumes</a> if you use them. Separate log volumes aren’t snapshotted and don’t need to use this driver. A VolumeSnapshotClass can snapshot only the volumes that its own CSI driver created. For example, the <code>pd.csi.storage.gke.io</code> driver can’t snapshot volumes of a StorageClass with the in-tree <code>kubernetes.io/gce-pd</code> provisioner.</p>
+<p>Compare the drivers and the provisioners. List the StorageClass of each cluster volume, then the provisioners of the StorageClasses and the drivers of the VolumeSnapshotClasses:</p>
+<div class="language-bash highlight" id="backups-pvc-snapshots-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,STORAGECLASS:.spec.storageClassName
+kubectl<span class="w"> </span>get<span class="w"> </span>storageclass<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,PROVISIONER:.provisioner
+kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
 </code></pre></div>
+<p>If they don’t match, the backup fails with <code>cannot find CSI PersistentVolumeSource</code>. See <a href="#debug-backup-restore-a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">Troubleshoot backups and restores</a>.</p>
 <p>Refer to the <a href="#backups-pvc-setup-add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a> for the steps.</p>
 </li>
 <li>
@@ -18792,7 +18796,7 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>volumesnapshot<sp
 </details>
 </li>
 <li>
-<p>At least one VolumeSnapshotClass must exist and be compatible with the storage class used by your MongoDB data volumes. Check it with:</p>
+<p>At least one VolumeSnapshotClass must exist, and its <code>driver</code> must match the <code>provisioner</code> of every StorageClass that the cluster volumes use, including <a href="#storage-journal-logs">journal volumes</a> if you use them. See <a href="#backups-pvc-snapshots-requirements">PVC snapshot requirements</a> to compare them. Check that a VolumeSnapshotClass exists:</p>
 <div class="language-bash highlight" id="backups-pvc-setup-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
 </code></pre></div>
 <p>If you don’t have one, you can add it yourself. Refer to the <a href="#backups-pvc-setup-add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a> section.</p>
@@ -19288,6 +19292,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> <
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Backup fails with <code>cannot find CSI PersistentVolumeSource</code>, and new backups stay <code>requested</code> or <code>waiting</code></td>
+<td>The VolumeSnapshotClass driver doesn’t match a StorageClass provisioner, and PBM keeps the failed backup open. See <a href="#debug-backup-restore-a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">Troubleshoot backups and restores</a></td>
+</tr>
 <tr>
 <td>Restore stuck in <code>requested</code></td>
 <td>PBM restore status: <code>pbm describe-restore</code> in a database Pod; nodes must reach <code>copyReady</code></td>
@@ -22395,7 +22403,7 @@ kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w">
 </code></pre></div>
 </li>
 <li>
-<p>Edit the Custom Resource, and configure logs and / or journal storages as in <a href="#storage-journal-logs-configure-separate-volumes">Configure separate volumes</a>. </p>
+<p>Edit the Custom Resource, and configure logs and / or journal storages as in <a href="#storage-journal-logs-configure-separate-volumes-for-a-new-cluster">Configure separate volumes</a>. </p>
 </li>
 <li>
 <p>Apply the Custom Resource.</p>
@@ -22480,7 +22488,7 @@ journal migrated to /mnt/journal
 <ul>
 <li><strong>Physical backups</strong> include the journal, and a physical restore restores it to the journal volume. Log volumes keep their content.</li>
 <li>
-<p><strong>PVC snapshot backups</strong> also take a snapshot of the journal volume, named <code>&lt;snapshot-name&gt;-journal</code>. The backup status lists it in <code>status.snapshots[].journalSnapshotName</code>. The StorageClass of the journal volume must use the same CSI driver in its <code>provisioner</code> field, as the data volume and the VolumeSnapshotClass. To restore such a backup, the target cluster must have <code>journalStorage</code> for the same member types. See <a href="#backups-pvc-snapshots">PVC snapshots</a>.</p>
+<p><strong>PVC snapshot backups</strong> also take a snapshot of the journal volume, named <code>&lt;snapshot-name&gt;-journal</code>. The backup status lists it in <code>status.snapshots[].journalSnapshotName</code>. The provisioner of the journal volume’s StorageClass must be the same CSI driver as for the data volume and the VolumeSnapshotClass. Otherwise, the snapshot backup fails. To restore such a backup, the target cluster must have <code>journalStorage</code> for the same member types. To check the drivers, see <a href="#backups-pvc-snapshots-requirements">PVC snapshot requirements</a>.</p>
 <p>Log volumes aren’t snapshotted. </p>
 </li>
 <li>
@@ -32666,29 +32674,85 @@ Status:
 <li>Remove <code>backup.configuration.backupOptions.priority</code> from the Custom Resource and apply it.</li>
 <li>Start a new chain with an <code>incremental-base</code> backup. See <a href="#backups-ondemand">Make an on-demand backup</a>.</li>
 </ol>
+<h3 aria-level="4" id="debug-backup-restore-a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">A PVC snapshot backup fails with <code>cannot find CSI PersistentVolumeSource</code> and new backups stay <code>requested</code><a class="headerlink" href="#debug-backup-restore-a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> a PVC snapshot backup stays in the <code>running</code> state for about 5 minutes and then goes to the <code>error</code> state. Its <code>status.error</code> shows:</p>
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_14"><pre><span></span><code>reconcile snapshots: snapshot error: Failed to create snapshot content with error cannot find CSI PersistentVolumeSource for volume pvc-&lt;uid&gt;
+</code></pre></div>
+<p><code>pvc-&lt;uid&gt;</code> is the name of a PersistentVolume. To find its PVC, run <code>kubectl get pv pvc-&lt;uid&gt; -o jsonpath='{.spec.claimRef.name}'</code>.</p>
+<p>The next backup you start stays in the <code>requested</code> state and never starts. Backups after it, including scheduled and logical backups, stay in the <code>waiting</code> state with the <code>BackupLease</code> reason. The <code>pbm status</code> output still shows the failed backup as running:</p>
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_15"><pre><span></span><code>Currently running:
+==================
+Snapshot backup "2026-12-04T16:45:35Z", started at 2026-12-04T16:45:35Z. Status: copyReady. [op id: 6b12ee2feaf2c4a09c171a26]
+</code></pre></div>
+<p><strong>Cause:</strong> one of the cluster volumes uses a StorageClass whose <code>provisioner</code> the VolumeSnapshotClass driver doesn’t support. This can be a data volume or a <a href="#storage-journal-logs">journal volume</a>. For example, the in-tree <code>kubernetes.io/gce-pd</code> provisioner with the <code>pd.csi.storage.gke.io</code> driver. Kubernetes can’t create the snapshot. The Operator marks the backup <code>error</code>, but doesn’t stop it in Percona Backup for MongoDB (PBM). PBM keeps the backup open and holds its lock, so it rejects all later backups. </p>
+<p>The <code>percona.com/cancel-backup</code> annotation doesn’t help here, because it has no effect on a backup in the <code>error</code> state.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Check that PBM still runs the failed backup. Use the <code>backup-agent</code> container of any database Pod of the cluster:</p>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_16"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>pbm<span class="w"> </span>status
+</code></pre></div>
+</li>
+<li>
+<p>Cancel the backup in PBM:</p>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>pbm<span class="w"> </span>cancel-backup
+</code></pre></div>
+<p>The command prints <code>Backup cancellation has started</code> even if no backup runs.</p>
+</li>
+<li>
+<p>Run <code>pbm status</code> again and check that the <code>Currently running</code> section shows <code>(none)</code>. PBM lists the canceled backup with the <code>canceled</code> status.</p>
+</li>
+<li>If the cluster has scheduled PVC snapshot backups, set <code>enabled: false</code> for these tasks in <code>backup.tasks</code> and apply the Custom Resource. Otherwise, new scheduled backups fail in the same way until you fix the mismatch.</li>
+<li>
+<p>Delete all Backup objects in the <code>waiting</code> state first and wait until they are gone. Then delete the Backup object in the <code>requested</code> state.</p>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p>Deleting a backup in the <code>requested</code> state takes about 2 minutes.</p>
+</li>
+<li>
+<p>Delete the failed Backup object and its VolumeSnapshot objects. The Operator doesn’t delete the snapshots of a failed backup, and some of them can be ready snapshots that use storage. The snapshot names start with the backup name:</p>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;failed-backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshot<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>&lt;failed-backup-name&gt;
+kubectl<span class="w"> </span>delete<span class="w"> </span>volumesnapshot<span class="w"> </span>&lt;snapshot-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Fix the mismatch before you start a new snapshot backup. See <a href="#backups-pvc-snapshots-requirements">PVC snapshot requirements</a>. You can’t change the StorageClass of an existing volume. </p>
+</li>
+<li>
+<p>If the StorageClass <code>provisioner</code> is a CSI driver that supports snapshots, create a VolumeSnapshotClass with this driver and use it in <code>volumeSnapshotClass</code> of your backups. See <a href="#backups-pvc-setup-add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a>.</p>
+</li>
+<li>
+<p>If the volume uses an in-tree provisioner such as <code>kubernetes.io/gce-pd</code>, creating a VolumeSnapshotClass isn’t sufficient: migrate the data to snapshot-capable CSI-backed PVCs before retrying snapshot backups, for example by <a href="#backups-restore-restore-on-a-new-cluster">restoring a logical or physical backup on a new cluster</a> configured with suitable storage. Until then, keep scheduled PVC snapshot backups disabled and use logical or physical backups instead.</p>
+</li>
+<li>
+<p>Start a new backup and turn the scheduled tasks back on if you turned them off. See <a href="#backups-pvc-usage">Use PVC snapshots for backups and restores</a>.</p>
+</li>
+</ol>
 <h2 aria-level="3" id="debug-backup-restore-restores">Restores<a class="headerlink" href="#debug-backup-restore-restores" title="Permanent link">¶</a></h2>
 <h3 aria-level="4" id="debug-backup-restore-check-restore-status">Check restore status<a class="headerlink" href="#debug-backup-restore-check-restore-status" title="Permanent link">¶</a></h3>
 <p>To check the status of restore operations, run:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_14"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_20"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>This shows all restore objects with their current state. A successful restore has the <code>ready</code> status.</p>
 <details class="example">
 <summary>Example output</summary>
-<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_15"><pre><span></span><code>NAME       CLUSTER           STATUS    AGE
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_21"><pre><span></span><code>NAME       CLUSTER           STATUS    AGE
 restore1   my-cluster-name   error     5m56s
 restore2   my-cluster-name   ready     5m37s
 </code></pre></div>
 </details>
 <h3 aria-level="4" id="debug-backup-restore-check-restore-error-details">Check restore error details<a class="headerlink" href="#debug-backup-restore-check-restore-error-details" title="Permanent link">¶</a></h3>
 <p>When a restore fails, use the <code>kubectl describe</code> command or inspect the full object:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_16"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_22"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_23"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>yaml
 </code></pre></div>
 <p>The <code>Status</code> section contains the <code>State</code> and <code>Error</code> fields that explain why the restore failed.</p>
 <details class="example">
 <summary>Example error output</summary>
-<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_18"><pre><span></span><code>Name:         restore1
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_24"><pre><span></span><code>Name:         restore1
 Namespace:    default
 ...
 Status:
@@ -32707,14 +32771,14 @@ Status:
 <p>How you view restore logs depends on the restore type.</p>
 <h4 aria-level="5" id="debug-backup-restore-logical-restore">Logical restore<a class="headerlink" href="#debug-backup-restore-logical-restore" title="Permanent link">¶</a></h4>
 <p>For a logical restore, PBM runs in the <code>backup-agent</code> sidecar. Check logs from a replica set Pod:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_25"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <h4 aria-level="5" id="debug-backup-restore-physical-restore">Physical restore<a class="headerlink" href="#debug-backup-restore-physical-restore" title="Permanent link">¶</a></h4>
 <p>For a physical restore, the Operator moves PBM into the <code>mongod</code> container and removes the <code>backup-agent</code> sidecar for the duration of the restore. Check <code>mongod</code> logs:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_20"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_26"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>pod/&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>PBM also stores logs for the latest restore under <code>/data/db/pbm-restore-logs</code> inside the data directory. You can inspect them by executing into the <code>mongod</code> container:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_21"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/data/db/pbm-restore-logs
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_27"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/data/db/pbm-restore-logs
 </code></pre></div>
 <p>PBM keeps only the latest restore logs because it cleans up the data directory during the process.</p>
 <h3 aria-level="4" id="debug-backup-restore-a-restore-with-backupsource-cant-find-the-backup">A restore with <code>backupSource</code> can’t find the backup<a class="headerlink" href="#debug-backup-restore-a-restore-with-backupsource-cant-find-the-backup" title="Permanent link">¶</a></h3>
@@ -32722,12 +32786,12 @@ Status:
 <ul>
 <li>
 <p>The restore doesn’t progress, and the Operator log repeats this message:</p>
-<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_22"><pre><span></span><code>backup not found in PBM metadata. we need to resync...
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_28"><pre><span></span><code>backup not found in PBM metadata. we need to resync...
 </code></pre></div>
 </li>
 <li>
 <p>The restore goes to the <code>error</code> state with an error like this (S3-compatible storage):</p>
-<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_23"><pre><span></span><code>failed to validate restore: failed to validate backup: validate backup in storage: get backup metadata from storage: get from store: get file stat: ...
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_29"><pre><span></span><code>failed to validate restore: failed to validate backup: validate backup in storage: get backup metadata from storage: get from store: get file stat: ...
 </code></pre></div>
 </li>
 </ul>
@@ -32741,7 +32805,7 @@ Status:
 <h3 aria-level="4" id="debug-backup-restore-all-pods-terminate-when-a-physical-or-snapshot-restore-starts">All Pods terminate when a physical or snapshot restore starts<a class="headerlink" href="#debug-backup-restore-all-pods-terminate-when-a-physical-or-snapshot-restore-starts" title="Permanent link">¶</a></h3>
 <p>Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the <code>mongos</code> and arbiter Pods. This is expected, and you don’t need to take any action. See <a href="#backups-restore-downtime-to-expect">Downtime to expect</a>.</p>
 <p>To watch the restore, run:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_24"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_30"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <h3 aria-level="4" id="debug-backup-restore-restore-stays-in-the-waiting-state">Restore stays in the <code>waiting</code> state<a class="headerlink" href="#debug-backup-restore-restore-stays-in-the-waiting-state" title="Permanent link">¶</a></h3>
 <p>A physical or PVC snapshot restore can stay in the <code>waiting</code> state while <code>status.error</code> remains empty. This happens when at least one replica set member is not ready, for example because its Pod can’t be scheduled. The Operator has no timeout for this wait. If only one member is down, the Operator has already stopped the healthy members.</p>
@@ -32750,12 +32814,12 @@ Status:
 <ol>
 <li>
 <p>Check the Operator log for the waiting message:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_25"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/&lt;operator-deployment-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_31"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/&lt;operator-deployment-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Find the Pods that are not ready and check why:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_26"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_32"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
@@ -32774,13 +32838,13 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w
 <ol>
 <li>
 <p>Identify the affected Pod and its PVC:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_27"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_33"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Delete the PVC and the Pod. For example, for the <code>my-cluster-name-rs0-2</code> Pod:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_28"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_34"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>

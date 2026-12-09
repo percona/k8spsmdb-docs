@@ -7080,7 +7080,7 @@ window.addEventListener('afterprint', (event) => {
 <h2 id="before-you-start">Before you start<a data-markdown-ignore class="headerlink" href="#before-you-start" title="Permanent link">¶</a></h2>
 <ul>
 <li>The Operator is version 1.24.0 or later.</li>
-<li>The backup isn’t finished. Its status is empty, <code>waiting</code>, <code>requested</code> or <code>running</code>. The annotation has no effect on a <code>ready</code>, <code>error</code> or <code>canceled</code> backup.</li>
+<li>The backup isn’t finished. Its status is empty, <code>waiting</code>, <code>requested</code> or <code>running</code>. The annotation has no effect on a <code>ready</code>, <code>error</code> or <code>canceled</code> backup. If a PVC snapshot backup is in the <code>error</code> state and <code>pbm status</code> still shows it as running, cancel it in PBM instead. See <a href="debug-backup-restore.html#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">A PVC snapshot backup fails with <code>cannot find CSI PersistentVolumeSource</code></a>.</li>
 </ul>
 <p>Export your namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
 <div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
@@ -7189,7 +7189,7 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>volumesnapshot<sp
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 25, 2026 11:05:00 UTC">November 25, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
       
         <br>
         Created:

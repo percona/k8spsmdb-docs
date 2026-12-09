@@ -5127,6 +5127,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A PVC snapshot backup fails with cannot find CSI PersistentVolumeSource and new backups stay requested
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7010,6 +7021,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A PVC snapshot backup fails with cannot find CSI PersistentVolumeSource and new backups stay requested
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7367,6 +7389,62 @@ Status:
 <li>Remove <code>backup.configuration.backupOptions.priority</code> from the Custom Resource and apply it.</li>
 <li>Start a new chain with an <code>incremental-base</code> backup. See <a href="backups-ondemand.html">Make an on-demand backup</a>.</li>
 </ol>
+<h3 id="a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">A PVC snapshot backup fails with <code>cannot find CSI PersistentVolumeSource</code> and new backups stay <code>requested</code><a data-markdown-ignore class="headerlink" href="#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> a PVC snapshot backup stays in the <code>running</code> state for about 5 minutes and then goes to the <code>error</code> state. Its <code>status.error</code> shows:</p>
+<div class="language-text no-copy highlight"><pre><span></span><code>reconcile snapshots: snapshot error: Failed to create snapshot content with error cannot find CSI PersistentVolumeSource for volume pvc-&lt;uid&gt;
+</code></pre></div>
+<p><code>pvc-&lt;uid&gt;</code> is the name of a PersistentVolume. To find its PVC, run <code>kubectl get pv pvc-&lt;uid&gt; -o jsonpath='{.spec.claimRef.name}'</code>.</p>
+<p>The next backup you start stays in the <code>requested</code> state and never starts. Backups after it, including scheduled and logical backups, stay in the <code>waiting</code> state with the <code>BackupLease</code> reason. The <code>pbm status</code> output still shows the failed backup as running:</p>
+<div class="language-text no-copy highlight"><pre><span></span><code>Currently running:
+==================
+Snapshot backup "2026-12-04T16:45:35Z", started at 2026-12-04T16:45:35Z. Status: copyReady. [op id: 6b12ee2feaf2c4a09c171a26]
+</code></pre></div>
+<p><strong>Cause:</strong> one of the cluster volumes uses a StorageClass whose <code>provisioner</code> the VolumeSnapshotClass driver doesn’t support. This can be a data volume or a <a href="storage-journal-logs.html">journal volume</a>. For example, the in-tree <code>kubernetes.io/gce-pd</code> provisioner with the <code>pd.csi.storage.gke.io</code> driver. Kubernetes can’t create the snapshot. The Operator marks the backup <code>error</code>, but doesn’t stop it in Percona Backup for MongoDB (PBM). PBM keeps the backup open and holds its lock, so it rejects all later backups. </p>
+<p>The <code>percona.com/cancel-backup</code> annotation doesn’t help here, because it has no effect on a backup in the <code>error</code> state.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Check that PBM still runs the failed backup. Use the <code>backup-agent</code> container of any database Pod of the cluster:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>pbm<span class="w"> </span>status
+</code></pre></div>
+</li>
+<li>
+<p>Cancel the backup in PBM:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-c<span class="w"> </span>backup-agent<span class="w"> </span>--<span class="w"> </span>pbm<span class="w"> </span>cancel-backup
+</code></pre></div>
+<p>The command prints <code>Backup cancellation has started</code> even if no backup runs.</p>
+</li>
+<li>
+<p>Run <code>pbm status</code> again and check that the <code>Currently running</code> section shows <code>(none)</code>. PBM lists the canceled backup with the <code>canceled</code> status.</p>
+</li>
+<li>If the cluster has scheduled PVC snapshot backups, set <code>enabled: false</code> for these tasks in <code>backup.tasks</code> and apply the Custom Resource. Otherwise, new scheduled backups fail in the same way until you fix the mismatch.</li>
+<li>
+<p>Delete all Backup objects in the <code>waiting</code> state first and wait until they are gone. Then delete the Backup object in the <code>requested</code> state.</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p>Deleting a backup in the <code>requested</code> state takes about 2 minutes.</p>
+</li>
+<li>
+<p>Delete the failed Backup object and its VolumeSnapshot objects. The Operator doesn’t delete the snapshots of a failed backup, and some of them can be ready snapshots that use storage. The snapshot names start with the backup name:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-backup<span class="w"> </span>&lt;failed-backup-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshot<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>&lt;failed-backup-name&gt;
+kubectl<span class="w"> </span>delete<span class="w"> </span>volumesnapshot<span class="w"> </span>&lt;snapshot-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Fix the mismatch before you start a new snapshot backup. See <a href="backups-pvc-snapshots.html#requirements">PVC snapshot requirements</a>. You can’t change the StorageClass of an existing volume. </p>
+</li>
+<li>
+<p>If the StorageClass <code>provisioner</code> is a CSI driver that supports snapshots, create a VolumeSnapshotClass with this driver and use it in <code>volumeSnapshotClass</code> of your backups. See <a href="backups-pvc-setup.html#add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a>.</p>
+</li>
+<li>
+<p>If the volume uses an in-tree provisioner such as <code>kubernetes.io/gce-pd</code>, creating a VolumeSnapshotClass isn’t sufficient: migrate the data to snapshot-capable CSI-backed PVCs before retrying snapshot backups, for example by <a href="backups-restore.html#restore-on-a-new-cluster">restoring a logical or physical backup on a new cluster</a> configured with suitable storage. Until then, keep scheduled PVC snapshot backups disabled and use logical or physical backups instead.</p>
+</li>
+<li>
+<p>Start a new backup and turn the scheduled tasks back on if you turned them off. See <a href="backups-pvc-usage.html">Use PVC snapshots for backups and restores</a>.</p>
+</li>
+</ol>
 <h2 id="restores">Restores<a data-markdown-ignore class="headerlink" href="#restores" title="Permanent link">¶</a></h2>
 <h3 id="check-restore-status">Check restore status<a data-markdown-ignore class="headerlink" href="#check-restore-status" title="Permanent link">¶</a></h3>
 <p>To check the status of restore operations, run:</p>
@@ -7495,7 +7573,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:35:58 UTC">December 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
       
         <br>
         Created:

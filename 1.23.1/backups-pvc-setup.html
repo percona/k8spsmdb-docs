@@ -7008,7 +7008,7 @@ window.addEventListener('afterprint', (event) => {
 </details>
 </li>
 <li>
-<p>At least one VolumeSnapshotClass must exist and be compatible with the storage class used by your MongoDB data volumes. Check it with:</p>
+<p>At least one VolumeSnapshotClass must exist, and its <code>driver</code> must match the <code>provisioner</code> of every StorageClass that the cluster volumes use, including <a href="storage-journal-logs.html">journal volumes</a> if you use them. See <a href="backups-pvc-snapshots.html#requirements">PVC snapshot requirements</a> to compare them. Check that a VolumeSnapshotClass exists:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
 </code></pre></div>
 <p>If you don’t have one, you can add it yourself. Refer to the <a href="#add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a> section.</p>
@@ -7188,7 +7188,7 @@ not match the one behind the volumes.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 3, 2026 08:29:17 UTC">September 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
       
         <br>
         Created:

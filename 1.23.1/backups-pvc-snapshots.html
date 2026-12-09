@@ -6849,9 +6849,13 @@ window.addEventListener('afterprint', (event) => {
 </details>
 </li>
 <li>
-<p>At least one <code>VolumeSnapshotClass</code> must exist and match the storage class used by your data volumes:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
+<p>At least one <code>VolumeSnapshotClass</code> must exist, and its <code>driver</code> must match the <code>provisioner</code> of every StorageClass used by the data and journal volumes being snapshotted. This includes the data volumes of all replica sets, the config server replica set and <a href="storage-journal-logs.html">journal volumes</a> if you use them. Separate log volumes aren’t snapshotted and don’t need to use this driver. A VolumeSnapshotClass can snapshot only the volumes that its own CSI driver created. For example, the <code>pd.csi.storage.gke.io</code> driver can’t snapshot volumes of a StorageClass with the in-tree <code>kubernetes.io/gce-pd</code> provisioner.</p>
+<p>Compare the drivers and the provisioners. List the StorageClass of each cluster volume, then the provisioners of the StorageClasses and the drivers of the VolumeSnapshotClasses:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,STORAGECLASS:.spec.storageClassName
+kubectl<span class="w"> </span>get<span class="w"> </span>storageclass<span class="w"> </span>-o<span class="w"> </span>custom-columns<span class="o">=</span>NAME:.metadata.name,PROVISIONER:.provisioner
+kubectl<span class="w"> </span>get<span class="w"> </span>volumesnapshotclasses
 </code></pre></div>
+<p>If they don’t match, the backup fails with <code>cannot find CSI PersistentVolumeSource</code>. See <a href="debug-backup-restore.html#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">Troubleshoot backups and restores</a>.</p>
 <p>Refer to the <a href="backups-pvc-setup.html#add-a-volumesnapshotclass">Add a VolumeSnapshotClass</a> for the steps.</p>
 </li>
 <li>
@@ -6877,7 +6881,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 11:08:44 UTC">December 7, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
       
         <br>
         Created:

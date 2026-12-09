@@ -7343,6 +7343,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> <
 </thead>
 <tbody>
 <tr>
+<td>Backup fails with <code>cannot find CSI PersistentVolumeSource</code>, and new backups stay <code>requested</code> or <code>waiting</code></td>
+<td>The VolumeSnapshotClass driver doesn’t match a StorageClass provisioner, and PBM keeps the failed backup open. See <a href="debug-backup-restore.html#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested">Troubleshoot backups and restores</a></td>
+</tr>
+<tr>
 <td>Restore stuck in <code>requested</code></td>
 <td>PBM restore status: <code>pbm describe-restore</code> in a database Pod; nodes must reach <code>copyReady</code></td>
 </tr>
@@ -7366,7 +7370,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> <
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 3, 2026 08:29:17 UTC">September 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
       
         <br>
         Created:

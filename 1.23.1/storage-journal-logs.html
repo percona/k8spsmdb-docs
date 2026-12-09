@@ -7349,7 +7349,7 @@ window.addEventListener('afterprint', (event) => {
 </code></pre></div>
 </li>
 <li>
-<p>Edit the Custom Resource, and configure logs and / or journal storages as in <a href="#configure-separate-volumes">Configure separate volumes</a>. </p>
+<p>Edit the Custom Resource, and configure logs and / or journal storages as in <a href="#configure-separate-volumes-for-a-new-cluster">Configure separate volumes</a>. </p>
 </li>
 <li>
 <p>Apply the Custom Resource.</p>
@@ -7434,7 +7434,7 @@ journal migrated to /mnt/journal
 <ul>
 <li><strong>Physical backups</strong> include the journal, and a physical restore restores it to the journal volume. Log volumes keep their content.</li>
 <li>
-<p><strong>PVC snapshot backups</strong> also take a snapshot of the journal volume, named <code>&lt;snapshot-name&gt;-journal</code>. The backup status lists it in <code>status.snapshots[].journalSnapshotName</code>. The StorageClass of the journal volume must use the same CSI driver in its <code>provisioner</code> field, as the data volume and the VolumeSnapshotClass. To restore such a backup, the target cluster must have <code>journalStorage</code> for the same member types. See <a href="backups-pvc-snapshots.html">PVC snapshots</a>.</p>
+<p><strong>PVC snapshot backups</strong> also take a snapshot of the journal volume, named <code>&lt;snapshot-name&gt;-journal</code>. The backup status lists it in <code>status.snapshots[].journalSnapshotName</code>. The provisioner of the journal volume’s StorageClass must be the same CSI driver as for the data volume and the VolumeSnapshotClass. Otherwise, the snapshot backup fails. To restore such a backup, the target cluster must have <code>journalStorage</code> for the same member types. To check the drivers, see <a href="backups-pvc-snapshots.html#requirements">PVC snapshot requirements</a>.</p>
 <p>Log volumes aren’t snapshotted. </p>
 </li>
 <li>
@@ -7512,7 +7512,7 @@ journal migrated to /mnt/journal
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
       
         <br>
         Created:

@@ -92,7 +92,7 @@ For a new cluster, apply the file. The Pods start with all three volumes.
    kubectl patch psmdb <cluster-name> -n <namespace> --type=merge -p '{"spec":{"updateStrategy":"SmartUpdate"}}'
    ```
 
-1. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes).
+1. Edit the Custom Resource, and configure logs and / or journal storages as in [Configure separate volumes](#configure-separate-volumes-for-a-new-cluster).
 
 1. Apply the Custom Resource.
 
@@ -196,7 +196,7 @@ To turn off the log collector, remove `logStorage` first. The Operator rejects a
 
 - **Physical backups** include the journal, and a physical restore restores it to the journal volume. Log volumes keep their content.
 
-- **PVC snapshot backups** also take a snapshot of the journal volume, named `<snapshot-name>-journal`. The backup status lists it in `status.snapshots[].journalSnapshotName`. The StorageClass of the journal volume must use the same CSI driver in its `provisioner` field, as the data volume and the VolumeSnapshotClass. To restore such a backup, the target cluster must have `journalStorage` for the same member types. See [PVC snapshots](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md).
+- **PVC snapshot backups** also take a snapshot of the journal volume, named `<snapshot-name>-journal`. The backup status lists it in `status.snapshots[].journalSnapshotName`. The provisioner of the journal volume’s StorageClass must be the same CSI driver as for the data volume and the VolumeSnapshotClass. Otherwise, the snapshot backup fails. To restore such a backup, the target cluster must have `journalStorage` for the same member types. To check the drivers, see [PVC snapshot requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements).
 
   Log volumes aren’t snapshotted.
 

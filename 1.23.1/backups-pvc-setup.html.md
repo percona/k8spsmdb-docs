@@ -38,7 +38,7 @@ Your environment must satisfy the following before PVC snapshots work at all:
    volumesnapshotclasses.snapshot.storage.k8s.io
    ```
 
-1. At least one VolumeSnapshotClass must exist and be compatible with the storage class used by your MongoDB data volumes. Check it with:
+1. At least one VolumeSnapshotClass must exist, and its `driver` must match the `provisioner` of every StorageClass that the cluster volumes use, including [journal volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md) if you use them. See [PVC snapshot requirements](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-pvc-snapshots.md#requirements) to compare them. Check that a VolumeSnapshotClass exists:
 
    ```bash
    kubectl get volumesnapshotclasses
