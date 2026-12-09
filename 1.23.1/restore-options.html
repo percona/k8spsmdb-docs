@@ -5624,10 +5624,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#backupsources3container" class="md-nav__link">
+  <a href="#backupsourceazurecontainer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        backupSource.s3.container
+        backupSource.azure.container
       
     </span>
   </a>
@@ -7422,10 +7422,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
-  <a href="#backupsources3container" class="md-nav__link">
+  <a href="#backupsourceazurecontainer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        backupSource.s3.container
+        backupSource.azure.container
       
     </span>
   </a>
@@ -7797,7 +7797,8 @@ window.addEventListener('afterprint', (event) => {
 </code></pre></div>
 <p>When you use <code>spec.backupName</code> instead, the Operator reads snapshots from the Backup resource <code>status.snapshots</code>.</p>
 <h3 id="backupsourcedestination"><code>backupSource.destination</code><a data-markdown-ignore class="headerlink" href="#backupsourcedestination" title="Permanent link">¶</a></h3>
-<p>Specifies the path to the backup on the storage.</p>
+<p>Specifies the path to the backup on the storage, in the format <code>s3://&lt;bucket&gt;/&lt;prefix&gt;/&lt;backup-name&gt;</code>. <code>&lt;prefix&gt;</code> is present only if backups are stored under a prefix in the bucket. Other storage types use other formats, for example <code>gs://</code> or <code>azure://</code>. Copy the value from the <code>DESTINATION</code> column of <code>kubectl get psmdb-backup</code> on the source cluster. Don’t add a trailing slash: the Operator treats the part after the last <code>/</code> as the backup name.</p>
+<p>The Operator takes only the backup name from this path. If the backup is stored under a prefix, also set the same prefix in the storage configuration, for example in <code>backupSource.s3.prefix</code>. See <a href="backups-restore.html#restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path</a>.</p>
 <table>
 <thead>
 <tr>
@@ -7808,7 +7809,7 @@ window.addEventListener('afterprint', (event) => {
 <tbody>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
-<td><code>s3://bucket-name/backup-destination/</code></td>
+<td><code>s3://bucket-name/2025-05-19T07:23:46Z</code></td>
 </tr>
 </tbody>
 </table>
@@ -7941,7 +7942,7 @@ window.addEventListener('afterprint', (event) => {
 </tbody>
 </table>
 <h3 id="backupsources3prefix"><code>backupSource.s3.prefix</code><a data-markdown-ignore class="headerlink" href="#backupsources3prefix" title="Permanent link">¶</a></h3>
-<p>The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.</p>
+<p>The path to the data directory in the bucket where the backup is stored. It must match the prefix in <code>backupSource.destination</code>. If undefined, the Operator looks for the backup in the bucket’s root directory.</p>
 <table>
 <thead>
 <tr>
@@ -7973,7 +7974,7 @@ window.addEventListener('afterprint', (event) => {
 </tbody>
 </table>
 <h3 id="backupsourceazureprefix"><code>backupSource.azure.prefix</code><a data-markdown-ignore class="headerlink" href="#backupsourceazureprefix" title="Permanent link">¶</a></h3>
-<p>The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.</p>
+<p>The path to the data directory in the bucket where the backup is stored. It must match the prefix in <code>backupSource.destination</code>. If undefined, the Operator looks for the backup in the bucket’s root directory.</p>
 <table>
 <thead>
 <tr>
@@ -7988,7 +7989,7 @@ window.addEventListener('afterprint', (event) => {
 </tr>
 </tbody>
 </table>
-<h3 id="backupsources3container"><code>backupSource.s3.container</code><a data-markdown-ignore class="headerlink" href="#backupsources3container" title="Permanent link">¶</a></h3>
+<h3 id="backupsourceazurecontainer"><code>backupSource.azure.container</code><a data-markdown-ignore class="headerlink" href="#backupsourceazurecontainer" title="Permanent link">¶</a></h3>
 <p>The name of the storage container. See the <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata#container-names">naming conventions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></p>
 <table>
 <thead>
@@ -8009,7 +8010,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:34:03 UTC">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:35:58 UTC">December 9, 2026</span>
       
         <br>
         Created:

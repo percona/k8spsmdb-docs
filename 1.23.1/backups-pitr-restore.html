@@ -7163,14 +7163,15 @@ window.addEventListener('afterprint', (event) => {
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
 <span class="w">    </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">YYYY-MM-DD hh:mm:ss</span>
 <span class="w">  </span><span class="nt">backupSource</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://S3-BUCKET-NAME/BACKUP-NAME</span>
+<span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://S3-BUCKET-NAME/my-prefix/BACKUP-NAME</span>
 <span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S3-BUCKET-NAME</span>
 <span class="w">      </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://URL-OF-THE-S3-COMPATIBLE-STORAGE</span>
 <span class="w">      </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prefix</span>
 </code></pre></div>
-<p>For S3-compatible storage, <code>destination</code> is <code>s3://</code>, the bucket name, and the backup name. For Azure Blob storage, omit the prefix and use the container name as the bucket equivalent.</p>
+<p>For S3-compatible storage, <code>destination</code> has the format <code>s3://&lt;bucket&gt;/&lt;prefix&gt;/&lt;backup-name&gt;</code>, where <code>&lt;prefix&gt;</code> is present only if backups are stored under a prefix in the bucket. Set the same prefix in the storage <code>prefix</code> option: the Operator takes only the backup name from <code>destination</code>. Other storage types use other formats, for example <code>gs://</code> or <code>azure://</code>. Copy the value from the <code>DESTINATION</code> column of <code>kubectl get psmdb-backup</code> on the source cluster.</p>
 </li>
 <li>
 <p>Start the restore:</p>
@@ -7242,7 +7243,7 @@ names, and document counts for your largest collections, against what you expect
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 9, 2026 09:27:14 UTC">September 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:35:58 UTC">December 9, 2026</span>
       
         <br>
         Created:

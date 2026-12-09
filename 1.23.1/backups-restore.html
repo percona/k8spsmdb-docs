@@ -7169,9 +7169,14 @@ for keeping MongoDB clients away from the database while the restore runs.</p>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
+<span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S3-BUCKET-NAME</span>
 <span class="w">    </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://URL-OF-THE-S3-COMPATIBLE-STORAGE</span>
 </code></pre></div>
-<p>For S3-compatible storage, <code>destination</code> has three parts: the <code>s3://</code> prefix, the bucket name, and the backup name. For Azure Blob storage, skip the prefix and use your container name as the bucket.</p>
+<p>For S3-compatible storage, <code>destination</code> has the format <code>s3://&lt;bucket&gt;/&lt;prefix&gt;/&lt;backup-name&gt;</code>, where <code>&lt;prefix&gt;</code> is present only if the source cluster stores backups under a prefix (a folder) in the bucket. Other storage types use other formats, for example <code>gs://</code> or <code>azure://</code>. The <code>DESTINATION</code> column of <code>kubectl get psmdb-backup</code> on the source cluster shows the full path, including the prefix.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Operator takes only the backup name from <code>destination</code>. It connects to the storage using the storage configuration keys. If the backup is stored under a prefix, set the same prefix in the storage configuration, for example <code>backupSource.s3.prefix</code>. Otherwise PBM looks for the backup in the bucket root, and the restore doesn’t progress or fails. See <a href="#restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path</a> and <a href="debug-backup-restore.html#a-restore-with-backupsource-cant-find-the-backup">Troubleshoot backups and restores</a>.</p>
+</div>
 </li>
 </ul>
 </li>
@@ -7247,8 +7252,8 @@ doesn’t exist on the target, is rejected - see <a href="#verify-the-restore">V
 <h2 id="point-in-time-recovery">Point-in-time recovery<a data-markdown-ignore class="headerlink" href="#point-in-time-recovery" title="Permanent link">¶</a></h2>
 <p>For point-in-time recovery on a new cluster, see <a href="backups-pitr-restore.html#restore-on-a-new-cluster">Restore to a point in time</a>.</p>
 <h2 id="restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path<a data-markdown-ignore class="headerlink" href="#restore-from-a-backup-with-a-prefix-in-a-bucket-path" title="Permanent link">¶</a></h2>
-<p>If you defined a prefix (a folder) in your backup bucket, specify it in the <code>spec.backupSource</code> subsection of the restore configuration.</p>
-<p>For example, say you defined the prefix <code>my-prefix</code> for your AWS S3 bucket <code>my-example-bucket</code>, and you want to restore the logical backup <code>2025-05-19T07:23:46Z</code>. The pull path to this backup is <code>"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"</code>. Your restore configuration looks like this:</p>
+<p>If you defined a prefix (a folder) in your backup bucket, specify it in the <code>spec.backupSource</code> subsection of the restore configuration. The prefix must appear in two places: in the <code>destination</code> path and in the storage <code>prefix</code> option. Including the prefix only in <code>destination</code> is not enough.</p>
+<p>For example, say you defined the prefix <code>my-prefix</code> for your AWS S3 bucket <code>my-example-bucket</code>, and you want to restore the logical backup <code>2025-05-19T07:23:46Z</code>. The full path to this backup is <code>"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"</code>. Your restore configuration looks like this:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">Storage defined in a Restore object</label><label for="__tabbed_2_2">Storage defined on target</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -7264,7 +7269,7 @@ doesn’t exist on the target, is rejected - see <a href="#verify-the-restore">V
 <span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-east-1</span>
-<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backup-testing</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-example-bucket</span>
 <span class="w">      </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prefix</span>
 </code></pre></div>
 </div>
@@ -7336,7 +7341,7 @@ names, and document counts for your largest collections, against what you expect
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 11:08:44 UTC">December 7, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:35:58 UTC">December 9, 2026</span>
       
         <br>
         Created:

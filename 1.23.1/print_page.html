@@ -18196,14 +18196,15 @@ A value that advances between checks confirms oplog collection is working.</p>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
 <span class="w">    </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">YYYY-MM-DD hh:mm:ss</span>
 <span class="w">  </span><span class="nt">backupSource</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://S3-BUCKET-NAME/BACKUP-NAME</span>
+<span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://S3-BUCKET-NAME/my-prefix/BACKUP-NAME</span>
 <span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S3-BUCKET-NAME</span>
 <span class="w">      </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://URL-OF-THE-S3-COMPATIBLE-STORAGE</span>
 <span class="w">      </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prefix</span>
 </code></pre></div>
-<p>For S3-compatible storage, <code>destination</code> is <code>s3://</code>, the bucket name, and the backup name. For Azure Blob storage, omit the prefix and use the container name as the bucket equivalent.</p>
+<p>For S3-compatible storage, <code>destination</code> has the format <code>s3://&lt;bucket&gt;/&lt;prefix&gt;/&lt;backup-name&gt;</code>, where <code>&lt;prefix&gt;</code> is present only if backups are stored under a prefix in the bucket. Set the same prefix in the storage <code>prefix</code> option: the Operator takes only the backup name from <code>destination</code>. Other storage types use other formats, for example <code>gs://</code> or <code>azure://</code>. Copy the value from the <code>DESTINATION</code> column of <code>kubectl get psmdb-backup</code> on the source cluster.</p>
 </li>
 <li>
 <p>Start the restore:</p>
@@ -19685,9 +19686,14 @@ for keeping MongoDB clients away from the database while the restore runs.</p>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
+<span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S3-BUCKET-NAME</span>
 <span class="w">    </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://URL-OF-THE-S3-COMPATIBLE-STORAGE</span>
 </code></pre></div>
-<p>For S3-compatible storage, <code>destination</code> has three parts: the <code>s3://</code> prefix, the bucket name, and the backup name. For Azure Blob storage, skip the prefix and use your container name as the bucket.</p>
+<p>For S3-compatible storage, <code>destination</code> has the format <code>s3://&lt;bucket&gt;/&lt;prefix&gt;/&lt;backup-name&gt;</code>, where <code>&lt;prefix&gt;</code> is present only if the source cluster stores backups under a prefix (a folder) in the bucket. Other storage types use other formats, for example <code>gs://</code> or <code>azure://</code>. The <code>DESTINATION</code> column of <code>kubectl get psmdb-backup</code> on the source cluster shows the full path, including the prefix.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Operator takes only the backup name from <code>destination</code>. It connects to the storage using the storage configuration keys. If the backup is stored under a prefix, set the same prefix in the storage configuration, for example <code>backupSource.s3.prefix</code>. Otherwise PBM looks for the backup in the bucket root, and the restore doesn’t progress or fails. See <a href="#backups-restore-restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path</a> and <a href="#debug-backup-restore-a-restore-with-backupsource-cant-find-the-backup">Troubleshoot backups and restores</a>.</p>
+</div>
 </li>
 </ul>
 </li>
@@ -19763,8 +19769,8 @@ doesn’t exist on the target, is rejected - see <a href="#backups-restore-verif
 <h2 aria-level="4" id="backups-restore-point-in-time-recovery">Point-in-time recovery<a class="headerlink" href="#backups-restore-point-in-time-recovery" title="Permanent link">¶</a></h2>
 <p>For point-in-time recovery on a new cluster, see <a href="#backups-pitr-restore-restore-on-a-new-cluster">Restore to a point in time</a>.</p>
 <h2 aria-level="4" id="backups-restore-restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path<a class="headerlink" href="#backups-restore-restore-from-a-backup-with-a-prefix-in-a-bucket-path" title="Permanent link">¶</a></h2>
-<p>If you defined a prefix (a folder) in your backup bucket, specify it in the <code>spec.backupSource</code> subsection of the restore configuration.</p>
-<p>For example, say you defined the prefix <code>my-prefix</code> for your AWS S3 bucket <code>my-example-bucket</code>, and you want to restore the logical backup <code>2025-05-19T07:23:46Z</code>. The pull path to this backup is <code>"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"</code>. Your restore configuration looks like this:</p>
+<p>If you defined a prefix (a folder) in your backup bucket, specify it in the <code>spec.backupSource</code> subsection of the restore configuration. The prefix must appear in two places: in the <code>destination</code> path and in the storage <code>prefix</code> option. Including the prefix only in <code>destination</code> is not enough.</p>
+<p>For example, say you defined the prefix <code>my-prefix</code> for your AWS S3 bucket <code>my-example-bucket</code>, and you want to restore the logical backup <code>2025-05-19T07:23:46Z</code>. The full path to this backup is <code>"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"</code>. Your restore configuration looks like this:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="backups-restore-__tabbed_2_1" name="backups-restore-__tabbed_2" type="radio"><input id="backups-restore-__tabbed_2_2" name="backups-restore-__tabbed_2" type="radio"><div class="tabbed-labels"><label for="backups-restore-__tabbed_2_1">Storage defined in a Restore object</label><label for="backups-restore-__tabbed_2_2">Storage defined on target</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -19780,7 +19786,7 @@ doesn’t exist on the target, is rejected - see <a href="#backups-restore-verif
 <span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-east-1</span>
-<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backup-testing</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-example-bucket</span>
 <span class="w">      </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prefix</span>
 </code></pre></div>
 </div>
@@ -19951,6 +19957,7 @@ names, and document counts for your largest collections, against what you expect
 <span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
 <span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S3-BUCKET-NAME</span>
 <span class="w">      </span><span class="nt">endpointUrl</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://URL-OF-THE-S3-COMPATIBLE-STORAGE</span>
 <span class="w">  </span><span class="nt">selective</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">nsFrom</span><span class="p">:</span><span class="w"> </span><span class="s">"myApp.test"</span>
@@ -32710,10 +32717,31 @@ Status:
 <div class="language-bash highlight" id="debug-backup-restore-__highlight_21"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>ls<span class="w"> </span>-la<span class="w"> </span>/data/db/pbm-restore-logs
 </code></pre></div>
 <p>PBM keeps only the latest restore logs because it cleans up the data directory during the process.</p>
+<h3 aria-level="4" id="debug-backup-restore-a-restore-with-backupsource-cant-find-the-backup">A restore with <code>backupSource</code> can’t find the backup<a class="headerlink" href="#debug-backup-restore-a-restore-with-backupsource-cant-find-the-backup" title="Permanent link">¶</a></h3>
+<p>When you restore from another cluster’s backup with <code>backupSource</code>, PBM may fail to find the backup. You see one of these symptoms:</p>
+<ul>
+<li>
+<p>The restore doesn’t progress, and the Operator log repeats this message:</p>
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_22"><pre><span></span><code>backup not found in PBM metadata. we need to resync...
+</code></pre></div>
+</li>
+<li>
+<p>The restore goes to the <code>error</code> state with an error like this (S3-compatible storage):</p>
+<div class="language-text no-copy highlight" id="debug-backup-restore-__highlight_23"><pre><span></span><code>failed to validate restore: failed to validate backup: validate backup in storage: get backup metadata from storage: get from store: get file stat: ...
+</code></pre></div>
+</li>
+</ul>
+<p>Both mean that PBM looks for the backup in a location other than the one in <code>destination</code>. The most common cause is a missing prefix: the <code>destination</code> path includes a prefix, for example <code>s3://my-bucket/my-prefix/2025-11-19T12:00:09Z</code>, but the storage configuration doesn’t set it. The Operator takes only the backup name from <code>destination</code> and connects to the storage using the storage configuration, so PBM looks for the backup in the bucket root.</p>
+<p>To fix it, make sure that:</p>
+<ul>
+<li><code>bucket</code> and <code>prefix</code> in <code>backupSource.s3</code> (or in the storage referenced by <code>storageName</code>) match the bucket and prefix in <code>destination</code></li>
+<li>the Secret in <code>credentialsSecret</code> exists in the namespace of the Restore object and grants read access to the bucket</li>
+</ul>
+<p>Then delete the Restore object, whether it is stuck or failed, and create it again. See <a href="#backups-restore-restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path</a>.</p>
 <h3 aria-level="4" id="debug-backup-restore-all-pods-terminate-when-a-physical-or-snapshot-restore-starts">All Pods terminate when a physical or snapshot restore starts<a class="headerlink" href="#debug-backup-restore-all-pods-terminate-when-a-physical-or-snapshot-restore-starts" title="Permanent link">¶</a></h3>
 <p>Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the <code>mongos</code> and arbiter Pods. This is expected, and you don’t need to take any action. See <a href="#backups-restore-downtime-to-expect">Downtime to expect</a>.</p>
 <p>To watch the restore, run:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_22"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_24"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <h3 aria-level="4" id="debug-backup-restore-restore-stays-in-the-waiting-state">Restore stays in the <code>waiting</code> state<a class="headerlink" href="#debug-backup-restore-restore-stays-in-the-waiting-state" title="Permanent link">¶</a></h3>
 <p>A physical or PVC snapshot restore can stay in the <code>waiting</code> state while <code>status.error</code> remains empty. This happens when at least one replica set member is not ready, for example because its Pod can’t be scheduled. The Operator has no timeout for this wait. If only one member is down, the Operator has already stopped the healthy members.</p>
@@ -32722,12 +32750,12 @@ Status:
 <ol>
 <li>
 <p>Check the Operator log for the waiting message:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_23"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/&lt;operator-deployment-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_25"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/&lt;operator-deployment-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Find the Pods that are not ready and check why:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_24"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_26"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
@@ -32746,13 +32774,13 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w
 <ol>
 <li>
 <p>Identify the affected Pod and its PVC:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_25"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_27"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 <li>
 <p>Delete the PVC and the Pod. For example, for the <code>my-cluster-name-rs0-2</code> Pod:</p>
-<div class="language-bash highlight" id="debug-backup-restore-__highlight_26"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="debug-backup-restore-__highlight_28"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 </li>
 </ol>
@@ -43266,7 +43294,8 @@ Percona Server for MongoDB backups.</p>
 </code></pre></div>
 <p>When you use <code>spec.backupName</code> instead, the Operator reads snapshots from the Backup resource <code>status.snapshots</code>.</p>
 <h3 aria-level="5" id="restore-options-backupsourcedestination"><code>backupSource.destination</code><a class="headerlink" href="#restore-options-backupsourcedestination" title="Permanent link">¶</a></h3>
-<p>Specifies the path to the backup on the storage.</p>
+<p>Specifies the path to the backup on the storage, in the format <code>s3://&lt;bucket&gt;/&lt;prefix&gt;/&lt;backup-name&gt;</code>. <code>&lt;prefix&gt;</code> is present only if backups are stored under a prefix in the bucket. Other storage types use other formats, for example <code>gs://</code> or <code>azure://</code>. Copy the value from the <code>DESTINATION</code> column of <code>kubectl get psmdb-backup</code> on the source cluster. Don’t add a trailing slash: the Operator treats the part after the last <code>/</code> as the backup name.</p>
+<p>The Operator takes only the backup name from this path. If the backup is stored under a prefix, also set the same prefix in the storage configuration, for example in <code>backupSource.s3.prefix</code>. See <a href="#backups-restore-restore-from-a-backup-with-a-prefix-in-a-bucket-path">Restore from a backup with a prefix in a bucket path</a>.</p>
 <table>
 <thead>
 <tr>
@@ -43277,7 +43306,7 @@ Percona Server for MongoDB backups.</p>
 <tbody>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
-<td><code>s3://bucket-name/backup-destination/</code></td>
+<td><code>s3://bucket-name/2025-05-19T07:23:46Z</code></td>
 </tr>
 </tbody>
 </table>
@@ -43410,7 +43439,7 @@ Percona Server for MongoDB backups.</p>
 </tbody>
 </table>
 <h3 aria-level="5" id="restore-options-backupsources3prefix"><code>backupSource.s3.prefix</code><a class="headerlink" href="#restore-options-backupsources3prefix" title="Permanent link">¶</a></h3>
-<p>The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.</p>
+<p>The path to the data directory in the bucket where the backup is stored. It must match the prefix in <code>backupSource.destination</code>. If undefined, the Operator looks for the backup in the bucket’s root directory.</p>
 <table>
 <thead>
 <tr>
@@ -43442,7 +43471,7 @@ Percona Server for MongoDB backups.</p>
 </tbody>
 </table>
 <h3 aria-level="5" id="restore-options-backupsourceazureprefix"><code>backupSource.azure.prefix</code><a class="headerlink" href="#restore-options-backupsourceazureprefix" title="Permanent link">¶</a></h3>
-<p>The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.</p>
+<p>The path to the data directory in the bucket where the backup is stored. It must match the prefix in <code>backupSource.destination</code>. If undefined, the Operator looks for the backup in the bucket’s root directory.</p>
 <table>
 <thead>
 <tr>
@@ -43457,7 +43486,7 @@ Percona Server for MongoDB backups.</p>
 </tr>
 </tbody>
 </table>
-<h3 aria-level="5" id="restore-options-backupsources3container"><code>backupSource.s3.container</code><a class="headerlink" href="#restore-options-backupsources3container" title="Permanent link">¶</a></h3>
+<h3 aria-level="5" id="restore-options-backupsourceazurecontainer"><code>backupSource.azure.container</code><a class="headerlink" href="#restore-options-backupsourceazurecontainer" title="Permanent link">¶</a></h3>
 <p>The name of the storage container. See the <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata#container-names">naming conventions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></p>
 <table>
 <thead>

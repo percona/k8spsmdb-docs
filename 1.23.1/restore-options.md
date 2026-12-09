@@ -156,11 +156,13 @@ When you use `spec.backupName` instead, the Operator reads snapshots from the Ba
 
 ### `backupSource.destination`
 
-Specifies the path to the backup on the storage.
+Specifies the path to the backup on the storage, in the format `s3://<bucket>/<prefix>/<backup-name>`. `<prefix>` is present only if backups are stored under a prefix in the bucket. Other storage types use other formats, for example `gs://` or `azure://`. Copy the value from the `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster. Don’t add a trailing slash: the Operator treats the part after the last `/` as the backup name.
 
-| Value type | Example                                |
-| ---------- | -------------------------------------- |
-| string     | `s3://bucket-name/backup-destination/` |
+The Operator takes only the backup name from this path. If the backup is stored under a prefix, also set the same prefix in the storage configuration, for example in `backupSource.s3.prefix`. See [Restore from a backup with a prefix in a bucket path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-from-a-backup-with-a-prefix-in-a-bucket-path).
+
+| Value type | Example                                 |
+| ---------- | --------------------------------------- |
+| string     | `s3://bucket-name/2025-05-19T07:23:46Z` |
 
 ### `backupSource.s3.credentialsSecret`
 
@@ -228,7 +230,7 @@ The URL of the S3-compatible storage to be used (not needed for the original Ama
 
 ### `backupSource.s3.prefix`
 
-The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.
+The path to the data directory in the bucket where the backup is stored. It must match the prefix in `backupSource.destination`. If undefined, the Operator looks for the backup in the bucket’s root directory.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -244,13 +246,13 @@ Specifies the Secrets object name with the credentials to access the Azure Blob 
 
 ### `backupSource.azure.prefix`
 
-The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.
+The path to the data directory in the bucket where the backup is stored. It must match the prefix in `backupSource.destination`. If undefined, the Operator looks for the backup in the bucket’s root directory.
 
 | Value type | Example |
 | ---------- | ------- |
 | string     |         |
 
-### `backupSource.s3.container`
+### `backupSource.azure.container`
 
 The name of the storage container. See the [naming conventions](https://docs.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata#container-names)
 

@@ -9946,15 +9946,16 @@ If the target replica set names differ from the source, add `replsetRemapping`. 
        type: date
        date: YYYY-MM-DD hh:mm:ss
      backupSource:
-       destination: s3://S3-BUCKET-NAME/BACKUP-NAME
+       destination: s3://S3-BUCKET-NAME/my-prefix/BACKUP-NAME
        s3:
          credentialsSecret: my-cluster-name-backup-s3
          region: us-west-2
+         bucket: S3-BUCKET-NAME
          endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
          prefix: my-prefix
    ```
 
-   For S3-compatible storage, `destination` is `s3://`, the bucket name, and the backup name. For Azure Blob storage, omit the prefix and use the container name as the bucket equivalent.
+   For S3-compatible storage, `destination` has the format `s3://<bucket>/<prefix>/<backup-name>`, where `<prefix>` is present only if backups are stored under a prefix in the bucket. Set the same prefix in the storage `prefix` option: the Operator takes only the backup name from `destination`. Other storage types use other formats, for example `gs://` or `azure://`. Copy the value from the `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster.
 
 1. Start the restore:
 
@@ -11468,10 +11469,15 @@ Use this approach if you haven’t defined storage in the target cluster’s `cr
        s3:
          credentialsSecret: my-cluster-name-backup-s3
          region: us-west-2
+         bucket: S3-BUCKET-NAME
          endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
      ```
 
-     For S3-compatible storage, `destination` has three parts: the `s3://` prefix, the bucket name, and the backup name. For Azure Blob storage, skip the prefix and use your container name as the bucket.
+     For S3-compatible storage, `destination` has the format `s3://<bucket>/<prefix>/<backup-name>`, where `<prefix>` is present only if the source cluster stores backups under a prefix (a folder) in the bucket. Other storage types use other formats, for example `gs://` or `azure://`. The `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster shows the full path, including the prefix.
+
+     Note
+
+     The Operator takes only the backup name from `destination`. It connects to the storage using the storage configuration keys. If the backup is stored under a prefix, set the same prefix in the storage configuration, for example `backupSource.s3.prefix`. Otherwise PBM looks for the backup in the bucket root, and the restore doesn’t progress or fails. See [Restore from a backup with a prefix in a bucket path](#restore-from-a-backup-with-a-prefix-in-a-bucket-path) and [Troubleshoot backups and restores](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-backup-restore.md#a-restore-with-backupsource-cant-find-the-backup).
 
 1. Apply the configuration to start the restore:
 
@@ -11555,9 +11561,9 @@ For point-in-time recovery on a new cluster, see [Restore to a point in time](ht
 
 ## Restore from a backup with a prefix in a bucket path
 
-If you defined a prefix (a folder) in your backup bucket, specify it in the `spec.backupSource` subsection of the restore configuration.
+If you defined a prefix (a folder) in your backup bucket, specify it in the `spec.backupSource` subsection of the restore configuration. The prefix must appear in two places: in the `destination` path and in the storage `prefix` option. Including the prefix only in `destination` is not enough.
 
-For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-example-bucket`, and you want to restore the logical backup `2025-05-19T07:23:46Z`. The pull path to this backup is `"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"`. Your restore configuration looks like this:
+For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-example-bucket`, and you want to restore the logical backup `2025-05-19T07:23:46Z`. The full path to this backup is `"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"`. Your restore configuration looks like this:
 
 **Storage defined in a Restore object**
 
@@ -11574,7 +11580,7 @@ spec:
     s3:
       credentialsSecret: my-cluster-name-backup-s3
       region: us-east-1
-      bucket: backup-testing
+      bucket: my-example-bucket
       prefix: my-prefix
 ```
 
@@ -11786,6 +11792,7 @@ spec:
     s3:
       credentialsSecret: my-cluster-name-backup-s3
       region: us-west-2
+      bucket: S3-BUCKET-NAME
       endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
   selective:
     nsFrom: "myApp.test"
@@ -25120,6 +25127,31 @@ kubectl exec -it <pod-name> -c mongod -n $NAMESPACE -- ls -la /data/db/pbm-resto
 
 PBM keeps only the latest restore logs because it cleans up the data directory during the process.
 
+### A restore with `backupSource` can’t find the backup
+
+When you restore from another cluster’s backup with `backupSource`, PBM may fail to find the backup. You see one of these symptoms:
+
+- The restore doesn’t progress, and the Operator log repeats this message:
+
+  ```text
+  backup not found in PBM metadata. we need to resync...
+  ```
+
+- The restore goes to the `error` state with an error like this (S3-compatible storage):
+
+  ```text
+  failed to validate restore: failed to validate backup: validate backup in storage: get backup metadata from storage: get from store: get file stat: ...
+  ```
+
+Both mean that PBM looks for the backup in a location other than the one in `destination`. The most common cause is a missing prefix: the `destination` path includes a prefix, for example `s3://my-bucket/my-prefix/2025-11-19T12:00:09Z`, but the storage configuration doesn’t set it. The Operator takes only the backup name from `destination` and connects to the storage using the storage configuration, so PBM looks for the backup in the bucket root.
+
+To fix it, make sure that:
+
+- `bucket` and `prefix` in `backupSource.s3` (or in the storage referenced by `storageName`) match the bucket and prefix in `destination`
+- the Secret in `credentialsSecret` exists in the namespace of the Restore object and grants read access to the bucket
+
+Then delete the Restore object, whether it is stuck or failed, and create it again. See [Restore from a backup with a prefix in a bucket path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-from-a-backup-with-a-prefix-in-a-bucket-path).
+
 ### All Pods terminate when a physical or snapshot restore starts
 
 Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the `mongos` and arbiter Pods. This is expected, and you don’t need to take any action. See [Downtime to expect](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#downtime-to-expect).
@@ -30772,11 +30804,13 @@ When you use `spec.backupName` instead, the Operator reads snapshots from the Ba
 
 ### `backupSource.destination`
 
-Specifies the path to the backup on the storage.
+Specifies the path to the backup on the storage, in the format `s3://<bucket>/<prefix>/<backup-name>`. `<prefix>` is present only if backups are stored under a prefix in the bucket. Other storage types use other formats, for example `gs://` or `azure://`. Copy the value from the `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster. Don’t add a trailing slash: the Operator treats the part after the last `/` as the backup name.
 
-| Value type | Example                                |
-| ---------- | -------------------------------------- |
-| string     | `s3://bucket-name/backup-destination/` |
+The Operator takes only the backup name from this path. If the backup is stored under a prefix, also set the same prefix in the storage configuration, for example in `backupSource.s3.prefix`. See [Restore from a backup with a prefix in a bucket path](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-restore.md#restore-from-a-backup-with-a-prefix-in-a-bucket-path).
+
+| Value type | Example                                 |
+| ---------- | --------------------------------------- |
+| string     | `s3://bucket-name/2025-05-19T07:23:46Z` |
 
 ### `backupSource.s3.credentialsSecret`
 
@@ -30844,7 +30878,7 @@ The URL of the S3-compatible storage to be used (not needed for the original Ama
 
 ### `backupSource.s3.prefix`
 
-The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.
+The path to the data directory in the bucket where the backup is stored. It must match the prefix in `backupSource.destination`. If undefined, the Operator looks for the backup in the bucket’s root directory.
 
 | Value type | Example |
 | ---------- | ------- |
@@ -30860,13 +30894,13 @@ Specifies the Secrets object name with the credentials to access the Azure Blob 
 
 ### `backupSource.azure.prefix`
 
-The path to the data directory in the bucket. If undefined, backups are stored in the bucket’s root directory.
+The path to the data directory in the bucket where the backup is stored. It must match the prefix in `backupSource.destination`. If undefined, the Operator looks for the backup in the bucket’s root directory.
 
 | Value type | Example |
 | ---------- | ------- |
 | string     |         |
 
-### `backupSource.s3.container`
+### `backupSource.azure.container`
 
 The name of the storage container. See the [naming conventions](https://docs.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata#container-names)
 

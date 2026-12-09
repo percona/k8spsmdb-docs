@@ -131,6 +131,7 @@ spec:
     s3:
       credentialsSecret: my-cluster-name-backup-s3
       region: us-west-2
+      bucket: S3-BUCKET-NAME
       endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
   selective:
     nsFrom: "myApp.test"
