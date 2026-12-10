@@ -10,7 +10,7 @@ You can find Percona Helm charts in [percona/percona-helm-charts](https://github
 
 This guide walks you through installing Percona Operator for MongoDB in a [single-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/namespace-mode.md#single-namespace-deployment) with default parameters.
 
-For how to install Percona Operator for MongoDB in a multi-namespace mode, see [Install in a multi-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md). For how ton install Percona Operator for MongoDB with customized parameters, see [Install Percona Operator for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md).
+For how to install Percona Operator for MongoDB in a multi-namespace mode, see [Install in a multi-namespace mode](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md). For how to install Percona Operator for MongoDB with customized parameters, see [Install Percona Operator for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md).
 
 ## What you will install
 
@@ -40,8 +40,28 @@ To install and deploy the Operator, you need the following:
    - [Create and configure the GKE cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/gke.md#create-a-google-kubernetes-engine-gke-cluster)
    - [Set up Amazon Elastic Kubernetes Service](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/eks.md#prerequisites)
    - [Create and configure the AKS cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/aks.md#create-the-aks-cluster)
+   - [Create a Rancher Kubernetes Engine (RKE2) cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/rke2.md)
+
+## Chart and Operator versions
+
+Each Helm chart has two versions in the `major.minor.patch` format:
+
+- **Chart version** – the version of the chart itself. You pass it to `helm install` and `helm upgrade` with the `--version` flag.
+- **App version** – the version of the Operator that the chart installs.
+
+The major and minor numbers of the two versions match, but the patch numbers can differ. Percona releases a new chart patch version each time the chart itself is fixed, even when the Operator doesn’t change. For example, Operator 1.23.1 is installed by the `psmdb-operator` chart 1.23.2 and the `psmdb-db` chart 1.23.4.
+
+The commands on this page set the chart versions with the `--version` flag. To find the chart versions for an Operator version, see [Find the chart versions](#find-the-chart-versions).
 
 ## Installation
+
+This procedure installs Operator 1.23.1 with these chart versions:
+
+- `psmdb-operator-crds` 1.23.1
+- `psmdb-operator` 1.23.2
+- `psmdb-db` 1.23.4
+
+Percona can release a newer chart version for the same Operator version after this documentation is published. After you add the Percona repository in step 1, [check the chart versions](#find-the-chart-versions) and use the latest ones in the commands.
 
 Here’s a sequence of steps to follow:
 
@@ -61,7 +81,7 @@ Here’s a sequence of steps to follow:
 1. Install the Percona Server for MongoDB Operator Custom Resource Definitions (CRDs) first. You can later use this chart to manage and upgrade CRDs independently using Helm or GitOps tools.
 
    ```bash
-   helm install psmdb-operator-crds percona/psmdb-operator-crds --namespace <namespace>
+   helm install psmdb-operator-crds percona/psmdb-operator-crds --version 1.23.1 --namespace <namespace>
    ```
 
    Important
@@ -71,7 +91,7 @@ Here’s a sequence of steps to follow:
 1. Install Percona Operator for MongoDB Deployment. Replace the `namespace` with the name of your namespace:
 
    ```bash
-   helm install my-op percona/psmdb-operator --namespace <namespace>
+   helm install my-op percona/psmdb-operator --version 1.23.2 --namespace <namespace>
    ```
 
    The `my-op` parameter in the above example is the name of [a new release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) which is created for the Operator when you install its Helm chart (use any name you like).
@@ -92,7 +112,7 @@ Here’s a sequence of steps to follow:
 1. Install Percona Server for MongoDB:
 
    ```bash
-   helm install cluster1 percona/psmdb-db --namespace <namespace>
+   helm install cluster1 percona/psmdb-db --version 1.23.4 --namespace <namespace>
    ```
 
    The `cluster1` parameter is the name of [a new release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) which is created for the Percona Server for MongoDB when you install its Helm chart (use any name you like).
@@ -110,7 +130,7 @@ Here’s a sequence of steps to follow:
    ....
    ```
 
-1. Check the Operator and the Percona Server for MongoDB Pods status.
+1. Check the status of the Percona Server for MongoDB cluster:
 
    ```bash
    kubectl get psmdb -n <namespace>
@@ -129,10 +149,33 @@ You have successfully installed and deployed the Operator with default parameter
 
 You can find in the documentation for the charts which [Operator](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator#installing-the-chart) and [database](https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db#installing-the-chart) parameters can be customized during installation. Also, you can check the rest of the Operator’s parameters in the [Custom Resource options reference](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md).
 
+## Find the chart versions
+
+To find the chart versions for an Operator version, you need the Percona Helm repository added as in step 1 of the [installation](#installation) and the [jq](https://jqlang.org/) command-line JSON processor.
+
+List the chart versions that install Operator 1.23.1. To install another Operator version, replace `1.23.1` in the command:
+
+```bash
+helm repo update
+helm search repo percona/psmdb --versions -o json \
+  | jq -r '.[] | select(.app_version == "1.23.1") | [.name, .version, .app_version] | @tsv'
+```
+
+Sample output
+
+```text
+percona/psmdb-db    1.23.4  1.23.1
+percona/psmdb-operator  1.23.2  1.23.1
+percona/psmdb-operator-crds 1.23.1  1.23.1
+```
+
+The columns are the chart name, the chart version and the app version. If a chart has several chart versions for the same app version, use the latest one. Pass it to `helm install` with the `--version` flag.
+
 ## Next steps
 
 [Connect and insert sample data](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/connect.md)
 
 ## See also
 
-[Install Percona Server for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md)
+- [Install Percona Server for MongoDB with customized parameters](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/custom-install.md)
+- [Install from Rancher Apps](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/rancher.md) to install the same charts from the Rancher UI

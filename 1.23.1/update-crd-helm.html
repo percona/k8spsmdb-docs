@@ -17,7 +17,7 @@ Operator with the helm upgrade command.">
         <link rel="prev" href="update-crd-manual.html">
       
       
-        <link rel="next" href="update-crd-olm.html">
+        <link rel="next" href="update-rancher.html">
       
       
         
@@ -1606,6 +1606,8 @@ Operator with the helm upgrade command.">
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1642,6 +1644,26 @@ Operator with the helm upgrade command.">
   
   <span class="md-ellipsis">
     From Helm charts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From Rancher Apps
   </span>
   
 
@@ -1875,6 +1897,8 @@ Operator with the helm upgrade command.">
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -2002,6 +2026,17 @@ Operator with the helm upgrade command.">
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-the-chart-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find the chart versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrade-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2038,6 +2073,26 @@ Operator with the helm upgrade command.">
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="update-rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade the Operator and CRD with Rancher Apps
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -6764,6 +6819,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#find-the-chart-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find the chart versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#upgrade-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6919,6 +6985,10 @@ window.addEventListener('afterprint', (event) => {
 <p>If you have <a href="helm.html">installed the Operator using Helm</a>, you can upgrade the
 Operator with the <code>helm upgrade</code> command.</p>
 <p>The <code>helm upgrade</code> command updates only the Operator deployment. The <a href="update-db.html">update flow for the database management system</a> is the same for all installation methods, whether it was installed via Helm or <code>kubectl</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you installed the Operator from Rancher Apps, use <a href="update-rancher.html">Upgrade with Rancher Apps</a> instead. </p>
+</div>
 <h2 id="before-you-begin">Before you begin<a data-markdown-ignore class="headerlink" href="#before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="update.html#before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -6935,6 +7005,20 @@ problematic version combinations.</li>
 <li>update them manually before you update the Operator deployment. Use this option if you run the Operator version <em>before</em> 1.22.0.</li>
 <li>install a dedicated CRD chart and update the CRDs using Helm</li>
 </ul>
+<h2 id="find-the-chart-versions">Find the chart versions<a data-markdown-ignore class="headerlink" href="#find-the-chart-versions" title="Permanent link">¶</a></h2>
+<p>This procedure upgrades to Operator 1.23.1 with the <code>psmdb-operator-crds</code> chart 1.23.1 and the <code>psmdb-operator</code> chart 1.23.2. Percona can release a newer chart version for the same Operator version after this documentation is published. Before you proceed, check the chart versions and use the latest ones in the commands. The command needs the <a href="https://jqlang.org/">jq <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> command-line JSON processor. To upgrade to another Operator version, replace <code>1.23.1</code> in the command:</p>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>update
+helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>percona/psmdb<span class="w"> </span>--versions<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.app_version == "1.23.1") | [.name, .version, .app_version] | @tsv'</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight"><pre><span></span><code>percona/psmdb-db    1.23.4  1.23.1
+percona/psmdb-operator  1.23.2  1.23.1
+percona/psmdb-operator-crds 1.23.1  1.23.1
+</code></pre></div>
+</details>
+<p>The columns are the chart name, the chart version and the app version. If a chart has several chart versions for the same app version, use the latest one. See <a href="helm.html#chart-and-operator-versions">Chart and Operator versions</a>.</p>
 <h2 id="upgrade-steps">Upgrade steps<a data-markdown-ignore class="headerlink" href="#upgrade-steps" title="Permanent link">¶</a></h2>
 <ol>
 <li>
@@ -7012,7 +7096,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>To upgrade the Operator installed with default parameters, use the following command: </p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -7025,7 +7109,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 </li>
 <li>
 <p>Pass these options to the upgrade command as follows:</p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -7038,7 +7122,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 </ol>
 <h2 id="troubleshooting-crd-upgrades-with-helm">Troubleshooting CRD upgrades with Helm<a data-markdown-ignore class="headerlink" href="#troubleshooting-crd-upgrades-with-helm" title="Permanent link">¶</a></h2>
 <p><strong>Error: “invalid ownership metadata” or “CRD already exists”</strong></p>
-<p>This happens when existing CRDs were installed from <code>crds/</code> and Helm does not own them. Pass the <code>--take-ownership</code> flag when you install the <code>psmdb-operator-crds</code> chart (Helm 3.17+). For Helm &lt; 3.17+, add Helm ownership metadata before installing or upgrading <code>psmdb-operator-crds</code>.</p>
+<p>This happens when existing CRDs were installed from <code>crds/</code> and Helm does not own them. Pass the <code>--take-ownership</code> flag when you install the <code>psmdb-operator-crds</code> chart (Helm 3.17+). For Helm earlier than 3.17, add Helm ownership metadata before installing or upgrading <code>psmdb-operator-crds</code>.</p>
 <h2 id="next-steps">Next steps<a data-markdown-ignore class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="update-db.html">Upgrade the database</a></p>
 <hr>
@@ -7046,7 +7130,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 8, 2026 10:57:56 UTC">September 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:30:38 UTC">December 10, 2026</span>
       
         <br>
         Created:

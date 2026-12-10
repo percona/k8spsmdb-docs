@@ -1165,6 +1165,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#use-rancher-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use Rancher Apps
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1769,6 +1780,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1805,6 +1818,26 @@
   
   <span class="md-ellipsis">
     From Helm charts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From Rancher Apps
   </span>
   
 
@@ -2034,6 +2067,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -2098,6 +2133,26 @@
   
   <span class="md-ellipsis">
     Upgrade the Operator and CRD with Helm
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="update-rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade the Operator and CRD with Rancher Apps
   </span>
   
 
@@ -6850,6 +6905,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#use-rancher-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use Rancher Apps
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7156,6 +7222,18 @@ my-op       &lt;namespace&gt;         1           2023-10-31 10:15:18.41444 +010
 </code></pre></div>
 </li>
 </ol>
+<h3 id="use-rancher-apps">Use Rancher Apps<a data-markdown-ignore class="headerlink" href="#use-rancher-apps" title="Permanent link">¶</a></h3>
+<p class="power-number">If you installed the Operator from <a href="rancher.html">Rancher Apps</a>, delete the apps in the Rancher UI. Delete the database cluster app first: the Operator must be running to remove the cluster resources.</p>
+<ol>
+<li>Go to <strong>Apps &gt; Installed Apps</strong>, select the database cluster app, by default <code>psmdb-db</code>, select <strong>Delete</strong> and confirm. The log tab shows <code>uninstalled release psmdb-db</code>.</li>
+<li>Wait until the database Custom Resource is deleted, for example with <code>kubectl wait --for=delete psmdb/&lt;cluster-name&gt; -n &lt;namespace&gt; --timeout=10m</code>. Replace the placeholders with your cluster name and namespace. If the wait times out, investigate the deletion while keeping the Operator running. Only after the Custom Resource is gone, delete the Operator app, by default <code>psmdb-operator</code>, the same way.</li>
+</ol>
+<p>These resources stay in the cluster after you delete the apps:</p>
+<ul>
+<li><strong>PersistentVolumeClaims with the database data.</strong> If you install a cluster with the same name in the same namespace again, it reuses these volumes and their data. To delete them, see <a href="#clean-up-resources">Clean up resources</a>.</li>
+<li><strong>The CRDs app</strong>, <code>psmdb-operator-crds</code>, and the CRDs. Delete this app last, the same way. The CRDs stay in the cluster after you delete the app, because the chart sets <code>preserveCrds: true</code> by default. To delete the CRDs, see <a href="#use-kubectl">Use kubectl</a>. Deleting the CRDs deletes all Percona Server for MongoDB clusters in all namespaces, so delete them only if no cluster runs in any namespace.</li>
+<li><strong>The namespace.</strong></li>
+</ul>
 <h2 id="clean-up-resources">Clean up resources<a data-markdown-ignore class="headerlink" href="#clean-up-resources" title="Permanent link">¶</a></h2>
 <p>By default, TLS-related objects and data volumes remain in Kubernetes environment after you delete the cluster to allow you to recreate it without losing the data. </p>
 <p>You can automate resource cleanup by turning on <code>percona.com/delete-psmdb-pvc</code> <a href="operator.html#metadata">finalizer</a>. Note that in this case user Secrets will also be deleted.</p>
@@ -7250,7 +7328,7 @@ persistentvolumeclaim "mongod-data-my-cluster-name-rs0-2" deleted
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 5, 2026 10:58:36 UTC">October 5, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:30:38 UTC">December 10, 2026</span>
       
         <br>
         Created:

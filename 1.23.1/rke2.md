@@ -68,3 +68,7 @@ After deleting the cluster, all data stored in it will be lost!
 Deploy the Operator and Percona Server for MongoDB.
 
 [Single-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md) [Multi-namespace deployment](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cluster-wide.md) [Install with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md)
+
+## See also
+
+- [Install from Rancher Apps](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/rancher.md) to install the Operator and the database from the Rancher UI when Rancher manages your cluster

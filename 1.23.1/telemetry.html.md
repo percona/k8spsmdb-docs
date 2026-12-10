@@ -97,7 +97,7 @@ You can disable telemetry with a special option when installing the Operator:
 - if you [install the Operator with helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md), use the following installation command:
 
 ```bash
-helm install my-db percona/psmdb-db --version 1.23.1 --namespace my-namespace --set disable_telemetry="true"
+helm install my-op percona/psmdb-operator --version 1.23.2 --namespace my-namespace --set disableTelemetry=true
 ```
 
 - if you don’t use helm for installation, you have to edit the `operator.yaml` before applying it with the `kubectl apply -f deploy/operator.yaml` command. Open the `operator.yaml` file with your text editor, find the value of the `DISABLE_TELEMETRY` environment variable and set it to `true`:

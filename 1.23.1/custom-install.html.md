@@ -35,16 +35,18 @@ To pass a custom parameter to Helm, use the `--set key=value` flag with the `hel
 For example, to enable [Percona Monitoring and Management (PMM)](https://docs.percona.com/percona-monitoring-and-management/3/index.html) for the database cluster, run:
 
 ```bash
-helm install my-db percona/psmdb-db --version 1.23.1 --namespace my-namespace \
+helm install my-db percona/psmdb-db --version 1.23.4 --namespace my-namespace \
   --set pmm.enabled=true
 ```
+
+The examples install the `psmdb-db` chart 1.23.4, which creates a database cluster for Operator 1.23.1 to manage. Install the Operator first as described in [Install with Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md). Percona can release a newer chart version for the same Operator version after this documentation is published. Before you proceed, [check the chart versions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md#find-the-chart-versions) and use the latest one.
 
 **Using a `values.yaml` file**
 
 Create a `values.yaml` file with your custom parameters and pass it to `helm install` with the `-f` or `--values` flag:
 
 ```bash
-helm install my-db percona/psmdb-db --version 1.23.1 --namespace my-namespace -f values.yaml
+helm install my-db percona/psmdb-db --version 1.23.4 --namespace my-namespace -f values.yaml
 ```
 
 Example `values.yaml`:

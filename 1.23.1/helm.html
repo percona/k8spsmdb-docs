@@ -17,7 +17,7 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
         <link rel="prev" href="rke2.html">
       
       
-        <link rel="next" href="kubernetes.html">
+        <link rel="next" href="rancher.html">
       
       
         
@@ -1610,6 +1610,8 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -1720,10 +1722,32 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
 </li>
       
         <li class="md-nav__item">
+  <a href="#chart-and-operator-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chart and Operator versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       
         Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-the-chart-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find the chart versions
       
     </span>
   </a>
@@ -1756,6 +1780,26 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From Rancher Apps
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -1981,6 +2025,8 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -2045,6 +2091,26 @@ A Helm chart   is a package that contains all the necessary resources to deploy 
   
   <span class="md-ellipsis">
     Upgrade the Operator and CRD with Helm
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="update-rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade the Operator and CRD with Rancher Apps
   </span>
   
 
@@ -6786,10 +6852,32 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#chart-and-operator-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chart and Operator versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#installation" class="md-nav__link">
     <span class="md-ellipsis">
       
         Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#find-the-chart-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Find the chart versions
       
     </span>
   </a>
@@ -6951,7 +7039,7 @@ A Helm <a href="https://helm.sh/docs/topics/charts/">chart  <span class="twemoji
 <p>You can find Percona Helm charts in <a href="https://github.com/percona/percona-helm-charts">percona/percona-helm-charts  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> repository in GitHub.</p>
 <h2 id="assumptions">Assumptions<a data-markdown-ignore class="headerlink" href="#assumptions" title="Permanent link">¶</a></h2>
 <p>This guide walks you through installing Percona Operator for MongoDB in a <a href="namespace-mode.html#single-namespace-deployment">single-namespace mode</a> with default parameters. </p>
-<p>For how to install Percona Operator for MongoDB in a multi-namespace mode, see <a href="cluster-wide.html">Install in a multi-namespace mode</a>. For how ton install Percona Operator for MongoDB with customized parameters, see <a href="custom-install.html">Install Percona Operator for MongoDB with customized parameters</a>.</p>
+<p>For how to install Percona Operator for MongoDB in a multi-namespace mode, see <a href="cluster-wide.html">Install in a multi-namespace mode</a>. For how to install Percona Operator for MongoDB with customized parameters, see <a href="custom-install.html">Install Percona Operator for MongoDB with customized parameters</a>.</p>
 <h2 id="what-you-will-install">What you will install<a data-markdown-ignore class="headerlink" href="#what-you-will-install" title="Permanent link">¶</a></h2>
 <ul>
 <li>
@@ -6981,11 +7069,27 @@ A Helm <a href="https://helm.sh/docs/topics/charts/">chart  <span class="twemoji
 <li><a href="gke.html#create-a-google-kubernetes-engine-gke-cluster">Create and configure the GKE cluster</a></li>
 <li><a href="eks.html#prerequisites">Set up Amazon Elastic Kubernetes Service</a></li>
 <li><a href="aks.html#create-the-aks-cluster">Create and configure the AKS cluster</a></li>
+<li><a href="rke2.html">Create a Rancher Kubernetes Engine (RKE2) cluster</a></li>
 </ul>
 </div>
 </li>
 </ol>
+<h2 id="chart-and-operator-versions">Chart and Operator versions<a data-markdown-ignore class="headerlink" href="#chart-and-operator-versions" title="Permanent link">¶</a></h2>
+<p>Each Helm chart has two versions in the <code>major.minor.patch</code> format:</p>
+<ul>
+<li><strong>Chart version</strong> – the version of the chart itself. You pass it to <code>helm install</code> and <code>helm upgrade</code> with the <code>--version</code> flag.</li>
+<li><strong>App version</strong> – the version of the Operator that the chart installs.</li>
+</ul>
+<p>The major and minor numbers of the two versions match, but the patch numbers can differ. Percona releases a new chart patch version each time the chart itself is fixed, even when the Operator doesn’t change. For example, Operator 1.23.1 is installed by the <code>psmdb-operator</code> chart 1.23.2 and the <code>psmdb-db</code> chart 1.23.4.</p>
+<p>The commands on this page set the chart versions with the <code>--version</code> flag. To find the chart versions for an Operator version, see <a href="#find-the-chart-versions">Find the chart versions</a>.</p>
 <h2 id="installation">Installation<a data-markdown-ignore class="headerlink" href="#installation" title="Permanent link">¶</a></h2>
+<p>This procedure installs Operator 1.23.1 with these chart versions:</p>
+<ul>
+<li><code>psmdb-operator-crds</code> 1.23.1</li>
+<li><code>psmdb-operator</code> 1.23.2</li>
+<li><code>psmdb-db</code> 1.23.4</li>
+</ul>
+<p>Percona can release a newer chart version for the same Operator version after this documentation is published. After you add the Percona repository in step 1, <a href="#find-the-chart-versions">check the chart versions</a> and use the latest ones in the commands.</p>
 <p class="power-number">Here’s a sequence of steps to follow:</p>
 <ol>
 <li>
@@ -7002,7 +7106,7 @@ helm<span class="w"> </span>repo<span class="w"> </span>update
 </li>
 <li>
 <p>Install the Percona Server for MongoDB Operator Custom Resource Definitions (CRDs) first. You can later use this chart to manage and upgrade CRDs independently using Helm or GitOps tools.</p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -7011,7 +7115,7 @@ helm<span class="w"> </span>repo<span class="w"> </span>update
 </li>
 <li>
 <p>Install Percona Operator for MongoDB Deployment. Replace the <code>namespace</code> with the name of your namespace:</p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The <code>my-op</code> parameter in the above example is the name of <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">a new release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 which is created for the Operator when you install its Helm chart (use any
@@ -7031,7 +7135,7 @@ NOTES:
 </li>
 <li>
 <p>Install Percona Server for MongoDB:</p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.4<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The <code>cluster1</code> parameter is the name of <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">a new release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 which is created for the Percona Server for MongoDB when you install its Helm
@@ -7050,7 +7154,7 @@ NOTES:
 </details>
 </li>
 <li>
-<p>Check the Operator and the Percona Server for MongoDB Pods status.</p>
+<p>Check the status of the Percona Server for MongoDB cluster:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The creation process may take some time. When the process is over your
@@ -7066,16 +7170,34 @@ cluster1-psmdb-db   cluster1-psmdb-db-mongos.&lt;namespace&gt;.svc.cluster.local
 <p>You have successfully installed and deployed the Operator with default parameters. </p>
 <p>You can find in the documentation for the charts which <a href="https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator#installing-the-chart">Operator <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and <a href="https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db#installing-the-chart">database <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> parameters can be customized during installation.
 Also, you can check the rest of the Operator’s parameters in the <a href="operator.html">Custom Resource options reference</a>.</p>
+<h2 id="find-the-chart-versions">Find the chart versions<a data-markdown-ignore class="headerlink" href="#find-the-chart-versions" title="Permanent link">¶</a></h2>
+<p>To find the chart versions for an Operator version, you need the Percona Helm repository added as in step 1 of the <a href="#installation">installation</a> and the <a href="https://jqlang.org/">jq <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> command-line JSON processor.</p>
+<p>List the chart versions that install Operator 1.23.1. To install another Operator version, replace <code>1.23.1</code> in the command:</p>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>update
+helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>percona/psmdb<span class="w"> </span>--versions<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.app_version == "1.23.1") | [.name, .version, .app_version] | @tsv'</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight"><pre><span></span><code>percona/psmdb-db    1.23.4  1.23.1
+percona/psmdb-operator  1.23.2  1.23.1
+percona/psmdb-operator-crds 1.23.1  1.23.1
+</code></pre></div>
+</details>
+<p>The columns are the chart name, the chart version and the app version. If a chart has several chart versions for the same app version, use the latest one. Pass it to <code>helm install</code> with the <code>--version</code> flag.</p>
 <h2 id="next-steps">Next steps<a data-markdown-ignore class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="connect.html">Connect and insert sample data <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span></a></p>
 <h2 id="see-also">See also<a data-markdown-ignore class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
-<p><a href="custom-install.html">Install Percona Server for MongoDB with customized parameters</a></p>
+<ul>
+<li><a href="custom-install.html">Install Percona Server for MongoDB with customized parameters</a></li>
+<li><a href="rancher.html">Install from Rancher Apps</a> to install the same charts from the Rancher UI</li>
+</ul>
 <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 14, 2026 10:10:32 UTC">September 14, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:30:38 UTC">December 10, 2026</span>
       
         <br>
         Created:

@@ -106,4 +106,4 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 ## Update guides
 
-[Update manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.md) [Update via Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md) [Update via OLM (OpenShift)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md)
+[Update manually](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-manual.md) [Update via Helm](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-helm.md) [Update via OLM (OpenShift)](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-crd-olm.md) [Update via Rancher Apps](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-rancher.md)

@@ -1609,6 +1609,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -1645,6 +1647,26 @@
   
   <span class="md-ellipsis">
     From Helm charts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From Rancher Apps
   </span>
   
 
@@ -1958,6 +1980,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -2022,6 +2046,26 @@
   
   <span class="md-ellipsis">
     Upgrade the Operator and CRD with Helm
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="update-rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade the Operator and CRD with Rancher Apps
   </span>
   
 
@@ -6926,12 +6970,13 @@ window.addEventListener('afterprint', (event) => {
 <p><strong>Using <code>--set</code> flags</strong></p>
 <p>To pass a custom parameter to Helm, use the <code>--set key=value</code> flag with the <code>helm install</code> command.</p>
 <p>For example, to enable <a href="https://docs.percona.com/percona-monitoring-and-management/3/index.html">Percona Monitoring and Management (PMM) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for the database cluster, run:</p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.4<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span>pmm.enabled<span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
+<p>The examples install the <code>psmdb-db</code> chart 1.23.4, which creates a database cluster for Operator 1.23.1 to manage. Install the Operator first as described in <a href="helm.html">Install with Helm</a>. Percona can release a newer chart version for the same Operator version after this documentation is published. Before you proceed, <a href="helm.html#find-the-chart-versions">check the chart versions</a> and use the latest one.</p>
 <p><strong>Using a <code>values.yaml</code> file</strong></p>
 <p>Create a <code>values.yaml</code> file with your custom parameters and pass it to <code>helm install</code> with the <code>-f</code> or <code>--values</code> flag:</p>
-<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>-f<span class="w"> </span>values.yaml
+<div class="language-bash highlight"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.4<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>-f<span class="w"> </span>values.yaml
 </code></pre></div>
 <p>Example <code>values.yaml</code>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span class="nt">pmm</span><span class="p">:</span>
@@ -7093,7 +7138,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 8, 2026 10:57:56 UTC">September 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:30:38 UTC">December 10, 2026</span>
       
         <br>
         Created:

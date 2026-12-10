@@ -1607,6 +1607,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1643,6 +1645,26 @@
   
   <span class="md-ellipsis">
     From Helm charts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    From Rancher Apps
   </span>
   
 
@@ -1872,6 +1894,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -1936,6 +1960,26 @@
   
   <span class="md-ellipsis">
     Upgrade the Operator and CRD with Helm
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="update-rancher.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upgrade the Operator and CRD with Rancher Apps
   </span>
   
 
@@ -12129,6 +12173,18 @@ my-op       &lt;namespace&gt;         1           2023-10-31 10:15:18.41444 +010
 </code></pre></div>
 </li>
 </ol>
+<h3 aria-level="4" id="delete-use-rancher-apps">Use Rancher Apps<a class="headerlink" href="#delete-use-rancher-apps" title="Permanent link">¶</a></h3>
+<p class="power-number">If you installed the Operator from <a href="#rancher">Rancher Apps</a>, delete the apps in the Rancher UI. Delete the database cluster app first: the Operator must be running to remove the cluster resources.</p>
+<ol>
+<li>Go to <strong>Apps &gt; Installed Apps</strong>, select the database cluster app, by default <code>psmdb-db</code>, select <strong>Delete</strong> and confirm. The log tab shows <code>uninstalled release psmdb-db</code>.</li>
+<li>Wait until the database Custom Resource is deleted, for example with <code>kubectl wait --for=delete psmdb/&lt;cluster-name&gt; -n &lt;namespace&gt; --timeout=10m</code>. Replace the placeholders with your cluster name and namespace. If the wait times out, investigate the deletion while keeping the Operator running. Only after the Custom Resource is gone, delete the Operator app, by default <code>psmdb-operator</code>, the same way.</li>
+</ol>
+<p>These resources stay in the cluster after you delete the apps:</p>
+<ul>
+<li><strong>PersistentVolumeClaims with the database data.</strong> If you install a cluster with the same name in the same namespace again, it reuses these volumes and their data. To delete them, see <a href="#delete-clean-up-resources">Clean up resources</a>.</li>
+<li><strong>The CRDs app</strong>, <code>psmdb-operator-crds</code>, and the CRDs. Delete this app last, the same way. The CRDs stay in the cluster after you delete the app, because the chart sets <code>preserveCrds: true</code> by default. To delete the CRDs, see <a href="#delete-use-kubectl">Use kubectl</a>. Deleting the CRDs deletes all Percona Server for MongoDB clusters in all namespaces, so delete them only if no cluster runs in any namespace.</li>
+<li><strong>The namespace.</strong></li>
+</ul>
 <h2 aria-level="3" id="delete-clean-up-resources">Clean up resources<a class="headerlink" href="#delete-clean-up-resources" title="Permanent link">¶</a></h2>
 <p>By default, TLS-related objects and data volumes remain in Kubernetes environment after you delete the cluster to allow you to recreate it without losing the data. </p>
 <p>You can automate resource cleanup by turning on <code>percona.com/delete-psmdb-pvc</code> <a href="#operator-metadata">finalizer</a>. Note that in this case user Secrets will also be deleted.</p>
@@ -13015,13 +13071,17 @@ UI instead.</p>
 <p>Deploy the Operator and Percona Server for MongoDB.</p>
 <p><a class="md-button" href="#kubectl">Single-namespace deployment</a>
 <a class="md-button" href="#cluster-wide">Multi-namespace deployment</a>
-<a class="md-button" href="#helm">Install with Helm</a></p></body></html></section></section><section class='print-page md-section' id='section-7-3' heading-number='7.3'><h1 aria-level="2">Install in a single namespace<a class='headerlink' href='#section-7-3' title='Permanent link'></a></h1><section class="print-page" id="helm" heading-number="7.3.1"><html><head></head><body><h1 aria-level="3" id="helm-install-percona-server-for-mongodb-using-helm">Install Percona Server for MongoDB using Helm<a class="headerlink" href="#helm-install-percona-server-for-mongodb-using-helm" title="Permanent link">¶</a></h1>
+<a class="md-button" href="#helm">Install with Helm</a></p>
+<h2 aria-level="4" id="rke2-see-also">See also<a class="headerlink" href="#rke2-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#rancher">Install from Rancher Apps</a> to install the Operator and the database from the Rancher UI when Rancher manages your cluster</li>
+</ul></body></html></section></section><section class='print-page md-section' id='section-7-3' heading-number='7.3'><h1 aria-level="2">Install in a single namespace<a class='headerlink' href='#section-7-3' title='Permanent link'></a></h1><section class="print-page" id="helm" heading-number="7.3.1"><html><head></head><body><h1 aria-level="3" id="helm-install-percona-server-for-mongodb-using-helm">Install Percona Server for MongoDB using Helm<a class="headerlink" href="#helm-install-percona-server-for-mongodb-using-helm" title="Permanent link">¶</a></h1>
 <p><a href="https://github.com/helm/helm">Helm  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> is the package manager for Kubernetes. 
 A Helm <a href="https://helm.sh/docs/topics/charts/">chart  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> is a package that contains all the necessary resources to deploy an application to a Kubernetes cluster.</p>
 <p>You can find Percona Helm charts in <a href="https://github.com/percona/percona-helm-charts">percona/percona-helm-charts  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> repository in GitHub.</p>
 <h2 aria-level="4" id="helm-assumptions">Assumptions<a class="headerlink" href="#helm-assumptions" title="Permanent link">¶</a></h2>
 <p>This guide walks you through installing Percona Operator for MongoDB in a <a href="#namespace-mode-single-namespace-deployment">single-namespace mode</a> with default parameters. </p>
-<p>For how to install Percona Operator for MongoDB in a multi-namespace mode, see <a href="#cluster-wide">Install in a multi-namespace mode</a>. For how ton install Percona Operator for MongoDB with customized parameters, see <a href="#custom-install">Install Percona Operator for MongoDB with customized parameters</a>.</p>
+<p>For how to install Percona Operator for MongoDB in a multi-namespace mode, see <a href="#cluster-wide">Install in a multi-namespace mode</a>. For how to install Percona Operator for MongoDB with customized parameters, see <a href="#custom-install">Install Percona Operator for MongoDB with customized parameters</a>.</p>
 <h2 aria-level="4" id="helm-what-you-will-install">What you will install<a class="headerlink" href="#helm-what-you-will-install" title="Permanent link">¶</a></h2>
 <ul>
 <li>
@@ -13051,11 +13111,27 @@ A Helm <a href="https://helm.sh/docs/topics/charts/">chart  <span class="twemoji
 <li><a href="#gke-create-a-google-kubernetes-engine-gke-cluster">Create and configure the GKE cluster</a></li>
 <li><a href="#eks-prerequisites">Set up Amazon Elastic Kubernetes Service</a></li>
 <li><a href="#aks-create-the-aks-cluster">Create and configure the AKS cluster</a></li>
+<li><a href="#rke2">Create a Rancher Kubernetes Engine (RKE2) cluster</a></li>
 </ul>
 </div>
 </li>
 </ol>
+<h2 aria-level="4" id="helm-chart-and-operator-versions">Chart and Operator versions<a class="headerlink" href="#helm-chart-and-operator-versions" title="Permanent link">¶</a></h2>
+<p>Each Helm chart has two versions in the <code>major.minor.patch</code> format:</p>
+<ul>
+<li><strong>Chart version</strong> – the version of the chart itself. You pass it to <code>helm install</code> and <code>helm upgrade</code> with the <code>--version</code> flag.</li>
+<li><strong>App version</strong> – the version of the Operator that the chart installs.</li>
+</ul>
+<p>The major and minor numbers of the two versions match, but the patch numbers can differ. Percona releases a new chart patch version each time the chart itself is fixed, even when the Operator doesn’t change. For example, Operator 1.23.1 is installed by the <code>psmdb-operator</code> chart 1.23.2 and the <code>psmdb-db</code> chart 1.23.4.</p>
+<p>The commands on this page set the chart versions with the <code>--version</code> flag. To find the chart versions for an Operator version, see <a href="#helm-find-the-chart-versions">Find the chart versions</a>.</p>
 <h2 aria-level="4" id="helm-installation">Installation<a class="headerlink" href="#helm-installation" title="Permanent link">¶</a></h2>
+<p>This procedure installs Operator 1.23.1 with these chart versions:</p>
+<ul>
+<li><code>psmdb-operator-crds</code> 1.23.1</li>
+<li><code>psmdb-operator</code> 1.23.2</li>
+<li><code>psmdb-db</code> 1.23.4</li>
+</ul>
+<p>Percona can release a newer chart version for the same Operator version after this documentation is published. After you add the Percona repository in step 1, <a href="#helm-find-the-chart-versions">check the chart versions</a> and use the latest ones in the commands.</p>
 <p class="power-number">Here’s a sequence of steps to follow:</p>
 <ol>
 <li>
@@ -13072,7 +13148,7 @@ helm<span class="w"> </span>repo<span class="w"> </span>update
 </li>
 <li>
 <p>Install the Percona Server for MongoDB Operator Custom Resource Definitions (CRDs) first. You can later use this chart to manage and upgrade CRDs independently using Helm or GitOps tools.</p>
-<div class="language-bash highlight" id="helm-__highlight_3"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
+<div class="language-bash highlight" id="helm-__highlight_3"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -13081,7 +13157,7 @@ helm<span class="w"> </span>repo<span class="w"> </span>update
 </li>
 <li>
 <p>Install Percona Operator for MongoDB Deployment. Replace the <code>namespace</code> with the name of your namespace:</p>
-<div class="language-bash highlight" id="helm-__highlight_4"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>
+<div class="language-bash highlight" id="helm-__highlight_4"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The <code>my-op</code> parameter in the above example is the name of <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">a new release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 which is created for the Operator when you install its Helm chart (use any
@@ -13101,7 +13177,7 @@ NOTES:
 </li>
 <li>
 <p>Install Percona Server for MongoDB:</p>
-<div class="language-bash highlight" id="helm-__highlight_6"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight" id="helm-__highlight_6"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>cluster1<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.4<span class="w"> </span>--namespace<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The <code>cluster1</code> parameter is the name of <a href="https://helm.sh/docs/intro/using_helm/#three-big-concepts">a new release object  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
 which is created for the Percona Server for MongoDB when you install its Helm
@@ -13120,7 +13196,7 @@ NOTES:
 </details>
 </li>
 <li>
-<p>Check the Operator and the Percona Server for MongoDB Pods status.</p>
+<p>Check the status of the Percona Server for MongoDB cluster:</p>
 <div class="language-bash highlight" id="helm-__highlight_8"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <p>The creation process may take some time. When the process is over your
@@ -13136,10 +13212,205 @@ cluster1-psmdb-db   cluster1-psmdb-db-mongos.&lt;namespace&gt;.svc.cluster.local
 <p>You have successfully installed and deployed the Operator with default parameters. </p>
 <p>You can find in the documentation for the charts which <a href="https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator#installing-the-chart">Operator <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and <a href="https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db#installing-the-chart">database <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> parameters can be customized during installation.
 Also, you can check the rest of the Operator’s parameters in the <a href="#operator">Custom Resource options reference</a>.</p>
+<h2 aria-level="4" id="helm-find-the-chart-versions">Find the chart versions<a class="headerlink" href="#helm-find-the-chart-versions" title="Permanent link">¶</a></h2>
+<p>To find the chart versions for an Operator version, you need the Percona Helm repository added as in step 1 of the <a href="#helm-installation">installation</a> and the <a href="https://jqlang.org/">jq <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> command-line JSON processor.</p>
+<p>List the chart versions that install Operator 1.23.1. To install another Operator version, replace <code>1.23.1</code> in the command:</p>
+<div class="language-bash highlight" id="helm-__highlight_10"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>update
+helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>percona/psmdb<span class="w"> </span>--versions<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.app_version == "1.23.1") | [.name, .version, .app_version] | @tsv'</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight" id="helm-__highlight_11"><pre><span></span><code>percona/psmdb-db    1.23.4  1.23.1
+percona/psmdb-operator  1.23.2  1.23.1
+percona/psmdb-operator-crds 1.23.1  1.23.1
+</code></pre></div>
+</details>
+<p>The columns are the chart name, the chart version and the app version. If a chart has several chart versions for the same app version, use the latest one. Pass it to <code>helm install</code> with the <code>--version</code> flag.</p>
 <h2 aria-level="4" id="helm-next-steps">Next steps<a class="headerlink" href="#helm-next-steps" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="#connect">Connect and insert sample data <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span></a></p>
 <h2 aria-level="4" id="helm-see-also">See also<a class="headerlink" href="#helm-see-also" title="Permanent link">¶</a></h2>
-<p><a href="#custom-install">Install Percona Server for MongoDB with customized parameters</a></p></body></html></section><section class="print-page" id="kubernetes" heading-number="7.3.2"><html><head></head><body><h1 aria-level="3" id="kubernetes-install-percona-server-for-mongodb-on-kubernetes">Install Percona server for MongoDB on Kubernetes<a class="headerlink" href="#kubernetes-install-percona-server-for-mongodb-on-kubernetes" title="Permanent link">¶</a></h1>
+<ul>
+<li><a href="#custom-install">Install Percona Server for MongoDB with customized parameters</a></li>
+<li><a href="#rancher">Install from Rancher Apps</a> to install the same charts from the Rancher UI</li>
+</ul></body></html></section><section class="print-page" id="rancher" heading-number="7.3.2"><html><head></head><body><h1 aria-level="3" id="rancher-install-percona-server-for-mongodb-from-rancher-apps">Install Percona Server for MongoDB from Rancher Apps<a class="headerlink" href="#rancher-install-percona-server-for-mongodb-from-rancher-apps" title="Permanent link">¶</a></h1>
+<p>If you manage your Kubernetes cluster with <a href="https://ranchermanager.docs.rancher.com/">Rancher Manager <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, you can install the Operator and a Percona Server for MongoDB cluster from the Rancher UI. Rancher lists the Percona Helm charts in its <strong>Apps</strong> catalog under the <strong>Partners</strong> repository, so you don’t need the Helm CLI.</p>
+<p>You install three charts in the same namespace, in this order:</p>
+<table>
+<thead>
+<tr>
+<th>Chart in Rancher</th>
+<th>Helm chart</th>
+<th>What it installs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percona Operator for MongoDB CRDs</td>
+<td><code>psmdb-operator-crds</code></td>
+<td>The Custom Resource Definitions (CRDs)</td>
+</tr>
+<tr>
+<td>Percona Operator for MongoDB</td>
+<td><code>psmdb-operator</code></td>
+<td>The Operator Deployment</td>
+</tr>
+<tr>
+<td>Percona Server for MongoDB</td>
+<td><code>psmdb-db</code></td>
+<td>A Percona Server for MongoDB cluster that the Operator manages</td>
+</tr>
+</tbody>
+</table>
+<p>With the CRDs in their own app, you can upgrade them later from the Rancher UI, the same way as the Operator.</p>
+<p>This page installs the Operator in <a href="#namespace-mode-single-namespace-deployment">single-namespace mode</a>.</p>
+<h2 aria-level="4" id="rancher-before-you-start">Before you start<a class="headerlink" href="#rancher-before-you-start" title="Permanent link">¶</a></h2>
+<ul>
+<li>A Kubernetes cluster that Rancher Manager manages, such as an <a href="#rke2">RKE2 cluster</a>. Check the Kubernetes versions in the <a href="#system-requirements">system requirements</a>.</li>
+<li>A Rancher user with permission to install apps in the cluster and to create namespaces.</li>
+<li>A default StorageClass in the cluster, such as Longhorn. Without it, the database Pods stay <code>Pending</code>. To check, open <strong>Storage &gt; Storage Classes</strong> in the cluster or run <code>kubectl get storageclass</code>.</li>
+<li><code>kubectl</code> access for the verification steps. You can use the <strong>Kubectl Shell</strong> in the Rancher top bar, the <code>&gt;_</code> icon, instead of a local <code>kubectl</code>.</li>
+</ul>
+<h3 aria-level="5" id="rancher-pick-the-chart-version">Pick the chart version<a class="headerlink" href="#rancher-pick-the-chart-version" title="Permanent link">¶</a></h3>
+<p>Each chart has a chart version and an application version. The application version is the Operator version. The two versions can differ in the patch number. For example, Operator 1.23.1 is installed by the Percona Operator for MongoDB CRDs chart 1.23.1, the Percona Operator for MongoDB chart 1.23.2 and the Percona Server for MongoDB chart 1.23.4. See <a href="#helm-chart-and-operator-versions">Chart and Operator versions</a> for details.</p>
+<p>On the chart page, Rancher shows the chart versions in the <strong>Chart Versions</strong> list and the Operator version under <strong>Application Version</strong>. Install the same application version from all three charts. </p>
+<h2 aria-level="4" id="rancher-install-the-crds">Install the CRDs<a class="headerlink" href="#rancher-install-the-crds" title="Permanent link">¶</a></h2>
+<p>The CRDs are cluster-wide resources, but you install the CRDs app in the namespace of the Operator.</p>
+<ol>
+<li>In the Rancher UI, select your cluster and go to <strong>Apps &gt; Charts</strong>.</li>
+<li>
+<p>Type <code>Percona Operator for MongoDB</code> in the search field. Rancher shows the three charts.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-local-charts.svg" data-desc-position="bottom"><img alt="Percona charts in the Rancher Apps catalog" src="assets/images/rancher-local-charts.svg"></a></p>
+</li>
+<li>
+<p>Select <strong>Percona Operator for MongoDB CRDs</strong>. In <strong>Chart Versions</strong>, select the version whose <strong>Application Version</strong> is the Operator version you want, then select <strong>Install this version</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-crds-chart.svg" data-desc-position="bottom"><img alt="The Percona Operator for MongoDB CRDs chart page" src="assets/images/rancher-crds-chart.svg"></a></p>
+</li>
+<li>
+<p>On the <strong>Metadata</strong> step, type the name of the namespace for the Operator in the <strong>Namespace</strong> field and select it. Rancher creates the namespace. The chart sets the app name to <code>psmdb-operator-crds</code>. Select <strong>Next</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-crds-metadata.svg" data-desc-position="bottom"><img alt="The Metadata step of the CRDs chart with a new namespace" src="assets/images/rancher-crds-metadata.svg"></a></p>
+</li>
+<li>
+<p>On the <strong>Values</strong> step, keep the default <code>preserveCrds: true</code>. This value adds the <code>helm.sh/resource-policy: keep</code> annotation to the CRDs, so the CRDs stay in the cluster if the app is deleted.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-crds-values.svg" data-desc-position="bottom"><img alt="The Values step of the CRDs chart" src="assets/images/rancher-crds-values.svg"></a></p>
+</li>
+<li>
+<p>Select <strong>Install</strong>. Rancher opens a tab with the Helm log. The installation is done when the log ends with <code>SUCCESS</code> and the app shows <code>Deployed</code> in <strong>Apps &gt; Installed Apps</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-crds-verify-install.svg" data-desc-position="bottom"><img alt="The installed CRDs app in Installed Apps" src="assets/images/rancher-crds-verify-install.svg"></a></p>
+</li>
+</ol>
+<p>Check the CRDs:</p>
+<div class="language-bash highlight" id="rancher-__highlight_1"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>psmdb.percona.com
+</code></pre></div>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="rancher-__highlight_2"><pre><span></span><code>perconaservermongodbbackups.psmdb.percona.com
+perconaservermongodbclustersyncs.psmdb.percona.com
+perconaservermongodbrestores.psmdb.percona.com
+perconaservermongodbs.psmdb.percona.com
+</code></pre></div>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Don’t delete the CRDs while any Percona Server for MongoDB cluster runs in the Kubernetes cluster. Deleting the CRDs deletes all Percona Server for MongoDB clusters in all namespaces. With <code>preserveCrds: true</code>, deleting the <strong>Percona Operator for MongoDB CRDs</strong> app keeps the CRDs.</p>
+</div>
+<h2 aria-level="4" id="rancher-install-the-operator">Install the Operator<a class="headerlink" href="#rancher-install-the-operator" title="Permanent link">¶</a></h2>
+<ol>
+<li>Go to <strong>Apps &gt; Charts</strong> and search for <code>Percona Operator for MongoDB</code>.</li>
+<li>
+<p>Select <strong>Percona Operator for MongoDB</strong>. In <strong>Chart Versions</strong>, select the version whose <strong>Application Version</strong> is the Operator version you want, then select <strong>Install this version</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-install-operator.svg" data-desc-position="bottom"><img alt="The Percona Operator for MongoDB chart page" src="assets/images/rancher-install-operator.svg"></a></p>
+</li>
+<li>
+<p>On the <strong>Metadata</strong> step, select the namespace where you installed the CRDs app. The chart sets the app name to <code>psmdb-operator</code>. Select <strong>Next</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-operator-new-ns.svg" data-desc-position="bottom"><img alt="The Metadata step of the Operator chart with the namespace selected" src="assets/images/rancher-operator-new-ns.svg"></a></p>
+</li>
+<li>
+<p>On the <strong>Values</strong> step, review the chart values in <strong>Edit YAML</strong>. The defaults suit most installations. For example, set <code>disableTelemetry: true</code> to turn off <a href="#telemetry">telemetry</a>. See the <a href="https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-operator#installing-the-chart">Operator chart parameters <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for all options.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-install-operator-final.svg" data-desc-position="bottom"><img alt="The Values step of the Operator chart" src="assets/images/rancher-install-operator-final.svg"></a></p>
+</li>
+<li>
+<p>Select <strong>Install</strong>. Rancher opens a tab with the Helm log. The installation is done when the log ends with <code>SUCCESS</code> and the app shows <code>Deployed</code> in <strong>Apps &gt; Installed Apps</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-operator-verify-install.svg" data-desc-position="bottom"><img alt="The installed Operator in Installed Apps" src="assets/images/rancher-operator-verify-install.svg"></a></p>
+</li>
+</ol>
+<p>The Operator chart also contains the CRDs in its <code>crds</code> folder. Helm installs CRDs from this folder only if they don’t exist, so the Operator app keeps the CRDs from the <strong>Percona Operator for MongoDB CRDs</strong> app.</p>
+<h2 aria-level="4" id="rancher-install-the-database-cluster">Install the database cluster<a class="headerlink" href="#rancher-install-the-database-cluster" title="Permanent link">¶</a></h2>
+<ol>
+<li>Go to <strong>Apps &gt; Charts</strong>, search for <code>Percona Operator for MongoDB</code> and select <strong>Percona Server for MongoDB</strong>.</li>
+<li>
+<p>In <strong>Chart Versions</strong>, select the version with the same <strong>Application Version</strong> as the Operator, then select <strong>Install this version</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-install-psmdb-start.svg" data-desc-position="bottom"><img alt="The Percona Server for MongoDB chart page" src="assets/images/rancher-install-psmdb-start.svg"></a></p>
+</li>
+<li>
+<p>On the <strong>Metadata</strong> step, select the namespace where the Operator runs. The chart sets the app name to <code>psmdb-db</code>. Select <strong>Next</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-install-psmdb-select-ns.svg" data-desc-position="bottom"><img alt="The Metadata step with the Operator namespace" src="assets/images/rancher-install-psmdb-select-ns.svg"></a></p>
+</li>
+<li>
+<p>On the <strong>Values</strong> step, review the cluster configuration in <strong>Edit YAML</strong>. The defaults deploy a sharded cluster with three config server Pods, three <code>mongos</code> Pods and a three-member replica set <code>rs0</code>. Change them before you install if you need to:</p>
+<ul>
+<li>To deploy a replica set without sharding, set <code>sharding.enabled: false</code>.</li>
+<li>To set the volume size or the StorageClass, edit <code>replsets.rs0.volumeSpec.pvc</code>.</li>
+<li>Backups are enabled, but no backup storage is defined, so no backups run. To configure the storage, see <a href="#backups-configure">Configure backups</a>.</li>
+</ul>
+<p>See the <a href="https://github.com/percona/percona-helm-charts/tree/main/charts/psmdb-db#installing-the-chart">database chart parameters <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and the <a href="#operator">Custom Resource options</a> for all options.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-install-psmdb-final.svg" data-desc-position="bottom"><img alt="The Values step of the database chart" src="assets/images/rancher-install-psmdb-final.svg"></a></p>
+</li>
+<li>
+<p>Select <strong>Install</strong>. The Helm log ends with <code>SUCCESS</code> and with commands that read the credentials of the user administrator from the <code>&lt;cluster-name&gt;-secrets</code> Secret.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="assets/images/rancher-psmdb-final.svg" data-desc-position="bottom"><img alt="The installed database cluster in Installed Apps" src="assets/images/rancher-psmdb-final.svg"></a></p>
+</li>
+</ol>
+<p>The cluster name is the app name, <code>psmdb-db</code>.</p>
+<h2 aria-level="4" id="rancher-verify">Verify<a class="headerlink" href="#rancher-verify" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Check that the three releases are deployed. Replace <code>&lt;namespace&gt;</code> with your namespace:</p>
+<div class="language-bash highlight" id="rancher-__highlight_3"><pre><span></span><code>helm<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+</code></pre></div>
+<p>You can also check that the three apps show <code>Deployed</code> in <strong>Apps &gt; Installed Apps</strong>.</p>
+</li>
+<li>
+<p>Check the cluster status:</p>
+<div class="language-bash highlight" id="rancher-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+</code></pre></div>
+<p>The cluster is ready when <code>STATUS</code> is <code>ready</code>. This can take several minutes.</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="rancher-__highlight_5"><pre><span></span><code>NAME       ENDPOINT                                         STATUS   AGE
+psmdb-db   psmdb-db-mongos.&lt;namespace&gt;.svc.cluster.local:27017   ready    6m
+</code></pre></div>
+</details>
+</li>
+</ol>
+<h2 aria-level="4" id="rancher-troubleshooting">Troubleshooting<a class="headerlink" href="#rancher-troubleshooting" title="Permanent link">¶</a></h2>
+<h3 aria-level="5" id="rancher-the-percona-charts-arent-in-the-catalog">The Percona charts aren’t in the catalog<a class="headerlink" href="#rancher-the-percona-charts-arent-in-the-catalog" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> a search for <code>Percona Operator for MongoDB</code> in <strong>Apps &gt; Charts</strong> finds nothing.</p>
+<p><strong>Cause:</strong> the <strong>Partners</strong> repository is missing, disabled or not refreshed.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Go to <strong>Apps &gt; Repositories</strong> and check that the <strong>Partners</strong> repository is listed and <code>Active</code>.</li>
+<li>On the <strong>Charts</strong> page, select <strong>Refresh all repositories</strong>.</li>
+</ol>
+<h3 aria-level="5" id="rancher-the-database-pods-stay-pending">The database Pods stay Pending<a class="headerlink" href="#rancher-the-database-pods-stay-pending" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> after you install the <code>psmdb-db</code> app, the cluster stays in the <code>initializing</code> status and its Pods are <code>Pending</code>.</p>
+<p><strong>Cause:</strong> the PersistentVolumeClaims aren’t bound because the cluster has no default StorageClass or the StorageClass in the values doesn’t exist.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Check the claims: <code>kubectl get pvc -n &lt;namespace&gt;</code>.</li>
+<li>If <code>spec.storageClassName</code> is unset on the claims, configure a default StorageClass; this does not apply to claims that explicitly set it to <code>""</code>. If the claims reference a StorageClass that doesn’t exist, create a StorageClass with that name and a suitable provisioner. Changing <code>storageClassName</code> in the app values and upgrading the app does not change the StorageClass of existing PVCs. Set the correct storage settings before installing a new cluster.</li>
+</ol>
+<p>For other problems, see <a href="#debug">Troubleshooting</a>.</p>
+<h2 aria-level="4" id="rancher-next-steps">Next steps<a class="headerlink" href="#rancher-next-steps" title="Permanent link">¶</a></h2>
+<p><a class="md-button" href="#connect">Connect to Percona Server for MongoDB <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg></span></a></p>
+<h2 aria-level="4" id="rancher-see-also">See also<a class="headerlink" href="#rancher-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#helm">Install with Helm</a> to install the same charts with the Helm CLI</li>
+<li><a href="#custom-install">Install with customized parameters</a> to change the cluster configuration at install time</li>
+<li><a href="#rke2">Create a Rancher Kubernetes Engine (RKE2) cluster</a> to prepare a cluster for this installation</li>
+<li><a href="#update-rancher">Upgrade with Rancher Apps</a> to upgrade the CRDs and the Operator later</li>
+<li><a href="#delete-use-rancher-apps">Delete the Operator</a> to uninstall the apps and clean up what they leave behind</li>
+</ul></body></html></section><section class="print-page" id="kubernetes" heading-number="7.3.3"><html><head></head><body><h1 aria-level="3" id="kubernetes-install-percona-server-for-mongodb-on-kubernetes">Install Percona server for MongoDB on Kubernetes<a class="headerlink" href="#kubernetes-install-percona-server-for-mongodb-on-kubernetes" title="Permanent link">¶</a></h1>
 <h2 aria-level="4" id="kubernetes-assumptions">Assumptions<a class="headerlink" href="#kubernetes-assumptions" title="Permanent link">¶</a></h2>
 <p>This guide walks you through installing Percona Operator for MongoDB in a <a href="#namespace-mode-single-namespace-deployment">single-namespace mode</a> with default parameters.</p>
 <p>For how to install Percona Operator for MongoDB in a multi-namespace mode, see <a href="#cluster-wide">Install in a multi-namespace mode</a>. For how to install Percona Operator for MongoDB with customized parameters, see <a href="#custom-install">Install Percona Operator for MongoDB with customized parameters</a>.</p>
@@ -13334,7 +13605,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 </div>
 </div>
 </li>
-</ol></body></html></section><section class="print-page" id="custom-install" heading-number="7.3.3"><html><head></head><body><h1 aria-level="3" id="custom-install-install-percona-operator-for-mongodb-with-customized-parameters">Install Percona Operator for MongoDB with customized parameters<a class="headerlink" href="#custom-install-install-percona-operator-for-mongodb-with-customized-parameters" title="Permanent link">¶</a></h1>
+</ol></body></html></section><section class="print-page" id="custom-install" heading-number="7.3.4"><html><head></head><body><h1 aria-level="3" id="custom-install-install-percona-operator-for-mongodb-with-customized-parameters">Install Percona Operator for MongoDB with customized parameters<a class="headerlink" href="#custom-install-install-percona-operator-for-mongodb-with-customized-parameters" title="Permanent link">¶</a></h1>
 <p>You can customize the configuration of Percona Server for MongoDB and install it with customized parameters.</p>
 <p>To check available configuration options, see <a href="https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/cr.yaml"><code>deploy/cr.yaml</code>  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and <a href="#operator">Custom Resource Options</a>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="custom-install-__tabbed_1_1" name="custom-install-__tabbed_1" type="radio"><input id="custom-install-__tabbed_1_2" name="custom-install-__tabbed_1" type="radio"><div class="tabbed-labels"><label for="custom-install-__tabbed_1_1"><code>kubectl</code></label><label for="custom-install-__tabbed_1_2">Helm</label></div>
@@ -13360,12 +13631,13 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <p><strong>Using <code>--set</code> flags</strong></p>
 <p>To pass a custom parameter to Helm, use the <code>--set key=value</code> flag with the <code>helm install</code> command.</p>
 <p>For example, to enable <a href="https://docs.percona.com/percona-monitoring-and-management/3/index.html">Percona Monitoring and Management (PMM) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> for the database cluster, run:</p>
-<div class="language-bash highlight" id="custom-install-__highlight_3"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="custom-install-__highlight_3"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.4<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--set<span class="w"> </span>pmm.enabled<span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
+<p>The examples install the <code>psmdb-db</code> chart 1.23.4, which creates a database cluster for Operator 1.23.1 to manage. Install the Operator first as described in <a href="#helm">Install with Helm</a>. Percona can release a newer chart version for the same Operator version after this documentation is published. Before you proceed, <a href="#helm-find-the-chart-versions">check the chart versions</a> and use the latest one.</p>
 <p><strong>Using a <code>values.yaml</code> file</strong></p>
 <p>Create a <code>values.yaml</code> file with your custom parameters and pass it to <code>helm install</code> with the <code>-f</code> or <code>--values</code> flag:</p>
-<div class="language-bash highlight" id="custom-install-__highlight_4"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>-f<span class="w"> </span>values.yaml
+<div class="language-bash highlight" id="custom-install-__highlight_4"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.4<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>-f<span class="w"> </span>values.yaml
 </code></pre></div>
 <p>Example <code>values.yaml</code>:</p>
 <div class="language-yaml highlight" id="custom-install-__highlight_5"><pre><span></span><code><span class="nt">pmm</span><span class="p">:</span>
@@ -13521,7 +13793,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 </div>
 </div>
 <h2 aria-level="4" id="custom-install-next-steps">Next steps<a class="headerlink" href="#custom-install-next-steps" title="Permanent link">¶</a></h2>
-<p><a class="md-button" href="#verify-cluster">Verify the cluster operation</a></p></body></html></section><section class="print-page" id="openshift" heading-number="7.3.4"><html><head></head><body><h1 aria-level="3" id="openshift-install-percona-operator-for-mongodb-on-openshift">Install Percona Operator for MongoDB on OpenShift<a class="headerlink" href="#openshift-install-percona-operator-for-mongodb-on-openshift" title="Permanent link">¶</a></h1>
+<p><a class="md-button" href="#verify-cluster">Verify the cluster operation</a></p></body></html></section><section class="print-page" id="openshift" heading-number="7.3.5"><html><head></head><body><h1 aria-level="3" id="openshift-install-percona-operator-for-mongodb-on-openshift">Install Percona Operator for MongoDB on OpenShift<a class="headerlink" href="#openshift-install-percona-operator-for-mongodb-on-openshift" title="Permanent link">¶</a></h1>
 <p>Percona Operator for MongoDB is a <a href="https://connect.redhat.com/en/partner-with-us/red-hat-openshift-certification">Red Hat Certified Operator  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>. This means that Percona Operator is portable across hybrid clouds and fully supports the Red Hat OpenShift lifecycle.</p>
 <p>To install Percona Server for MongoDB on OpenShift means:</p>
 <ul>
@@ -14405,7 +14677,8 @@ flowchart TB
 <h2 aria-level="3" id="update-operator-update-guides">Update guides<a class="headerlink" href="#update-operator-update-guides" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="#update-crd-manual">Update manually</a>
 <a class="md-button" href="#update-crd-helm">Update via Helm</a>
-<a class="md-button" href="#update-crd-olm">Update via OLM (OpenShift)</a></p></body></html></section><section class="print-page" id="update-crd-manual" heading-number="8.2.1"><html><head></head><body><h1 aria-level="3" id="update-crd-manual-upgrade-the-operator-and-crd-manually">Upgrade the Operator and CRD manually<a class="headerlink" href="#update-crd-manual-upgrade-the-operator-and-crd-manually" title="Permanent link">¶</a></h1>
+<a class="md-button" href="#update-crd-olm">Update via OLM (OpenShift)</a>
+<a class="md-button" href="#update-rancher">Update via Rancher Apps</a></p></body></html></section><section class="print-page" id="update-crd-manual" heading-number="8.2.1"><html><head></head><body><h1 aria-level="3" id="update-crd-manual-upgrade-the-operator-and-crd-manually">Upgrade the Operator and CRD manually<a class="headerlink" href="#update-crd-manual-upgrade-the-operator-and-crd-manually" title="Permanent link">¶</a></h1>
 <h2 aria-level="4" id="update-crd-manual-before-you-begin">Before you begin<a class="headerlink" href="#update-crd-manual-before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -14514,6 +14787,10 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <p>If you have <a href="#helm">installed the Operator using Helm</a>, you can upgrade the
 Operator with the <code>helm upgrade</code> command.</p>
 <p>The <code>helm upgrade</code> command updates only the Operator deployment. The <a href="#update-db">update flow for the database management system</a> is the same for all installation methods, whether it was installed via Helm or <code>kubectl</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you installed the Operator from Rancher Apps, use <a href="#update-rancher">Upgrade with Rancher Apps</a> instead. </p>
+</div>
 <h2 aria-level="4" id="update-crd-helm-before-you-begin">Before you begin<a class="headerlink" href="#update-crd-helm-before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -14530,16 +14807,30 @@ problematic version combinations.</li>
 <li>update them manually before you update the Operator deployment. Use this option if you run the Operator version <em>before</em> 1.22.0.</li>
 <li>install a dedicated CRD chart and update the CRDs using Helm</li>
 </ul>
+<h2 aria-level="4" id="update-crd-helm-find-the-chart-versions">Find the chart versions<a class="headerlink" href="#update-crd-helm-find-the-chart-versions" title="Permanent link">¶</a></h2>
+<p>This procedure upgrades to Operator 1.23.1 with the <code>psmdb-operator-crds</code> chart 1.23.1 and the <code>psmdb-operator</code> chart 1.23.2. Percona can release a newer chart version for the same Operator version after this documentation is published. Before you proceed, check the chart versions and use the latest ones in the commands. The command needs the <a href="https://jqlang.org/">jq <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> command-line JSON processor. To upgrade to another Operator version, replace <code>1.23.1</code> in the command:</p>
+<div class="language-bash highlight" id="update-crd-helm-__highlight_1"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>update
+helm<span class="w"> </span>search<span class="w"> </span>repo<span class="w"> </span>percona/psmdb<span class="w"> </span>--versions<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.[] | select(.app_version == "1.23.1") | [.name, .version, .app_version] | @tsv'</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight" id="update-crd-helm-__highlight_2"><pre><span></span><code>percona/psmdb-db    1.23.4  1.23.1
+percona/psmdb-operator  1.23.2  1.23.1
+percona/psmdb-operator-crds 1.23.1  1.23.1
+</code></pre></div>
+</details>
+<p>The columns are the chart name, the chart version and the app version. If a chart has several chart versions for the same app version, use the latest one. See <a href="#helm-chart-and-operator-versions">Chart and Operator versions</a>.</p>
 <h2 aria-level="4" id="update-crd-helm-upgrade-steps">Upgrade steps<a class="headerlink" href="#update-crd-helm-upgrade-steps" title="Permanent link">¶</a></h2>
 <ol>
 <li>
 <p>You must have the compatible version of the Custom Resource Definition (CRD) in all namespaces that the Operator manages. Starting with version 1.21.0, you can check it using the following command:</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_1"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbs.psmdb.percona.com<span class="w"> </span>--show-labels
+<div class="language-bash highlight" id="update-crd-helm-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbs.psmdb.percona.com<span class="w"> </span>--show-labels
 </code></pre></div>
 </li>
 <li>
 <p>Export the namespace where the Operator deployment is running as an environment variable:</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_2"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight" id="update-crd-helm-__highlight_4"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
 </li>
 <li>
@@ -14552,7 +14843,7 @@ problematic version combinations.</li>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Install the <code>psmdb-operator-crds</code> Helm chart that contains the CRDs</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_3"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="update-crd-helm-__highlight_5"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--namespace<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--take-ownership
@@ -14564,7 +14855,7 @@ problematic version combinations.</li>
 <ol>
 <li>
 <p>Export the CRDs as environment variable and then label and annotate them:</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_4"><pre><span></span><code><span class="nv">CRDS</span><span class="o">=(</span>
+<div class="language-bash highlight" id="update-crd-helm-__highlight_6"><pre><span></span><code><span class="nv">CRDS</span><span class="o">=(</span>
 <span class="w">  </span>perconaservermongodbs.psmdb.percona.com
 <span class="w">  </span>perconaservermongodbbackups.psmdb.percona.com
 <span class="w">  </span>perconaservermongodbrestores.psmdb.percona.com
@@ -14577,7 +14868,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 </li>
 <li>
 <p>Install the CRD chart:</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_5"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="update-crd-helm-__highlight_7"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>psmdb-operator-crds<span class="w"> </span>percona/psmdb-operator-crds<span class="w"> </span><span class="se">\</span>
 --namespace<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 --version<span class="w"> </span><span class="m">1</span>.23.1
 </code></pre></div>
@@ -14594,7 +14885,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <div class="tabbed-block">
 <p>Update the Custom Resource Definition for the Operator, taking it from the official repository on Github.</p>
 <p>Refer to the <a href="#update-operator-considerations">compatibility between CRD and the Operator</a> and how you can update the CRD if it is too old. Use the following command and replace the version to the required one until you are safe to update to the latest CRD version.</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_6"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/crd.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="update-crd-helm-__highlight_8"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v1.23.1/deploy/crd.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>If you already have the latest CRD version in one of namespaces, don’t re-run intermediate upgrades for it.</p>
 </div>
@@ -14607,7 +14898,7 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>To upgrade the Operator installed with default parameters, use the following command: </p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_7"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1
+<div class="language-bash highlight" id="update-crd-helm-__highlight_9"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -14615,12 +14906,12 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 <ol>
 <li>
 <p>Get the list of used options in YAML format :</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_8"><pre><span></span><code>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>my-op<span class="w"> </span>-a<span class="w"> </span>&gt;<span class="w"> </span>my-values.yaml
+<div class="language-bash highlight" id="update-crd-helm-__highlight_10"><pre><span></span><code>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>my-op<span class="w"> </span>-a<span class="w"> </span>&gt;<span class="w"> </span>my-values.yaml
 </code></pre></div>
 </li>
 <li>
 <p>Pass these options to the upgrade command as follows:</p>
-<div class="language-bash highlight" id="update-crd-helm-__highlight_9"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
+<div class="language-bash highlight" id="update-crd-helm-__highlight_11"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2<span class="w"> </span>-f<span class="w"> </span>my-values.yaml
 </code></pre></div>
 </li>
 </ol>
@@ -14633,9 +14924,76 @@ kubectl<span class="w"> </span>annotate<span class="w"> </span>crds<span class="
 </ol>
 <h2 aria-level="4" id="update-crd-helm-troubleshooting-crd-upgrades-with-helm">Troubleshooting CRD upgrades with Helm<a class="headerlink" href="#update-crd-helm-troubleshooting-crd-upgrades-with-helm" title="Permanent link">¶</a></h2>
 <p><strong>Error: “invalid ownership metadata” or “CRD already exists”</strong></p>
-<p>This happens when existing CRDs were installed from <code>crds/</code> and Helm does not own them. Pass the <code>--take-ownership</code> flag when you install the <code>psmdb-operator-crds</code> chart (Helm 3.17+). For Helm &lt; 3.17+, add Helm ownership metadata before installing or upgrading <code>psmdb-operator-crds</code>.</p>
+<p>This happens when existing CRDs were installed from <code>crds/</code> and Helm does not own them. Pass the <code>--take-ownership</code> flag when you install the <code>psmdb-operator-crds</code> chart (Helm 3.17+). For Helm earlier than 3.17, add Helm ownership metadata before installing or upgrading <code>psmdb-operator-crds</code>.</p>
 <h2 aria-level="4" id="update-crd-helm-next-steps">Next steps<a class="headerlink" href="#update-crd-helm-next-steps" title="Permanent link">¶</a></h2>
-<p><a class="md-button" href="#update-db">Upgrade the database</a></p></body></html></section><section class="print-page" id="update-crd-olm" heading-number="8.2.3"><html><head></head><body><h1 aria-level="3" id="update-crd-olm-upgrade-the-operator-and-crd-on-openshift-via-operator-lifecycle-manager-olm">Upgrade the Operator and CRD on OpenShift via Operator Lifecycle Manager (OLM)<a class="headerlink" href="#update-crd-olm-upgrade-the-operator-and-crd-on-openshift-via-operator-lifecycle-manager-olm" title="Permanent link">¶</a></h1>
+<p><a class="md-button" href="#update-db">Upgrade the database</a></p></body></html></section><section class="print-page" id="update-rancher" heading-number="8.2.3"><html><head></head><body><h1 aria-level="3" id="update-rancher-upgrade-the-operator-and-crd-with-rancher-apps">Upgrade the Operator and CRD with Rancher Apps<a class="headerlink" href="#update-rancher-upgrade-the-operator-and-crd-with-rancher-apps" title="Permanent link">¶</a></h1>
+<p>If you <a href="#rancher">installed the Operator from Rancher Apps</a>, upgrade it from the Rancher UI too. You upgrade the <code>psmdb-operator-crds</code> app with the Custom Resource Definitions (CRDs) first, then the <code>psmdb-operator</code> app, in <strong>Apps &gt; Installed Apps</strong>.</p>
+<p>Upgrade the CRDs app first. The Operator chart also contains the CRDs, but Helm never upgrades CRDs from a chart’s <code>crds</code> folder, so an upgrade of the Operator app alone leaves the CRDs at the old version.</p>
+<h2 aria-level="4" id="update-rancher-before-you-begin">Before you begin<a class="headerlink" href="#update-rancher-before-you-begin" title="Permanent link">¶</a></h2>
+<ul>
+<li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
+before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known
+problematic version combinations.</li>
+<li>Check <a href="#update-operator-considerations">Considerations</a> for Kubernetes cluster versions and upgrades if you plan to update the Kubernetes cluster.</li>
+</ul>
+<h2 aria-level="4" id="update-rancher-before-you-start">Before you start<a class="headerlink" href="#update-rancher-before-you-start" title="Permanent link">¶</a></h2>
+<ul>
+<li>Read the <a href="#update-operator-considerations">upgrade considerations</a> for your target version.</li>
+<li>Have <code>kubectl</code> access to the cluster. You can use the <strong>Kubectl Shell</strong> in the Rancher top bar, the <code>&gt;_</code> icon.</li>
+<li>Find the chart versions for the target Operator version. Open <strong>Apps &gt; Charts</strong>, select <strong>Percona Operator for MongoDB CRDs</strong> and <strong>Percona Operator for MongoDB</strong>, and check which entry in <strong>Chart Versions</strong> has the target Operator version as its <strong>Application Version</strong>. The chart version and the Operator version can differ in the patch number. See <a href="#helm-chart-and-operator-versions">Chart and Operator versions</a>.</li>
+</ul>
+<h2 aria-level="4" id="update-rancher-upgrade-steps">Upgrade steps<a class="headerlink" href="#update-rancher-upgrade-steps" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Check the current CRD version. The <code>version</code> label shows it:</p>
+<div class="language-bash highlight" id="update-rancher-__highlight_1"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbs.psmdb.percona.com<span class="w"> </span>--show-labels
+</code></pre></div>
+</li>
+<li>
+<p>Upgrade the CRDs:</p>
+<ol>
+<li>Go to <strong>Apps &gt; Installed Apps</strong>. When a newer chart version is available, the <strong>Upgradable</strong> column of the <code>psmdb-operator-crds</code> app shows it.</li>
+<li>Select the version in the <strong>Upgradable</strong> column.</li>
+<li>On the <strong>Metadata</strong> step, ensure the selected chart version has the target Operator version as its <strong>Application Version</strong>. Select <strong>Next</strong>.</li>
+<li>On the <strong>Values</strong> step, select <strong>Upgrade</strong>. The upgrade is done when the log ends with <code>SUCCESS</code>.</li>
+</ol>
+<p>CRDs are cluster-wide. If other Operators in the cluster use them, upgrade those Operators to the same version too.</p>
+</li>
+<li>
+<p>Upgrade the Operator:</p>
+<ol>
+<li>Go to <strong>Apps &gt; Installed Apps</strong>. When a newer chart version is available, the <strong>Upgradable</strong> column of the <code>psmdb-operator</code> app shows it.</li>
+<li>Select the version in the <strong>Upgradable</strong> column.</li>
+<li>On the <strong>Metadata</strong> step, ensure the selected chart version is the target identified under <strong>Before you start</strong>, whose <strong>Application Version</strong> matches the CRDs applied earlier. Change the selected chart version if necessary, then select <strong>Next</strong>.</li>
+<li>On the <strong>Values</strong> step, review the values and select <strong>Upgrade</strong>. Rancher runs <code>helm upgrade</code> with the values from this step. The upgrade is done when the log ends with <code>SUCCESS</code>.</li>
+</ol>
+</li>
+</ol>
+<h2 aria-level="4" id="update-rancher-verify">Verify<a class="headerlink" href="#update-rancher-verify" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Check that the CRD has the new version. The <code>psmdb-operator-crds</code> app also shows the new chart version in <strong>Apps &gt; Installed Apps</strong>:</p>
+<div class="language-bash highlight" id="update-rancher-__highlight_2"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>perconaservermongodbs.psmdb.percona.com<span class="w"> </span>--show-labels
+</code></pre></div>
+</li>
+<li>
+<p>Check that the Operator runs the new image. Replace <code>&lt;namespace&gt;</code> with your namespace:</p>
+<div class="language-bash highlight" id="update-rancher-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>deploy<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/name<span class="o">=</span>psmdb-operator<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.items[0].spec.template.spec.containers[0].image}{"\n"}'</span>
+</code></pre></div>
+<p>You can also check the <code>psmdb-operator</code> app in <strong>Apps &gt; Installed Apps</strong>: it shows the new chart version.</p>
+</li>
+</ol>
+<h2 aria-level="4" id="update-rancher-upgrade-the-database-cluster-app">Upgrade the database cluster app<a class="headerlink" href="#update-rancher-upgrade-the-database-cluster-app" title="Permanent link">¶</a></h2>
+<p>After the Operator, upgrade the <code>psmdb-db</code> app to the chart version with the same <strong>Application Version</strong> as the Operator. Before upgrading, read <a href="#update-db">Upgrade Percona Server for MongoDB</a> and choose your target database version. On the <strong>Values</strong> step, review retained values and update <code>crVersion</code> and database and component image versions as needed while preserving your other custom settings; changing the chart version does not override explicitly configured values. After upgrading the app, check the <code>crVersion</code> and image versions in the live Custom Resource and verify that the database upgrade completes.</p>
+<h2 aria-level="4" id="update-rancher-next-steps">Next steps<a class="headerlink" href="#update-rancher-next-steps" title="Permanent link">¶</a></h2>
+<p><a class="md-button" href="#update-db">Upgrade the database</a></p>
+<h2 aria-level="4" id="update-rancher-see-also">See also<a class="headerlink" href="#update-rancher-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#update-operator">Upgrade the Operator and CRD</a> for the considerations for each Operator version</li>
+<li><a href="#rancher">Install from Rancher Apps</a> for the installation steps and chart details</li>
+<li><a href="#delete-use-rancher-apps">Delete the Operator</a> to uninstall the apps from Rancher</li>
+</ul></body></html></section><section class="print-page" id="update-crd-olm" heading-number="8.2.4"><html><head></head><body><h1 aria-level="3" id="update-crd-olm-upgrade-the-operator-and-crd-on-openshift-via-operator-lifecycle-manager-olm">Upgrade the Operator and CRD on OpenShift via Operator Lifecycle Manager (OLM)<a class="headerlink" href="#update-crd-olm-upgrade-the-operator-and-crd-on-openshift-via-operator-lifecycle-manager-olm" title="Permanent link">¶</a></h1>
 <h2 aria-level="4" id="update-crd-olm-before-you-begin">Before you begin<a class="headerlink" href="#update-crd-olm-before-you-begin" title="Permanent link">¶</a></h2>
 <ul>
 <li>Read <a href="#update-before-you-upgrade-limits-you-should-know">Before you upgrade: limits you should know</a>
@@ -46499,7 +46857,7 @@ the following steps:</p>
 <ul>
 <li>if you <a href="#helm">install the Operator with helm</a>, use the following installation command:</li>
 </ul>
-<div class="language-bash highlight" id="telemetry-__highlight_1"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-db<span class="w"> </span>percona/psmdb-db<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.1<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>--set<span class="w"> </span><span class="nv">disable_telemetry</span><span class="o">=</span><span class="s2">"true"</span>
+<div class="language-bash highlight" id="telemetry-__highlight_1"><pre><span></span><code>helm<span class="w"> </span>install<span class="w"> </span>my-op<span class="w"> </span>percona/psmdb-operator<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>.23.2<span class="w"> </span>--namespace<span class="w"> </span>my-namespace<span class="w"> </span>--set<span class="w"> </span><span class="nv">disableTelemetry</span><span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
 <ul>
 <li>if you don’t use helm for installation, you have to edit the <code>operator.yaml</code>
@@ -50931,27 +51289,34 @@ applications or code.</p>
 .print-site-enumerate-headings [id="helm"] h4:before { content: '7.3.1.' counter(counter-7-3-1-h2) '.' counter(counter-7-3-1-h3) '.' counter(counter-7-3-1-h4) ' ' }
 .print-site-enumerate-headings [id="helm"] h4 { counter-increment: counter-7-3-1-h4 }
 .print-site-enumerate-headings [id="helm"] > h1:before { content: '7.3.1 ' }
-.print-site-enumerate-headings [id="kubernetes"] h2:before { content: '7.3.2.' counter(counter-7-3-2-h2) ' ' }
-.print-site-enumerate-headings [id="kubernetes"] h2 { counter-reset: counter-7-3-2-h3 counter-7-3-2-h4; counter-increment: counter-7-3-2-h2 }
-.print-site-enumerate-headings [id="kubernetes"] h3:before { content: '7.3.2.' counter(counter-7-3-2-h2) '.' counter(counter-7-3-2-h3) ' ' }
-.print-site-enumerate-headings [id="kubernetes"] h3 { counter-reset: counter-7-3-2-h4; counter-increment: counter-7-3-2-h3 }
-.print-site-enumerate-headings [id="kubernetes"] h4:before { content: '7.3.2.' counter(counter-7-3-2-h2) '.' counter(counter-7-3-2-h3) '.' counter(counter-7-3-2-h4) ' ' }
-.print-site-enumerate-headings [id="kubernetes"] h4 { counter-increment: counter-7-3-2-h4 }
-.print-site-enumerate-headings [id="kubernetes"] > h1:before { content: '7.3.2 ' }
-.print-site-enumerate-headings [id="custom-install"] h2:before { content: '7.3.3.' counter(counter-7-3-3-h2) ' ' }
-.print-site-enumerate-headings [id="custom-install"] h2 { counter-reset: counter-7-3-3-h3 counter-7-3-3-h4; counter-increment: counter-7-3-3-h2 }
-.print-site-enumerate-headings [id="custom-install"] h3:before { content: '7.3.3.' counter(counter-7-3-3-h2) '.' counter(counter-7-3-3-h3) ' ' }
-.print-site-enumerate-headings [id="custom-install"] h3 { counter-reset: counter-7-3-3-h4; counter-increment: counter-7-3-3-h3 }
-.print-site-enumerate-headings [id="custom-install"] h4:before { content: '7.3.3.' counter(counter-7-3-3-h2) '.' counter(counter-7-3-3-h3) '.' counter(counter-7-3-3-h4) ' ' }
-.print-site-enumerate-headings [id="custom-install"] h4 { counter-increment: counter-7-3-3-h4 }
-.print-site-enumerate-headings [id="custom-install"] > h1:before { content: '7.3.3 ' }
-.print-site-enumerate-headings [id="openshift"] h2:before { content: '7.3.4.' counter(counter-7-3-4-h2) ' ' }
-.print-site-enumerate-headings [id="openshift"] h2 { counter-reset: counter-7-3-4-h3 counter-7-3-4-h4; counter-increment: counter-7-3-4-h2 }
-.print-site-enumerate-headings [id="openshift"] h3:before { content: '7.3.4.' counter(counter-7-3-4-h2) '.' counter(counter-7-3-4-h3) ' ' }
-.print-site-enumerate-headings [id="openshift"] h3 { counter-reset: counter-7-3-4-h4; counter-increment: counter-7-3-4-h3 }
-.print-site-enumerate-headings [id="openshift"] h4:before { content: '7.3.4.' counter(counter-7-3-4-h2) '.' counter(counter-7-3-4-h3) '.' counter(counter-7-3-4-h4) ' ' }
-.print-site-enumerate-headings [id="openshift"] h4 { counter-increment: counter-7-3-4-h4 }
-.print-site-enumerate-headings [id="openshift"] > h1:before { content: '7.3.4 ' }
+.print-site-enumerate-headings [id="rancher"] h2:before { content: '7.3.2.' counter(counter-7-3-2-h2) ' ' }
+.print-site-enumerate-headings [id="rancher"] h2 { counter-reset: counter-7-3-2-h3 counter-7-3-2-h4; counter-increment: counter-7-3-2-h2 }
+.print-site-enumerate-headings [id="rancher"] h3:before { content: '7.3.2.' counter(counter-7-3-2-h2) '.' counter(counter-7-3-2-h3) ' ' }
+.print-site-enumerate-headings [id="rancher"] h3 { counter-reset: counter-7-3-2-h4; counter-increment: counter-7-3-2-h3 }
+.print-site-enumerate-headings [id="rancher"] h4:before { content: '7.3.2.' counter(counter-7-3-2-h2) '.' counter(counter-7-3-2-h3) '.' counter(counter-7-3-2-h4) ' ' }
+.print-site-enumerate-headings [id="rancher"] h4 { counter-increment: counter-7-3-2-h4 }
+.print-site-enumerate-headings [id="rancher"] > h1:before { content: '7.3.2 ' }
+.print-site-enumerate-headings [id="kubernetes"] h2:before { content: '7.3.3.' counter(counter-7-3-3-h2) ' ' }
+.print-site-enumerate-headings [id="kubernetes"] h2 { counter-reset: counter-7-3-3-h3 counter-7-3-3-h4; counter-increment: counter-7-3-3-h2 }
+.print-site-enumerate-headings [id="kubernetes"] h3:before { content: '7.3.3.' counter(counter-7-3-3-h2) '.' counter(counter-7-3-3-h3) ' ' }
+.print-site-enumerate-headings [id="kubernetes"] h3 { counter-reset: counter-7-3-3-h4; counter-increment: counter-7-3-3-h3 }
+.print-site-enumerate-headings [id="kubernetes"] h4:before { content: '7.3.3.' counter(counter-7-3-3-h2) '.' counter(counter-7-3-3-h3) '.' counter(counter-7-3-3-h4) ' ' }
+.print-site-enumerate-headings [id="kubernetes"] h4 { counter-increment: counter-7-3-3-h4 }
+.print-site-enumerate-headings [id="kubernetes"] > h1:before { content: '7.3.3 ' }
+.print-site-enumerate-headings [id="custom-install"] h2:before { content: '7.3.4.' counter(counter-7-3-4-h2) ' ' }
+.print-site-enumerate-headings [id="custom-install"] h2 { counter-reset: counter-7-3-4-h3 counter-7-3-4-h4; counter-increment: counter-7-3-4-h2 }
+.print-site-enumerate-headings [id="custom-install"] h3:before { content: '7.3.4.' counter(counter-7-3-4-h2) '.' counter(counter-7-3-4-h3) ' ' }
+.print-site-enumerate-headings [id="custom-install"] h3 { counter-reset: counter-7-3-4-h4; counter-increment: counter-7-3-4-h3 }
+.print-site-enumerate-headings [id="custom-install"] h4:before { content: '7.3.4.' counter(counter-7-3-4-h2) '.' counter(counter-7-3-4-h3) '.' counter(counter-7-3-4-h4) ' ' }
+.print-site-enumerate-headings [id="custom-install"] h4 { counter-increment: counter-7-3-4-h4 }
+.print-site-enumerate-headings [id="custom-install"] > h1:before { content: '7.3.4 ' }
+.print-site-enumerate-headings [id="openshift"] h2:before { content: '7.3.5.' counter(counter-7-3-5-h2) ' ' }
+.print-site-enumerate-headings [id="openshift"] h2 { counter-reset: counter-7-3-5-h3 counter-7-3-5-h4; counter-increment: counter-7-3-5-h2 }
+.print-site-enumerate-headings [id="openshift"] h3:before { content: '7.3.5.' counter(counter-7-3-5-h2) '.' counter(counter-7-3-5-h3) ' ' }
+.print-site-enumerate-headings [id="openshift"] h3 { counter-reset: counter-7-3-5-h4; counter-increment: counter-7-3-5-h3 }
+.print-site-enumerate-headings [id="openshift"] h4:before { content: '7.3.5.' counter(counter-7-3-5-h2) '.' counter(counter-7-3-5-h3) '.' counter(counter-7-3-5-h4) ' ' }
+.print-site-enumerate-headings [id="openshift"] h4 { counter-increment: counter-7-3-5-h4 }
+.print-site-enumerate-headings [id="openshift"] > h1:before { content: '7.3.5 ' }
 .print-site-enumerate-headings [id="section-7-3"] > h1:before { content: '7.3 ' }
 .print-site-enumerate-headings [id="cluster-wide"] h2:before { content: '7.4.' counter(counter-7-4-h2) ' ' }
 .print-site-enumerate-headings [id="cluster-wide"] h2 { counter-reset: counter-7-4-h3 counter-7-4-h4 counter-7-4-h5; counter-increment: counter-7-4-h2 }
@@ -51022,13 +51387,20 @@ applications or code.</p>
 .print-site-enumerate-headings [id="update-crd-helm"] h4:before { content: '8.2.2.' counter(counter-8-2-2-h2) '.' counter(counter-8-2-2-h3) '.' counter(counter-8-2-2-h4) ' ' }
 .print-site-enumerate-headings [id="update-crd-helm"] h4 { counter-increment: counter-8-2-2-h4 }
 .print-site-enumerate-headings [id="update-crd-helm"] > h1:before { content: '8.2.2 ' }
-.print-site-enumerate-headings [id="update-crd-olm"] h2:before { content: '8.2.3.' counter(counter-8-2-3-h2) ' ' }
-.print-site-enumerate-headings [id="update-crd-olm"] h2 { counter-reset: counter-8-2-3-h3 counter-8-2-3-h4; counter-increment: counter-8-2-3-h2 }
-.print-site-enumerate-headings [id="update-crd-olm"] h3:before { content: '8.2.3.' counter(counter-8-2-3-h2) '.' counter(counter-8-2-3-h3) ' ' }
-.print-site-enumerate-headings [id="update-crd-olm"] h3 { counter-reset: counter-8-2-3-h4; counter-increment: counter-8-2-3-h3 }
-.print-site-enumerate-headings [id="update-crd-olm"] h4:before { content: '8.2.3.' counter(counter-8-2-3-h2) '.' counter(counter-8-2-3-h3) '.' counter(counter-8-2-3-h4) ' ' }
-.print-site-enumerate-headings [id="update-crd-olm"] h4 { counter-increment: counter-8-2-3-h4 }
-.print-site-enumerate-headings [id="update-crd-olm"] > h1:before { content: '8.2.3 ' }
+.print-site-enumerate-headings [id="update-rancher"] h2:before { content: '8.2.3.' counter(counter-8-2-3-h2) ' ' }
+.print-site-enumerate-headings [id="update-rancher"] h2 { counter-reset: counter-8-2-3-h3 counter-8-2-3-h4; counter-increment: counter-8-2-3-h2 }
+.print-site-enumerate-headings [id="update-rancher"] h3:before { content: '8.2.3.' counter(counter-8-2-3-h2) '.' counter(counter-8-2-3-h3) ' ' }
+.print-site-enumerate-headings [id="update-rancher"] h3 { counter-reset: counter-8-2-3-h4; counter-increment: counter-8-2-3-h3 }
+.print-site-enumerate-headings [id="update-rancher"] h4:before { content: '8.2.3.' counter(counter-8-2-3-h2) '.' counter(counter-8-2-3-h3) '.' counter(counter-8-2-3-h4) ' ' }
+.print-site-enumerate-headings [id="update-rancher"] h4 { counter-increment: counter-8-2-3-h4 }
+.print-site-enumerate-headings [id="update-rancher"] > h1:before { content: '8.2.3 ' }
+.print-site-enumerate-headings [id="update-crd-olm"] h2:before { content: '8.2.4.' counter(counter-8-2-4-h2) ' ' }
+.print-site-enumerate-headings [id="update-crd-olm"] h2 { counter-reset: counter-8-2-4-h3 counter-8-2-4-h4; counter-increment: counter-8-2-4-h2 }
+.print-site-enumerate-headings [id="update-crd-olm"] h3:before { content: '8.2.4.' counter(counter-8-2-4-h2) '.' counter(counter-8-2-4-h3) ' ' }
+.print-site-enumerate-headings [id="update-crd-olm"] h3 { counter-reset: counter-8-2-4-h4; counter-increment: counter-8-2-4-h3 }
+.print-site-enumerate-headings [id="update-crd-olm"] h4:before { content: '8.2.4.' counter(counter-8-2-4-h2) '.' counter(counter-8-2-4-h3) '.' counter(counter-8-2-4-h4) ' ' }
+.print-site-enumerate-headings [id="update-crd-olm"] h4 { counter-increment: counter-8-2-4-h4 }
+.print-site-enumerate-headings [id="update-crd-olm"] > h1:before { content: '8.2.4 ' }
 .print-site-enumerate-headings [id="update-operator"] > h1:before { content: '8.2 ' }
 .print-site-enumerate-headings [id="clustersync-upgrade"] h2:before { content: '8.3.' counter(counter-8-3-h2) ' ' }
 .print-site-enumerate-headings [id="clustersync-upgrade"] h2 { counter-reset: counter-8-3-h3 counter-8-3-h4 counter-8-3-h5; counter-increment: counter-8-3-h2 }

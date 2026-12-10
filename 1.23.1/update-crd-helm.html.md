@@ -6,6 +6,10 @@ If you have [installed the Operator using Helm](https://docs.percona.com/percona
 
 The `helm upgrade` command updates only the Operator deployment. The [update flow for the database management system](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-db.md) is the same for all installation methods, whether it was installed via Helm or `kubectl`.
 
+Note
+
+If you installed the Operator from Rancher Apps, use [Upgrade with Rancher Apps](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update-rancher.md) instead.
+
 ## Before you begin
 
 - Read [Before you upgrade: limits you should know](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#before-you-upgrade-limits-you-should-know) before you proceed. It is important that you get familiar with the backup requirement, version-jump rules, and known problematic version combinations.
@@ -23,6 +27,26 @@ To update the CRDs you have the following options:
 
 - update them manually before you update the Operator deployment. Use this option if you run the Operator version *before* 1.22.0.
 - install a dedicated CRD chart and update the CRDs using Helm
+
+## Find the chart versions
+
+This procedure upgrades to Operator 1.23.1 with the `psmdb-operator-crds` chart 1.23.1 and the `psmdb-operator` chart 1.23.2. Percona can release a newer chart version for the same Operator version after this documentation is published. Before you proceed, check the chart versions and use the latest ones in the commands. The command needs the [jq](https://jqlang.org/) command-line JSON processor. To upgrade to another Operator version, replace `1.23.1` in the command:
+
+```bash
+helm repo update
+helm search repo percona/psmdb --versions -o json \
+  | jq -r '.[] | select(.app_version == "1.23.1") | [.name, .version, .app_version] | @tsv'
+```
+
+Sample output
+
+```text
+percona/psmdb-db    1.23.4  1.23.1
+percona/psmdb-operator  1.23.2  1.23.1
+percona/psmdb-operator-crds 1.23.1  1.23.1
+```
+
+The columns are the chart name, the chart version and the app version. If a chart has several chart versions for the same app version, use the latest one. See [Chart and Operator versions](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/helm.md#chart-and-operator-versions).
 
 ## Upgrade steps
 
@@ -106,7 +130,7 @@ To update the CRDs you have the following options:
    To upgrade the Operator installed with default parameters, use the following command:
 
    ```bash
-   helm upgrade my-op percona/psmdb-operator --version 1.23.1
+   helm upgrade my-op percona/psmdb-operator --version 1.23.2
    ```
 
    **With customized parameters**
@@ -122,7 +146,7 @@ To update the CRDs you have the following options:
    1. Pass these options to the upgrade command as follows:
 
       ```bash
-      helm upgrade my-op percona/psmdb-operator --version 1.23.1 -f my-values.yaml
+      helm upgrade my-op percona/psmdb-operator --version 1.23.2 -f my-values.yaml
       ```
 
    The `my-op` parameter in the above example is the name of a [release object](https://helm.sh/docs/intro/using_helm/#three-big-concepts) which you have chosen for the Operator when installing its Helm chart.
@@ -133,7 +157,7 @@ To update the CRDs you have the following options:
 
 **Error: “invalid ownership metadata” or “CRD already exists”**
 
-This happens when existing CRDs were installed from `crds/` and Helm does not own them. Pass the `--take-ownership` flag when you install the `psmdb-operator-crds` chart (Helm 3.17+). For Helm < 3.17+, add Helm ownership metadata before installing or upgrading `psmdb-operator-crds`.
+This happens when existing CRDs were installed from `crds/` and Helm does not own them. Pass the `--take-ownership` flag when you install the `psmdb-operator-crds` chart (Helm 3.17+). For Helm earlier than 3.17, add Helm ownership metadata before installing or upgrading `psmdb-operator-crds`.
 
 ## Next steps
 
