@@ -1,8 +1,8 @@
 # Upgrade the Operator and CRD with Rancher Apps
 
-If you [installed the Operator from Rancher Apps](rancher.md), upgrade it from the Rancher UI too. You update the Custom Resource Definitions (CRDs) by hand first, then upgrade the `psmdb-operator` app in **Apps > Installed Apps**.
+If you [installed the Operator from Rancher Apps](rancher.md), upgrade it from the Rancher UI too. You upgrade the `psmdb-operator-crds` app with the Custom Resource Definitions (CRDs) first, then the `psmdb-operator` app, in **Apps > Installed Apps**.
 
-The Operator chart installs the CRDs from its `crds` folder. Helm never upgrades CRDs from this folder, and Rancher runs a plain `helm upgrade`, so an app upgrade leaves the CRDs at the old version. Your CRDs aren't managed by the `psmdb-operator-crds` chart, so the steps in [Upgrade with Helm](update-crd-helm.md) don't apply.
+Upgrade the CRDs app first. The Operator chart also contains the CRDs, but Helm never upgrades CRDs from a chart's `crds` folder, so an upgrade of the Operator app alone leaves the CRDs at the old version.
 
 --8<-- "update-critical-notice.md"
 
@@ -10,7 +10,7 @@ The Operator chart installs the CRDs from its `crds` folder. Helm never upgrades
 
 * Read the [upgrade considerations](update-operator.md#considerations) for your target version.
 * Have `kubectl` access to the cluster. You can use the **Kubectl Shell** in the Rancher top bar, the `>_` icon.
-* Find the chart version for the target Operator version. Open **Apps > Charts**, select **Percona Operator for MongoDB** and check which entry in **Chart Versions** has the target Operator version as its **Application Version**. The chart version and the Operator version can differ in the patch number. See [Chart and Operator versions](helm.md#chart-and-operator-versions).
+* Find the chart versions for the target Operator version. Open **Apps > Charts**, select **Percona Operator for MongoDB CRDs** and **Percona Operator for MongoDB**, and check which entry in **Chart Versions** has the target Operator version as its **Application Version**. The chart version and the Operator version can differ in the patch number. See [Chart and Operator versions](helm.md#chart-and-operator-versions).
 
 ## Upgrade steps
 
@@ -20,11 +20,12 @@ The Operator chart installs the CRDs from its `crds` folder. Helm never upgrades
     kubectl get crd perconaservermongodbs.psmdb.percona.com --show-labels
     ```
 
-2. Apply the CRDs of the target Operator version. Replace `<version>` with the Operator version, for example `{{ release }}`:
+2. Upgrade the CRDs:
 
-    ```bash
-    kubectl apply --server-side -f https://raw.githubusercontent.com/percona/percona-server-mongodb-operator/v<version>/deploy/crd.yaml
-    ```
+    1. Go to **Apps > Installed Apps**. When a newer chart version is available, the **Upgradable** column of the `psmdb-operator-crds` app shows it.
+    2. Select the version in the **Upgradable** column.
+    3. On the **Metadata** step, ensure the selected chart version has the target Operator version as its **Application Version**. Select **Next**.
+    4. On the **Values** step, select **Upgrade**. The upgrade is done when the log ends with `SUCCESS`.
 
     CRDs are cluster-wide. If other Operators in the cluster use them, upgrade those Operators to the same version too.
 
@@ -37,7 +38,7 @@ The Operator chart installs the CRDs from its `crds` folder. Helm never upgrades
 
 ## Verify
 
-1. Check that the CRD has the new version:
+1. Check that the CRD has the new version. The `psmdb-operator-crds` app also shows the new chart version in **Apps > Installed Apps**:
 
     ```bash
     kubectl get crd perconaservermongodbs.psmdb.percona.com --show-labels

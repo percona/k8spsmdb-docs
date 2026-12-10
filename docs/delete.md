@@ -165,7 +165,7 @@ If you installed the Operator from [Rancher Apps](rancher.md), delete the apps i
 These resources stay in the cluster after you delete the apps:
 
 * **PersistentVolumeClaims with the database data.** If you install a cluster with the same name in the same namespace again, it reuses these volumes and their data. To delete them, see [Clean up resources](#clean-up-resources).
-* **The CRDs.** Helm doesn't delete CRDs that a chart installed from its `crds` folder. To delete them, follow steps 4 and 5 in [Use kubectl](#use-kubectl). Delete them only if no Percona Server for MongoDB cluster runs in any namespace.
+* **The CRDs app**, `psmdb-operator-crds`, and the CRDs. Delete this app last, the same way. The CRDs stay in the cluster after you delete the app, because the chart sets `preserveCrds: true` by default. To delete the CRDs, see [Use kubectl](#use-kubectl). Deleting the CRDs deletes all Percona Server for MongoDB clusters in all namespaces, so delete them only if no cluster runs in any namespace.
 * **The namespace.**
 
 ## Clean up resources
