@@ -5104,7 +5104,7 @@ How often to perform the readiness probe (in seconds)
 
 ### `logcollector.logrotate.configuration`
 
-Overrides the default logrotate configuration used by the log collector sidecar container.
+Replaces the default logrotate configuration used by the `logrotate` sidecar container. You must provide the full configuration. See [Override the default logrotate configuration](logrotate.md#override-the-default-logrotate-configuration).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -5120,11 +5120,11 @@ References a ConfigMap or a Secret containing additional logrotate configuration
 
 ### `logcollector.logrotate.schedule`
 
-The scheduled time to rotate logs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 0 * * *` (midnight).
+How often the `logrotate` sidecar runs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 * * * *`, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See [Log rotation](logrotate.md#set-a-custom-schedule).
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `0 0 * * *` |
+| :material-code-string: string     | `0 * * * *` |
 
 ### `logcollector.logrotate.livenessProbe`
 
