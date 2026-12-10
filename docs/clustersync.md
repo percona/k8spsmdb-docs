@@ -15,26 +15,23 @@ For more information on PCSM, refer to [PCSM documentation :octicons-link-extern
 
 ## How it works with the Operator
 
-The Operator deploys and manages PCSM through a dedicated **`PerconaServerMongoDBClusterSync`** Custom Resource (`psmdb-clustersync`). PCSM runs as a separate Deployment in the same namespace as the target cluster. The Operator uses PCSM API to control the replication flow.
+You describe the replication in a `PerconaServerMongoDBClusterSync` Custom Resource. The Operator deploys and manages it. PCSM runs as a separate Deployment in the namespace of the target cluster, and the Operator controls it through the PCSM API.
 
-You configure authentication for PCSM in the source cluster and
-provide the user credentials within the Kubernetes Secret and
-the cluster endpoint. Then define the source and target clusters
-and the replication mode in the `PerconaServerMongoDBClusterSync` custom
-resource. After you apply the configuration, the Operator does
-the following:
+You do three things:
 
-* Deploys the PCSM Deployment
-* Provisions a sync user on the target cluster
-* Constructs MongoDB connection URIs to both source and target
-clusters. See [How PCSM connects to the source](#how-pcsm-connects-to-the-source).
-* Starts the replication: first it does the initial sync and
-then replicates the changes from source to target in real time
-* Monitors the replication mode changes and pauses, resumes or
-finalizes the replication depending on your settings
-* Surfaces replication state and lag on the
-`PerconaServerMongoDBClusterSync` Custom Resource
-* Coordinates backup and restore operations on the target cluster so they do not interfere with active replication
+1. On the source cluster, create a user for PCSM.
+2. In the target namespace, create a Secret with this user's name and password.
+3. Create the `PerconaServerMongoDBClusterSync` Custom Resource. In it, name the target cluster, set the source address and the Secret from step 2, and choose the replication mode.
+
+When you apply the Custom Resource, the Operator:
+
+* Deploys PCSM.
+* Creates a sync user on the target cluster.
+* Builds the connection strings to the source and target clusters and passes them to PCSM. See [How PCSM connects to the source](#how-pcsm-connects-to-the-source).
+* Starts the replication. PCSM first makes the initial data clone, then replicates changes from the source in real time.
+* Pauses, resumes or finalizes the replication when you change the mode in the Custom Resource.
+* Reports the replication state and lag in the status of the Custom Resource.
+* Coordinates backups and restores on the target cluster so they don't interfere with the replication. See [Backup and restore management](#backup-and-restore-management).
 
 You can monitor the replication progress. When the replication
 lag is acceptable for cutover, finalize the replication. Then
