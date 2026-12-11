@@ -204,7 +204,7 @@ See [High availability](../clustersync.md#high-availability).
 
 The Operator and the backup agents now connect with their own TLS client certificate instead of the server certificate. MongoDB no longer logs a warning that a client connected with the server certificate.
 
-The certificate is client-only and is signed by the same certificate authority as the other cluster certificates. The Operator stores it in the `<cluster-name>-pbm` Secret. Set `secrets.sslPBM` when you generate TLS material yourself. If the Operator or cert-manager manages your certificates, the Operator creates, renews and mounts this certificate. If you bring your own certificates, create it before you upgrade. See [Upgrade considerations](#upgrade-considerations).
+The certificate is client-only and is signed by the same certificate authority as the other cluster certificates. The Operator stores it in the `<cluster-name>-pbm` Secret. Set `secrets.sslPBM` when you generate TLS material yourself. If the Operator or cert-manager manages your certificates, the Operator creates and mounts this certificate. Cert-manager renews it automatically; Operator-generated certificates require manual renewal. If you bring your own certificates, create it before you upgrade. See [Upgrade considerations](#upgrade-considerations).
 
 See [Transport Layer Security (TLS)](../TLS.md).
 
