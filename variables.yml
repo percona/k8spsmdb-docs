@@ -27,7 +27,7 @@ certmanagerrecommended: '1.21.0'
 gkerecommended: '1.35'
 eksrecommended: '1.36'
 aksrecommended: '1.36'
-openshiftrecommended: '4.19.47-4.22.14'
+openshiftrecommended: '4.19.58-5.0.4'
 minikuberecommended: '1.39.0'
 k8srecommended: '1.37.0'
 
