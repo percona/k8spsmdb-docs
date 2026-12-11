@@ -16,7 +16,7 @@
         <link rel="prev" href="tls-update.html">
       
       
-        <link rel="next" href="tls-disable.html">
+        <link rel="next" href="tls-migrate-from-cert-manager.html">
       
       
         
@@ -4004,6 +4004,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -4274,6 +4276,26 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tls-migrate-from-cert-manager.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate from cert-manager to custom TLS certificates
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -7293,6 +7315,7 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 <h2 id="switch-between-policies">Switch between policies<a data-markdown-ignore class="headerlink" href="#switch-between-policies" title="Permanent link">¶</a></h2>
 <h3 id="change-to-userprovidedonly">Change to userProvidedOnly<a data-markdown-ignore class="headerlink" href="#change-to-userprovidedonly" title="Permanent link">¶</a></h3>
 <p>Safe when TLS Secrets already exist and you want to prevent automatic regeneration if they are lost later. Apply the updated Custom Resource; no immediate Pod restart is required solely for this change.</p>
+<p>This is also the first step before you uninstall cert-manager. See <a href="tls-migrate-from-cert-manager.html">Migrate from cert-manager to custom TLS certificates</a>.</p>
 <h3 id="change-to-auto">Change to auto<a data-markdown-ignore class="headerlink" href="#change-to-auto" title="Permanent link">¶</a></h3>
 <p>If TLS Secrets are <strong>missing</strong> when you switch to <code>auto</code>, the Operator creates new certificates. That may change the CA and trigger a rolling restart. Only switch back to <code>auto</code> if you intentionally want the Operator to take over certificate creation again.</p>
 <p>There is no Operator guardrail that blocks <code>userProvidedOnly</code> → <code>auto</code> when Secrets are absent. Plan the switch and client CA trust accordingly.</p>
@@ -7309,7 +7332,7 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 13, 2026 14:59:54 UTC">November 13, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:37:52 UTC">December 11, 2026</span>
       
         <br>
         Created:

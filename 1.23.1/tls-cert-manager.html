@@ -4005,6 +4005,8 @@ with your value:">
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -4238,6 +4240,17 @@ with your value:">
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#uninstall-cert-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uninstall cert-manager
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4298,6 +4311,26 @@ with your value:">
   
   <span class="md-ellipsis">
     Configure the TLS certificate management policy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tls-migrate-from-cert-manager.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate from cert-manager to custom TLS certificates
   </span>
   
 
@@ -7030,6 +7063,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#uninstall-cert-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uninstall cert-manager
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7193,6 +7237,12 @@ with your value:</p>
 management controller which is widely used to automate the management and issuance
 of TLS certificates. It is community-driven and open source.</p>
 <p>When the Operator creates a database cluster, it checks if the <a href="#install-the-cert-manager">cert-manager is installed</a> and if you haven’t provided custom TLS secrets. If these conditions are met, the Operator creates the self-signed <code>Issuer</code> or <code>ClusterIssuer</code> resource within the cert-manager and requests a certificate from it. The cert-manager generates certificates and stores them in Kubernetes Secrets. The Operator uses these Secrets for TLS in the cluster. The cert-manager manages the certificate lifecycle. </p>
+<p>Starting with version 1.24.0, the Operator checks for cert-manager only when the cluster’s TLS Secrets don’t exist yet. When both <code>&lt;cluster-name&gt;-ssl</code> and <code>&lt;cluster-name&gt;-ssl-internal</code> exist, the Operator decides from the cert-manager label on these Secrets whether cert-manager manages them. As a result:</p>
+<ul>
+<li>If one of the Secrets is missing, the Operator checks for cert-manager again, and cert-manager issues the missing certificate.</li>
+<li>Installing cert-manager later doesn’t move an existing cluster with certificates that the Operator generated to cert-manager.</li>
+<li>Uninstalling cert-manager while it still manages a cluster’s certificates puts the cluster into the <code>error</code> state. Before you uninstall it, see <a href="#uninstall-cert-manager">Uninstall cert-manager</a>.</li>
+</ul>
 <p>You can use cert-manager in two ways:</p>
 <ul>
 <li><strong>Operator-managed issuers (default)</strong> — By default, the Operator creates a Kubernetes <code>Issuer</code> resource, which is namespace-scoped, along with a local self-signed Certificate Authority (CA) in the same database namespace. The <code>Issuer</code> is used for clusters that are deployed within a single namespace and handles certificate generation for that specific namespace.</li>
@@ -7422,12 +7472,16 @@ issuer does not exist or is not ready - check <code>kubectl describe certificate
 The cluster itself stays in <code>initializing</code> until all of these Secrets exist, so a cluster that never
 reaches <code>ready</code> after enabling cert-manager is nearly always an issuance problem, not a
 database problem.</p>
+<h2 id="uninstall-cert-manager">Uninstall cert-manager<a data-markdown-ignore class="headerlink" href="#uninstall-cert-manager" title="Permanent link">¶</a></h2>
+<p>cert-manager is installed once for the Kubernetes cluster. Uninstalling it affects every Percona Server for MongoDB cluster that uses cert-manager for TLS, in every namespace. It also affects any other application in this Kubernetes cluster that uses cert-manager.</p>
+<p>Set <code>tls.certManagementPolicy</code> to <code>userProvidedOnly</code> on every such cluster before you uninstall cert-manager. The certificates stay in place, and you renew them yourself. See <a href="tls-migrate-from-cert-manager.html">Migrate from cert-manager to custom TLS certificates</a>.</p>
+<p>If you already uninstalled cert-manager and a cluster is in the <code>error</code> state, see <a href="troubleshoot-operator.html#the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a>.</p>
 <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 12:00:03 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:37:52 UTC">December 11, 2026</span>
       
         <br>
         Created:

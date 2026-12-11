@@ -876,6 +876,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#transport-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transport encryption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4234,6 +4245,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4338,6 +4351,26 @@
   
   <span class="md-ellipsis">
     Configure the TLS certificate management policy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tls-migrate-from-cert-manager.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate from cert-manager to custom TLS certificates
   </span>
   
 
@@ -7105,6 +7138,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#transport-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transport encryption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-steps" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7328,6 +7372,8 @@ window.addEventListener('afterprint', (event) => {
 <li>Unsupported types include timeseries, queryable encryption, Percona Memory Engine, and several sharding admin commands during replication.</li>
 <li>External authentication (LDAP, Kerberos, AWS IAM) is not supported for PCSM connections.</li>
 </ul>
+<h2 id="transport-encryption">Transport encryption<a data-markdown-ignore class="headerlink" href="#transport-encryption" title="Permanent link">¶</a></h2>
+<p>Before you uninstall cert-manager, set <code>tls.certManagementPolicy</code> to <code>userProvidedOnly</code> on every cluster whose TLS certificates cert-manager issued. cert-manager is cluster-wide, so removing it first puts each of these clusters into the <code>error</code> state in every namespace. The Operator stops applying changes to them, though the database Pods keep running. Clusters that use your own certificates, or certificates that the Operator generated without cert-manager, aren’t affected. See <a href="tls-migrate-from-cert-manager.html">Migrate from cert-manager to custom TLS certificates</a> for the safe order, and <a href="troubleshoot-operator.html#the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a> to recover.</p>
 <h2 id="next-steps">Next steps<a data-markdown-ignore class="headerlink" href="#next-steps" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="quickstart.html">Get started</a></p>
 <hr>
@@ -7335,7 +7381,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:37:52 UTC">December 11, 2026</span>
       
         <br>
         Created:

@@ -4002,6 +4002,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4106,6 +4108,26 @@
   
   <span class="md-ellipsis">
     Configure the TLS certificate management policy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tls-migrate-from-cert-manager.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate from cert-manager to custom TLS certificates
   </span>
   
 
@@ -6928,6 +6950,9 @@ window.addEventListener('afterprint', (event) => {
 <p>If TLS and backups are enabled and you provide your own external certificate in <code>secrets.ssl</code>, create the PBM client Secret <strong>before</strong> you set <code>crVersion</code> to <code>1.24.0</code>. Otherwise the Operator stops reconciling the cluster. See <a href="tls-manual.html#generate-certificates">Generate TLS certificates manually</a> for how to create it. If the Operator or cert-manager manages your certificates, the Operator creates the PBM certificate for you.</p>
 </li>
 <li>
+<p>Starting with version 1.24.0, the Operator decides whether cert-manager manages a cluster’s certificates from the labels on the TLS Secrets. It no longer checks the cert-manager installation on every reconcile. This applies right after the Operator upgrade. If you uninstall cert-manager while it still manages the certificates, the cluster goes into the <code>error</code> state, and the Operator stops applying changes to it. Earlier versions switched to certificates that the Operator generates. To stop using cert-manager, follow <a href="tls-migrate-from-cert-manager.html">Migrate from cert-manager to custom TLS certificates</a>.</p>
+</li>
+<li>
 <p>Starting with version 1.24.0, automatic storage resizing also covers <code>mongos</code> log PVCs and search PVCs. For clusters that already have automatic resizing enabled:</p>
 <ul>
 <li><code>mongos</code> log PVCs start when you upgrade the Operator to version 1.24.0 and set <code>crVersion</code> to <code>1.24.0</code>.</li>
@@ -6962,7 +6987,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:30:38 UTC">December 10, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:37:52 UTC">December 11, 2026</span>
       
         <br>
         Created:

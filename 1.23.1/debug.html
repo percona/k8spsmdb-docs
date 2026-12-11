@@ -3998,6 +3998,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4102,6 +4104,26 @@
   
   <span class="md-ellipsis">
     Configure the TLS certificate management policy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tls-migrate-from-cert-manager.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate from cert-manager to custom TLS certificates
   </span>
   
 
@@ -7186,6 +7208,12 @@ percona-server-mongodb-operator-665cd69f9b-xg5dl   1/1     Running   0          
 <td><strong>User</strong>, for certificates you manage. cert-manager, if it failed to renew them</td>
 <td>See <a href="tls-update.html#update-certificates-with-downtime">Update certificates with downtime</a></td>
 </tr>
+<tr>
+<td>The cluster is in <code>error</code> after cert-manager was uninstalled</td>
+<td><code>status.message</code> mentions <code>issuers.cert-manager.io</code></td>
+<td><strong>User</strong>: cert-manager was removed while it managed the certificates</td>
+<td>See <a href="troubleshoot-operator.html#the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="connect-to-a-member">Connect to a member<a data-markdown-ignore class="headerlink" href="#connect-to-a-member" title="Permanent link">¶</a></h2>
@@ -7228,7 +7256,7 @@ percona-server-mongodb-operator-665cd69f9b-xg5dl   1/1     Running   0          
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:05:18 UTC">December 4, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 14:37:52 UTC">December 11, 2026</span>
       
         <br>
         Created:

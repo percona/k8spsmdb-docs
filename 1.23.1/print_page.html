@@ -4000,6 +4000,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4104,6 +4106,26 @@
   
   <span class="md-ellipsis">
     Configure the TLS certificate management policy
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tls-migrate-from-cert-manager.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate from cert-manager to custom TLS certificates
   </span>
   
 
@@ -9968,6 +9990,8 @@ and when to expect it in the
 <li>Unsupported types include timeseries, queryable encryption, Percona Memory Engine, and several sharding admin commands during replication.</li>
 <li>External authentication (LDAP, Kerberos, AWS IAM) is not supported for PCSM connections.</li>
 </ul>
+<h2 aria-level="3" id="limitations-transport-encryption">Transport encryption<a class="headerlink" href="#limitations-transport-encryption" title="Permanent link">¶</a></h2>
+<p>Before you uninstall cert-manager, set <code>tls.certManagementPolicy</code> to <code>userProvidedOnly</code> on every cluster whose TLS certificates cert-manager issued. cert-manager is cluster-wide, so removing it first puts each of these clusters into the <code>error</code> state in every namespace. The Operator stops applying changes to them, though the database Pods keep running. Clusters that use your own certificates, or certificates that the Operator generated without cert-manager, aren’t affected. See <a href="#tls-migrate-from-cert-manager">Migrate from cert-manager to custom TLS certificates</a> for the safe order, and <a href="#troubleshoot-operator-the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a> to recover.</p>
 <h2 aria-level="3" id="limitations-next-steps">Next steps<a class="headerlink" href="#limitations-next-steps" title="Permanent link">¶</a></h2>
 <p><a class="md-button" href="#quickstart">Get started</a></p></body></html></section></section><section class="print-page" id="features" heading-number="4"><html><head></head><body><h1 id="features-features">Features<a class="headerlink" href="#features-features" title="Permanent link">¶</a></h1>
 <p>The Percona Operator for MongoDB is a Kubernetes-native controller that automatically manages the full lifecycle of Percona Server for MongoDB clusters. The Operator offloads your teams from manual day-to-day database management so you can focus on building applications and running the platform.</p>
@@ -14648,6 +14672,9 @@ flowchart TB
 <li>
 <p>Starting with version 1.24.0, the Operator and the backup agents connect to MongoDB with a dedicated <a href="#tls">PBM client certificate</a> instead of the external server certificate. Upgrading the Operator alone doesn’t change anything. The Operator creates the PBM certificate when you set <code>crVersion</code> to <code>1.24.0</code>, and the database Pods restart to mount it.</p>
 <p>If TLS and backups are enabled and you provide your own external certificate in <code>secrets.ssl</code>, create the PBM client Secret <strong>before</strong> you set <code>crVersion</code> to <code>1.24.0</code>. Otherwise the Operator stops reconciling the cluster. See <a href="#tls-manual-generate-certificates">Generate TLS certificates manually</a> for how to create it. If the Operator or cert-manager manages your certificates, the Operator creates the PBM certificate for you.</p>
+</li>
+<li>
+<p>Starting with version 1.24.0, the Operator decides whether cert-manager manages a cluster’s certificates from the labels on the TLS Secrets. It no longer checks the cert-manager installation on every reconcile. This applies right after the Operator upgrade. If you uninstall cert-manager while it still manages the certificates, the cluster goes into the <code>error</code> state, and the Operator stops applying changes to it. Earlier versions switched to certificates that the Operator generates. To stop using cert-manager, follow <a href="#tls-migrate-from-cert-manager">Migrate from cert-manager to custom TLS certificates</a>.</p>
 </li>
 <li>
 <p>Starting with version 1.24.0, automatic storage resizing also covers <code>mongos</code> log PVCs and search PVCs. For clusters that already have automatic resizing enabled:</p>
@@ -25521,6 +25548,7 @@ Kubernetes. For a guided walkthrough that does this inside a throwaway Pod, see
 <p>The following sections provide guidelines how to:</p>
 <ul>
 <li><a href="#tls-cert-manager">Configure TLS security with the Operator using cert-manager</a></li>
+<li><a href="#tls-migrate-from-cert-manager">Migrate from cert-manager to custom TLS certificates</a></li>
 <li><a href="#tls-manual">Generate certificates manually</a></li>
 <li><a href="#tls-update">Update certificates</a></li>
 <li><a href="#tls-cert-management-policy">Configure the TLS certificate management policy</a></li>
@@ -25558,6 +25586,12 @@ with your value:</p>
 management controller which is widely used to automate the management and issuance
 of TLS certificates. It is community-driven and open source.</p>
 <p>When the Operator creates a database cluster, it checks if the <a href="#tls-cert-manager-install-the-cert-manager">cert-manager is installed</a> and if you haven’t provided custom TLS secrets. If these conditions are met, the Operator creates the self-signed <code>Issuer</code> or <code>ClusterIssuer</code> resource within the cert-manager and requests a certificate from it. The cert-manager generates certificates and stores them in Kubernetes Secrets. The Operator uses these Secrets for TLS in the cluster. The cert-manager manages the certificate lifecycle. </p>
+<p>Starting with version 1.24.0, the Operator checks for cert-manager only when the cluster’s TLS Secrets don’t exist yet. When both <code>&lt;cluster-name&gt;-ssl</code> and <code>&lt;cluster-name&gt;-ssl-internal</code> exist, the Operator decides from the cert-manager label on these Secrets whether cert-manager manages them. As a result:</p>
+<ul>
+<li>If one of the Secrets is missing, the Operator checks for cert-manager again, and cert-manager issues the missing certificate.</li>
+<li>Installing cert-manager later doesn’t move an existing cluster with certificates that the Operator generated to cert-manager.</li>
+<li>Uninstalling cert-manager while it still manages a cluster’s certificates puts the cluster into the <code>error</code> state. Before you uninstall it, see <a href="#tls-cert-manager-uninstall-cert-manager">Uninstall cert-manager</a>.</li>
+</ul>
 <p>You can use cert-manager in two ways:</p>
 <ul>
 <li><strong>Operator-managed issuers (default)</strong> — By default, the Operator creates a Kubernetes <code>Issuer</code> resource, which is namespace-scoped, along with a local self-signed Certificate Authority (CA) in the same database namespace. The <code>Issuer</code> is used for clusters that are deployed within a single namespace and handles certificate generation for that specific namespace.</li>
@@ -25786,7 +25820,11 @@ kubectl<span class="w"> </span>get<span class="w"> </span>certificate<span class
 issuer does not exist or is not ready - check <code>kubectl describe certificate</code> for the reason.
 The cluster itself stays in <code>initializing</code> until all of these Secrets exist, so a cluster that never
 reaches <code>ready</code> after enabling cert-manager is nearly always an issuance problem, not a
-database problem.</p></body></html></section><section class="print-page" id="tls-manual" heading-number="9.6.2.2"><html><head></head><body><h1 aria-level="4" id="tls-manual-generate-tls-certificates-manually">Generate TLS certificates manually<a class="headerlink" href="#tls-manual-generate-tls-certificates-manually" title="Permanent link">¶</a></h1>
+database problem.</p>
+<h2 aria-level="5" id="tls-cert-manager-uninstall-cert-manager">Uninstall cert-manager<a class="headerlink" href="#tls-cert-manager-uninstall-cert-manager" title="Permanent link">¶</a></h2>
+<p>cert-manager is installed once for the Kubernetes cluster. Uninstalling it affects every Percona Server for MongoDB cluster that uses cert-manager for TLS, in every namespace. It also affects any other application in this Kubernetes cluster that uses cert-manager.</p>
+<p>Set <code>tls.certManagementPolicy</code> to <code>userProvidedOnly</code> on every such cluster before you uninstall cert-manager. The certificates stay in place, and you renew them yourself. See <a href="#tls-migrate-from-cert-manager">Migrate from cert-manager to custom TLS certificates</a>.</p>
+<p>If you already uninstalled cert-manager and a cluster is in the <code>error</code> state, see <a href="#troubleshoot-operator-the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a>.</p></body></html></section><section class="print-page" id="tls-manual" heading-number="9.6.2.2"><html><head></head><body><h1 aria-level="4" id="tls-manual-generate-tls-certificates-manually">Generate TLS certificates manually<a class="headerlink" href="#tls-manual-generate-tls-certificates-manually" title="Permanent link">¶</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Manual certificate generation didn’t work in Operator version 1.16.0. This issue is fixed starting from version 1.16.1.</p>
@@ -26729,6 +26767,7 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 <h2 aria-level="5" id="tls-cert-management-policy-switch-between-policies">Switch between policies<a class="headerlink" href="#tls-cert-management-policy-switch-between-policies" title="Permanent link">¶</a></h2>
 <h3 aria-level="6" id="tls-cert-management-policy-change-to-userprovidedonly">Change to userProvidedOnly<a class="headerlink" href="#tls-cert-management-policy-change-to-userprovidedonly" title="Permanent link">¶</a></h3>
 <p>Safe when TLS Secrets already exist and you want to prevent automatic regeneration if they are lost later. Apply the updated Custom Resource; no immediate Pod restart is required solely for this change.</p>
+<p>This is also the first step before you uninstall cert-manager. See <a href="#tls-migrate-from-cert-manager">Migrate from cert-manager to custom TLS certificates</a>.</p>
 <h3 aria-level="6" id="tls-cert-management-policy-change-to-auto">Change to auto<a class="headerlink" href="#tls-cert-management-policy-change-to-auto" title="Permanent link">¶</a></h3>
 <p>If TLS Secrets are <strong>missing</strong> when you switch to <code>auto</code>, the Operator creates new certificates. That may change the CA and trigger a rolling restart. Only switch back to <code>auto</code> if you intentionally want the Operator to take over certificate creation again.</p>
 <p>There is no Operator guardrail that blocks <code>userProvidedOnly</code> → <code>auto</code> when Secrets are absent. Plan the switch and client CA trust accordingly.</p>
@@ -26739,7 +26778,185 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 <li>Follow the steps in <a href="#tls-update">Update certificates</a> for your certificate source.</li>
 <li>Confirm <code>TLSSecretsReady=True</code> after all Secrets are valid.</li>
 </ol>
-<p>The Operator picks up new Secret content and reconciles Pods according to its normal TLS update flow.</p></body></html></section><section class="print-page" id="tls-disable" heading-number="9.6.2.5"><html><head></head><body><h1 aria-level="4" id="tls-disable-disable-tls">Disable TLS<a class="headerlink" href="#tls-disable-disable-tls" title="Permanent link">¶</a></h1>
+<p>The Operator picks up new Secret content and reconciles Pods according to its normal TLS update flow.</p></body></html></section><section class="print-page" id="tls-migrate-from-cert-manager" heading-number="9.6.2.5"><html><head></head><body><h1 aria-level="4" id="tls-migrate-from-cert-manager-migrate-from-cert-manager-to-custom-tls-certificates">Migrate from cert-manager to custom TLS certificates<a class="headerlink" href="#tls-migrate-from-cert-manager-migrate-from-cert-manager-to-custom-tls-certificates" title="Permanent link">¶</a></h1>
+<p>When cert-manager is installed in the cluster and your Percona Server for MongoDB Custom Resource does not reference custom TLS Secrets, the Percona Operator for MongoDB creates cert-manager <code>Issuer</code> and <code>Certificate</code> resources and delegates certificate issuance and renewal to cert-manager when it creates a new cluster. The Operator does not perform its own built-in certificate rotation in that mode.</p>
+<p>If you prefer <strong>not</strong> to use cert-manager in your environment, you can instead supply Kubernetes Secrets with your own TLS material and point the Custom Resource at them. This guide describes how to move an <strong>existing</strong> cluster from cert-manager-managed certificates to custom certificates <strong>without rotating the cluster CA</strong>, so clients and replicas that already trust the current CA keep working.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Uninstall cert-manager only after the policy change. If you remove it first, the Operator keeps trying to update certificates through cert-manager. Those updates fail with <code>the server could not find the requested resource (post issuers.cert-manager.io)</code>, the cluster status changes to <code>error</code>, and the Operator stops applying changes to the cluster.</p>
+<p>Database Pods keep running, but the cluster doesn’t return to <code>ready</code> on its own. The recovery issues new certificates under a new certificate authority (CA) and restarts all database Pods at once. See <a href="#troubleshoot-operator-the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a>.</p>
+</div>
+<p>Set the cluster name and namespace for the commands on this page:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_1"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">CLUSTER_NAME</span><span class="o">=</span>&lt;cluster-name&gt;
+<span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+</code></pre></div>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-before-you-start">Before you start<a class="headerlink" href="#tls-migrate-from-cert-manager-before-you-start" title="Permanent link">¶</a></h2>
+<p>This procedure applies to clusters that get their certificates from the default issuer, a namespace-scoped <code>Issuer</code> that the Operator creates. Check which issuer the cluster uses:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_2"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.tls.issuerConf}'</span>
+</code></pre></div>
+<p>The procedure applies if the output is empty, or if it has no <code>name</code> and its <code>kind</code> is <code>Issuer</code>. The Operator then keeps the certificate authority (CA) in the <code>${CLUSTER_NAME}-ca-cert</code> Secret in the cluster namespace. This Secret stays in place when you uninstall cert-manager, so you can renew the certificates under the same CA later.</p>
+<p>Don’t follow this procedure for clusters with other issuers. Keep cert-manager installed for them:</p>
+<ul>
+<li><code>kind</code> is <code>ClusterIssuer</code> and there is no <code>name</code>. The Operator keeps the CA in the <code>${CLUSTER_NAME}-${NAMESPACE}-ca-cert</code> Secret in the cert-manager namespace. Uninstalling cert-manager deletes this namespace together with the CA, so you can’t renew the certificates under the same CA.</li>
+<li><code>name</code> is set. The certificates come from <a href="#tls-cert-manager-use-an-existing-clusterissuer">your own issuer</a>, and the CA belongs to your PKI. The Operator doesn’t keep a CA Secret for this cluster.</li>
+</ul>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-stop-the-operator-from-managing-certificates">Stop the Operator from managing certificates<a class="headerlink" href="#tls-migrate-from-cert-manager-stop-the-operator-from-managing-certificates" title="Permanent link">¶</a></h2>
+<p>Do this while cert-manager is still installed. Repeat it for every Percona Server for MongoDB cluster that uses cert-manager.</p>
+<ol>
+<li>
+<p>Set <a href="#operator-tlscertmanagementpolicy"><code>tls.certManagementPolicy</code></a> to <code>userProvidedOnly</code>:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--type<span class="w"> </span>merge<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="s1">'{"spec":{"tls":{"certManagementPolicy":"userProvidedOnly"}}}'</span>
+</code></pre></div>
+</li>
+<li>
+<p>Wait until the cluster is <code>ready</code>:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}'</span>
+</code></pre></div>
+<p>The output is <code>ready</code>. The Pods are not restarted, and the TLS Secrets stay the same.</p>
+<p>The Operator log contains the following line. It repeats on every reconcile:</p>
+<div class="language-text no-copy highlight" id="tls-migrate-from-cert-manager-__highlight_5"><pre><span></span><code>certManagementPolicy is userProvidedOnly, skipping automatic certificate management
+</code></pre></div>
+<p>Read the log with:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_6"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>In <a href="#cluster-wide">cluster-wide mode</a> the Operator runs in a different namespace. For a Helm installation, the Deployment name usually ends with <code>psmdb-operator</code>. See <a href="#troubleshoot-operator-before-you-start">Troubleshoot the Operator</a>.</p>
+</li>
+</ol>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-uninstall-cert-manager">Uninstall cert-manager<a class="headerlink" href="#tls-migrate-from-cert-manager-uninstall-cert-manager" title="Permanent link">¶</a></h2>
+<p>Skip this step if any Percona Server for MongoDB cluster, or any other application, still uses cert-manager. In that case, before removing Secret metadata or renewing certificates manually, delete the migrating cluster’s cert-manager <code>Certificate</code> resources with <code>--cascade=orphan</code> to preserve their Secrets. Include the cluster’s dedicated CA <code>Certificate</code>, if applicable, in its actual namespace, but do not delete shared CA resources or issuers. Setting <code>userProvidedOnly</code> stops only the Percona Operator’s certificate management; cert-manager continues renewing certificates for any remaining <code>Certificate</code> resources.</p>
+<p>Remove cert-manager the same way you installed it. For a manifest install, delete that manifest. Replace the version in this command if you installed a different one:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_7"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>-f<span class="w"> </span>https://github.com/jetstack/cert-manager/releases/download/v1.21.0/cert-manager.yaml
+</code></pre></div>
+<p>If you installed cert-manager with Helm, uninstall that Helm release instead.</p>
+<p>The cluster stays <code>ready</code>. Every few minutes, the Operator log then reports errors that it can no longer list cert-manager resources:</p>
+<div class="language-text no-copy highlight" id="tls-migrate-from-cert-manager-__highlight_8"><pre><span></span><code>failed to list *v1.Certificate: the server could not find the requested resource (get certificates.cert-manager.io)
+failed to list *v1.Issuer: the server could not find the requested resource (get issuers.cert-manager.io)
+</code></pre></div>
+<p>These messages don’t affect the cluster. They stop the next time the Operator Pod restarts, for example when you upgrade the Operator.</p>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-remove-cert-manager-metadata-from-the-secrets">Remove cert-manager metadata from the Secrets<a class="headerlink" href="#tls-migrate-from-cert-manager-remove-cert-manager-metadata-from-the-secrets" title="Permanent link">¶</a></h2>
+<p>The Secrets <code>${CLUSTER_NAME}-ssl</code>, <code>${CLUSTER_NAME}-ssl-internal</code>, <code>${CLUSTER_NAME}-pbm</code> and <code>${CLUSTER_NAME}-ca-cert</code> still carry cert-manager labels and annotations. You can leave them. To remove that metadata without changing the Secrets, run the following commands. They need <code>jq</code>. Skip <code>${CLUSTER_NAME}-pbm</code> when backups are disabled:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_9"><pre><span></span><code><span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ssl"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ssl-internal"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-pbm"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ca-cert"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>kubectl<span class="w"> </span>label<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>controller.cert-manager.io/fao-
+<span class="w">  </span>kubectl<span class="w"> </span>annotate<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.metadata.annotations | keys[] | select(startswith("cert-manager.io/")) + "-"'</span><span class="k">)</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>The cluster stays <code>ready</code>, and the Pods are not restarted. From now on the Operator treats these Secrets as your own, and the log no longer shows the <code>certManagementPolicy is userProvidedOnly</code> line.</p>
+<p>Don’t delete <code>${CLUSTER_NAME}-ca-cert</code>. It holds the CA certificate in <code>tls.crt</code> and its private key in <code>tls.key</code>. You need them to sign new certificates under the same CA.</p>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-renew-the-certificates">Renew the certificates<a class="headerlink" href="#tls-migrate-from-cert-manager-renew-the-certificates" title="Permanent link">¶</a></h2>
+<p>cert-manager no longer renews these certificates. Replace them before they expire. Check the expiry date of the certificates and of the CA:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_10"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ssl"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-enddate
+kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ssl"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-enddate
+</code></pre></div>
+<p>The CA that the Operator-managed issuer created expires one year after the cluster was created.</p>
+<h3 aria-level="6" id="tls-migrate-from-cert-manager-renew-the-certificates-under-the-same-ca">Renew the certificates under the same CA<a class="headerlink" href="#tls-migrate-from-cert-manager-renew-the-certificates-under-the-same-ca" title="Permanent link">¶</a></h3>
+<p>You sign new certificates with the CA from the <code>${CLUSTER_NAME}-ca-cert</code> Secret and put them into the existing Secrets. The Secret names don’t change, so you don’t need to change the Custom Resource. This procedure needs <code>openssl</code>.</p>
+<ol>
+<li>
+<p>Extract the CA certificate and its private key:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_11"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ca-cert"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>ca.crt
+kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ca-cert"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>ca.key
+</code></pre></div>
+</li>
+<li>
+<p>Read the hostnames of the current certificate. The new certificates must list the same Subject Alternative Names:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_12"><pre><span></span><code><span class="nv">SANS</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-ssl"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-ext<span class="w"> </span>subjectAltName<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span>+2<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">' '</span><span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SANS</span><span class="si">}</span><span class="s2">"</span>
+</code></pre></div>
+<p>The output is a comma-separated list such as <code>DNS:localhost,DNS:my-cluster-name-rs0,...</code>.</p>
+</li>
+<li>
+<p>Sign new certificates for <code>${CLUSTER_NAME}-ssl</code> and <code>${CLUSTER_NAME}-ssl-internal</code>. Set <code>-days</code> to the validity you need, but not past the expiry date of the CA:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_13"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>server.ext<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<span class="s">basicConstraints=CA:FALSE</span>
+<span class="s">keyUsage=digitalSignature,keyEncipherment</span>
+<span class="s">extendedKeyUsage=serverAuth,clientAuth</span>
+<span class="s">subjectAltName=${SANS}</span>
+<span class="s">EOF</span>
+
+<span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span>ssl<span class="w"> </span>ssl-internal<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-subj<span class="w"> </span><span class="s2">"/O=PSMDB/CN=</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">.csr"</span>
+<span class="w">  </span>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">.csr"</span><span class="w"> </span>-CA<span class="w"> </span>ca.crt<span class="w"> </span>-CAkey<span class="w"> </span>ca.key<span class="w"> </span>-CAcreateserial<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-days<span class="w"> </span><span class="m">90</span><span class="w"> </span>-sha256<span class="w"> </span>-extfile<span class="w"> </span>server.ext<span class="w"> </span>-out<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">.crt"</span>
+<span class="k">done</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight" id="tls-migrate-from-cert-manager-__highlight_14"><pre><span></span><code>Certificate request self-signature ok
+subject=O=PSMDB, CN=my-cluster-name
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>If backups are enabled, sign a new client certificate for <code>${CLUSTER_NAME}-pbm</code>:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_15"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>pbm.ext<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
+<span class="s">basicConstraints=CA:FALSE</span>
+<span class="s">keyUsage=digitalSignature,keyEncipherment</span>
+<span class="s">extendedKeyUsage=clientAuth</span>
+<span class="s">EOF</span>
+
+openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>pbm.key<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-subj<span class="w"> </span><span class="s2">"/O=PBM/CN=</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-pbm"</span><span class="w"> </span>-out<span class="w"> </span>pbm.csr
+openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>pbm.csr<span class="w"> </span>-CA<span class="w"> </span>ca.crt<span class="w"> </span>-CAkey<span class="w"> </span>ca.key<span class="w"> </span>-CAcreateserial<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-days<span class="w"> </span><span class="m">90</span><span class="w"> </span>-sha256<span class="w"> </span>-extfile<span class="w"> </span>pbm.ext<span class="w"> </span>-out<span class="w"> </span>pbm.crt
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight" id="tls-migrate-from-cert-manager-__highlight_16"><pre><span></span><code>Certificate request self-signature ok
+subject=O=PBM, CN=my-cluster-name-pbm
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Put the new certificates into the Secrets. Keep the same <code>ca.crt</code>:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_17"><pre><span></span><code><span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span>ssl-internal<span class="w"> </span>ssl<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">-</span><span class="nv">$s</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span>ca.crt<span class="w"> </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span><span class="s2">"</span><span class="nv">$s</span><span class="s2">.crt"</span><span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span><span class="s2">"</span><span class="nv">$s</span><span class="s2">.key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dry-run<span class="o">=</span>client<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-
+<span class="k">done</span>
+<span class="nv">PBM_SECRET</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.secrets.sslPBM}'</span><span class="k">)</span>
+<span class="nv">PBM_SECRET</span><span class="o">=</span><span class="si">${</span><span class="nv">PBM_SECRET</span><span class="k">:-</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="p">-pbm</span><span class="si">}</span>
+kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PBM_SECRET</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--type<span class="o">=</span>kubernetes.io/tls<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-file<span class="o">=</span>tls.crt<span class="o">=</span>pbm.crt<span class="w"> </span>--from-file<span class="o">=</span>tls.key<span class="o">=</span>pbm.key<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--dry-run<span class="o">=</span>client<span class="w"> </span>-o<span class="w"> </span>yaml<span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-
+</code></pre></div>
+<p>Skip the <code>${CLUSTER_NAME}-pbm</code> command if backups are disabled.</p>
+</li>
+<li>
+<p>With <code>updateStrategy: SmartUpdate</code> or <code>RollingUpdate</code>, the database Pods restart automatically to load the new certificates. If you use <code>updateStrategy: OnDelete</code>, manually restart the database Pods one at a time, waiting for each replacement Pod to become ready before restarting the next. See <a href="#update-update-strategies">Update strategies</a>. Then wait until the cluster is <code>ready</code>:</p>
+<div class="language-bash highlight" id="tls-migrate-from-cert-manager-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>psmdb<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLUSTER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--for<span class="o">=</span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}'</span><span class="o">=</span>ready<span class="w"> </span>--timeout<span class="o">=</span>10m
+</code></pre></div>
+</li>
+<li>
+<p>Check the new expiry date with the command from the start of this section. </p>
+<p>```bash
+kubectl get secret “${CLUSTER_NAME}-ssl” -n “${NAMESPACE}” -o jsonpath=’{.data.tls.crt}’ \
+  | base64 -d | openssl x509 -noout -enddate
+kubectl get secret “${CLUSTER_NAME}-ssl” -n “${NAMESPACE}” -o jsonpath=’{.data.ca.crt}’ \
+  | base64 -d | openssl x509 -noout -enddate
+</p><div class="language-text highlight" id="tls-migrate-from-cert-manager-__highlight_19"><pre><span></span><code>Then delete the local files. `ca.key` and the `*.key` files are private keys:
+
+```bash
+rm -f ca.key ca.crt ca.srl server.ext pbm.ext \
+  ssl.key ssl.csr ssl.crt ssl-internal.key ssl-internal.csr ssl-internal.crt \
+  pbm.key pbm.csr pbm.crt
+</code></pre></div><p></p>
+</li>
+</ol>
+<p>To move to a new CA, follow <a href="#tls-update-update-certificates-without-downtime">Update certificates without downtime</a>. <a href="#operator-tlscertvalidityduration"><code>tls.certValidityDuration</code></a> applies only while cert-manager manages the certificates.</p>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-next-steps">Next steps<a class="headerlink" href="#tls-migrate-from-cert-manager-next-steps" title="Permanent link">¶</a></h2>
+<p><a class="md-button" href="#tls-update">Update certificates</a></p>
+<h2 aria-level="5" id="tls-migrate-from-cert-manager-see-also">See also<a class="headerlink" href="#tls-migrate-from-cert-manager-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#tls-cert-manager">Configure TLS using cert-manager</a></li>
+<li><a href="#tls-cert-management-policy">Configure the TLS certificate management policy</a></li>
+</ul></body></html></section><section class="print-page" id="tls-disable" heading-number="9.6.2.6"><html><head></head><body><h1 aria-level="4" id="tls-disable-disable-tls">Disable TLS<a class="headerlink" href="#tls-disable-disable-tls" title="Permanent link">¶</a></h1>
 <p>You can run Percona Server for MongoDB without TLS. For example, for testing or demonstration purposes. However, we recommend that you have the TLS protocol enabled.</p>
 <p>You can start a new cluster without TLS or disable the TLS protocol for a running cluster. See the corresponding sections for steps.</p>
 <p>Export your namespace so the commands below can use it. Replace <code>&lt;namespace&gt;</code>
@@ -31874,6 +32091,12 @@ percona-server-mongodb-operator-665cd69f9b-xg5dl   1/1     Running   0          
 <td><strong>User</strong>, for certificates you manage. cert-manager, if it failed to renew them</td>
 <td>See <a href="#tls-update-update-certificates-with-downtime">Update certificates with downtime</a></td>
 </tr>
+<tr>
+<td>The cluster is in <code>error</code> after cert-manager was uninstalled</td>
+<td><code>status.message</code> mentions <code>issuers.cert-manager.io</code></td>
+<td><strong>User</strong>: cert-manager was removed while it managed the certificates</td>
+<td>See <a href="#troubleshoot-operator-the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="debug-connect-to-a-member">Connect to a member<a class="headerlink" href="#debug-connect-to-a-member" title="Permanent link">¶</a></h2>
@@ -32040,9 +32263,47 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <p><strong>Symptom:</strong> After you upgrade the Operator, <code>kubectl apply</code> of the Custom Resource prints <code>unknown field</code> warnings, and the new options don’t stay in the Custom Resource.</p>
 <p><strong>Cause:</strong> The CustomResourceDefinitions are older than the Operator. Kubernetes drops the fields that the installed CustomResourceDefinition doesn’t define.</p>
 <p><strong>Fix:</strong> Upgrade the CustomResourceDefinitions to the Operator’s version before you use new options. See <a href="#update-operator">Upgrade the Operator and CRD</a>.</p>
+<h2 aria-level="3" id="troubleshoot-operator-the-cluster-is-in-error-after-cert-manager-was-uninstalled">The cluster is in <code>error</code> after cert-manager was uninstalled<a class="headerlink" href="#troubleshoot-operator-the-cluster-is-in-error-after-cert-manager-was-uninstalled" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> after cert-manager was uninstalled, the cluster status is <code>error</code>, and the Operator stops applying changes to the cluster. The database Pods keep running. <code>status.message</code> contains:</p>
+<div class="language-text no-copy highlight" id="troubleshoot-operator-__highlight_12"><pre><span></span><code>create ssl by cert-manager: ... the server could not find the requested resource (post issuers.cert-manager.io). Please create your TLS secret &lt;cluster-name&gt;-ssl manually or setup cert-manager correctly
+</code></pre></div>
+<p>The <code>TLSSecretsReady</code> condition stays <code>True</code>, so check <code>status.state</code> and <code>status.message</code>.</p>
+<p><strong>Cause:</strong> cert-manager issued the cluster’s TLS certificates, and <code>tls.certManagementPolicy</code> was <code>auto</code> when cert-manager was uninstalled. Starting with version 1.24.0, the Operator reads the cert-manager label on the TLS Secrets and keeps trying to update the certificates through cert-manager. Earlier versions switched to certificates the Operator generates.</p>
+<p class="power-number"><strong>Fix:</strong> let the Operator generate new certificates under a new certificate authority (CA). All database Pods restart at once, so the database is unavailable for a few minutes. Clients need the new CA and client certificates afterwards.</p>
+<ol>
+<li>
+<p>Delete the TLS Secrets, including the CA Secret that cert-manager created. The Operator can’t reuse that CA Secret. Skip <code>&lt;cluster-name&gt;-pbm</code> if backups are disabled. If <code>spec.secrets.sslPBM</code> is set, replace <code>&lt;cluster-name&gt;-pbm</code> in the command with that Secret name. If the cluster used an Operator-managed <code>ClusterIssuer</code>, the CA Secret was in the cert-manager namespace and is already gone, so <code>&lt;cluster-name&gt;-ca-cert</code> doesn’t exist:</p>
+<div class="language-bash highlight" id="troubleshoot-operator-__highlight_13"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>secret<span class="w"> </span>&lt;cluster-name&gt;-ssl<span class="w"> </span>&lt;cluster-name&gt;-ssl-internal<span class="w"> </span>&lt;cluster-name&gt;-ca-cert<span class="w"> </span>&lt;cluster-name&gt;-pbm<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>--ignore-not-found
+</code></pre></div>
+</li>
+<li>
+<p>Make the Operator reconcile the cluster right away:</p>
+<div class="language-bash highlight" id="troubleshoot-operator-__highlight_14"><pre><span></span><code>kubectl<span class="w"> </span>annotate<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>percona.com/reconcile-trigger<span class="o">=</span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>+%s<span class="k">)</span><span class="s2">"</span><span class="w"> </span>--overwrite
+</code></pre></div>
+</li>
+<li>
+<p>Wait until the Operator creates new Secrets:</p>
+<div class="language-bash highlight" id="troubleshoot-operator-__highlight_15"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>&lt;cluster-name&gt;-ssl<span class="w"> </span>&lt;cluster-name&gt;-ssl-internal<span class="w"> </span>&lt;cluster-name&gt;-ca-cert<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+</code></pre></div>
+</li>
+<li>
+<p>Delete all database Pods at once. A rolling restart can’t work across a CA change, because the old Pods don’t trust the new certificates:</p>
+<div class="language-bash highlight" id="troubleshoot-operator-__highlight_16"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/instance<span class="o">=</span>&lt;cluster-name&gt;,app.kubernetes.io/managed-by<span class="o">=</span>percona-server-mongodb-operator
+</code></pre></div>
+</li>
+<li>
+<p>Wait until the cluster is <code>ready</code>:</p>
+<div class="language-bash highlight" id="troubleshoot-operator-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}'</span>
+</code></pre></div>
+</li>
+<li>
+<p>Give clients the new CA and new client certificates. See <a href="#tls-connect-with-a-client-certificate">Connect with a client certificate</a>.</p>
+</li>
+</ol>
+<p>To avoid this state, follow <a href="#tls-migrate-from-cert-manager">Migrate from cert-manager to custom TLS certificates</a> before you uninstall cert-manager.</p>
 <h2 aria-level="3" id="troubleshoot-operator-cluster-stays-in-initializing">Cluster stays in <code>initializing</code><a class="headerlink" href="#troubleshoot-operator-cluster-stays-in-initializing" title="Permanent link">¶</a></h2>
 <p>The cluster reports <code>initializing</code> while any of the conditions in <a href="#cr-statuses-what-ready-means">What <code>ready</code> means</a> is not met. First find the affected component. Compare <code>ready</code> with <code>size</code> for each replica set and for <code>mongos</code>:</p>
-<div class="language-bash highlight" id="troubleshoot-operator-__highlight_12"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.replsets}{"\n"}{.status.mongos}{"\n"}'</span>
+<div class="language-bash highlight" id="troubleshoot-operator-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.replsets}{"\n"}{.status.mongos}{"\n"}'</span>
 </code></pre></div>
 <p>Then find the matching entry.</p>
 <h3 aria-level="4" id="troubleshoot-operator-a-rollout-is-pending">A rollout is pending<a class="headerlink" href="#troubleshoot-operator-a-rollout-is-pending" title="Permanent link">¶</a></h3>
@@ -51802,11 +52063,16 @@ applications or code.</p>
 .print-site-enumerate-headings [id="tls-cert-management-policy"] h3:before { content: '9.6.2.4.' counter(counter-9-6-2-4-h2) '.' counter(counter-9-6-2-4-h3) ' ' }
 .print-site-enumerate-headings [id="tls-cert-management-policy"] h3 { counter-increment: counter-9-6-2-4-h3 }
 .print-site-enumerate-headings [id="tls-cert-management-policy"] > h1:before { content: '9.6.2.4 ' }
-.print-site-enumerate-headings [id="tls-disable"] h2:before { content: '9.6.2.5.' counter(counter-9-6-2-5-h2) ' ' }
-.print-site-enumerate-headings [id="tls-disable"] h2 { counter-reset: counter-9-6-2-5-h3; counter-increment: counter-9-6-2-5-h2 }
-.print-site-enumerate-headings [id="tls-disable"] h3:before { content: '9.6.2.5.' counter(counter-9-6-2-5-h2) '.' counter(counter-9-6-2-5-h3) ' ' }
-.print-site-enumerate-headings [id="tls-disable"] h3 { counter-increment: counter-9-6-2-5-h3 }
-.print-site-enumerate-headings [id="tls-disable"] > h1:before { content: '9.6.2.5 ' }
+.print-site-enumerate-headings [id="tls-migrate-from-cert-manager"] h2:before { content: '9.6.2.5.' counter(counter-9-6-2-5-h2) ' ' }
+.print-site-enumerate-headings [id="tls-migrate-from-cert-manager"] h2 { counter-reset: counter-9-6-2-5-h3; counter-increment: counter-9-6-2-5-h2 }
+.print-site-enumerate-headings [id="tls-migrate-from-cert-manager"] h3:before { content: '9.6.2.5.' counter(counter-9-6-2-5-h2) '.' counter(counter-9-6-2-5-h3) ' ' }
+.print-site-enumerate-headings [id="tls-migrate-from-cert-manager"] h3 { counter-increment: counter-9-6-2-5-h3 }
+.print-site-enumerate-headings [id="tls-migrate-from-cert-manager"] > h1:before { content: '9.6.2.5 ' }
+.print-site-enumerate-headings [id="tls-disable"] h2:before { content: '9.6.2.6.' counter(counter-9-6-2-6-h2) ' ' }
+.print-site-enumerate-headings [id="tls-disable"] h2 { counter-reset: counter-9-6-2-6-h3; counter-increment: counter-9-6-2-6-h2 }
+.print-site-enumerate-headings [id="tls-disable"] h3:before { content: '9.6.2.6.' counter(counter-9-6-2-6-h2) '.' counter(counter-9-6-2-6-h3) ' ' }
+.print-site-enumerate-headings [id="tls-disable"] h3 { counter-increment: counter-9-6-2-6-h3 }
+.print-site-enumerate-headings [id="tls-disable"] > h1:before { content: '9.6.2.6 ' }
 .print-site-enumerate-headings [id="tls"] > h1:before { content: '9.6.2 ' }
 .print-site-enumerate-headings [id="encryption"] h2:before { content: '9.6.3.' counter(counter-9-6-3-h2) ' ' }
 .print-site-enumerate-headings [id="encryption"] h2 { counter-reset: counter-9-6-3-h3 counter-9-6-3-h4; counter-increment: counter-9-6-3-h2 }
