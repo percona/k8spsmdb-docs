@@ -93,15 +93,7 @@ Depending on your Vault setup, configure one of the authentication methods:
 
 #### Kubernetes Service Account authentication
 
-When the Operator authenticates to Vault using the Kubernetes authentication method, it presents a JWT token issued by the Kubernetes API server.
-
-Vault must verify that JWT. To do that, Vault needs two things:
-
-1. The Kubernetes API server URL, so it can call the TokenReview API.
-2. The JWT issuer URL, so it can validate the token signature and claims.
-
-The following steps guide you through the setup.
-
+With the Kubernetes authentication method, the Operator logs in to Vault with a token of a service account that you create in the cluster namespace. For each login, the Operator requests a short-lived token for this service account with the audience `vault`. Vault checks the token with the Kubernetes TokenReview API.
 
 1. Enable the Kubernetes authentication method in Vault:
 
@@ -117,9 +109,9 @@ The following steps guide you through the setup.
 
 2. Configure the Kubernetes endpoint in Vault:
 
-     ```bash
-     kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "vault write auth/kubernetes/config kubernetes_host=https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT"
-     ```
+    ```bash
+    kubectl -n "$NAMESPACE" exec vault-0 -- sh -c 'vault write auth/kubernetes/config kubernetes_host=https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT'
+    ```
 
     ??? example "Expected output"
 
@@ -127,27 +119,38 @@ The following steps guide you through the setup.
         Success! Data written to: auth/kubernetes/config
         ```
 
-3. Discover the service account issuer and export it as an environment variable:
+    Check the stored address. It must include a host and a port, not `https://:`:
 
     ```bash
-    export ISSUER="$(kubectl get --raw /.well-known/openid-configuration | jq -r '.issuer')"
+    kubectl -n "$NAMESPACE" exec vault-0 -- vault read -field=kubernetes_host auth/kubernetes/config
     ```
 
-    ??? example "Sample output for GKE"
+    ??? example "Sample output"
 
         ```{.text .no-copy}
-        echo $ISSUER
-        https://container.googleapis.com/v1/projects/<project-ID>/locations/<region>/clusters/<kubernetes-cluster-name>
+        https://10.96.0.1:443
         ```
 
-4. Create a Vault role bound to the Operator Service Account:
+3. Create a service account for Vault authentication in the cluster namespace. This example names it `vault-sync`:
+
+    ```bash
+    kubectl create serviceaccount vault-sync -n $CLUSTER_NAMESPACE
+    ```
+
+    ??? example "Expected output"
+
+        ```{.text .no-copy}
+        serviceaccount/vault-sync created
+        ```
+
+4. Create a Vault role bound to this service account. Set `audience` to `vault`, because the Operator requests tokens with this audience:
 
     ```bash
     kubectl -n "$NAMESPACE" exec vault-0 -- sh -c "vault write auth/kubernetes/role/operator \
-     bound_service_account_names=percona-server-mongodb-operator \
+     bound_service_account_names=vault-sync \
      bound_service_account_namespaces=$CLUSTER_NAMESPACE \
      policies=operator \
-     audience="$ISSUER" \
+     audience=vault \
      ttl=1h"
     ```
 
@@ -157,39 +160,7 @@ The following steps guide you through the setup.
         Success! Data written to: auth/kubernetes/role/operator
         ```
 
-4. Create a RoleBinding resource for your cluster. This grants Vault permission to call the Kubernetes TokenReview API (`system:auth-delegator`), which is required to validate the Operator service account JWT during login. The default service account name is `percona-server-mongodb-operator`.
-
-    ```bash
-    kubectl apply -f - <<EOF
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: RoleBinding
-    metadata:
-        name: role-tokenreview-binding
-        namespace: $CLUSTER_NAMESPACE
-    roleRef:
-        apiGroup: rbac.authorization.k8s.io
-        kind: ClusterRole
-        name: system:auth-delegator
-    subjects:
-        - kind: ServiceAccount
-          name: percona-server-mongodb-operator
-          namespace: $CLUSTER_NAMESPACE
-    EOF 
-    ```
-
-5. Check that a RoleBinding is created:
-
-    ```bash
-    kubectl get rolebindings -n $CLUSTER_NAMESPACE
-    ```
-
-    ??? example "Sample output"
-
-        ```{.text .no-copy}
-        NAME                                              ROLE                                   AGE
-        role-tokenreview-binding                          ClusterRole/system:auth-delegator      16s
-        service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-operator   4m39s
-        ```
+Vault calls the TokenReview API with the token of its own service account. The Vault Helm chart grants this service account the `system:auth-delegator` cluster role by default, with the `vault-server-binding` ClusterRoleBinding. To check it, run `kubectl get clusterrolebinding -o wide | grep -i vault`. If you installed Vault in another way, grant this role to the Vault service account. Without it, Vault rejects every login with `permission denied`.
 
 #### Authentication with Vault token
 
@@ -263,7 +234,7 @@ For testing purposes, let's insert the credentials from the sample `deploy/secre
 
         ```{.text .no-copy}
         =========================== Secret Path ===========================
-        secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
+        secret/data/psmdb/operator/psmdb/my-cluster-name/users
         ======= Metadata =======
         Key                Value
         ---                -----
@@ -274,7 +245,7 @@ For testing purposes, let's insert the credentials from the sample `deploy/secre
         version            1
         ```
 
-3. Verify the insertion:
+4. Verify the insertion:
 
     ```bash
     kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh -c "vault kv get -mount=secret psmdb/operator/$CLUSTER_NAMESPACE/my-cluster-name/users"
@@ -284,7 +255,7 @@ For testing purposes, let's insert the credentials from the sample `deploy/secre
 
         ```{.text .no-copy}
         =========================== Secret Path ===========================
-        secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
+        secret/data/psmdb/operator/psmdb/my-cluster-name/users
         ======= Metadata =======
         Key                Value
         ---                -----
@@ -292,7 +263,7 @@ For testing purposes, let's insert the credentials from the sample `deploy/secre
         custom_metadata    <nil>
         deletion_time      n/a
         destroyed          false
-        version            2
+        version            1
 
         ================== Data ==================
         Key                                 Value
@@ -303,7 +274,7 @@ For testing purposes, let's insert the credentials from the sample `deploy/secre
         MONGODB_CLUSTER_ADMIN_USER          clusterAdmin
         MONGODB_CLUSTER_MONITOR_PASSWORD    strongPass
         MONGODB_CLUSTER_MONITOR_USER        clusterMonitor
-        MONGODB_DATABASE_ADMIN_PASSWORD     newStrongPass
+        MONGODB_DATABASE_ADMIN_PASSWORD     strongPass
         MONGODB_DATABASE_ADMIN_USER         dbAdmin
         MONGODB_USER_ADMIN_PASSWORD         strongPass
         MONGODB_USER_ADMIN_USER             userAdmin
@@ -331,18 +302,19 @@ kubectl create secret generic my-tls-vault-secret --from-file=ca.crt=$WORKDIR/va
 
 Now, configure Vault in the Custom Resource to make the Operator aware of it.
 
-Specify the following information:
+1. Specify the following information:
 
-* `endpointURL`: Where your Vault server is running.
-* `tlsSecret` (optional): The Secret name that contains TLS certificates for accessing Vault via TLS. This is the Secret object that you created at the previous step
-* `reinitInterval` (optional): How often the Operator creates a new Vault client. The default is 30 minutes. See [Control how often the Operator contacts Vault](system-users-vault.md#control-how-often-the-operator-contacts-vault).
-* `requestInterval` (optional): How often the Operator reads user passwords from Vault. Leave it unset to read Vault on every reconciliation. See [Control how often the Operator contacts Vault](system-users-vault.md#control-how-often-the-operator-contacts-vault).
-* Specify the Vault-related information for the `syncUsers` subsection:
+    * `endpointURL`: Where your Vault server is running.
+    * `tlsSecret` (optional): The Secret name that contains TLS certificates for accessing Vault via TLS. This is the Secret object that you created at the previous step
+    * `reinitInterval` (optional): How often the Operator creates a new Vault client. The default is 30 minutes. See [Control how often the Operator contacts Vault](system-users-vault.md#control-how-often-the-operator-contacts-vault).
+    * `requestInterval` (optional): How often the Operator reads user passwords from Vault. Leave it unset to read Vault on every reconciliation. See [Control how often the Operator contacts Vault](system-users-vault.md#control-how-often-the-operator-contacts-vault).
+    * Specify the Vault-related information for the `syncUsers` subsection:
 
-   * `role`: The role you have created for the Operator in Vault
-   * `mountPath`: The mount path at which you have enabled the secrets engine
-   * `keyPath`: The path to store user passwords
-   * `tokenSecret`: The Secret object that contains the authentication token. Specify it if you configured [authentication with Vault tokens](#authentication-with-vault-token)
+        * `role`: The role you have created for the Operator in Vault
+        * `mountPath`: The mount path at which you have enabled the secrets engine
+        * `keyPath`: The path to store user passwords
+        * `serviceAccountName`: The service account that the Operator uses to log in to Vault. Specify it if you configured [Kubernetes Service Account authentication](#kubernetes-service-account-authentication). The service account must be in the cluster namespace
+        * `tokenSecret`: The Secret object that contains the authentication token. Specify it if you configured [authentication with Vault tokens](#authentication-with-vault-token)
 
 2. Add the Vault configuration to your Custom Resource.
 
@@ -357,6 +329,7 @@ Specify the following information:
               role: operator
               mountPath: secret
               keyPath: psmdb/operator/psmdb/my-cluster-name/users
+              serviceAccountName: vault-sync
         ```
 
     === "Authentication with Vault token"
@@ -436,6 +409,8 @@ Here's how to do it:
 
     ??? example "Expected output"
 
+        The prompt shows `[direct: mongos] admin>` when sharding is on, and the replica set member, for example `rs0 [primary] admin>`, when sharding is off:
+
         ```{.text .no-copy}
         .....
         [direct: mongos] admin>
@@ -450,10 +425,72 @@ Here's how to do it:
     kubectl exec -it vault-0 -n $NAMESPACE -- /bin/sh -c "vault kv patch -mount=secret psmdb/operator/$CLUSTER_NAMESPACE/my-cluster-name/users MONGODB_DATABASE_ADMIN_PASSWORD="newStrongPass""
     ```
 
-7. Repeat steps 4-5 and connect to Percona Server for MongoDB with this new password. As a result you should be successfully authenticated.
+7. Wait a few seconds for the Operator to update the users Secret. Then repeat step 1 to get the updated connection string, which now includes the new password, and repeat steps 4-5 with it. As a result you should be successfully authenticated. The connection string you got before the password change no longer works.
 
 8. When you're done, delete the client Pod:
 
     ```bash
     kubectl delete pod percona-client -n $CLUSTER_NAMESPACE
+    ```
+
+## Troubleshooting
+
+### The Operator doesn't read passwords from Vault with Kubernetes authentication
+
+**Symptom:** password changes in Vault don't reach the cluster. The Operator log shows one of these errors:
+
+* `spec.vault.syncUsers.serviceAccountName must be set when spec.vault.syncUsers.tokenSecret is empty`
+* `request token for service account <name>`
+* `unable to log in with Kubernetes auth`
+
+The errors appear only in the Operator log. The cluster status doesn't show them.
+
+If `serviceAccountName` isn't set or the service account doesn't exist and the cluster uses `crVersion` 1.24.0 or later, the Operator also stops reconciling the cluster. The cluster stays in the `initializing` state until you fix the error. With the other causes, the Operator keeps reconciling the cluster without reading passwords from Vault only if a user Secret already exists; otherwise, reconciliation is also blocked.
+
+If you change the Vault role or Kubernetes settings of a working setup, the error can appear only at the next Vault login. By default, the Operator logs in to Vault every 30 minutes. See [`vault.reinitInterval`](operator.md#vaultreinitinterval).
+
+**Cause:** the Operator can't log in to Vault with the service account. One of the following applies:
+
+* `serviceAccountName` isn't set.
+* The service account doesn't exist in the cluster namespace.
+* The Operator can't request a token for the service account, because its Role doesn't allow `create` on `serviceaccounts/token`.
+* The Vault role doesn't accept the token. The error ends with `invalid audience (aud) claim` if the role's `audience` isn't `vault`, or with `service account name not authorized` if the role is bound to another service account or namespace.
+* Vault can't validate the token. The error ends with `permission denied` if the Vault service account doesn't have the `system:auth-delegator` cluster role, or if `kubernetes_host` in the Vault Kubernetes authentication configuration is wrong.
+
+**Fix:**
+
+1. Find the exact error in the Operator log:
+
+    ```bash
+    kubectl logs deploy/percona-server-mongodb-operator -n <operator-namespace> | grep -iE 'vault|service account'
+    ```
+
+2. Set `spec.vault.syncUsers.serviceAccountName` in the Custom Resource. See [Reference Vault configuration in the Custom Resource](#reference-vault-configuration-in-the-custom-resource).
+3. Check that the service account exists in the cluster namespace:
+
+    ```bash
+    kubectl get serviceaccount <name> -n $CLUSTER_NAMESPACE
+    ```
+
+4. If the error says that the Operator is forbidden to create `serviceaccounts/token`, apply `deploy/rbac.yaml` of your Operator version, or `deploy/cw-rbac.yaml` in cluster-wide mode. If you manage the Operator RBAC yourself, add this rule to the Operator Role or ClusterRole:
+
+    ```yaml
+    - apiGroups: [""]
+      resources: ["serviceaccounts/token"]
+      verbs: ["create"]
+    ```
+
+5. Check that the Vault role is bound to this service account and namespace and has `audience` set to `vault`:
+
+    ```bash
+    kubectl -n "$NAMESPACE" exec vault-0 -- vault read auth/kubernetes/role/operator
+    ```
+
+    If it isn't, run the command from step 4 of [Kubernetes Service Account authentication](#kubernetes-service-account-authentication) again.
+
+6. If the error ends with `permission denied`, check that the stored Kubernetes address isn't empty, and that the Vault service account has the `system:auth-delegator` cluster role:
+
+    ```bash
+    kubectl -n "$NAMESPACE" exec vault-0 -- vault read -field=kubernetes_host auth/kubernetes/config
+    kubectl get clusterrolebinding -o wide | grep -i vault
     ```
