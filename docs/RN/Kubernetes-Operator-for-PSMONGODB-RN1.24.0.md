@@ -63,9 +63,9 @@ See [Generate TLS certificates manually](../tls-manual.md#the-cluster-stops-reco
 
 ### Reset a Percona ClusterSync for MongoDB 0.9.0 sync 
 
-Operator 1.24.0 uses Percona ClusterSync for MongoDB 1.1.0. Version 1.x cannot continue a sync that 0.9.0 started, so changing the image is not enough.
+Operator 1.24.0 uses Percona ClusterSync for MongoDB 1.1.1. Version 1.x cannot continue a sync that 0.9.0 started, so changing the image is not enough.
 
-Stop ClusterSync, delete its stored state on the target cluster with `pcsm reset`, set the new image, and start a new sync. The new sync runs a full initial clone and replaces the replicated collections on the target. Follow the instruction in the [Upgrade PCSM from 0.9.0 to 1.1.0](../update-clustersync.md) guide.
+Stop ClusterSync, delete its stored state on the target cluster with `pcsm reset`, set the new image, and start a new sync. The new sync runs a full initial clone and replaces the replicated collections on the target. Follow the instruction in the [Upgrade PCSM from 0.9.0 to 1.1.1](../update-clustersync.md) guide.
 
 ### Use of default PBM priorities for backups
 
@@ -382,7 +382,7 @@ Validation changes:
 
 * [K8SPSMDB-1866](https://perconadev.atlassian.net/browse/K8SPSMDB-1866) - The Operator no longer raises repeated ClusterSync-active events while a backup or restore is waiting. One waiting operation no longer looks like a stream of failovers. (Thank you @AidieW for contributing the fix)
 
-* [K8SPSMDB-1873](https://perconadev.atlassian.net/browse/K8SPSMDB-1873) - Upgraded Percona Backup for MongoDB to version 2.17.0 so Operator-managed backups include the fixes in that release. No Custom Resource change is required to pick up the new backup tool version.
+* [K8SPSMDB-1873](https://perconadev.atlassian.net/browse/K8SPSMDB-1873) - Upgraded Percona Backup for MongoDB to version 2.17.1 so Operator-managed backups include the fixes in that release. No Custom Resource change is required to pick up the new backup tool version.
 
 * [K8SPSMDB-1882](https://perconadev.atlassian.net/browse/K8SPSMDB-1882) - Added TLS support for Percona ClusterSync for MongoDB so replication connections can use certificates. PCSM traffic can now be encrypted the same way as other client connections to the database.
 
@@ -472,6 +472,15 @@ Validation changes:
 
 The Operator was developed and tested with the following software:
 
+* Percona Server for MongoDB 7.0.48-25, 8.0.38-16, and 8.3.17-5
+* Percona Backup for MongoDB 2.17.1
+* Percona ClusterSync for MongoDB 1.1.1
+* Percona Search for MongoDB 1.79.1-4
+* PMM3 Client: 3.11.0
+* PMM Server: 3.11.0
+* cert-manager: 1.21.0
+* LogCollector based on fluent-bit: 5.2.1-1
+
 Other options may also work but have not been tested.
 
 ## Supported platforms
@@ -489,8 +498,28 @@ Find Percona's certified Docker images that you can use with the Percona Operato
 
 --8<-- [start:images]
 
-| Image | Digest |
-|:------|:-------|
+| Image                                                  | Digest                                                           |
+|:-------------------------------------------------------|:-----------------------------------------------------------------|
+| percona/percona-server-mongodb:8.3.17-5                | 132eddf1ba88bd0c7cbde8b63c4e4ec708812cd98ff0076eb03e5eb0e9ebfdd6 |
+| percona/percona-server-mongodb:8.3.17-5 (ARM64)        | c16001b37459e089d8624f7a3f56e3eaf8cf71568c97cc9120b27023f55b8251 |
+| percona/percona-server-mongodb:8.0.38-16               | 391fac43ffc332fdea8e08db4f52ba0139b2eee5eaea3e4b3c7ecd902f0b057d |
+| percona/percona-server-mongodb:8.0.38-16 (ARM64)       | 7b3c05b83097faf906d979809d42129b0a39f87d035ecda2bee95179b40a005e |
+| percona/percona-server-mongodb:7.0.48-25               | 28253f4ddd980ce60985163a69294e9d60f3e6111832baf97ca9ab293d6476a0 |
+| percona/percona-server-mongodb:7.0.48-25 (ARM64)       | 5151c2364c97b81c0a1c3907ce1b557f7471aa748878fb0ab3dea03e61f111fe |
+| percona/fluentbit:5.2.1-1                              | 9316f709aaf62a6cd41684e707a6b72f206b6b8264aace0c09a153866279810f |
+| percona/fluentbit:5.2.1-1 (ARM64)                      | 23a54f92eb1b489bde2b7fd89c0c942f939ebd4c5018316685b765780479964c |
+| percona/pmm-client:3.11.0                              | 39c7a93467cfbbd85603c788011acc09efdf18c2208824486f2aff0c00d63fd4 |
+| percona/pmm-client:3.11.0 (ARM64)                      | fe1097d4ad6966b31a3bf4c907cb583ca64fb24e25a7a5f32ae22b5382662c8c |
+| percona/pmm-server:3.11.0                              | 7acf355d224bd41531e4b2bd5769caf64db9e24ee403d53d8a97f3ccfd5fcef6 |
+| percona/pmm-server:3.11.0 (ARM64)                      | 855278c3fc43118628926ad266de69cecaa36cce7a87afff857eb03278ff061b |
+| percona/percona-backup-mongodb:2.17.1                  | 3ecfb2b3fc82cd9fb760cc41e245dfe04587a7a31927afe4ee57e1eda3243eec |
+| percona/percona-backup-mongodb:2.17.1 (ARM64)          | 9c7ae8407205944535efd275ca52c5c4c2393bbb205f79d7c96bec144eec6176 |
+| percona/percona-clustersync-mongodb:1.1.1              | 26e61d850349fd627f9729bf1c45a321dd3cbfe78d718400a1e1fe375c82ca15 |
+| percona/percona-clustersync-mongodb:1.1.1 (ARM64)      | f4770df9120752dcc949a1d94822b56b8923e047461d8702a9f38dd4062e8a0c |
+| percona/percona-search-mongodb:1.79.1-4                | 48c5759ddd28f1b1dbad1f639985e275cd5df7a71222700606bf20bb9d872a1d |
+| percona/percona-search-mongodb:1.79.1-4 (ARM64)        | c44bb449b0ec53222509d3df61cab7c0c24dabe85639388331427e8c7ec8c472 |
+| percona/percona-server-mongodb-operator:1.24.0         | 7485faead4f1df2817724c9835a9ab880b01f00176ca0ad6fb8ae7e45bf324e9 |
+| percona/percona-server-mongodb-operator:1.24.0 (ARM64) | d055e83bcbc55a2baf0d91dd31699378c8cf78e83eb5d2dda7b7a6dd7ef12b8a |
 
 --8<-- [end:images]
 
