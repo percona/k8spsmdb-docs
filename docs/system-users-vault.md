@@ -82,3 +82,7 @@ spec:
 ## Configuration
 
 See [Configure Vault for system user management](system-users-vault-setup.md)
+
+## Upgrade to version 1.24.0 and later
+
+See [Upgrade considerations](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md#vault-authentication-with-a-dedicated-service-account-for-system-user-management) if you use Kubernetes service accounts for authentication.

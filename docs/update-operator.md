@@ -109,6 +109,8 @@ This page covers an upgrade to a new Operator version. To stay on your current v
 
 12. Starting with version 1.24.0, the default [log rotation](logrotate.md) configuration rotates logs on clusters with TLS, compresses rotated logs, and limits the `mongod.log.<timestamp>` files. The `logrotate` sidecar also runs every hour instead of once a day. The new configuration takes effect when you set `crVersion` to `1.24.0`. On the first run, the sidecar compresses your existing `mongod.log.<timestamp>` files, deletes the ones older than 7 days, and keeps at most 7. If you set `logcollector.logrotate.configuration`, update it from the new default configuration. A configuration based on an earlier default connects without TLS and cannot rotate `mongod.log` when `tls.mode` is `requireTLS`. See [Override the default logrotate configuration](logrotate.md#override-the-default-logrotate-configuration).
 
+12. Starting with version 1.24.0, the Operator logs in to Vault with a service account that you create in the cluster namespace. If you manage system users with Vault and use Kubernetes service account authentication, prepare Vault and your clusters before you upgrade the Operator. Otherwise, the Operator stops reading system user passwords from Vault after the upgrade. For the steps, see [Vault authentication with a dedicated service account](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md#vault-authentication-with-a-dedicated-service-account-for-system-user-management) in the release notes.
+
 ## Update guides
 
 [Update manually](update-crd-manual.md){.md-button}
