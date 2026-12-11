@@ -154,6 +154,20 @@ To delete the Operator, do the following:
     helm uninstall psmdb-operator-crds --namespace <namespace>
     ```
 
+### Use Rancher Apps
+
+If you installed the Operator from [Rancher Apps](rancher.md), delete the apps in the Rancher UI. Delete the database cluster app first: the Operator must be running to remove the cluster resources.
+{.power-number}
+
+1. Go to **Apps > Installed Apps**, select the database cluster app, by default `psmdb-db`, select **Delete** and confirm. The log tab shows `uninstalled release psmdb-db`.
+2. Wait until the database Custom Resource is deleted, for example with `kubectl wait --for=delete psmdb/<cluster-name> -n <namespace> --timeout=10m`. Replace the placeholders with your cluster name and namespace. If the wait times out, investigate the deletion while keeping the Operator running. Only after the Custom Resource is gone, delete the Operator app, by default `psmdb-operator`, the same way.
+
+These resources stay in the cluster after you delete the apps:
+
+* **PersistentVolumeClaims with the database data.** If you install a cluster with the same name in the same namespace again, it reuses these volumes and their data. To delete them, see [Clean up resources](#clean-up-resources).
+* **The CRDs app**, `psmdb-operator-crds`, and the CRDs. Delete this app last, the same way. The CRDs stay in the cluster after you delete the app, because the chart sets `preserveCrds: true` by default. To delete the CRDs, see [Use kubectl](#use-kubectl). Deleting the CRDs deletes all Percona Server for MongoDB clusters in all namespaces, so delete them only if no cluster runs in any namespace.
+* **The namespace.**
+
 ## Clean up resources
  
 By default, TLS-related objects and data volumes remain in Kubernetes environment after you delete the cluster to allow you to recreate it without losing the data. 

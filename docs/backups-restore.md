@@ -1,12 +1,15 @@
 # Restore from a backup
 
-You can restore a backup:
+Use this page to restore a logical, physical or physical incremental backup. Restores from PVC snapshot backups have their own steps. Find the steps for your [backup type](backups-types.md) and restore:
 
-* [onto the cluster that produced it](#restore-on-the-same-cluster) 
-* [into a different Kubernetes environment](#restore-on-a-new-cluster)
-* [into a cluster with different replica set names](#with-different-replica-set-names) 
-  
-Compare these options in [Backup and restore](backups.md#restore-options).
+| Backup type | Same cluster | New cluster | Point in time | Selected databases or collections |
+| --- | --- | --- | --- | --- |
+| Logical | [Restore on the same cluster](#restore-on-the-same-cluster) | [Restore on a new cluster](#restore-on-a-new-cluster) | [Restore to a point in time](backups-pitr-restore.md) | [Selective restore](#selective-restore), or [a collection under a different name](backups-restore-new-name.md) |
+| Physical | [Restore on the same cluster](#restore-on-the-same-cluster) | [Restore on a new cluster](#restore-on-a-new-cluster) | [Restore to a point in time](backups-pitr-restore.md) | Not supported |
+| Physical incremental | [Restore on the same cluster](#restore-on-the-same-cluster) | [Restore on a new cluster](#restore-on-a-new-cluster) | [Restore to a point in time](backups-pitr-restore.md) | Not supported |
+| PVC snapshot (`external`) | [In-place restore](backups-pvc-usage.md#make-an-in-place-restore-from-a-pvc-snapshot-backup) | [Restore to a new cluster](backups-pvc-usage.md#make-a-restore-to-a-new-cluster) | Not supported | Not supported |
+
+To restore into a cluster whose replica sets have other names, see [With different replica set names](#with-different-replica-set-names). To compare the restore options, see [Backup and restore](backups.md#restore-options). For all backup and restore limitations, see [Known limitations](limitations.md#backups-and-restores).
 
 Every restore is a `PerconaServerMongoDBRestore` object, created from the
 [`deploy/backup/restore.yaml`  :octicons-link-external-16:](https://github.com/percona/percona-server-mongodb-operator/blob/v{{release}}/deploy/backup/restore.yaml) manifest.
@@ -162,10 +165,15 @@ Use this approach if you haven't defined storage in the target cluster's `cr.yam
           s3:
             credentialsSecret: my-cluster-name-backup-s3
             region: us-west-2
+            bucket: S3-BUCKET-NAME
             endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
         ```
 
-        For S3-compatible storage, `destination` has three parts: the `s3://` prefix, the bucket name, and the backup name. For Azure Blob storage, skip the prefix and use your container name as the bucket.
+        For S3-compatible storage, `destination` has the format `s3://<bucket>/<prefix>/<backup-name>`, where `<prefix>` is present only if the source cluster stores backups under a prefix (a folder) in the bucket. Other storage types use other formats, for example `gs://` or `azure://`. The `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster shows the full path, including the prefix.
+
+        !!! note
+
+            The Operator takes only the backup name from `destination`. It connects to the storage using the storage configuration keys. If the backup is stored under a prefix, set the same prefix in the storage configuration, for example `backupSource.s3.prefix`. Otherwise PBM looks for the backup in the bucket root, and the restore doesn't progress or fails. See [Restore from a backup with a prefix in a bucket path](#restore-from-a-backup-with-a-prefix-in-a-bucket-path) and [Troubleshoot backups and restores](debug-backup-restore.md#a-restore-with-backupsource-cant-find-the-backup).
 
 2. Apply the configuration to start the restore:
 
@@ -249,9 +257,9 @@ For point-in-time recovery on a new cluster, see [Restore to a point in time](ba
 
 ## Restore from a backup with a prefix in a bucket path
 
-If you defined a prefix (a folder) in your backup bucket, specify it in the `spec.backupSource` subsection of the restore configuration.
+If you defined a prefix (a folder) in your backup bucket, specify it in the `spec.backupSource` subsection of the restore configuration. The prefix must appear in two places: in the `destination` path and in the storage `prefix` option. Including the prefix only in `destination` is not enough.
 
-For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-example-bucket`, and you want to restore the logical backup `2025-05-19T07:23:46Z`. The pull path to this backup is `"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"`. Your restore configuration looks like this:
+For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-example-bucket`, and you want to restore the logical backup `2025-05-19T07:23:46Z`. The full path to this backup is `"s3://my-example-bucket/my-prefix/2025-05-19T07:23:46Z"`. Your restore configuration looks like this:
 
 === "Storage defined in a Restore object" 
 
@@ -268,7 +276,7 @@ For example, say you defined the prefix `my-prefix` for your AWS S3 bucket `my-e
         s3:
           credentialsSecret: my-cluster-name-backup-s3
           region: us-east-1
-          bucket: backup-testing
+          bucket: my-example-bucket
           prefix: my-prefix
     ```
 

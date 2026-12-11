@@ -41,6 +41,16 @@ Starting with version 1.24.0, the Operator also grows the PVCs that store the se
 
 If you changed the default `search.storage` size and a search PVC didn't follow, check whether its replica set has its own `replsets.<replset-name>.search.storage` value. The Operator adds it during automatic resizing, and it replaces the default size for this replica set. See [Search volumes](scaling-storage-resize.md#search-volumes).
 
+## Journal or log PVC doesn't grow
+
+If a `mongod-journal-*` or `mongod-logs-*` PVC keeps its size, check the following:
+
+- `storageScaling.enableVolumeScaling` is `true`. When it's `false`, the Operator ignores a bigger size in `journalStorage` or `logStorage` without an error, so the size in the Custom Resource and the PVC size differ.
+- For automatic resizing, `storageScaling.autoscaling.enabled` is `true`, and the PVC didn't reach `autoscaling.maxSize`. The same limit applies to all PVCs.
+- The `lastError` field in `.status.storageAutoscaling` for the PVC. See [Check the resize status](scaling-storage-resize.md#check-the-resize-status).
+
+See [Use separate volumes for the journal and logs](storage-journal-logs.md) for how these volumes work.
+
 ## PVC resize is one-way
 
 PVC resizing in Kubernetes is one-way. You cannot shrink a PVC to roll back to the old size without recreating it. Starting with version 1.24.0, the Operator can recreate the PVCs for you, one member at a time. See [Shrink storage](scaling-storage-resize.md#shrink-storage). Make sure you have a backup before you shrink. See [Backup and restore](backups.md).

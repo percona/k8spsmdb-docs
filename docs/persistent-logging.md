@@ -14,7 +14,7 @@ Logs are also streamed to standard output, making them accessible via the `kubec
 kubectl logs my-cluster-name-rs0-0 -c logs
 ```
 
-A `logrotate` sidecar container runs next to the `logs` container and rotates the collected log file. By default, logs are rotated daily, stored for 7 days and are deleted afterwards. See [Log rotation](logrotate.md) for details.
+A `logrotate` sidecar container runs next to the `logs` container and rotates the collected log file. By default, the sidecar runs every hour and rotates the file once a day or when it is larger than 500 MB. It keeps 7 rotated copies and compresses all but the newest one. See [Log rotation](logrotate.md) for details.
 
 Logs of all other containers in the Pods are ephemeral, meaning they will not persist after a Pod restart.
 
@@ -22,7 +22,7 @@ Logs of all other containers in the Pods are ephemeral, meaning they will not pe
 
 ### For replica set and config server Pods
 
-Fluent Bit gathers logs from the `mongod` container and saves them to the `/data/db/logs/mongod.full.log` file. The file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration.
+Fluent Bit gathers logs from the `mongod` container and saves them to the `/data/db/logs/mongod.full.log` file. By default, the file is stored on the same PVC as the MongoDB data, so logs persist across Pod restarts without any additional configuration. Alternatively, you can store the logs on a PVC of their own starting with Operator version 1.24.0, so that they can't fill the data volume. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
 
 ### For mongos Pods
 

@@ -249,6 +249,7 @@ nav:
           - "Rancher Kubernetes Engine (RKE2)": rke2.md
        - Install in a single namespace:
           - From Helm charts: helm.md
+          - From Rancher Apps: rancher.md
           - Using manifests: kubernetes.md
           - "Install the database with customized parameters": custom-install.md
           - "Install on OpenShift": openshift.md
@@ -263,7 +264,9 @@ nav:
             - update-operator.md
             - update-crd-manual.md
             - update-crd-helm.md
+            - update-rancher.md
             - update-crd-olm.md
+        - "Upgrade PCSM from 0.9.0": clustersync-upgrade.md
         - Apply security builds: security-builds.md
         - Upgrade Percona Server for MongoDB: 
           - update-db.md
@@ -324,6 +327,7 @@ nav:
         - Scaling and storage:
             - scaling.md
             - "Resize storage": scaling-storage-resize.md
+            - "Separate volumes for the journal and logs": storage-journal-logs.md
             - "Manage local storage": storage.md
             - "Configure VolumeAttributesClass": volume-attributes-class.md
         - Monitoring and observability:
@@ -347,6 +351,7 @@ nav:
                 - "Generate certificates manually": tls-manual.md
                 - "Update certificates": tls-update.md
                 - "Configure the TLS certificate management policy": tls-cert-management-policy.md
+                - "Migrate from cert-manager to custom TLS certificates": tls-migrate-from-cert-manager.md
                 - "Disable TLS": tls-disable.md
             - Data-at-rest encryption:
                 - encryption.md

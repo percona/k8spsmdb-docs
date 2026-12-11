@@ -925,7 +925,7 @@ The [Kubernetes nodeSelector  :octicons-link-external-16:](https://kubernetes.io
 
 ### `replsets.storage.engine`
 
-Sets the storage.engine option <https://docs.mongodb.com/manual/reference/configuration-options/#storage.engine>\`_ for the Replica Set nodes.
+Sets the [Storage engine](https://www.mongodb.com/docs/manual/core/storage-engines/) for the Replica Set nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1017,7 +1017,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `replsets.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`replsets.startupProbe.failureThreshold`](#replsetsstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1062,6 +1062,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `replsets.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start. Non-voting, hidden members and the arbiter inherit the startup probe of their replica set unless you set `replsets.nonvoting.startupProbe` or `replsets.hidden.startupProbe`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `replsets.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `replsets.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `replsets.containerSecurityContext`
 
@@ -1576,6 +1600,22 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of non-voting members. Required when the `replsets.nonvoting.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of non-voting members. Required when the `replsets.nonvoting.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 ### `replsets.hidden.enabled`
 
 Enable or disable creation of [Replica Set hidden instances](arbiter.md#hidden-nodes) within the cluster.
@@ -1808,6 +1848,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.hidden.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of hidden members. Required when the `replsets.hidden.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.hidden.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of hidden members. Required when the `replsets.hidden.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
 ### `replsets.arbiter.enabled`
 
 Enable or disable creation of [Replica Set Arbiter  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/replica-set-arbiter/) nodes within the cluster.
@@ -2023,6 +2080,55 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
+
+
+### `replsets.journalStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores the WiredTiger journal of replica set members, mounted at `/data/db/journal`. Starting with version 1.24.0, setting `journalStorage` moves the WiredTiger journal off the data volume. Can't be removed once set. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.journalStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores the WiredTiger journal of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of replica set members. Required when the `replsets.journalStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.logStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores `mongod` logs of replica set members, mounted at `/data/db/logs`. Starting with version 1.24.0, setting `logStorage` moves `mongod` logs off the data volume. Requires the log collector. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.logStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores `mongod` logs of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of replica set members. Required when the `replsets.logStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 
 ### `replsets.hostAliases.ip`
 
@@ -2820,7 +2926,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.configsvrReplSet.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`sharding.configsvrReplSet.startupProbe.failureThreshold`](#shardingconfigsvrreplsetstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2865,6 +2971,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `sharding.configsvrReplSet.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `sharding.configsvrReplSet.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `sharding.configsvrReplSet.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `sharding.configsvrReplSet.containerSecurityContext`
 
@@ -3169,6 +3299,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of config server replica set members. Required when the `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of config server replica set members. Required when the `sharding.configsvrReplSet.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
 ### `sharding.configsvrReplSet.hostAliases.ip`
 
 The IP address for [Kubernetes host aliases  :octicons-link-external-16:](https://kubernetes.io/docs/tasks/network/customize-hosts-file-for-pods/) for replica set Pods.
@@ -3411,7 +3558,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.mongos.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3577,7 +3724,7 @@ The [IP address type  :octicons-link-external-16:](https://kubernetes.io/docs/co
 
 ### `sharding.mongos.expose.servicePerPod`
 
-If set to `true`, a separate ClusterIP Service is created for each mongos instance.
+If set to `true`, a separate ClusterIP Service is created for each mongos instance. Starting with version 1.24.0, the certificates that the Operator issues include the hostnames of these Services. See [Hostnames in the certificates](TLS.md#hostnames-in-the-certificates).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4957,7 +5104,7 @@ How often to perform the readiness probe (in seconds)
 
 ### `logcollector.logrotate.configuration`
 
-Overrides the default logrotate configuration used by the log collector sidecar container.
+Replaces the default logrotate configuration used by the `logrotate` sidecar container. You must provide the full configuration. See [Override the default logrotate configuration](logrotate.md#override-the-default-logrotate-configuration).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4973,11 +5120,11 @@ References a ConfigMap or a Secret containing additional logrotate configuration
 
 ### `logcollector.logrotate.schedule`
 
-The scheduled time to rotate logs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 0 * * *` (midnight).
+How often the `logrotate` sidecar runs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 * * * *`, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See [Log rotation](logrotate.md#set-a-custom-schedule).
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `0 0 * * *` |
+| :material-code-string: string     | `0 * * * *` |
 
 ### `logcollector.logrotate.livenessProbe`
 
