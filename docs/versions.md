@@ -6,6 +6,7 @@ Versions of the cluster components and platforms tested with different Operator 
 
 | Operator | [MongoDB  :octicons-link-external-16:](https://www.percona.com/mongodb/software/percona-server-for-mongodb) | [Percona Backup for MongoDB  :octicons-link-external-16:](https://www.percona.com/mongodb/software/percona-backup-for-mongodb) | 
 |:--------|:--------|:-----|
+| [1.24.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md) | 7.0.48-25, 8.0.38-16, 8.3.17-5 | 2.17.1 |
 | [1.23.1](RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.1.md) | 6.0.29-23, 7.0.43-23, 8.0.32-14 | 2.15.0 |
 | [1.23.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md) | 6.0.29-23, 7.0.37-20, 8.0.26-11 | 2.15.0 |
 | [1.22.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.22.0.md) | 6.0.27-21, 7.0.30-16, 8.0.19-7 | 2.12.0 |
