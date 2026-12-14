@@ -121,15 +121,16 @@ If the target replica set names differ from the source, add `replsetRemapping`. 
         type: date
         date: YYYY-MM-DD hh:mm:ss
       backupSource:
-        destination: s3://S3-BUCKET-NAME/BACKUP-NAME
+        destination: s3://S3-BUCKET-NAME/my-prefix/BACKUP-NAME
         s3:
           credentialsSecret: my-cluster-name-backup-s3
           region: us-west-2
+          bucket: S3-BUCKET-NAME
           endpointUrl: https://URL-OF-THE-S3-COMPATIBLE-STORAGE
           prefix: my-prefix
     ```
 
-    For S3-compatible storage, `destination` is `s3://`, the bucket name, and the backup name. For Azure Blob storage, omit the prefix and use the container name as the bucket equivalent.
+    For S3-compatible storage, `destination` has the format `s3://<bucket>/<prefix>/<backup-name>`, where `<prefix>` is present only if backups are stored under a prefix in the bucket. Set the same prefix in the storage `prefix` option: the Operator takes only the backup name from `destination`. Other storage types use other formats, for example `gs://` or `azure://`. Copy the value from the `DESTINATION` column of `kubectl get psmdb-backup` on the source cluster.
 
 2. Start the restore:
 

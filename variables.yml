@@ -7,12 +7,21 @@ clusterName: 'my-cluster-name'
 release: '1.23.1'
 apiversion: '1'
 
+# Helm chart versions that install the Operator release
+# Update at each release: check the APP VERSION in the Percona Helm repository
+
+crdchart: '1.23.1'
+operatorchart: '1.23.2'
+dbchart: '1.23.4'
+
 # Percona Software for MongoDB images
 
+mongodb83recommended: '8.3.13-4'
 mongodb80recommended: '8.0.32-14'
 mongodb70recommended: '7.0.43-23'
-mongodb60recommended: '6.0.29-23'
 pbmrecommended: '2.15.0'
+mongot: '1.70.5-3'
+clustersync: '1.1.0'
 
 # Other software
 

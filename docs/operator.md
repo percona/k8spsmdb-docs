@@ -66,7 +66,7 @@ Pause/resume: setting it to `true` gracefully stops the cluster, and setting it 
 
 ### `enableVolumeExpansion`
 
-Enables or disables [storage scaling / volume expansion](scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability) with Volume Expansion capability.
+Enables or disables [volume expansion](scaling-storage-resize.md#resize-storage-yourself). The Operator needs it to resize the PVCs, both when you change the size and when it resizes them automatically.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -96,15 +96,31 @@ Setting it to `true` instructs the Operator to run the cluster in unmanaged stat
 
 ### `storageScaling.enableVolumeScaling`
 
-Enables or disables [storage scaling / volume expansion](scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability) with Volume Expansion capability.
+Enables or disables [volume expansion](scaling-storage-resize.md#resize-storage-yourself). The Operator needs it to resize the PVCs, both when you change the size and when it resizes them automatically.
 
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-toggle-switch-outline: boolean     | `false`  |
 
+### `storageScaling.enableVolumeShrink`
+
+Enables or disables [shrinking storage](scaling-storage-resize.md#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `false`  |
+
+### `storageScaling.shrinkOpts.maxDiskUsagePercent`
+
+The maximum disk usage on any Pod, as a percentage of the new, smaller size. If the usage is higher, the Operator rejects the shrink. Minimum value is 1, maximum is 99. Default value is 80. Available starting with version 1.24.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `80`        |
+
 ### `storageScaling.enableExternalAutoscaling`
 
-Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Storage resizing with Volume Expansion capability](scaling-storage-resize.md#storage-resizing-with-volume-expansion-capability)
+Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Use an external autoscaler](scaling-storage-resize.md#use-an-external-autoscaler)
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -112,9 +128,9 @@ Enables or disables the use of external volume autoscaler. When disabled, the Op
 
 ### `storageScaling.autoscaling.enabled`
 
-Enables or disables automatic storage resizing based on user-defined thresholds. Read more about this feature in [Automatic storage resizing](scaling-storage-resize.md#automatic-storage-resizing).
+Enables or disables automatic storage resizing based on user-defined thresholds. Read more about this feature in [Resize storage automatically](scaling-storage-resize.md#resize-storage-automatically).
 
-Does not apply to mongos log PVCs defined via `sharding.mongos.logs.persistentVolumeClaim`. Resize those manually, see [Resize mongos log storage](scaling-storage-resize.md#resize-mongos-log-storage).
+Applies to all PVCs that the Operator resizes: database data and, starting with version 1.24.0, `mongos` logs and search index data. All of them use the same `storageScaling.autoscaling` settings. See [Volumes and their size](scaling-storage-resize.md#volumes-and-their-size).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -122,7 +138,7 @@ Does not apply to mongos log PVCs defined via `sharding.mongos.logs.persistentVo
 
 ### `storageScaling.autoscaling.triggerThresholdPercent`
 
-The percentage of the storage usage that triggers automatic resizing. Minimum value is 50, maximum is 95.
+The percentage of the storage usage that triggers automatic resizing. It applies to all PVCs that the Operator resizes. Minimum value is 50, maximum is 95. If you use [search](search-overview.md), set it below 90: Percona Search for MongoDB becomes read-only at about 90% disk usage.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -130,7 +146,7 @@ The percentage of the storage usage that triggers automatic resizing. Minimum va
 
 ### `storageScaling.autoscaling.growthStep`
 
-The amount to increase the storage during automatic resizing. Default value is 2Gi
+The amount to increase the storage during automatic resizing. It applies to all PVCs that the Operator resizes. Default value is 2Gi
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -138,7 +154,7 @@ The amount to increase the storage during automatic resizing. Default value is 2
 
 ### `storageScaling.autoscaling.maxSize`
 
-The maximum size to which storage can be automatically resized.
+The maximum size to which storage can be automatically resized. It applies to all PVCs that the Operator resizes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -146,7 +162,9 @@ The maximum size to which storage can be automatically resized.
 
 ### `crVersion`
 
-Version of the Operator the Custom Resource belongs to.
+The Operator version whose behavior the cluster follows. Changing this value rolls the database Pods.
+
+The option is optional. If you omit it, the Operator writes its own version into the Custom Resource on the first reconcile and keeps that value after later Operator upgrades. We recommend setting it explicitly. See [What `crVersion` does](update-crversion.md#what-crversion-does).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -158,7 +176,7 @@ The Docker image of [Percona Server for MongoDB  :octicons-link-external-16:](ht
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `percona/percona`-`server`-`mongodb:{{ mongodb60recommended }}` |
+| :material-code-string: string     | `percona/percona`-`server`-`mongodb:{{ mongodb80recommended }}` |
 
 ### `imagePullPolicy`
 
@@ -418,7 +436,7 @@ Prevents running backup on a cluster with [failed health checks :octicons-link-e
 
 The `tls` section in the [deploy/cr.yaml  :octicons-link-external-16:](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml) file contains various configuration options for additional customization of the [Transport Layer Security](TLS.md).
 
-The [`tls.issuerConf`](#operator-issuerconf-section) options below control which cert-manager issuer
+The [`tls.issuerConf`](#tlsissuerconfname) options below control which cert-manager issuer
 signs MongoDB TLS certificates. See [Configure TLS using cert-manager](tls-cert-manager.md)
 for setup examples.
 
@@ -442,8 +460,31 @@ The validity duration of the external certificate for cert manager (90 days by d
 
 ### `tls.allowInvalidCertificates`
 
-If `true`, the mongo shell will not attempt to validate the server certificates.
-**Should be `true` (the default) to use self-signed certificates generated by the Operator when there is no cert-manager.** Set to `false` when using cert-manager with a trusted organizational CA (for example, an existing `ClusterIssuer`).
+Controls whether invalid TLS certificates are accepted. If `true` (the default):
+
+* `mongod` and `mongos` don't check that the cluster CA signed the certificates that clients present. See [Connect with a client certificate](TLS.md#connect-with-a-client-certificate).
+* With `crVersion` 1.24.0 or later, the Operator, the backup agent and [PCSM](clustersync.md) don't check the MongoDB server certificate. The backup agent connection string includes `tlsInsecure=true`, and the Operator uses the same string during a physical restore. With an earlier `crVersion`, they don't check the server certificate, whatever the option says.
+
+!!! warning "Deprecated default"
+
+    By default, the Operator sets up the cluster to accept invalid certificates. This default behavior is deprecated. Starting with version 1.27.0, the Operator won't accept invalid certificates by default.
+
+Keep the option `true` if your cluster uses any of the following setups. The certificates that the Operator issues, itself or through cert-manager, don't include the hostnames if they use:
+
+* External nodes, set in [`replsets.externalNodes`](#replsetsexternalnodeshost). These are members that run outside the cluster, for example on another site.
+* A [`clusterServiceDNSMode`](#clusterservicednsmode) other than `Internal`. With `ServiceMesh`, the Operator connects to the Pods by names in the form `<pod-name>.<namespace>.<cluster-DNS-suffix>`. With `External`, it connects to exposed replica set members by their external IP addresses or hostnames.
+* Host overrides, set in [`replsets.replsetOverrides.MEMBER-NAME.host`](#replsetsreplsetoverridesmember-namehost).
+
+To use `false` with these setups, [generate your own certificates](tls-manual.md) that include these hostnames.
+
+Set the option to `false` when both of these are true:
+
+* The certificates include every hostname that clients, the Operator and the backup agent use to connect.
+* The `ca.crt` key of the `<cluster-name>-ssl` Secret holds the CA that signed the server certificate.
+
+If a check fails, the Operator cannot reconcile the cluster and backups fail. The Operator log and the backup agent log report `tls: failed to verify certificate`.
+
+On a sharded cluster that uses `SmartUpdate`, the Operator restarts `mongos` before the other components when this option is `false` and `mongos` is still running a certificate that does not include a hostname the Operator needs. This happens, for example, right after you enable Service per Pod.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -511,7 +552,7 @@ The Version Service URL used to check versions compatibility for upgrade.
 
 ### `upgradeOptions.apply`
 
-Specifies how [updates are processed](update-db.md) by the Operator. `Never` or `Disabled` will completely disable automatic upgrades, otherwise it can be set to `Latest` or `Recommended` or to a specific version :material-code-string: stringof Percona Server for MongoDB (e.g. `{{ mongodb60recommended }}`) that is wished to be version-locked (so that the user can control the version running, but use automatic upgrades to move between them).
+Specifies how [updates are processed](update-db.md) by the Operator. `Never` or `Disabled` will completely disable automatic upgrades, otherwise it can be set to `Latest` or `Recommended` or to a specific version :material-code-string: stringof Percona Server for MongoDB (e.g. `{{ mongodb70recommended }}`) that is wished to be version-locked (so that the user can control the version running, but use automatic upgrades to move between them).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -573,11 +614,19 @@ A secret with TLS certificate generated for *external* communications. When gene
 
 ### `secrets.sslInternal`
 
-A secret with TLS certificate generated for *internal* communications. When generated by the Operator, the name defaults to `<cluster-name>-sslInternal`. See [Transport Layer Security (TLS)](TLS.md) for details.
+A secret with TLS certificate generated for *internal* communications. When generated by the Operator, the name defaults to `<cluster-name>-ssl-internal`. See [Transport Layer Security (TLS)](TLS.md) for details.
 
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `my-custom-ssl-internal` |
+
+### `secrets.sslPBM`
+
+A Secret with the client TLS certificate that the Operator and the backup agents present when they connect to the database. The Secret holds the `tls.crt` and `tls.key` keys. The name defaults to `<cluster-name>-pbm`. The Operator creates this certificate when TLS and backups are enabled and `crVersion` is 1.24.0 or later, unless you provide your own external certificate in `secrets.ssl`. With cert-manager, the `Certificate` is always named `<cluster-name>-pbm`. This option sets only the Secret name. Available starting with version 1.24.0. See [Transport Layer Security (TLS)](TLS.md) for how the certificates work together.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `my-cluster-name-pbm` |
 
 ### `secrets.encryptionKey`
 
@@ -676,6 +725,8 @@ authentication. If this value is set, the Operator uses the provided token to au
 
 The replsets section controls the MongoDB Replica Set.
 
+NOTE: Replsets create Kubernetes StatefulSets, and certain fields, such as spec.volumeClaimTemplates, are immutable after creation. Any subsequent changes to these fields in the Replset configuration will not be applied to the existing StatefulSets. Such changes may require manual intervention, depending on the field being modified.
+
 ### `replsets.name`
 
 The name of the [MongoDB Replica Set  :octicons-link-external-16:](https://docs.mongodb.com/manual/replication/).
@@ -747,6 +798,14 @@ Use if you need to [override the replica set members FQDNs with custom host name
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `my-cluster-name-rs0-0.example.net:27017` |
+
+### `replsets.replsetOverrides.MEMBER-NAME.horizons.HORIZON-NAME`
+
+DNS name for one [split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) entry on this Pod. `HORIZON-NAME` is the horizon key, such as `external`. The value may include a port number. The certificate lists the DNS name without the port. Starting with version 1.24.0, the Operator adds this name to the TLS certificates. If the same key is set in `splitHorizons`, this value replaces it.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `rs0-0.example.com` |
 
 ### `replsets.replsetOverrides.MEMBER-NAME.priority`
 
@@ -942,7 +1001,7 @@ The [Kubernetes nodeSelector  :octicons-link-external-16:](https://kubernetes.io
 
 ### `replsets.storage.engine`
 
-Sets the storage.engine option <https://docs.mongodb.com/manual/reference/configuration-options/#storage.engine>\`_ for the Replica Set nodes.
+Sets the [Storage engine](https://www.mongodb.com/docs/manual/core/storage-engines/) for the Replica Set nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -955,6 +1014,8 @@ The ratio used to compute the [storage.wiredTiger.engineConfig.cacheSizeGB optio
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-decimal: float       | `0.5`      |
+
+The Operator sets the cache size to `(memory limit − 1 GiB) × ratio`, with a minimum of 0.25 GB. Without a memory limit, the Operator doesn't set the cache size, and `mongod` sizes it from the memory of the node. See [How the Operator sizes the cache](debug-oom.md#how-the-operator-sizes-the-cache).
 
 ### `replsets.storage.wiredTiger.engineConfig.directoryForIndexes`
 
@@ -996,6 +1057,8 @@ The ratio used to compute the [storage.engine.inMemory.inMemorySizeGb option  :o
 | ----------- | ---------- |
 | :material-decimal: float       |  `0.9`     |
 
+The in-memory size is `memory limit × ratio`. Unlike the WiredTiger cache, it has no 1 GiB subtracted.
+
 ### `replsets.livenessProbe.failureThreshold`
 
 Number of consecutive unsuccessful tries of the [liveness probe  :octicons-link-external-16:](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes) to be undertaken before giving up.
@@ -1030,7 +1093,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `replsets.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`replsets.startupProbe.failureThreshold`](#replsetsstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1075,6 +1138,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `replsets.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start. Non-voting, hidden members and the arbiter inherit the startup probe of their replica set unless you set `replsets.nonvoting.startupProbe` or `replsets.hidden.startupProbe`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `replsets.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `replsets.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `replsets.containerSecurityContext`
 
@@ -1206,7 +1293,7 @@ The path on the NFS server that will be provided as a remote filesystem to the [
 
 ### `replsets.sidecarPVCs`
 
-[Persistent Volume Claim  :octicons-link-external-16:](https://v1-20.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/) for the [custom sidecar container](sidecar.md) volume for Replica Set Pods.
+[Persistent Volume Claim  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) for the [custom sidecar container](sidecar.md) volume for Replica Set Pods.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1230,7 +1317,7 @@ The [Kubernetes Pod distribution budget  :octicons-link-external-16:](https://ku
 
 ### `replsets.splitHorizons.REPLICASET-POD-NAME.external`
 
-External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster.
+External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster. Starting with version 1.24.0, the Operator adds this name to the TLS certificates when you set or change it.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1238,7 +1325,7 @@ External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horiz
 
 ### `replsets.splitHorizons.REPLICASET-POD-NAME.external-2`
 
-External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster.
+External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for replica set Pods of the exposed cluster. Starting with version 1.24.0, the Operator adds this name to the TLS certificates when you set or change it.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1637,6 +1724,22 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of non-voting members. Required when the `replsets.nonvoting.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of non-voting members. Required when the `replsets.nonvoting.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 ### `replsets.hidden.enabled`
 
 Enable or disable creation of [Replica Set hidden instances](arbiter.md#hidden-nodes) within the cluster.
@@ -1917,6 +2020,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.hidden.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of hidden members. Required when the `replsets.hidden.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.hidden.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of hidden members. Required when the `replsets.hidden.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
 ### `replsets.arbiter.enabled`
 
 Enable or disable creation of [Replica Set Arbiter  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/replica-set-arbiter/) nodes within the cluster.
@@ -2181,6 +2301,55 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.journalStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores the WiredTiger journal of replica set members, mounted at `/data/db/journal`. Starting with version 1.24.0, setting `journalStorage` moves the WiredTiger journal off the data volume. Can't be removed once set. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.journalStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores the WiredTiger journal of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of replica set members. Required when the `replsets.journalStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.logStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores `mongod` logs of replica set members, mounted at `/data/db/logs`. Starting with version 1.24.0, setting `logStorage` moves `mongod` logs off the data volume. Requires the log collector. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.logStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores `mongod` logs of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of replica set members. Required when the `replsets.logStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
 ### `replsets.hostAliases.ip`
 
 The IP address for [Kubernetes host aliases  :octicons-link-external-16:](https://kubernetes.io/docs/tasks/network/customize-hosts-file-for-pods/) for replica set Pods.
@@ -2212,7 +2381,7 @@ The value must be `1`. Has no effect unless
 
 Per-replica-set override for the `mongot` PVC size. Fully replaces the
 cluster-wide [`search.storage`](#searchstoragepersistentvolumeclaimresourcesrequestsstorage)
-value for this replica set or shard.
+value for this replica set or shard. Starting with version 1.24.0, the Operator sets this option when it [grows the search PVC automatically](scaling-storage-resize.md#search-volumes).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2570,7 +2739,7 @@ The same image applies to every `mongot` pod in the cluster.
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `percona/percona-server-mongodb-mongot:1.70.1-1` |
+| :material-code-string: string     | `percona/percona-search-mongodb:1.70.1-1` |
 
 ### `search.imagePullPolicy`
 
@@ -2603,7 +2772,7 @@ compatibility, but every effective value must equal `1`.
 ### `search.storage.persistentVolumeClaim.resources.requests.storage`
 
 The [Kubernetes Persistent Volume :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
-size for `mongot` index data. Each `mongot` pod needs its own PVC, separate from the database storage. Refer to [Requirements](search-overview.md#availability-and-requirements) for guidance on estimating storage size search indexes based on your data set size.
+size for `mongot` index data. Each `mongot` pod needs its own PVC, separate from the database storage. Refer to [Requirements](search-overview.md#availability-and-requirements) for guidance on estimating storage size search indexes based on your data set size. Starting with version 1.24.0, you can [increase this size](scaling-storage-resize.md#resize-storage-yourself) on a running cluster.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2795,6 +2964,9 @@ Number of seconds after which the readiness probe times out.
 The `sharding` section in the deploy/cr.yaml file contains configuration
 options for Percona Server for MondoDB [sharding](sharding.md).
 
+NOTE: sharding.configsvrReplSet create Kubernetes StatefulSets, and certain fields, such as spec.volumeClaimTemplates, are immutable after creation. Any subsequent changes to these fields in the sharding.configsvrReplSet configuration will not be applied to the existing StatefulSets. Such changes may require manual intervention, depending on the field being modified.
+
+
 ### `sharding.enabled`
 
 Enables or disables [Percona Server for MondoDB sharding  :octicons-link-external-16:](https://docs.mongodb.com/manual/sharding/).
@@ -2900,6 +3072,14 @@ Custom configuration options for Config Servers. Please refer to the [official m
 | ----------- | ---------- |
 | :material-code-string: string     | <pre>&#124;<br>operationProfiling:<br>  mode: slowOp<br>systemLog:<br>  verbosity: 1</pre> |
 
+### `sharding.configsvrReplSet.priorityClassName`
+
+The [Kubernetes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) for Config Server Pods.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `high-priority` |
+
 ### `sharding.configsvrReplSet.env.name`
 
 The name of a custom environment variable for Config Server mongod containers (available since Operator 1.22.0). See [Define custom environment variables](env-vars-custom.md).
@@ -2966,7 +3146,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.configsvrReplSet.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`sharding.configsvrReplSet.startupProbe.failureThreshold`](#shardingconfigsvrreplsetstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3011,6 +3191,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `sharding.configsvrReplSet.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `sharding.configsvrReplSet.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `sharding.configsvrReplSet.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `sharding.configsvrReplSet.containerSecurityContext`
 
@@ -3109,7 +3313,9 @@ The path on the NFS server that will be provided as a remote filesystem to the [
 | :material-code-string: string     | `/psmdb-some-name-rs0` |
 
 
-### `sharding.configsvrReplSet.limits.cpu`
+<a name="shardingconfigsvrreplsetlimitscpu"></a>
+
+### `sharding.configsvrReplSet.resources.limits.cpu`
 
 [Kubernetes CPU limit  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for Config Server container.
 
@@ -3117,7 +3323,9 @@ The path on the NFS server that will be provided as a remote filesystem to the [
 | ----------- | ---------- |
 | :material-code-string: string     | `300m`     |
 
-### `sharding.configsvrReplSet.limits.memory`
+<a name="shardingconfigsvrreplsetlimitsmemory"></a>
+
+### `sharding.configsvrReplSet.resources.limits.memory`
 
 [Kubernetes Memory limit  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for Config Server container.
 
@@ -3133,7 +3341,9 @@ The [Kubernetes CPU requests  :octicons-link-external-16:](https://kubernetes.io
 | ----------- | ---------- |
 | :material-code-string: string     | `300m`     |
 
-### `sharding.configsvrReplSet.requests.memory`
+<a name="shardingconfigsvrreplsetrequestsmemory"></a>
+
+### `sharding.configsvrReplSet.resources.requests.memory`
 
 The [Kubernetes Memory requests  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for Config Server container.
 
@@ -3357,6 +3567,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of config server replica set members. Required when the `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of config server replica set members. Required when the `sharding.configsvrReplSet.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
 ### `sharding.configsvrReplSet.hostAliases.ip`
 
 The IP address for [Kubernetes host aliases  :octicons-link-external-16:](https://kubernetes.io/docs/tasks/network/customize-hosts-file-for-pods/) for replica set Pods.
@@ -3375,7 +3602,7 @@ Hostnames for [Kubernetes host aliases  :octicons-link-external-16:](https://kub
 
 ### `sharding.configsvrReplSet.splitHorizons.CFGREPLICASET-POD-NAME.external`
 
-External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster.
+External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster. The Operator does not add this name to TLS certificates.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3383,7 +3610,7 @@ External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horiz
 
 ### `sharding.configsvrReplSet.splitHorizons.CFGREPLICASET-POD-NAME.external-2`
 
-External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster.
+External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horizon-dns) for Config Server replica set Pods of the exposed cluster. The Operator does not add this name to TLS certificates.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3599,7 +3826,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.mongos.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3717,7 +3944,9 @@ Name of the [custom sidecar container](sidecar.md) for mongos Pods.
 | ----------- | ---------- |
 | :material-code-string: string     | `rs-sidecar-1` |
 
-### `sharding.mongos.limits.cpu`
+<a name="shardingmongoslimitscpu"></a>
+
+### `sharding.mongos.resources.limits.cpu`
 
 [Kubernetes CPU limit  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for mongos container.
 
@@ -3725,7 +3954,9 @@ Name of the [custom sidecar container](sidecar.md) for mongos Pods.
 | ----------- | ---------- |
 | :material-code-string: string     | `300m`     |
 
-### `sharding.mongos.limits.memory`
+<a name="shardingmongoslimitsmemory"></a>
+
+### `sharding.mongos.resources.limits.memory`
 
 [Kubernetes Memory limit  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for mongos container.
 
@@ -3741,7 +3972,9 @@ The [Kubernetes CPU requests  :octicons-link-external-16:](https://kubernetes.io
 | ----------- | ---------- |
 | :material-code-string: string     | `300m`     |
 
-### `sharding.mongos.requests.memory`
+<a name="shardingmongosrequestsmemory"></a>
+
+### `sharding.mongos.resources.requests.memory`
 
 The [Kubernetes Memory requests  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/#resource-requests-and-limits-of-pod-and-container) for mongos container.
 
@@ -3807,7 +4040,7 @@ The [IP address type  :octicons-link-external-16:](https://kubernetes.io/docs/co
 
 ### `sharding.mongos.expose.servicePerPod`
 
-If set to `true`, a separate ClusterIP Service is created for each mongos instance.
+If set to `true`, a separate ClusterIP Service is created for each mongos instance. Starting with version 1.24.0, the certificates that the Operator issues include the hostnames of these Services. See [Hostnames in the certificates](TLS.md#hostnames-in-the-certificates).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3959,7 +4192,7 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 
 ### `sharding.mongos.logs.persistentVolumeClaim.resources.requests.storage`
 
-The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) size for the PVC that stores mongos logs. Required when the `sharding.mongos.logs.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per mongos Pod. See [Resize mongos log storage](scaling-storage-resize.md#resize-mongos-log-storage) to change it.
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) size for the PVC that stores mongos logs. Required when the `sharding.mongos.logs.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per mongos Pod. See [Resize storage yourself](scaling-storage-resize.md#resize-storage-yourself) to change it.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4293,7 +4526,7 @@ Enable or disable verification of the storage server TLS certificate. Disabling 
 
 ### `backup.storages.STORAGE-NAME.s3.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4421,7 +4654,7 @@ Disables verification of the storage server TLS certificate. This enables data u
 
 ### `backup.storages.STORAGE-NAME.minio.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the  `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. Starting with version 1.24.0, it also contains the `AWS_SESSION_TOKEN` key, if your storage gives you temporary credentials, for example through MinIO Security Token Service. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4546,7 +4779,12 @@ Defines the time to increase the wait time after each retry. For example, with t
 
 ### `backup.storages.STORAGE-NAME.azure.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AZURE_STORAGE_ACCOUNT_NAME` and `AZURE_STORAGE_ACCOUNT_KEY` |
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It must contain these keys:
+
+* `AZURE_STORAGE_ACCOUNT_NAME` and `AZURE_STORAGE_ACCOUNT_KEY`, or
+* `AZURE_STORAGE_CONNECTION_STRING` (available starting with version 1.24.0). 
+  
+If the Secret has a connection string, the Operator uses it and ignores the other two keys. See [Microsoft Azure Blob storage](backups-storage-azure.md).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4850,7 +5088,7 @@ Number of minutes between the uploads of oplogs.
 
 ### `backup.pitr.compressionType`
 
-The point-in-time-recovery chunks compression format, [can be gzip, snappy, lz4, pgzip, zstd, s2, or none  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/point-in-time-recovery.html#incremental-backups).
+The point-in-time-recovery chunks compression format, [can be gzip, snappy, lz4, pgzip, zstd, s2, or none  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/point-in-time-recovery.html#compressed-oplog-slices).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4858,7 +5096,7 @@ The point-in-time-recovery chunks compression format, [can be gzip, snappy, lz4,
 
 ### `backup.pitr.compressionLevel`
 
-The point-in-time-recovery chunks compression level ([higher values result in better but slower compression  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/point-in-time-recovery.html#incremental-backups)).
+The point-in-time-recovery chunks compression level ([higher values result in better but slower compression  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/point-in-time-recovery.html#compressed-oplog-slices)).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4866,7 +5104,17 @@ The point-in-time-recovery chunks compression level ([higher values result in be
 
 ### `backup.configuration.backupOptions.priority`
 
-The list of mongod nodes and their priority for making backups.
+The list of `mongod` members and their priority for making backups. In each replica set, PBM makes the backup on the member with the highest priority. Only members with a running PBM agent count. See [Adjust node priority for backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/backup-priority.html).
+
+The Operator passes your list to PBM unchanged, in every version, and PBM uses it for every backup, incremental ones included. Members you don't list get priority 1.0, the same as secondaries. This includes the primary and hidden members, which then lose their default order.
+
+If you don't set this option, PBM uses its default order: hidden members first, then secondaries, the primary last. Starting with version 1.24.0, the Operator adds no priorities of its own. In earlier versions, it gave priority 0.5 to the primary and to external members, so backups ran on the secondaries of the local cluster.
+
+**External members.** In [cross-site deployments](replication-backups.md), an [external member](replication-main.md) can make backups when a PBM agent runs next to it, for example when the cluster at the other site has backups enabled. Starting with version 1.24.0, these members rank the same as local secondaries, so a backup can run in the other cluster. To keep backups in one cluster, give its members a higher priority. Priorities break incremental backups, so you can't combine the two.
+
+!!! warning
+
+    Don't set this option if you use [physical incremental backups](backups-types.md#physical-incremental-backups). The Operator applies your priorities, and PBM chooses the member for each increment by them. The next increment can then run on another member than the base backup of its chain, and that increment fails. If you have set or changed priorities, remove them and start a new chain with an `incremental-base` backup.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4962,7 +5210,7 @@ Enables or disables this exact backup.
 
 ### `backup.tasks.schedule`
 
-The scheduled time to make a backup, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron).
+The scheduled time to make a backup, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The Operator runs the schedule itself. Starting with version 1.24.0, it can create one catch-up backup after a restart if it missed a scheduled time. See [If the Operator misses a scheduled backup](backups-scheduled.md#if-the-operator-misses-a-scheduled-backup) for the conditions and exceptions.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -5012,7 +5260,7 @@ The name of the S3-compatible storage for backups, configured in the storages su
 
 ### `backup.tasks.compressionType`
 
-The backup compression format, [can be gzip, snappy, lz4, pgzip, zstd, s2, or none  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/running.html#starting-a-backup).
+The backup compression format, [can be gzip, snappy, lz4, pgzip, zstd, s2, or none  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/compression.html#configure-backup-compression).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -5020,7 +5268,7 @@ The backup compression format, [can be gzip, snappy, lz4, pgzip, zstd, s2, or no
 
 ### `backup.tasks.compressionLevel`
 
-The backup compression level ([higher values result in better but slower compression  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/running.html#starting-a-backup)).
+The backup compression level ([higher values result in better but slower compression  :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/compression.html#compression-level-setup)).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -5172,7 +5420,7 @@ How often to perform the readiness probe (in seconds)
 
 ### `logcollector.logrotate.configuration`
 
-Overrides the default logrotate configuration used by the log collector sidecar container.
+Replaces the default logrotate configuration used by the `logrotate` sidecar container. You must provide the full configuration. See [Override the default logrotate configuration](logrotate.md#override-the-default-logrotate-configuration).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -5188,11 +5436,11 @@ References a ConfigMap or a Secret containing additional logrotate configuration
 
 ### `logcollector.logrotate.schedule`
 
-Cron expression for the logrotate schedule (default: `0 0 0 * * *`).
+How often the `logrotate` sidecar runs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 * * * *`, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See [Log rotation](logrotate.md#set-a-custom-schedule).
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `"0 0 0 * * *"` |
+| :material-code-string: string     | `0 * * * *` |
 
 ### `logcollector.logrotate.livenessProbe`
 

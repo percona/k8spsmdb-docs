@@ -39,7 +39,7 @@ The Operator does not copy data itself. It writes a document into the Percona Ba
 
     A `pbm-agent` needs access to `mongod` binaries, so the Operator prepares the cluster first:
 
-    1. It terminates `mongos` Pods (sharded clusters) and arbiter nodes, moves PBM binaries into the `mongod` container, removes the PBM sidecar (rolling restart), and starts the restore with the PBM CLI.
+    1. It terminates `mongos` Pods (sharded clusters) and arbiter nodes, moves PBM binaries into the `mongod` container, removes the PBM sidecar from the StatefulSet, and starts the restore with the PBM CLI. Starting with 1.24.0, the Operator skips Smart Update and deletes the replica set Pods together.
     2. The agent inside the `mongod` container wipes `dbPath`, downloads backup files, copies them into the data directory, and applies oplog from the snapshot for consistency.
     3. PBM restarts `mongod` as it moves through restore phases.
     4. After a successful restore, the Operator recreates the StatefulSet so PBM runs as a sidecar again, then restarts database, arbiter, and `mongos` Pods.
@@ -75,23 +75,23 @@ The Operator does not copy data itself. It writes a document into the Percona Ba
 
 | Goal | Use | Next step |
 | --- | --- | --- |
-| Nightly or scheduled protection | Scheduled logical or physical backup | [Configure storage](backups-storage.md), then [scheduled backup](backups-scheduled.md) |
+| Nightly or scheduled protection | Scheduled [logical](backups-types.md#logical-backups) or [physical](backups-types.md#physical-backups) backup | [Configure storage](backups-storage.md), then [schedule backup](backups-scheduled.md) |
 | A one-off copy before a change | On-demand backup | [Configure storage](backups-storage.md), then make an [on-demand backup](backups-ondemand.md) |
-| Large dataset, fast backup and restore | PVC snapshot (`external`) | [Configure PVC snapshots](backups-pvc-setup.md) |
+| Large dataset, fast backup and restore | [PVC snapshot](backups-types.md#pvc-snapshot-backups) (`external`) | [Configure PVC snapshots](backups-pvc-setup.md) |
 | Undo a bad write to a specific time | Point-in-time recovery (PITR) (logical or physical only) | [Enable PITR](backups-pitr.md), then [restore to a point in time](backups-pitr-restore.md) |
 | Clone data to another environment | Restore to a new cluster | [Restore on a new cluster](backups-restore.md#restore-on-a-new-cluster) |
-| Restore one database or collection | Selective restore from a logical backup | [Restore on the same cluster](backups-restore.md#selective-restore) |
+| Restore one database or collection | Selective restore from a [logical backup](backups-types.md#logical-backups) | [Restore on the same cluster](backups-restore.md#selective-restore) |
 
 ## Backup types
 
-You can run backups on a schedule or on demand. Starting with version 1.23.0, you can also use Kubernetes volume snapshots.
+You can run backups on a schedule or on demand, in one of four types:
 
-| Backup type | Version added | Status | Description | Use this when | Important considerations |
-| --- | --- | --- | --- | --- | --- |
-| [Full logical :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/logical.html) | Initial | GA | Queries the database and writes the data to remote storage | You want portability or [selective restore](backups-restore.md#selective-restore) | Uses less storage but is slower than physical backups. Supports point-in-time recovery. Incompatible with backups made with Operator versions before 1.9.0 — take a new backup after upgrading. |
-| [Full physical :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/physical.html) | [1.14.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.14.0.md) | GA ([1.16.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.16.0.md)) | Copies files from MongoDB `dbPath` to remote storage | You have a large dataset and need faster restore | Supports point-in-time recovery since [1.15.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.md). |
-| [Physical incremental :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/features/incremental-backup.html) | [1.20.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.20.0.md) | Tech preview | Copies only data changed after the previous backup | You want smaller, faster follow-up backups | Needs a base incremental backup. Base and increments must be taken from the same node. Take a new base backup if a node is down or after a restore. |
-| [PVC snapshot](backups-pvc-snapshots.md) (`external`) | [1.23.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.23.0.md) | Tech preview | PBM prepares the database; the Operator creates CSI volume snapshots of data PVCs | You need the fastest backup and restore for large volumes | No data upload to object storage. No point-in-time recovery or selective restore. Needs the Volume Snapshot API and a `VolumeSnapshotClass`. |
+* [Logical](backups-types.md#logical-backups) backups copy the documents and support selective restore.
+* [Physical](backups-types.md#physical-backups) backups copy the data files and suit large datasets.
+* [Physical incremental](backups-types.md#physical-incremental-backups) backups copy only the data changed since the previous backup.
+* [PVC snapshot](backups-types.md#pvc-snapshot-backups) backups use Kubernetes volume snapshots instead of backup storage.
+
+See [Backup types](backups-types.md) to compare them and choose one.
 
 [Configure backups](backups-configure.md){.md-button}
 
@@ -133,7 +133,7 @@ Use `backupName` when the Backup object still exists in the cluster. Use `backup
 
 Point-in-time recovery rolls the cluster back to a specific date and time. The Operator restores a full backup, then replays the operations log (oplog) up to that moment.
 
-You can use PITR with logical and physical backups from Operator [1.15.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.md) onward. PVC snapshot (`external`) backups do **not** support PITR.
+PITR works with logical backups, and with physical backups starting with Operator [1.15.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.15.0.md). PVC snapshot (`external`) backups do **not** support PITR. See [Compare the backup types](backups-types.md#compare-the-backup-types) for all types.
 
 You need:
 
@@ -155,7 +155,11 @@ See [Known limitations](limitations.md#backups-and-restores) for the full list. 
 
 ## Backup lifecycle
 
-Each backup object has the `delete-backup` finalizer, so deleting the object also removes the backup files from storage. Control how many backups to keep with [backup.tasks.retention](operator.md#backuptasksretentioncount). See [Configure retention policy](backups-delete.md#configure-backup-retention).
+Starting with version 1.24.0, you can [cancel a backup](backups-cancel.md) while it's still running. Deleting a running Backup object cancels the backup first.
+
+To remove a finished backup, delete its Backup object. For a `ready` or canceled backup, the `delete-backup` finalizer also removes the backup files from storage. For a failed backup, the Operator deletes only the Backup object. See [Clean up a canceled backup](backups-cancel.md#clean-up-a-canceled-backup). 
+
+To have the Operator delete old backups for you, set how many to keep with [backup.tasks.retention](operator.md#backuptasksretentioncount). See [Configure retention policy](backups-delete.md#configure-backup-retention).
 
 ## Next steps
 

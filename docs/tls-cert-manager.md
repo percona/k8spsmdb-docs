@@ -15,6 +15,12 @@ of TLS certificates. It is community-driven and open source.
 
 When the Operator creates a database cluster, it checks if the [cert-manager is installed](#install-the-cert-manager) and if you haven't provided custom TLS secrets. If these conditions are met, the Operator creates the self-signed `Issuer` or `ClusterIssuer` resource within the cert-manager and requests a certificate from it. The cert-manager generates certificates and stores them in Kubernetes Secrets. The Operator uses these Secrets for TLS in the cluster. The cert-manager manages the certificate lifecycle. 
 
+Starting with version 1.24.0, the Operator checks for cert-manager only when the cluster's TLS Secrets don't exist yet. When both `<cluster-name>-ssl` and `<cluster-name>-ssl-internal` exist, the Operator decides from the cert-manager label on these Secrets whether cert-manager manages them. As a result:
+
+* If one of the Secrets is missing, the Operator checks for cert-manager again, and cert-manager issues the missing certificate.
+* Installing cert-manager later doesn't move an existing cluster with certificates that the Operator generated to cert-manager.
+* Uninstalling cert-manager while it still manages a cluster's certificates puts the cluster into the `error` state. Before you uninstall it, see [Uninstall cert-manager](#uninstall-cert-manager).
+
 You can use cert-manager in two ways:
 
 * **Operator-managed issuers (default)** — By default, the Operator creates a Kubernetes `Issuer` resource, which is namespace-scoped, along with a local self-signed Certificate Authority (CA) in the same database namespace. The `Issuer` is used for clusters that are deployed within a single namespace and handles certificate generation for that specific namespace.
@@ -63,10 +69,8 @@ See the sections below for how you can fine-tune the Operator and cert-manager t
 
 - [Customize certificate duration for cert-manager](#customize-certificate-duration-for-cert-manager)
 * [Configure TLS certificate management policy](tls-cert-management-policy.md)
-- [Operator-managed namespace-scoped issuers (default)](#operator-managed-namespace-scoped-issuers-default)
-- [Operator-managed issuers with ClusterIssuer scope](#operator-managed-issuers-with-clusterissuer-scope)
-- [Use an existing ClusterIssuer](#use-an-existing-clusterissuer)
-- [Use an existing namespace-scoped Issuer](#use-an-existing-namespace-scoped-issuer)
+- [Configure TLS using cert-manager](#configure-tls-using-cert-manager)
+
 
 ## Customize certificate duration for cert-manager
 
@@ -117,12 +121,29 @@ Operator automatically creates:
 * a self-signed CA `Issuer` and CA `Certificate` in the database namespace,
 * a signing `Issuer` that references the CA,
 * external and internal TLS `Certificate` resources (`<cluster-name>-ssl` and
-  `<cluster-name>-ssl-internal`).
+  `<cluster-name>-ssl-internal`),
+* the PBM client
+  `Certificate` `<cluster-name>-pbm` when backups are enabled and the `crVersion` is 1.24.0 or higher. It's a client-only certificate that the
+  Operator and the backup agents present to MongoDB. See
+  [Transport Layer Security (TLS)](TLS.md) for how the certificates work together.
+  If you set `secrets.sslPBM`, the `Certificate` keeps the name `<cluster-name>-pbm`
+  and writes to the Secret you named.
 
 cert-manager issues short-lived certificates (90 days by default) and renews them
 on schedule. Set [`tls.allowInvalidCertificates`](operator.md#tlsallowinvalidcertificates)
-to `true` (the default) for this self-signed setup. 
+to `true` (the default) for this self-signed setup.
 
+## Update certificates for split-horizon names
+
+!!! note "Version availability: [1.24.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)"
+
+With `tls.certManagementPolicy: auto`, the Operator updates `dnsNames` on the
+`<cluster-name>-ssl` and `<cluster-name>-ssl-internal` Certificate resources
+when you add or change [split-horizon DNS](expose.md#exposing-replica-set-with-split-horizon-dns)
+names. cert-manager reissues the certificates. You do not edit `dnsNames` yourself. However, for user-managed Certificate resources or `tls.certManagementPolicy: userProvidedOnly`,
+ update `dnsNames` yourself.
+
+This applies to every issuer on this page: Operator-managed issuers, and an existing `Issuer` or `ClusterIssuer`.
 
 ## Operator-managed issuers with ClusterIssuer scope
 
@@ -188,11 +209,16 @@ spec:
 
 Replace `my-org-issuer` with the name of your existing `ClusterIssuer`. Set
 [`tls.allowInvalidCertificates`](operator.md#tlsallowinvalidcertificates) to
-`false` so MongoDB validates certificates against your trusted CA.
+`false` so clients validate certificates against your trusted CA. Starting with
+version 1.24.0, this includes the Operator and the backup agent as well as
+MongoDB. Include every hostname those clients use in the certificate. See
+[Turn on server certificate checks](TLS.md#turn-on-server-certificate-checks).
 
 When you deploy the cluster, the Operator creates `Certificate` resources that
 reference your `ClusterIssuer`. cert-manager signs the resulting Secrets; the
 Operator does not create a parallel CA or overwrite your issuer.
+
+The Operator updates `dnsNames` when split-horizon names change. See [Update certificates for split-horizon names](#update-certificates-for-split-horizon-names).
 
 !!! note
 
@@ -221,6 +247,8 @@ When the issuer name refers to an existing resource, the Operator creates TLS
 `Certificate` resources that cert-manager signs through your issuer. It does not
 recreate the issuer or its CA chain.
 
+The Operator updates `dnsNames` when split-horizon names change. See [Update certificates for split-horizon names](#update-certificates-for-split-horizon-names).
+
 ## Pre-create certificates before deployment
 
 If your platform team manages cert-manager objects directly, you can create
@@ -232,13 +260,17 @@ To use this approach:
 
 1. Create the `Certificate` resources (and issuers, if needed) in the database
    namespace with the names the Operator expects: `<cluster-name>-ssl` and
-   `<cluster-name>-ssl-internal`.
-2. Configure [`tls.issuerConf`](operator.md#operator-issuerconf-section) in the
+   `<cluster-name>-ssl-internal`. If backups are enabled, also create
+   the `<cluster-name>-pbm` `Certificate` as a client certificate: usages
+   `digital signature`, `key encipherment` and `client auth`, no DNS names, and an
+   organization that differs from the member certificates, for example `PBM`. Or
+   let the Operator create it.
+2. Configure [`tls.issuerConf`](operator.md#tlsissuerconfname) in the
    Custom Resource if your certificates are signed by a specific issuer.
 3. Deploy the cluster with the Operator.
 
 Alternatively, you can supply TLS material as Kubernetes Secrets and reference
-them in [`secrets.ssl` and `secrets.sslInternal`](tls-manual.md#configure-your-cluster)
+them in [`secrets.ssl`, `secrets.sslInternal` and `secrets.sslPBM`](tls-manual.md#configure-your-cluster)
 without using cert-manager at all.
 
 ## Operator environment variable
@@ -250,20 +282,29 @@ elsewhere, set the [`CERTMANAGER_NAMESPACE`](env-vars-operator.md#certmanager_na
 environment variable on the Operator Deployment.
 
 For more details on all cert-manager-related Custom Resource options, see the
-[`tls.issuerConf` section](operator.md#operator-issuerconf-section) in the
+[`tls.issuerConf` section](operator.md#tlsissuerconfname) in the
 Operator spec reference.
 
 ## Verify the certificates
 
-Confirm cert-manager issued both Secrets and that they are populated:
+Confirm cert-manager issued the Secrets and that they are populated. The
+`my-cluster-name-pbm` Secret exists only when backups are enabled:
 
 ```bash
-kubectl get secret my-cluster-name-ssl my-cluster-name-ssl-internal -n $NAMESPACE
+kubectl get secret my-cluster-name-ssl my-cluster-name-ssl-internal my-cluster-name-pbm -n $NAMESPACE
 kubectl get certificate -n $NAMESPACE
 ```
 
 Each `Certificate` must report `READY=True`. A certificate stuck in `False` usually means the
 issuer does not exist or is not ready - check `kubectl describe certificate` for the reason.
-The cluster itself stays in `initializing` until both Secrets exist, so a cluster that never
+The cluster itself stays in `initializing` until all of these Secrets exist, so a cluster that never
 reaches `ready` after enabling cert-manager is nearly always an issuance problem, not a
 database problem.
+
+## Uninstall cert-manager
+
+cert-manager is installed once for the Kubernetes cluster. Uninstalling it affects every Percona Server for MongoDB cluster that uses cert-manager for TLS, in every namespace. It also affects any other application in this Kubernetes cluster that uses cert-manager.
+
+Set `tls.certManagementPolicy` to `userProvidedOnly` on every such cluster before you uninstall cert-manager. The certificates stay in place, and you renew them yourself. See [Migrate from cert-manager to custom TLS certificates](tls-migrate-from-cert-manager.md).
+
+If you already uninstalled cert-manager and a cluster is in the `error` state, see [The cluster is in `error` after cert-manager was uninstalled](troubleshoot-operator.md#the-cluster-is-in-error-after-cert-manager-was-uninstalled).

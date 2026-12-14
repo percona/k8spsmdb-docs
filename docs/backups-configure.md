@@ -36,6 +36,8 @@ Decide these now, before you take backups you may later depend on:
 
 ## 3. Choose how to back up
 
+First choose the backup type: logical, physical, physical incremental or PVC snapshot. See [Backup types](backups-types.md) to compare what each one copies and which restores it supports. Then choose when to run backups:
+
 * [On a schedule](backups-scheduled.md) — the usual choice for production.
 * [On demand](backups-ondemand.md) — before a risky change, or to test the setup.
 * [PVC snapshots](backups-pvc-snapshots.md) — storage-level copies instead of uploading to object storage. Set them up with [Configure PVC snapshots](backups-pvc-setup.md).

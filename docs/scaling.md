@@ -4,9 +4,6 @@ Horizontal scaling changes the number of members in the cluster. Add replica set
 
 Changing the member count changes the replica set's voting membership. Review [High availability and topology](ha-topology.md) before you scale.
 
-<a name="vertical-scaling"></a>
-<a name="scale-storage"></a>
-<a name="horizontal-scaling"></a>
 
 ## Replica sets
 
