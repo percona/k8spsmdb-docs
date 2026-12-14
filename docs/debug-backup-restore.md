@@ -371,26 +371,36 @@ The Operator cannot guarantee data consistency after a failed restore because it
 
 See also [If a physical restore fails](backups-restore.md#if-a-physical-restore-fails) in the restore guide.
 
-### Physical restore finishes with CrashLoopBackOff
+### A Pod is in `CrashLoopBackOff` after a physical or snapshot restore
 
-A physical restore can finish successfully, but one of the Pods may end up in the `CrashLoopBackOff` state. This is a known issue in Percona Backup for MongoDB. See [PBM-1554](https://perconadev.atlassian.net/browse/PBM-1554) for details.
+**Symptom:** a physical, incremental or PVC snapshot restore is `ready`, but one `mongod` Pod, often a config server Pod, goes into `CrashLoopBackOff` soon after the Pods start again. The cluster stays in `initializing`. The log of the previous `mongod` container ends with a fatal assertion `31049`:
 
-To recover the affected Pod, delete its PVC and the Pod so the Operator can recreate them and the member can resync from the other replica set members:
+```bash
+kubectl logs <pod-name> -c mongod --previous -n $NAMESPACE | grep 31049
+```
 
-1. Identify the affected Pod and its PVC:
+??? example "Sample output"
 
-    ```bash
-    kubectl get pods -n $NAMESPACE
-    kubectl get pvc -n $NAMESPACE
+    ```{.text .no-copy}
+    {"t":{"$date":"2026-12-08T12:24:19.074+00:00"},"s":"F",  "c":"ASSERT",   "id":23093,   "svc":"S", "ctx":"BackgroundSync","msg":"Fatal assertion","attr":{"msgid":31049,"error":"UnrecoverableRollbackError: No stable timestamp available to recover to. Initial data timestamp: Timestamp(1796732637, 1), Stable timestamp: Timestamp(0, 0)", ...}}
     ```
 
-2. Delete the PVC and the Pod. For example, for the `my-cluster-name-rs0-2` Pod:
+**Cause:** after the restore, the members start one by one. One member can become primary for a moment and write to its oplog before the other members can reach it. When another member becomes primary, the first member has to roll back that write. The restored data has no stable checkpoint to roll back to, so `mongod` stops, and it stops again on every start. The restored data on the other members is not affected. See [PBM-1554 :octicons-link-external-16:](https://perconadev.atlassian.net/browse/PBM-1554).
+
+**Fix:** recreate the affected member with an empty volume. It then runs an [initial sync](glossary.md#initial-sync) from the other members. The data on the member's volume is deleted. **Do this for one member at a time, and only while the rest of the replica set has a primary and a majority.**
+
+1. Check that the other members of the affected replica set are healthy. Open [mongosh](connection-secrets.md#open-an-interactive-shell-with-mongosh), connecting to a healthy member of the affected shard or config server replica set (`cfg`), not through `mongos`. Authenticate as a user authorized to run `replSetGetStatus`, and run `rs.status()`. One member must be `PRIMARY`, and together with the `SECONDARY` members it must be a majority of the replica set.
+
+2. Delete the PVC and the Pod of the affected member:
 
     ```bash
-    kubectl delete pod/my-cluster-name-rs0-2 pvc/mongod-data-my-cluster-name-rs0-2 -n $NAMESPACE
+    kubectl delete pvc mongod-data-<pod-name> -n $NAMESPACE --wait=false
+    kubectl delete pod <pod-name> -n $NAMESPACE
     ```
 
-The Operator automatically recreates the Pod and PVC after deletion.
+    The `--wait=false` option keeps the first command from blocking while the Pod still uses the claim. The StatefulSet recreates the Pod with a new, empty PVC.
+
+3. Wait until the recreated member is `SECONDARY` in `rs.status()`. For up to a minute, the other members can report it as `not reachable/healthy` with `Host not found` while DNS catches up. The initial sync takes longer for a larger data set. `kubectl get psmdb` can show `ready` before the initial sync finishes.
 
 ## See also
 
