@@ -55,7 +55,7 @@ Components of this architecture are:
 
 The Operator runs PCSM as the `<clustersync-name>-pcsm` Deployment in the namespace of the target cluster. It builds the source connection string from `spec.source.uri` and the user name and password in the Secret you name in `spec.source.credentialsSecret`. It passes the result to PCSM through the `<clustersync-name>-pcsm-secret` Secret. Options in the connection string, such as `replicaSet`, `tls` or `authSource`, reach PCSM unchanged. For the target, the Operator creates a sync user and connects PCSM to it for you.
 
-PCSM opens every connection from its Pod: to the source and to the target. The source never connects to Kubernetes. What you provide:
+PCSM opens every connection from its Pod: to the source and to the target. What you provide:
 
 * A user on the source with the roles PCSM needs.
 * A network path from the Kubernetes nodes to the source, allowed by every firewall or access list on the way.
@@ -64,7 +64,7 @@ PCSM opens every connection from its Pod: to the source and to the target. The s
 
 !!! note "Version added: [1.24.0](RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)"
 
-**To the target cluster.** If the target cluster has TLS turned on and its `crVersion` is 1.24.0 or later, PCSM connects to it over TLS. You don't need to configure anything:
+**To the target cluster.** If the target cluster has TLS turned on and its `spec.crVersion` in the Custom Resource is set to 1.24.0 or later, PCSM connects to it over TLS. You don't need to configure anything:
 
 * The Operator mounts the target cluster's TLS Secret, set in [`secrets.ssl`](operator.md#secretsssl), into the PCSM Pods.
 * PCSM presents the certificate from this Secret and checks the target cluster's certificate against the Secret's `ca.crt`.

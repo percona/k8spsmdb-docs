@@ -4,7 +4,7 @@ Move an existing MongoDB deployment into Kubernetes and let the Operator run it 
 
 * MongoDB Atlas
 * A self-hosted MongoDB Community, MongoDB Enterprise Advanced or Percona Server for MongoDB deployment
-* Another Kubernetes cluster that runs the Operator
+* Another Kubernetes cluster that runs Percona Operator for MongoDB
 
 ## Migration methods
 
@@ -14,7 +14,7 @@ You can migrate using these methods:
 * With cross-site replication
 * With backup and restore
 
-PCSM and cross-site replication are online methods. The source stays available while the data copies, so applications stop only for the cutover. With backup and restore, applications stop until the restore finishes. With Percona Backup for MongoDB and point-in-time recovery, they keep writing until the cutover. With `mongodump`, writes stop from the dump.
+PCSM and cross-site replication are online methods. The source stays available while the data copies, so applications stop only for the cutover. With backup and restore, applications stop until the restore finishes. With Percona Backup for MongoDB and point-in-time recovery, they keep writing until the cutover. With `mongodump`, writes stop from the start of the dump.
 
 ### Choose a method
 
@@ -41,7 +41,7 @@ When the major version and the topology stay the same and the source and Kuberne
 
 | Method | Downtime | Use it when | Key constraints | Procedure |
 |---|---|---|---|---|
-| [Percona ClusterSync for MongoDB (PCSM)](clustersync.md) | Cutover only | - The source is MongoDB Atlas M10 or higher, <br> - The topology or the major version changes, <br> - Only the target can reach the source, <br> - The major version and the topology stay the same, and you want to leave the source untouched | - Users and roles aren't copied. <br> - Some collection types aren't copied, see [PCSM limitations](clustersync.md#limitations). <br> - Backups on the target wait until the migration is finalized | [Migrate with PCSM](migration-pcsm.md) |
+| [Percona ClusterSync for MongoDB (PCSM)](clustersync.md) | Cutover only | - The source is MongoDB Atlas M10 tier or higher, <br> - The topology or the major version changes, <br> - Only the target can reach the source, <br> - The major version and the topology stay the same, and you want to leave the source untouched | - Users and roles aren't copied. <br> - Some collection types aren't copied, see [PCSM limitations](clustersync.md#limitations). <br> - Backups on the target wait until the migration is finalized | [Migrate with PCSM](migration-pcsm.md) |
 | Cross-site replication | Cutover only | The major version and the topology stay the same, and you want data to flow in both directions until cutover. The source is a self-hosted replica set or sharded cluster that you control. Kubernetes members join it, take over as primary, and the source members leave | - The same MongoDB major version, replica set names and internal authentication keyfile on both sides. <br> - Every member reaches every other member in both directions. <br> - Not for MongoDB Atlas | [Migrate with cross-site replication](migration-replication.md) |
 | Backup and restore | With PBM and point-in-time recovery, from the cutover until the restore finishes. With `mongodump`, from the start of the dump until the restore finishes | There's no network path between the sites, a maintenance window is acceptable, or the source is MongoDB Atlas M0 or Flex | - The target runs the same major version as the source. <br> - From MongoDB Atlas, you recreate users and roles. <br> - Physical and incremental backups need a Percona Server for MongoDB source and a target without data-at-rest encryption | [Migrate with backup and restore](backups-move-from-external-db.md) |
 
