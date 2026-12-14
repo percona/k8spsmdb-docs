@@ -340,7 +340,7 @@ Validation changes:
 
 ### Improvements
 
-* [K8SPSMDB-1321](https://perconadev.atlassian.net/browse/K8SPSMDB-1321) - Added an annotation that shows when a cluster upgrade is in progress, in the same way resizing and restore already signal their work. You can use it to tell an image rollout from a cluster that is already on the new version.
+* [K8SPSMDB-1321](https://perconadev.atlassian.net/browse/K8SPSMDB-1321) - Added a condition that shows when a cluster upgrade is in progress, in the same way resizing and restore already signal their work. You can use it to tell an image rollout from a cluster that is already on the new version.
 
 * [K8SPSMDB-1392](https://perconadev.atlassian.net/browse/K8SPSMDB-1392) - Added dedicated volumes for MongoDB logs and the journal so that data no longer shares one volume with those files. Logs and the journal can grow and be sized separately from the database volume. (Thank you @cccfs for reporting this issue)
 
@@ -354,7 +354,7 @@ Validation changes:
 
 * [K8SPSMDB-1657](https://perconadev.atlassian.net/browse/K8SPSMDB-1657) - Snapshot restores of a sharded cluster now recreate volumes for every shard and the config server replica set at the same time. Restore time follows the slowest replica set instead of the sum of every shard.
 
-* [K8SPSMDB-1658](https://perconadev.atlassian.net/browse/K8SPSMDB-1658) - Added a restore setting so you can skip the ordered database shutdown and start a physical or snapshot restore sooner. The default still shuts members down one at a time, and you can turn that off when the existing volumes do not need to be preserved.
+- [K8SPSMDB-1658](https://perconadev.atlassian.net/browse/K8SPSMDB-1658) - Added a restore setting so physical and PVC snapshot restores can start sooner. The Operator stops mongos and arbiter Pods first, then deletes the replica set and config server Pods together instead of shutting members down one at a time.
 
 * [K8SPSMDB-1677](https://perconadev.atlassian.net/browse/K8SPSMDB-1677) - The Operator now retries short-lived MongoDB connection failures instead of aborting the reconcile on the first timeout or dropped connection. Authentication and other definitive errors still fail immediately. (Thank you @mve720 for reporting this issue)
 
