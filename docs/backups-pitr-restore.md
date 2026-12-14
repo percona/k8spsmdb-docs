@@ -99,6 +99,15 @@ PBM must know where the backup and oplog live. Define storage in the Restore obj
 
     So the credentials the target cluster uses for the source storage need write access, not only read access. For S3, allow `s3:PutObject` and `s3:DeleteObject` on `.pbm.init` in addition to `s3:ListBucket` and `s3:GetObject`. With read-only credentials, the restore fails with `get backup meta: not found`.
 
+    For other storage types, refer to its respective documentation:
+
+    * AWS documentation: [Controlling access to a bucket with user policies :octicons-link-external-16:](https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html)
+    * Google Cloud Storage documentation: [Overview of access control :octicons-link-external-16:](https://cloud.google.com/storage/docs/access-control)
+    * Microsoft Azure documentation: [Assign an Azure role for access to blob data :octicons-link-external-16:](https://docs.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access?tabs=portal)
+    * MinIO documentation: [Policy Management :octicons-link-external-16:](https://docs.min.io/minio/baremetal/security/minio-identity-management/policy-based-access-control.html)
+    * Alibaba Cloud documentation: [Permissions and access control :octicons-link-external-16:](https://www.alibabacloud.com/help/en/oss/user-guide/permissions-and-access-control)
+
+
     If the source cluster still runs and writes backups to the same storage, it may briefly see the storage as not initialized while PBM re-creates `.pbm.init`. Restoring a backup without point-in-time recovery needs only read access.
 
 If the target replica set names differ from the source, add `replsetRemapping`. See [Restore to a new cluster with different replica set names](backups-restore.md#with-different-replica-set-names).
