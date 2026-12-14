@@ -308,7 +308,7 @@ Common condition fields:
 | `pendingSmartUpdate` | A smart update is pending but has not started. |
 | `TLSSecretsReady` | TLS Secrets referenced in the Custom Resource exist and are available to the Operator. Available since Operator 1.23.0. Starting with version 1.24.0, when backups are enabled and `certManagementPolicy` is `userProvidedOnly`, a missing PBM client Secret also sets this condition to `False`. If you provide your own external Secret, a missing PBM client Secret puts the cluster in the `error` state instead. |
 | `ImageUpgradeInProgress` | An image change is still in progress, or it has finished and the cluster is not `ready` yet. |
-| `VPAReady` | The Operator can read VerticalPodAutoscaler objects. `False` with reason `APINotInstalled` when `spec.vpa.enabled` is `true` but the VPA Custom Resource Definition isn't installed. Not set when VPA is turned off. Available since Operator 1.24.0. |
+| `VPAReady` | The VPA API is installed. `False` with reason `APINotInstalled` when `spec.vpa.enabled` is `true` but the VPA Custom Resource Definition isn't installed. A `True` value doesn't confirm read permissions; API read errors appear in each component's `status.vpaStatus` message. Not set when VPA is turned off. Available since Operator 1.24.0. |
 
 `status.conditions[].status` values:
 

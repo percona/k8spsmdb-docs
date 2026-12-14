@@ -1614,7 +1614,7 @@ The name of the VerticalPodAutoscaler object the Operator reads recommendations 
 
 ### `replsets.nonvoting.vpa.minAllowed.cpu`
 
-The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1622,7 +1622,7 @@ The minimum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `replsets.nonvoting.vpa.minAllowed.memory`
 
-The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1630,7 +1630,7 @@ The minimum memory request the Operator applies to this component. Overrides [`v
 
 ### `replsets.nonvoting.vpa.maxAllowed.cpu`
 
-The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu).
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1638,7 +1638,7 @@ The maximum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `replsets.nonvoting.vpa.maxAllowed.memory`
 
-The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory).
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1910,7 +1910,7 @@ The name of the VerticalPodAutoscaler object the Operator reads recommendations 
 
 ### `replsets.hidden.vpa.minAllowed.cpu`
 
-The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1918,7 +1918,7 @@ The minimum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `replsets.hidden.vpa.minAllowed.memory`
 
-The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1926,7 +1926,7 @@ The minimum memory request the Operator applies to this component. Overrides [`v
 
 ### `replsets.hidden.vpa.maxAllowed.cpu`
 
-The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu).
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1934,7 +1934,7 @@ The maximum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `replsets.hidden.vpa.maxAllowed.memory`
 
-The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory).
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2191,7 +2191,7 @@ The name of the VerticalPodAutoscaler object the Operator reads recommendations 
 
 ### `replsets.vpa.minAllowed.cpu`
 
-The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2199,7 +2199,7 @@ The minimum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `replsets.vpa.minAllowed.memory`
 
-The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2207,7 +2207,7 @@ The minimum memory request the Operator applies to this component. Overrides [`v
 
 ### `replsets.vpa.maxAllowed.cpu`
 
-The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu).
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2215,7 +2215,7 @@ The maximum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `replsets.vpa.maxAllowed.memory`
 
-The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory).
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3361,7 +3361,7 @@ The name of the VerticalPodAutoscaler object the Operator reads recommendations 
 
 ### `sharding.configsvrReplSet.vpa.minAllowed.cpu`
 
-The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3369,7 +3369,7 @@ The minimum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `sharding.configsvrReplSet.vpa.minAllowed.memory`
 
-The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3377,7 +3377,7 @@ The minimum memory request the Operator applies to this component. Overrides [`v
 
 ### `sharding.configsvrReplSet.vpa.maxAllowed.cpu`
 
-The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu).
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3385,7 +3385,7 @@ The maximum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `sharding.configsvrReplSet.vpa.maxAllowed.memory`
 
-The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory).
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3992,7 +3992,7 @@ The name of the VerticalPodAutoscaler object the Operator reads recommendations 
 
 ### `sharding.mongos.vpa.minAllowed.cpu`
 
-The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4000,7 +4000,7 @@ The minimum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `sharding.mongos.vpa.minAllowed.memory`
 
-The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). Isn't validated against `maxAllowed`. If it's larger, `maxAllowed` wins.
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4008,7 +4008,7 @@ The minimum memory request the Operator applies to this component. Overrides [`v
 
 ### `sharding.mongos.vpa.maxAllowed.cpu`
 
-The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu).
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4016,7 +4016,7 @@ The maximum CPU request the Operator applies to this component. Overrides [`vpa.
 
 ### `sharding.mongos.vpa.maxAllowed.memory`
 
-The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory).
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
 
 | Value type  | Example    |
 | ----------- | ---------- |

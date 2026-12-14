@@ -6,7 +6,8 @@ Set up the Operator to size CPU and memory from Vertical Pod Autoscaler (VPA) re
 
 ## Before you start
 
-* A running cluster deployed with the Operator 1.24.0 or later, with `crVersion` 1.24.0 or later. To deploy one, see [Install the Operator](kubectl.md).
+* A Kubernetes cluster version 1.33 or later
+* A running Percona Server for MongoDB cluster deployed with the Operator 1.24.0 or later, with `crVersion` 1.24.0 or later. To deploy one, see [Install the Operator](kubectl.md).
 * `updateStrategy: SmartUpdate` in the Custom Resource. It is the default.
 * [metrics-server :octicons-link-external-16:](https://github.com/kubernetes-sigs/metrics-server) running in the Kubernetes cluster. The VPA Recommender needs it to read Pod usage. [Install it :octicons-link-external-16:](https://github.com/kubernetes-sigs/metrics-server#installation) if it's not running in your cluster.
 * `resources` set for each component you want VPA to manage. See [Vertical scaling](scaling-vertical.md#scale-by-hand).
@@ -37,14 +38,14 @@ kubectl wait crd/verticalpodautoscalers.autoscaling.k8s.io --for=condition=Estab
 kubectl rollout status deployment/vpa-recommender -n kube-system
 ```
 
-The Operator's RBAC already lets it read VPA objects. If you deployed the Operator with your own RBAC, add `get`, `list` and `watch` on `verticalpodautoscalers` in the `autoscaling.k8s.io` API group. For in-place resize, also add `patch` on `pods/resize`, and `get` and `list` on `controllerrevisions` in the `apps` API group.
+The Operator's RBAC already lets it read VPA objects. If you deployed the Operator with your own RBAC, add `get`, `list` and `watch` on `verticalpodautoscalers` in the `autoscaling.k8s.io` API group. For in-place resize, also add `patch` on `pods/resize`, and `get`, `list` and `watch` on `controllerrevisions` in the `apps` API group.
 
 ## Create VPA objects
 
 Create one VPA object for each component you want the Operator to manage. Each object must:
 
 * target the component's StatefulSet, not the `PerconaServerMongoDB` resource. The Recommender can't resolve a Custom Resource as a target.
-* keep `updatePolicy.updateMode: "Off"`.
+* set `updatePolicy.updateMode: "Off"`. With any other mode, the Operator doesn't apply recommendations for that component and keeps its declared resources. If you leave out `updatePolicy`, VPA uses `Recreate`.
 * use the name the Operator looks for: `<cluster-name>-<component>-vpa`. For other names, see [Use your own VPA object names](#use-your-own-vpa-object-names).
 
 This example covers the replica set `rs0` of the cluster `my-cluster-name`:
@@ -163,7 +164,7 @@ spec:
     stabilizationWindow: 2h
 ```
 
-The Custom Resource is rejected if `spec.vpa.minAllowed` exceeds `spec.vpa.maxAllowed`. Component-level bounds aren't validated: if a component's `minAllowed` exceeds its `maxAllowed`, `maxAllowed` wins. The `stabilizationWindow` default is `5m`. To choose `controlledValues` and the window, see [Vertical scaling](scaling-vertical.md#requests-limits-and-the-wiredtiger-cache).
+The Custom Resource is rejected if `spec.vpa.minAllowed` exceeds `spec.vpa.maxAllowed`. The Operator also checks each component's bounds after it combines them with `spec.vpa`. If a component's `minAllowed` exceeds its `maxAllowed` for a resource, the Operator doesn't update the cluster until you fix the bounds, and its log shows `minAllowed for resource <resource> is greater than maxAllowed`. The `stabilizationWindow` default is `5m`. To choose `controlledValues` and the window, see [Vertical scaling](scaling-vertical.md#requests-limits-and-the-wiredtiger-cache).
 
 Apply the change:
 
@@ -194,7 +195,7 @@ Turning `inPlaceResize` on or off causes one rolling restart of the `mongod` Pod
 
 ## Override settings per component
 
-Each component can override the bounds and the stabilization window. A non-empty component `minAllowed` or `maxAllowed` map replaces the corresponding map in `spec.vpa` entirely; omitted resources don't inherit their global bounds. Repeat every resource bound you want to retain, as shown below. Supported sections are `replsets[]`, `replsets[].nonvoting`, `replsets[].hidden`, `sharding.configsvrReplSet` and `sharding.mongos`:
+Each component can override the bounds and the stabilization window. Component bounds override `spec.vpa` per resource: a resource you set on the component replaces its global bound, and a resource you leave out keeps its global bound. Supported sections are `replsets[]`, `replsets[].nonvoting`, `replsets[].hidden`, `sharding.configsvrReplSet` and `sharding.mongos`:
 
 ```yaml
 spec:
@@ -202,7 +203,6 @@ spec:
   - name: rs0
     vpa:
       minAllowed:
-        cpu: 500m
         memory: 4Gi
       stabilizationWindow: 4h
   sharding:
@@ -210,8 +210,9 @@ spec:
       vpa:
         maxAllowed:
           cpu: "2"
-          memory: 16Gi
 ```
+
+With the global bounds from [Apply recommendations automatically](#apply-recommendations-automatically), `rs0` keeps the global CPU minimum of `500m`, and `mongos` keeps the global memory maximum of `16Gi`.
 
 ### Use your own VPA object names
 

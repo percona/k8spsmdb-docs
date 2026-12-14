@@ -87,6 +87,17 @@ If you removed the VPA Custom Resource Definition while the Operator was running
 
 **Fix:** Wait until the time in the message, or lower the `vpa.stabilizationWindow` value in the Custom Resource.
 
+## The component stays at its declared resources
+
+**Symptom:** With `spec.vpa.updateMode: Auto`, `recommended` updates but `applied` stays empty, and the component runs with its declared resources. The message starts with `VerticalPodAutoscaler "<name>" has updatePolicy.updateMode=<mode>, so the VPA updater applies its recommendations itself`.
+
+**Cause:** The VPA object's `updatePolicy.updateMode` isn't `"Off"`. This also happens if the object has no `updatePolicy`, because VPA then defaults to `Recreate`. The Operator leaves the component to the VPA Updater: it stops applying recommendations, returns the component to its declared resources and only records `recommended`.
+
+**Fix:**
+
+1. Set `updatePolicy.updateMode: "Off"` in the VPA object. See [Create VPA objects](scaling-vpa.md#create-vpa-objects) for an example.
+2. Apply the VPA object. The Operator applies recommendations again on the next reconcile.
+
 ## Requests stop growing at a certain value
 
 **Symptom:** `applied` requests stay below `recommended`.
@@ -99,7 +110,11 @@ If you removed the VPA Custom Resource Definition while the Operator was running
 
 **Symptom:** Applied changes recreate Pods instead of resizing them.
 
-**Cause:** A prerequisite isn't met: Kubernetes is earlier than 1.33, `updateStrategy` is other than `SmartUpdate`, `crVersion` is earlier than 1.24.0, or `updateMode` is `Off`. A Pod is also recreated in these cases:
+**Cause:** A prerequisite isn't met: the Kubernetes API server doesn't serve the `pods/resize` subresource, `updateStrategy` is other than `SmartUpdate`, `crVersion` is earlier than 1.24.0, or `updateMode` is `Off`. The API server serves `pods/resize` on Kubernetes 1.33 and later, and on 1.32 with the `InPlacePodVerticalScaling` feature gate turned on.
+
+The Operator checks for `pods/resize` once and caches the result. If you upgrade Kubernetes while the Operator runs, the Operator keeps recreating Pods until you restart it.
+
+A Pod is also recreated in these cases:
 
 * Anything else in its template changes in the same rollout, such as the image.
 * The kubelet rejects the resize or doesn't finish it within 2 minutes.
@@ -111,6 +126,11 @@ Switching `updateMode` between `Auto` and `"Off"` while `inPlaceResize` is on al
 
 1. Check the Operator logs for `recreating pod instead of resizing in place`. The `reason` field names the cause, for example `spec.vpa.inPlaceResize needs spec.vpa.updateMode Auto, this cluster uses Off`.
 2. Fix the setting and apply the Custom Resource.
+3. If the reason is `the API server does not serve pods/resize` and you've upgraded Kubernetes since the Operator started, restart the Operator. Replace `<operator-namespace>` with the namespace of the Operator:
+
+    ```bash
+    kubectl rollout restart deployment percona-server-mongodb-operator -n <operator-namespace>
+    ```
 
 ## The message shows an API error
 
