@@ -5327,10 +5327,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#physical-restore-finishes-with-crashloopbackoff" class="md-nav__link">
+  <a href="#a-pod-is-in-crashloopbackoff-after-a-physical-or-snapshot-restore" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Physical restore finishes with CrashLoopBackOff
+        A Pod is in CrashLoopBackOff after a physical or snapshot restore
       
     </span>
   </a>
@@ -7221,10 +7221,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
-  <a href="#physical-restore-finishes-with-crashloopbackoff" class="md-nav__link">
+  <a href="#a-pod-is-in-crashloopbackoff-after-a-physical-or-snapshot-restore" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Physical restore finishes with CrashLoopBackOff
+        A Pod is in CrashLoopBackOff after a physical or snapshot restore
       
     </span>
   </a>
@@ -7613,23 +7613,32 @@ kubectl<span class="w"> </span>describe<span class="w"> </span>pod<span class="w
 <p>If a physical restore fails, the Operator does not roll back the changes it made when preparing for the restore. You must either retry the restore or delete the StatefulSet yourself to return the cluster to its normal configuration. Deleting the StatefulSet can revert the cluster to its pre-restore configuration, but data loss or corruption is still possible depending on when the failure occurred.</p>
 <p>The Operator cannot guarantee data consistency after a failed restore because it does not know at which stage the failure happened. Data can be lost, corrupted, incomplete, or only partially restored.</p>
 <p>See also <a href="backups-restore.html#if-a-physical-restore-fails">If a physical restore fails</a> in the restore guide.</p>
-<h3 id="physical-restore-finishes-with-crashloopbackoff">Physical restore finishes with CrashLoopBackOff<a data-markdown-ignore class="headerlink" href="#physical-restore-finishes-with-crashloopbackoff" title="Permanent link">¶</a></h3>
-<p>A physical restore can finish successfully, but one of the Pods may end up in the <code>CrashLoopBackOff</code> state. This is a known issue in Percona Backup for MongoDB. See <a href="https://perconadev.atlassian.net/browse/PBM-1554">PBM-1554</a> for details.</p>
-<p>To recover the affected Pod, delete its PVC and the Pod so the Operator can recreate them and the member can resync from the other replica set members:</p>
+<h3 id="a-pod-is-in-crashloopbackoff-after-a-physical-or-snapshot-restore">A Pod is in <code>CrashLoopBackOff</code> after a physical or snapshot restore<a data-markdown-ignore class="headerlink" href="#a-pod-is-in-crashloopbackoff-after-a-physical-or-snapshot-restore" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> a physical, incremental or PVC snapshot restore is <code>ready</code>, but one <code>mongod</code> Pod, often a config server Pod, goes into <code>CrashLoopBackOff</code> soon after the Pods start again. The cluster stays in <code>initializing</code>. The log of the previous <code>mongod</code> container ends with a fatal assertion <code>31049</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--previous<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">31049</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight"><pre><span></span><code>{"t":{"$date":"2026-12-08T12:24:19.074+00:00"},"s":"F",  "c":"ASSERT",   "id":23093,   "svc":"S", "ctx":"BackgroundSync","msg":"Fatal assertion","attr":{"msgid":31049,"error":"UnrecoverableRollbackError: No stable timestamp available to recover to. Initial data timestamp: Timestamp(1796732637, 1), Stable timestamp: Timestamp(0, 0)", ...}}
+</code></pre></div>
+</details>
+<p><strong>Cause:</strong> after the restore, the members start one by one. One member can become primary for a moment and write to its oplog before the other members can reach it. When another member becomes primary, the first member has to roll back that write. The restored data has no stable checkpoint to roll back to, so <code>mongod</code> stops, and it stops again on every start. The restored data on the other members is not affected. See <a href="https://perconadev.atlassian.net/browse/PBM-1554">PBM-1554 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
+<p><strong>Fix:</strong> recreate the affected member with an empty volume. It then runs an <a data-preview="" href="glossary.html#initial-sync">initial sync</a> from the other members. The data on the member’s volume is deleted. <strong>Do this for one member at a time, and only while the rest of the replica set has a primary and a majority.</strong></p>
 <ol>
 <li>
-<p>Identify the affected Pod and its PVC:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
-</code></pre></div>
+<p>Check that the other members of the affected replica set are healthy. Open <a href="connection-secrets.html#open-an-interactive-shell-with-mongosh">mongosh</a>, connecting to a healthy member of the affected shard or config server replica set (<code>cfg</code>), not through <code>mongos</code>. Authenticate as a user authorized to run <code>replSetGetStatus</code>, and run <code>rs.status()</code>. One member must be <code>PRIMARY</code>, and together with the <code>SECONDARY</code> members it must be a majority of the replica set.</p>
 </li>
 <li>
-<p>Delete the PVC and the Pod. For example, for the <code>my-cluster-name-rs0-2</code> Pod:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod/my-cluster-name-rs0-2<span class="w"> </span>pvc/mongod-data-my-cluster-name-rs0-2<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<p>Delete the PVC and the Pod of the affected member:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pvc<span class="w"> </span>mongod-data-&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--wait<span class="o">=</span><span class="nb">false</span>
+kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>&lt;pod-name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
+<p>The <code>--wait=false</code> option keeps the first command from blocking while the Pod still uses the claim. The StatefulSet recreates the Pod with a new, empty PVC.</p>
+</li>
+<li>
+<p>Wait until the recreated member is <code>SECONDARY</code> in <code>rs.status()</code>. For up to a minute, the other members can report it as <code>not reachable/healthy</code> with <code>Host not found</code> while DNS catches up. The initial sync takes longer for a larger data set. <code>kubectl get psmdb</code> can show <code>ready</code> before the initial sync finishes.</p>
 </li>
 </ol>
-<p>The Operator automatically recreates the Pod and PVC after deletion.</p>
 <h2 id="see-also">See also<a data-markdown-ignore class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="backups.html">Backup and restore</a></li>
@@ -7639,7 +7648,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pvc<span class="w"> </
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:37:46 UTC">December 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 13:35:26 UTC">December 14, 2026</span>
       
         <br>
         Created:
