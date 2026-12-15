@@ -25094,7 +25094,7 @@ just created, and the mounted CA certificate so <code>mongosh</code> trusts the 
 <h3 aria-level="6" id="system-users-vault-authentication-options-for-vault">Authentication options for Vault<a class="headerlink" href="#system-users-vault-authentication-options-for-vault" title="Permanent link">¶</a></h3>
 <p>The Operator can authenticate in Vault in two ways:</p>
 <ul>
-<li><strong>Using Kubernetes service accounts</strong> - The Operator authenticates to Vault using its Service Account JWT. This method is recommended when Vault runs in the same Kubernetes cluster</li>
+<li><strong>Using Kubernetes service accounts</strong> - The Operator authenticates to Vault with a short-lived token of a service account that you create in the cluster namespace and reference in the <code>syncUsers.serviceAccountName</code>. This method is recommended when Vault runs in the same Kubernetes cluster</li>
 <li><strong>Using Vault tokens</strong> - The Operator authenticates to Vault using a pre-created Vault token. This method is used when Vault is deployed outside Kubernetes or in another cluster.</li>
 </ul>
 <h2 aria-level="5" id="system-users-vault-control-how-often-the-operator-contacts-vault">Control how often the Operator contacts Vault<a class="headerlink" href="#system-users-vault-control-how-often-the-operator-contacts-vault" title="Permanent link">¶</a></h2>
@@ -25544,13 +25544,7 @@ HA Enabled              true
 <li><a href="#system-users-vault-setup-authentication-with-vault-token">Authentication with Vault token</a></li>
 </ul>
 <h4 aria-level="8" id="system-users-vault-setup-kubernetes-service-account-authentication">Kubernetes Service Account authentication<a class="headerlink" href="#system-users-vault-setup-kubernetes-service-account-authentication" title="Permanent link">¶</a></h4>
-<p>When the Operator authenticates to Vault using the Kubernetes authentication method, it presents a JWT token issued by the Kubernetes API server.</p>
-<p>Vault must verify that JWT. To do that, Vault needs two things:</p>
-<ol>
-<li>The Kubernetes API server URL, so it can call the TokenReview API.</li>
-<li>The JWT issuer URL, so it can validate the token signature and claims.</li>
-</ol>
-<p>The following steps guide you through the setup.</p>
+<p>With the Kubernetes authentication method, the Operator logs in to Vault with a token of a service account that you create in the cluster namespace. For each login, the Operator requests a short-lived token for this service account with the audience <code>vault</code>. Vault checks the token with the Kubernetes TokenReview API.</p>
 <ol>
 <li>
 <p>Enable the Kubernetes authentication method in Vault:</p>
@@ -25564,92 +25558,69 @@ HA Enabled              true
 </li>
 <li>
 <p>Configure the Kubernetes endpoint in Vault:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_39"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/config kubernetes_host=https://</span><span class="nv">$KUBERNETES_SERVICE_HOST</span><span class="s2">:</span><span class="nv">$KUBERNETES_SERVICE_PORT</span><span class="s2">"</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_39"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'vault write auth/kubernetes/config kubernetes_host=https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT'</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
 <div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_40"><pre><span></span><code>Success! Data written to: auth/kubernetes/config
 </code></pre></div>
 </details>
-</li>
-<li>
-<p>Discover the service account issuer and export it as an environment variable:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_41"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ISSUER</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>--raw<span class="w"> </span>/.well-known/openid-configuration<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.issuer'</span><span class="k">)</span><span class="s2">"</span>
+<p>Check the stored address. It must include a host and a port, not <code>https://:</code>:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_41"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span><span class="nb">read</span><span class="w"> </span>-field<span class="o">=</span>kubernetes_host<span class="w"> </span>auth/kubernetes/config
 </code></pre></div>
 <details class="example">
-<summary>Sample output for GKE</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_42"><pre><span></span><code>echo $ISSUER
-https://container.googleapis.com/v1/projects/&lt;project-ID&gt;/locations/&lt;region&gt;/clusters/&lt;kubernetes-cluster-name&gt;
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_42"><pre><span></span><code>https://10.96.0.1:443
 </code></pre></div>
 </details>
 </li>
 <li>
-<p>Create a Vault role bound to the Operator Service Account:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_43"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/role/operator \</span>
-<span class="s2"> bound_service_account_names=percona-server-mongodb-operator \</span>
+<p>Create a service account for Vault authentication in the cluster namespace. This example names it <code>vault-sync</code>:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_43"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>serviceaccount<span class="w"> </span>vault-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+</code></pre></div>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_44"><pre><span></span><code>serviceaccount/vault-sync created
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Create a Vault role bound to this service account. Set <code>audience</code> to <code>vault</code>, because the Operator requests tokens with this audience:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_45"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/role/operator \</span>
+<span class="s2"> bound_service_account_names=vault-sync \</span>
 <span class="s2"> bound_service_account_namespaces=</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2"> \</span>
 <span class="s2"> policies=operator \</span>
-<span class="s2"> audience="</span><span class="nv">$ISSUER</span><span class="s2">" \</span>
+<span class="s2"> audience=vault \</span>
 <span class="s2"> ttl=1h"</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_44"><pre><span></span><code>Success! Data written to: auth/kubernetes/role/operator
-</code></pre></div>
-</details>
-</li>
-<li>
-<p>Create a RoleBinding resource for your cluster. This grants Vault permission to call the Kubernetes TokenReview API (<code>system:auth-delegator</code>), which is required to validate the Operator service account JWT during login. The default service account name is <code>percona-server-mongodb-operator</code>.</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_45"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
-<span class="s">apiVersion: rbac.authorization.k8s.io/v1</span>
-<span class="s">kind: RoleBinding</span>
-<span class="s">metadata:</span>
-<span class="s">    name: role-tokenreview-binding</span>
-<span class="s">    namespace: $CLUSTER_NAMESPACE</span>
-<span class="s">roleRef:</span>
-<span class="s">    apiGroup: rbac.authorization.k8s.io</span>
-<span class="s">    kind: ClusterRole</span>
-<span class="s">    name: system:auth-delegator</span>
-<span class="s">subjects:</span>
-<span class="s">    - kind: ServiceAccount</span>
-<span class="s">      name: percona-server-mongodb-operator</span>
-<span class="s">      namespace: $CLUSTER_NAMESPACE</span>
-<span class="s">EOF</span><span class="w"> </span>
-</code></pre></div>
-</li>
-<li>
-<p>Check that a RoleBinding is created:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_46"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>rolebindings<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
-</code></pre></div>
-<details class="example">
-<summary>Sample output</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_47"><pre><span></span><code>NAME                                              ROLE                                   AGE
-role-tokenreview-binding                          ClusterRole/system:auth-delegator      16s
-service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-operator   4m39s
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_46"><pre><span></span><code>Success! Data written to: auth/kubernetes/role/operator
 </code></pre></div>
 </details>
 </li>
 </ol>
+<p>Vault calls the TokenReview API with the token of its own service account. The Vault Helm chart grants this service account the <code>system:auth-delegator</code> cluster role by default, with the <code>vault-server-binding</code> ClusterRoleBinding. To check it, run <code>kubectl get clusterrolebinding -o wide | grep -i vault</code>. If you installed Vault in another way, grant this role to the Vault service account. Without it, Vault rejects every login with <code>permission denied</code>.</p>
 <h4 aria-level="8" id="system-users-vault-setup-authentication-with-vault-token">Authentication with Vault token<a class="headerlink" href="#system-users-vault-setup-authentication-with-vault-token" title="Permanent link">¶</a></h4>
 <ol>
 <li>
 <p>Create a non-root token in Vault using the <a href="#system-users-vault-setup-create-the-access-policy-for-the-operator">access policy</a> you created before:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_48"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pod/vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault token create -policy="</span>operator<span class="s2">" -format=json"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_47"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pod/vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault token create -policy="</span>operator<span class="s2">" -format=json"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span>
 </code></pre></div>
 </li>
 <li>
 <p>Export a token as an environment variable:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_49"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NEW_TOKEN</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.auth.client_token'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span><span class="k">)</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_48"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NEW_TOKEN</span><span class="o">=</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.auth.client_token'</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">WORKDIR</span><span class="si">}</span><span class="s2">/vault-token.json"</span><span class="k">)</span>
 </code></pre></div>
 </li>
 <li>
 <p>Create a Kubernetes Secret with the token for the namespace where Percona Server for MongoDB is deployed</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_50"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>vault-sync-secret<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_49"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>vault-sync-secret<span class="w"> </span><span class="se">\</span>
 <span class="w"> </span>--from-literal<span class="o">=</span><span class="nv">token</span><span class="o">=</span><span class="s2">"</span><span class="nv">$NEW_TOKEN</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_51"><pre><span></span><code>secret/vault-sync-secret created
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_50"><pre><span></span><code>secret/vault-sync-secret created
 </code></pre></div>
 </details>
 </li>
@@ -25665,7 +25636,7 @@ service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-op
 <ol>
 <li>
 <p>Create a file in JSON format:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_52"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | tee $WORKDIR/passwords.json</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_51"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt;EOF | tee $WORKDIR/passwords.json</span>
 <span class="s">{</span>
 <span class="s">    "MONGODB_USER_ADMIN_USER": "userAdmin",</span>
 <span class="s">    "MONGODB_USER_ADMIN_PASSWORD": "strongPass",</span>
@@ -25683,17 +25654,17 @@ service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-op
 </li>
 <li>
 <p>Copy the file to a folder inside the Vault Pod:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_53"><pre><span></span><code>kubectl<span class="w"> </span>cp<span class="w"> </span><span class="nv">$WORKDIR</span>/passwords.json<span class="w"> </span><span class="nv">$NAMESPACE</span>/vault-0:/tmp/passwords.json
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_52"><pre><span></span><code>kubectl<span class="w"> </span>cp<span class="w"> </span><span class="nv">$WORKDIR</span>/passwords.json<span class="w"> </span><span class="nv">$NAMESPACE</span>/vault-0:/tmp/passwords.json
 </code></pre></div>
 </li>
 <li>
 <p>Upload the file in Vault:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_54"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv put -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users/ @/tmp/passwords.json"</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_53"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv put -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users/ @/tmp/passwords.json"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_55"><pre><span></span><code>=========================== Secret Path ===========================
-secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_54"><pre><span></span><code>=========================== Secret Path ===========================
+secret/data/psmdb/operator/psmdb/my-cluster-name/users
 ======= Metadata =======
 Key                Value
 ---                -----
@@ -25707,12 +25678,12 @@ version            1
 </li>
 <li>
 <p>Verify the insertion:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_56"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv get -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users"</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_55"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv get -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users"</span>
 </code></pre></div>
 <details class="example">
 <summary>Sample output</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_57"><pre><span></span><code>=========================== Secret Path ===========================
-secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_56"><pre><span></span><code>=========================== Secret Path ===========================
+secret/data/psmdb/operator/psmdb/my-cluster-name/users
 ======= Metadata =======
 Key                Value
 ---                -----
@@ -25720,7 +25691,7 @@ created_time       2026-02-06T11:22:18.96780783Z
 custom_metadata    &lt;nil&gt;
 deletion_time      n/a
 destroyed          false
-version            2
+version            1
 
 ================== Data ==================
 Key                                 Value
@@ -25731,7 +25702,7 @@ MONGODB_CLUSTER_ADMIN_PASSWORD      strongPass
 MONGODB_CLUSTER_ADMIN_USER          clusterAdmin
 MONGODB_CLUSTER_MONITOR_PASSWORD    strongPass
 MONGODB_CLUSTER_MONITOR_USER        clusterMonitor
-MONGODB_DATABASE_ADMIN_PASSWORD     newStrongPass
+MONGODB_DATABASE_ADMIN_PASSWORD     strongPass
 MONGODB_DATABASE_ADMIN_USER         dbAdmin
 MONGODB_USER_ADMIN_PASSWORD         strongPass
 MONGODB_USER_ADMIN_USER             userAdmin
@@ -25746,10 +25717,12 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <p>You can specify what TLS certificate the Operator should use when it connects to Vault over TLS. To do that, you must create a Secret object with this data and reference it in the <code>tlsSecret</code> option in the Custom Resource.</p>
 <p>If you don’t set the <code>tlsSecret</code>, the Operator authenticates to Vault over an unencrypted HTTP protocol. </p>
 <p>Create the Secret with the following command. Specify the path to your TLS certificate:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_58"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-tls-vault-secret<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span><span class="nv">$WORKDIR</span>/vault.ca<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_57"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>my-tls-vault-secret<span class="w"> </span>--from-file<span class="o">=</span>ca.crt<span class="o">=</span><span class="nv">$WORKDIR</span>/vault.ca<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
 </code></pre></div>
 <h3 aria-level="7" id="system-users-vault-setup-reference-vault-configuration-in-the-custom-resource">Reference Vault configuration in the Custom Resource<a class="headerlink" href="#system-users-vault-setup-reference-vault-configuration-in-the-custom-resource" title="Permanent link">¶</a></h3>
 <p>Now, configure Vault in the Custom Resource to make the Operator aware of it.</p>
+<ol>
+<li>
 <p>Specify the following information:</p>
 <ul>
 <li><code>endpointURL</code>: Where your Vault server is running.</li>
@@ -25758,21 +25731,22 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <li><code>requestInterval</code> (optional): How often the Operator reads user passwords from Vault. Leave it unset to read Vault on every reconciliation. See <a href="#system-users-vault-control-how-often-the-operator-contacts-vault">Control how often the Operator contacts Vault</a>.</li>
 <li>
 <p>Specify the Vault-related information for the <code>syncUsers</code> subsection:</p>
-</li>
-<li>
-<p><code>role</code>: The role you have created for the Operator in Vault</p>
-</li>
+<ul>
+<li><code>role</code>: The role you have created for the Operator in Vault</li>
 <li><code>mountPath</code>: The mount path at which you have enabled the secrets engine</li>
 <li><code>keyPath</code>: The path to store user passwords</li>
-<li>
-<p><code>tokenSecret</code>: The Secret object that contains the authentication token. Specify it if you configured <a href="#system-users-vault-setup-authentication-with-vault-token">authentication with Vault tokens</a></p>
+<li><code>serviceAccountName</code>: The service account that the Operator uses to log in to Vault. Specify it if you configured <a href="#system-users-vault-setup-kubernetes-service-account-authentication">Kubernetes Service Account authentication</a>. The service account must be in the cluster namespace</li>
+<li><code>tokenSecret</code>: The Secret object that contains the authentication token. Specify it if you configured <a href="#system-users-vault-setup-authentication-with-vault-token">authentication with Vault tokens</a></li>
+</ul>
+</li>
+</ul>
 </li>
 <li>
 <p>Add the Vault configuration to your Custom Resource.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="system-users-vault-setup-__tabbed_1_1" name="system-users-vault-setup-__tabbed_1" type="radio"><input id="system-users-vault-setup-__tabbed_1_2" name="system-users-vault-setup-__tabbed_1" type="radio"><div class="tabbed-labels"><label for="system-users-vault-setup-__tabbed_1_1">Kubernetes authentication</label><label for="system-users-vault-setup-__tabbed_1_2">Authentication with Vault token</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-yaml highlight" id="system-users-vault-setup-__highlight_59"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight" id="system-users-vault-setup-__highlight_58"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">vault</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">endpointURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://vault.vault.svc.cluster.local:8200</span>
 <span class="w">    </span><span class="nt">tlsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-tls-vault-secret</span>
@@ -25780,10 +25754,11 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <span class="w">      </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">operator</span>
 <span class="w">      </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secret</span>
 <span class="w">      </span><span class="nt">keyPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb/operator/psmdb/my-cluster-name/users</span>
+<span class="w">      </span><span class="nt">serviceAccountName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vault-sync</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-yaml highlight" id="system-users-vault-setup-__highlight_60"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight" id="system-users-vault-setup-__highlight_59"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">vault</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">endpointURL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://vault.vault.svc.cluster.local:8200</span>
 <span class="w">    </span><span class="nt">tlsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-tls-vault-secret</span>
@@ -25797,7 +25772,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 </div>
 </div>
 </li>
-</ul>
+</ol>
 <h2 aria-level="6" id="system-users-vault-setup-authenticate-in-percona-server-for-mongodb-to-verify-password-management">Authenticate in Percona Server for MongoDB to verify password management<a class="headerlink" href="#system-users-vault-setup-authenticate-in-percona-server-for-mongodb-to-verify-password-management" title="Permanent link">¶</a></h2>
 <p>To verify that the Operator retrieves passwords from Vault, we’ll do the following:</p>
 <ul>
@@ -25813,12 +25788,12 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="system-users-vault-setup-__tabbed_2_1" name="system-users-vault-setup-__tabbed_2" type="radio"><input id="system-users-vault-setup-__tabbed_2_2" name="system-users-vault-setup-__tabbed_2" type="radio"><div class="tabbed-labels"><label for="system-users-vault-setup-__tabbed_2_1">sharding is on</label><label for="system-users-vault-setup-__tabbed_2_2">sharding is off</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_61"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_60"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.databaseAdmin_mongos_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_62"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_61"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-databaseadmin-conn-str<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.databaseAdmin_rs0_connectionString}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
 </code></pre></div>
 </div>
@@ -25830,7 +25805,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <p>Your cluster uses TLS by default, and MongoDB requires a client certificate for any TLS
     connection. Retrieve the certificate, key, and CA certificate from the
     <code>&lt;cluster-name&gt;-ssl</code> Secret:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_63"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>tls.crt
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_62"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>tls.crt
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.tls\.key}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>tls.key
 kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-ssl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.ca\.crt}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>-d<span class="w"> </span>&gt;<span class="w"> </span>ca.crt
 cat<span class="w"> </span>tls.crt<span class="w"> </span>tls.key<span class="w"> </span>&gt;<span class="w"> </span>client.pem
@@ -25838,24 +25813,25 @@ cat<span class="w"> </span>tls.crt<span class="w"> </span>tls.key<span class="w"
 </li>
 <li>
 <p>Spin up a <code>mongo</code> client Pod and copy the certificate files into it:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_64"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>run<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>sleep<span class="w"> </span><span class="m">3600</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_63"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>run<span class="w"> </span>percona-client<span class="w"> </span>--image<span class="o">=</span>percona/percona-server-mongodb:8.3.13-4<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--<span class="w"> </span>sleep<span class="w"> </span><span class="m">3600</span>
 kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>cp<span class="w"> </span>client.pem<span class="w"> </span>percona-client:/tmp/client.pem
 kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span>cp<span class="w"> </span>ca.crt<span class="w"> </span>percona-client:/tmp/ca.crt
 </code></pre></div>
 </li>
 <li>
 <p>Open a shell inside the Pod:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_65"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>percona-client<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_64"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>percona-client<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-il
 </code></pre></div>
 </li>
 <li>
 <p>Inside the Pod, connect using the connection string from step 1 and the certificate
     files you copied in:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_66"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"&lt;connection-string&gt;"</span><span class="w"> </span>--tlsCertificateKeyFile<span class="w"> </span>/tmp/client.pem<span class="w"> </span>--tlsCAFile<span class="w"> </span>/tmp/ca.crt
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_65"><pre><span></span><code>mongosh<span class="w"> </span><span class="s2">"&lt;connection-string&gt;"</span><span class="w"> </span>--tlsCertificateKeyFile<span class="w"> </span>/tmp/client.pem<span class="w"> </span>--tlsCAFile<span class="w"> </span>/tmp/ca.crt
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_67"><pre><span></span><code>.....
+<p>The prompt shows <code>[direct: mongos] admin&gt;</code> when sharding is on, and the replica set member, for example <code>rs0 [primary] admin&gt;</code>, when sharding is off:</p>
+<div class="language-text no-copy highlight" id="system-users-vault-setup-__highlight_66"><pre><span></span><code>.....
 [direct: mongos] admin&gt;
 </code></pre></div>
 </details>
@@ -25864,15 +25840,74 @@ flags and connect with just <code>mongosh "&lt;connection-string&gt;"</code>.</p
 </li>
 <li>
 <p>Update the password for the <code>MONGODB_DATABASE_ADMIN_PASSWORD</code> user:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_68"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv patch -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users MONGODB_DATABASE_ADMIN_PASSWORD="</span>newStrongPass<span class="s2">""</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_67"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>vault-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--<span class="w"> </span>/bin/sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault kv patch -mount=secret psmdb/operator/</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2">/my-cluster-name/users MONGODB_DATABASE_ADMIN_PASSWORD="</span>newStrongPass<span class="s2">""</span>
 </code></pre></div>
 </li>
 <li>
-<p>Repeat steps 4-5 and connect to Percona Server for MongoDB with this new password. As a result you should be successfully authenticated.</p>
+<p>Wait a few seconds for the Operator to update the users Secret. Then repeat step 1 to get the updated connection string, which now includes the new password, and repeat steps 4-5 with it. As a result you should be successfully authenticated. The connection string you got before the password change no longer works.</p>
 </li>
 <li>
 <p>When you’re done, delete the client Pod:</p>
-<div class="language-bash highlight" id="system-users-vault-setup-__highlight_69"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>percona-client<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_68"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>percona-client<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+</code></pre></div>
+</li>
+</ol>
+<h2 aria-level="6" id="system-users-vault-setup-troubleshooting">Troubleshooting<a class="headerlink" href="#system-users-vault-setup-troubleshooting" title="Permanent link">¶</a></h2>
+<h3 aria-level="7" id="system-users-vault-setup-the-operator-doesnt-read-passwords-from-vault-with-kubernetes-authentication">The Operator doesn’t read passwords from Vault with Kubernetes authentication<a class="headerlink" href="#system-users-vault-setup-the-operator-doesnt-read-passwords-from-vault-with-kubernetes-authentication" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> password changes in Vault don’t reach the cluster. The Operator log shows one of these errors:</p>
+<ul>
+<li><code>spec.vault.syncUsers.serviceAccountName must be set when spec.vault.syncUsers.tokenSecret is empty</code></li>
+<li><code>request token for service account &lt;name&gt;</code></li>
+<li><code>unable to log in with Kubernetes auth</code></li>
+</ul>
+<p>The errors appear only in the Operator log. The cluster status doesn’t show them.</p>
+<p>The Operator stops reconciling the cluster in these cases. The cluster stays in the <code>initializing</code> state until you fix the error:</p>
+<ul>
+<li><code>serviceAccountName</code> isn’t set and the cluster uses <code>crVersion</code> 1.24.0 or later.</li>
+<li><code>serviceAccountName</code> is set, but the service account doesn’t exist in the cluster namespace. This applies to any <code>crVersion</code>.</li>
+</ul>
+<p>With the other causes, the Operator logs the error and keeps reconciling the cluster without Vault. If the users Secret doesn’t exist yet, the Operator creates it with randomly generated passwords.</p>
+<p>If you change the Vault role or Kubernetes settings of a working setup, the error can appear only at the next Vault login. By default, the Operator logs in to Vault every 30 minutes. See <a href="#operator-vaultreinitinterval"><code>vault.reinitInterval</code></a>.</p>
+<p><strong>Cause:</strong> the Operator can’t log in to Vault with the service account. One of the following applies:</p>
+<ul>
+<li><code>serviceAccountName</code> isn’t set.</li>
+<li>The service account doesn’t exist in the cluster namespace.</li>
+<li>The Operator can’t request a token for the service account, because its Role doesn’t allow <code>create</code> on <code>serviceaccounts/token</code>.</li>
+<li>The Vault role doesn’t accept the token. The error ends with <code>invalid audience (aud) claim</code> if the role’s <code>audience</code> isn’t <code>vault</code>, or with <code>service account name not authorized</code> if the role is bound to another service account or namespace.</li>
+<li>Vault can’t validate the token. The error ends with <code>permission denied</code> if the Vault service account doesn’t have the <code>system:auth-delegator</code> cluster role, or if <code>kubernetes_host</code> in the Vault Kubernetes authentication configuration is wrong.</li>
+</ul>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Find the exact error in the Operator log:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_69"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'vault|service account'</span>
+</code></pre></div>
+</li>
+<li>
+<p>Set <code>spec.vault.syncUsers.serviceAccountName</code> in the Custom Resource. See <a href="#system-users-vault-setup-reference-vault-configuration-in-the-custom-resource">Reference Vault configuration in the Custom Resource</a>.</p>
+</li>
+<li>
+<p>Check that the service account exists in the cluster namespace:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_70"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>serviceaccount<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>If the error says that the Operator is forbidden to create <code>serviceaccounts/token</code>, apply <code>deploy/rbac.yaml</code> of your Operator version, or <code>deploy/cw-rbac.yaml</code> in cluster-wide mode. If you manage the Operator RBAC yourself, add this rule to the Operator Role or ClusterRole:</p>
+<div class="language-yaml highlight" id="system-users-vault-setup-__highlight_71"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">apiGroups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"serviceaccounts/token"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">verbs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"create"</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</li>
+<li>
+<p>Check that the Vault role is bound to this service account and namespace and has <code>audience</code> set to <code>vault</code>:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_72"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span><span class="nb">read</span><span class="w"> </span>auth/kubernetes/role/operator
+</code></pre></div>
+<p>If it isn’t, run the command from step 4 of <a href="#system-users-vault-setup-kubernetes-service-account-authentication">Kubernetes Service Account authentication</a> again.</p>
+</li>
+<li>
+<p>If the error ends with <code>permission denied</code>, check that the stored Kubernetes address isn’t empty, and that the Vault service account has the <code>system:auth-delegator</code> cluster role:</p>
+<div class="language-bash highlight" id="system-users-vault-setup-__highlight_73"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span><span class="nb">read</span><span class="w"> </span>-field<span class="o">=</span>kubernetes_host<span class="w"> </span>auth/kubernetes/config
+kubectl<span class="w"> </span>get<span class="w"> </span>clusterrolebinding<span class="w"> </span>-o<span class="w"> </span>wide<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>vault
 </code></pre></div>
 </li>
 </ol></body></html></section><section class="print-page" id="tls" heading-number="9.6.2"><html><head></head><body><h1 aria-level="3" id="tls-transport-layer-security-tls">Transport Layer Security (TLS)<a class="headerlink" href="#tls-transport-layer-security-tls" title="Permanent link">¶</a></h1>
@@ -35542,9 +35577,25 @@ has only two of them:</p>
 </tr>
 </tbody>
 </table>
+<h3 aria-level="5" id="operator-vaultsyncusersserviceaccountname"><code>vault.syncUsers.serviceAccountName</code><a class="headerlink" href="#operator-vaultsyncusersserviceaccountname" title="Permanent link">¶</a></h3>
+<p>The service account in the cluster namespace that the Operator uses for Vault Kubernetes authentication. The Operator requests a short-lived token for this service account with the audience <code>vault</code>. Ensure the Vault role is bound to this service account and has <code>audience=vault</code>. Required when <code>vault.syncUsers.tokenSecret</code> is not set. With <code>crVersion</code> 1.24.0 or later, the Operator doesn’t reconcile the cluster until this field is set. See <a href="#system-users-vault-setup-kubernetes-service-account-authentication">Kubernetes Service Account authentication</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>vault-sync</code></td>
+</tr>
+</tbody>
+</table>
 <h3 aria-level="5" id="operator-vaultsyncuserstokensecret"><code>vault.syncUsers.tokenSecret</code><a class="headerlink" href="#operator-vaultsyncuserstokensecret" title="Permanent link">¶</a></h3>
 <p>The Kubernetes Secret that contains a Vault token for token-based
-authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set and authentication with Kubernetes service account is also enabled, the Operator will use its service account with Vault Kubernetes authentication. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for <code>vault.reinitInterval</code>.</p>
+authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set, the Operator uses Vault Kubernetes authentication with the service account named in <code>vault.syncUsers.serviceAccountName</code>. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for <code>vault.reinitInterval</code>.</p>
 <table>
 <thead>
 <tr>

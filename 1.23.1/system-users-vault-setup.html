@@ -4356,6 +4356,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-operator-doesnt-read-passwords-from-vault-with-kubernetes-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Operator doesn’t read passwords from Vault with Kubernetes authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7396,6 +7424,34 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-operator-doesnt-read-passwords-from-vault-with-kubernetes-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Operator doesn’t read passwords from Vault with Kubernetes authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7994,13 +8050,7 @@ HA Enabled              true
 <li><a href="#authentication-with-vault-token">Authentication with Vault token</a></li>
 </ul>
 <h4 id="kubernetes-service-account-authentication">Kubernetes Service Account authentication<a data-markdown-ignore class="headerlink" href="#kubernetes-service-account-authentication" title="Permanent link">¶</a></h4>
-<p>When the Operator authenticates to Vault using the Kubernetes authentication method, it presents a JWT token issued by the Kubernetes API server.</p>
-<p>Vault must verify that JWT. To do that, Vault needs two things:</p>
-<ol>
-<li>The Kubernetes API server URL, so it can call the TokenReview API.</li>
-<li>The JWT issuer URL, so it can validate the token signature and claims.</li>
-</ol>
-<p>The following steps guide you through the setup.</p>
+<p>With the Kubernetes authentication method, the Operator logs in to Vault with a token of a service account that you create in the cluster namespace. For each login, the Operator requests a short-lived token for this service account with the audience <code>vault</code>. Vault checks the token with the Kubernetes TokenReview API.</p>
 <ol>
 <li>
 <p>Enable the Kubernetes authentication method in Vault:</p>
@@ -8014,32 +8064,39 @@ HA Enabled              true
 </li>
 <li>
 <p>Configure the Kubernetes endpoint in Vault:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/config kubernetes_host=https://</span><span class="nv">$KUBERNETES_SERVICE_HOST</span><span class="s2">:</span><span class="nv">$KUBERNETES_SERVICE_PORT</span><span class="s2">"</span>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'vault write auth/kubernetes/config kubernetes_host=https://$KUBERNETES_SERVICE_HOST:$KUBERNETES_SERVICE_PORT'</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
 <div class="language-text no-copy highlight"><pre><span></span><code>Success! Data written to: auth/kubernetes/config
 </code></pre></div>
 </details>
-</li>
-<li>
-<p>Discover the service account issuer and export it as an environment variable:</p>
-<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ISSUER</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>--raw<span class="w"> </span>/.well-known/openid-configuration<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.issuer'</span><span class="k">)</span><span class="s2">"</span>
+<p>Check the stored address. It must include a host and a port, not <code>https://:</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span><span class="nb">read</span><span class="w"> </span>-field<span class="o">=</span>kubernetes_host<span class="w"> </span>auth/kubernetes/config
 </code></pre></div>
 <details class="example">
-<summary>Sample output for GKE</summary>
-<div class="language-text no-copy highlight"><pre><span></span><code>echo $ISSUER
-https://container.googleapis.com/v1/projects/&lt;project-ID&gt;/locations/&lt;region&gt;/clusters/&lt;kubernetes-cluster-name&gt;
+<summary>Sample output</summary>
+<div class="language-text no-copy highlight"><pre><span></span><code>https://10.96.0.1:443
 </code></pre></div>
 </details>
 </li>
 <li>
-<p>Create a Vault role bound to the Operator Service Account:</p>
+<p>Create a service account for Vault authentication in the cluster namespace. This example names it <code>vault-sync</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>create<span class="w"> </span>serviceaccount<span class="w"> </span>vault-sync<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+</code></pre></div>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight"><pre><span></span><code>serviceaccount/vault-sync created
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Create a Vault role bound to this service account. Set <code>audience</code> to <code>vault</code>, because the Operator requests tokens with this audience:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"vault write auth/kubernetes/role/operator \</span>
-<span class="s2"> bound_service_account_names=percona-server-mongodb-operator \</span>
+<span class="s2"> bound_service_account_names=vault-sync \</span>
 <span class="s2"> bound_service_account_namespaces=</span><span class="nv">$CLUSTER_NAMESPACE</span><span class="s2"> \</span>
 <span class="s2"> policies=operator \</span>
-<span class="s2"> audience="</span><span class="nv">$ISSUER</span><span class="s2">" \</span>
+<span class="s2"> audience=vault \</span>
 <span class="s2"> ttl=1h"</span>
 </code></pre></div>
 <details class="example">
@@ -8048,38 +8105,8 @@ https://container.googleapis.com/v1/projects/&lt;project-ID&gt;/locations/&lt;re
 </code></pre></div>
 </details>
 </li>
-<li>
-<p>Create a RoleBinding resource for your cluster. This grants Vault permission to call the Kubernetes TokenReview API (<code>system:auth-delegator</code>), which is required to validate the Operator service account JWT during login. The default service account name is <code>percona-server-mongodb-operator</code>.</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
-<span class="s">apiVersion: rbac.authorization.k8s.io/v1</span>
-<span class="s">kind: RoleBinding</span>
-<span class="s">metadata:</span>
-<span class="s">    name: role-tokenreview-binding</span>
-<span class="s">    namespace: $CLUSTER_NAMESPACE</span>
-<span class="s">roleRef:</span>
-<span class="s">    apiGroup: rbac.authorization.k8s.io</span>
-<span class="s">    kind: ClusterRole</span>
-<span class="s">    name: system:auth-delegator</span>
-<span class="s">subjects:</span>
-<span class="s">    - kind: ServiceAccount</span>
-<span class="s">      name: percona-server-mongodb-operator</span>
-<span class="s">      namespace: $CLUSTER_NAMESPACE</span>
-<span class="s">EOF</span><span class="w"> </span>
-</code></pre></div>
-</li>
-<li>
-<p>Check that a RoleBinding is created:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>rolebindings<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
-</code></pre></div>
-<details class="example">
-<summary>Sample output</summary>
-<div class="language-text no-copy highlight"><pre><span></span><code>NAME                                              ROLE                                   AGE
-role-tokenreview-binding                          ClusterRole/system:auth-delegator      16s
-service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-operator   4m39s
-</code></pre></div>
-</details>
-</li>
 </ol>
+<p>Vault calls the TokenReview API with the token of its own service account. The Vault Helm chart grants this service account the <code>system:auth-delegator</code> cluster role by default, with the <code>vault-server-binding</code> ClusterRoleBinding. To check it, run <code>kubectl get clusterrolebinding -o wide | grep -i vault</code>. If you installed Vault in another way, grant this role to the Vault service account. Without it, Vault rejects every login with <code>permission denied</code>.</p>
 <h4 id="authentication-with-vault-token">Authentication with Vault token<a data-markdown-ignore class="headerlink" href="#authentication-with-vault-token" title="Permanent link">¶</a></h4>
 <ol>
 <li>
@@ -8143,7 +8170,7 @@ service-account-percona-server-mongodb-operator   Role/percona-server-mongodb-op
 <details class="example">
 <summary>Sample output</summary>
 <div class="language-text no-copy highlight"><pre><span></span><code>=========================== Secret Path ===========================
-secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
+secret/data/psmdb/operator/psmdb/my-cluster-name/users
 ======= Metadata =======
 Key                Value
 ---                -----
@@ -8162,7 +8189,7 @@ version            1
 <details class="example">
 <summary>Sample output</summary>
 <div class="language-text no-copy highlight"><pre><span></span><code>=========================== Secret Path ===========================
-secret/data/psmdb/operator/psmdb/my-cluster-name/users/databaseAdmin
+secret/data/psmdb/operator/psmdb/my-cluster-name/users
 ======= Metadata =======
 Key                Value
 ---                -----
@@ -8170,7 +8197,7 @@ created_time       2026-02-06T11:22:18.96780783Z
 custom_metadata    &lt;nil&gt;
 deletion_time      n/a
 destroyed          false
-version            2
+version            1
 
 ================== Data ==================
 Key                                 Value
@@ -8181,7 +8208,7 @@ MONGODB_CLUSTER_ADMIN_PASSWORD      strongPass
 MONGODB_CLUSTER_ADMIN_USER          clusterAdmin
 MONGODB_CLUSTER_MONITOR_PASSWORD    strongPass
 MONGODB_CLUSTER_MONITOR_USER        clusterMonitor
-MONGODB_DATABASE_ADMIN_PASSWORD     newStrongPass
+MONGODB_DATABASE_ADMIN_PASSWORD     strongPass
 MONGODB_DATABASE_ADMIN_USER         dbAdmin
 MONGODB_USER_ADMIN_PASSWORD         strongPass
 MONGODB_USER_ADMIN_USER             userAdmin
@@ -8200,6 +8227,8 @@ MONGODB_USER_ADMIN_USER             userAdmin
 </code></pre></div>
 <h3 id="reference-vault-configuration-in-the-custom-resource">Reference Vault configuration in the Custom Resource<a data-markdown-ignore class="headerlink" href="#reference-vault-configuration-in-the-custom-resource" title="Permanent link">¶</a></h3>
 <p>Now, configure Vault in the Custom Resource to make the Operator aware of it.</p>
+<ol>
+<li>
 <p>Specify the following information:</p>
 <ul>
 <li><code>endpointURL</code>: Where your Vault server is running.</li>
@@ -8208,14 +8237,15 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <li><code>requestInterval</code> (optional): How often the Operator reads user passwords from Vault. Leave it unset to read Vault on every reconciliation. See <a href="system-users-vault.html#control-how-often-the-operator-contacts-vault">Control how often the Operator contacts Vault</a>.</li>
 <li>
 <p>Specify the Vault-related information for the <code>syncUsers</code> subsection:</p>
-</li>
-<li>
-<p><code>role</code>: The role you have created for the Operator in Vault</p>
-</li>
+<ul>
+<li><code>role</code>: The role you have created for the Operator in Vault</li>
 <li><code>mountPath</code>: The mount path at which you have enabled the secrets engine</li>
 <li><code>keyPath</code>: The path to store user passwords</li>
-<li>
-<p><code>tokenSecret</code>: The Secret object that contains the authentication token. Specify it if you configured <a href="#authentication-with-vault-token">authentication with Vault tokens</a></p>
+<li><code>serviceAccountName</code>: The service account that the Operator uses to log in to Vault. Specify it if you configured <a href="#kubernetes-service-account-authentication">Kubernetes Service Account authentication</a>. The service account must be in the cluster namespace</li>
+<li><code>tokenSecret</code>: The Secret object that contains the authentication token. Specify it if you configured <a href="#authentication-with-vault-token">authentication with Vault tokens</a></li>
+</ul>
+</li>
+</ul>
 </li>
 <li>
 <p>Add the Vault configuration to your Custom Resource.</p>
@@ -8230,6 +8260,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 <span class="w">      </span><span class="nt">role</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">operator</span>
 <span class="w">      </span><span class="nt">mountPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">secret</span>
 <span class="w">      </span><span class="nt">keyPath</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb/operator/psmdb/my-cluster-name/users</span>
+<span class="w">      </span><span class="nt">serviceAccountName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vault-sync</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -8247,7 +8278,7 @@ MONGODB_USER_ADMIN_USER             userAdmin
 </div>
 </div>
 </li>
-</ul>
+</ol>
 <h2 id="authenticate-in-percona-server-for-mongodb-to-verify-password-management">Authenticate in Percona Server for MongoDB to verify password management<a data-markdown-ignore class="headerlink" href="#authenticate-in-percona-server-for-mongodb-to-verify-password-management" title="Permanent link">¶</a></h2>
 <p>To verify that the Operator retrieves passwords from Vault, we’ll do the following:</p>
 <ul>
@@ -8305,6 +8336,7 @@ kubectl<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUST
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
+<p>The prompt shows <code>[direct: mongos] admin&gt;</code> when sharding is on, and the replica set member, for example <code>rs0 [primary] admin&gt;</code>, when sharding is off:</p>
 <div class="language-text no-copy highlight"><pre><span></span><code>.....
 [direct: mongos] admin&gt;
 </code></pre></div>
@@ -8318,11 +8350,70 @@ flags and connect with just <code>mongosh "&lt;connection-string&gt;"</code>.</p
 </code></pre></div>
 </li>
 <li>
-<p>Repeat steps 4-5 and connect to Percona Server for MongoDB with this new password. As a result you should be successfully authenticated.</p>
+<p>Wait a few seconds for the Operator to update the users Secret. Then repeat step 1 to get the updated connection string, which now includes the new password, and repeat steps 4-5 with it. As a result you should be successfully authenticated. The connection string you got before the password change no longer works.</p>
 </li>
 <li>
 <p>When you’re done, delete the client Pod:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w"> </span>percona-client<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+</code></pre></div>
+</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
+<h3 id="the-operator-doesnt-read-passwords-from-vault-with-kubernetes-authentication">The Operator doesn’t read passwords from Vault with Kubernetes authentication<a data-markdown-ignore class="headerlink" href="#the-operator-doesnt-read-passwords-from-vault-with-kubernetes-authentication" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> password changes in Vault don’t reach the cluster. The Operator log shows one of these errors:</p>
+<ul>
+<li><code>spec.vault.syncUsers.serviceAccountName must be set when spec.vault.syncUsers.tokenSecret is empty</code></li>
+<li><code>request token for service account &lt;name&gt;</code></li>
+<li><code>unable to log in with Kubernetes auth</code></li>
+</ul>
+<p>The errors appear only in the Operator log. The cluster status doesn’t show them.</p>
+<p>The Operator stops reconciling the cluster in these cases. The cluster stays in the <code>initializing</code> state until you fix the error:</p>
+<ul>
+<li><code>serviceAccountName</code> isn’t set and the cluster uses <code>crVersion</code> 1.24.0 or later.</li>
+<li><code>serviceAccountName</code> is set, but the service account doesn’t exist in the cluster namespace. This applies to any <code>crVersion</code>.</li>
+</ul>
+<p>With the other causes, the Operator logs the error and keeps reconciling the cluster without Vault. If the users Secret doesn’t exist yet, the Operator creates it with randomly generated passwords.</p>
+<p>If you change the Vault role or Kubernetes settings of a working setup, the error can appear only at the next Vault login. By default, the Operator logs in to Vault every 30 minutes. See <a href="operator.html#vaultreinitinterval"><code>vault.reinitInterval</code></a>.</p>
+<p><strong>Cause:</strong> the Operator can’t log in to Vault with the service account. One of the following applies:</p>
+<ul>
+<li><code>serviceAccountName</code> isn’t set.</li>
+<li>The service account doesn’t exist in the cluster namespace.</li>
+<li>The Operator can’t request a token for the service account, because its Role doesn’t allow <code>create</code> on <code>serviceaccounts/token</code>.</li>
+<li>The Vault role doesn’t accept the token. The error ends with <code>invalid audience (aud) claim</code> if the role’s <code>audience</code> isn’t <code>vault</code>, or with <code>service account name not authorized</code> if the role is bound to another service account or namespace.</li>
+<li>Vault can’t validate the token. The error ends with <code>permission denied</code> if the Vault service account doesn’t have the <code>system:auth-delegator</code> cluster role, or if <code>kubernetes_host</code> in the Vault Kubernetes authentication configuration is wrong.</li>
+</ul>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Find the exact error in the Operator log:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'vault|service account'</span>
+</code></pre></div>
+</li>
+<li>
+<p>Set <code>spec.vault.syncUsers.serviceAccountName</code> in the Custom Resource. See <a href="#reference-vault-configuration-in-the-custom-resource">Reference Vault configuration in the Custom Resource</a>.</p>
+</li>
+<li>
+<p>Check that the service account exists in the cluster namespace:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>serviceaccount<span class="w"> </span>&lt;name&gt;<span class="w"> </span>-n<span class="w"> </span><span class="nv">$CLUSTER_NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>If the error says that the Operator is forbidden to create <code>serviceaccounts/token</code>, apply <code>deploy/rbac.yaml</code> of your Operator version, or <code>deploy/cw-rbac.yaml</code> in cluster-wide mode. If you manage the Operator RBAC yourself, add this rule to the Operator Role or ClusterRole:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">apiGroups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"serviceaccounts/token"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">verbs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"create"</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</li>
+<li>
+<p>Check that the Vault role is bound to this service account and namespace and has <code>audience</code> set to <code>vault</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span><span class="nb">read</span><span class="w"> </span>auth/kubernetes/role/operator
+</code></pre></div>
+<p>If it isn’t, run the command from step 4 of <a href="#kubernetes-service-account-authentication">Kubernetes Service Account authentication</a> again.</p>
+</li>
+<li>
+<p>If the error ends with <code>permission denied</code>, check that the stored Kubernetes address isn’t empty, and that the Vault service account has the <code>system:auth-delegator</code> cluster role:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>vault-0<span class="w"> </span>--<span class="w"> </span>vault<span class="w"> </span><span class="nb">read</span><span class="w"> </span>-field<span class="o">=</span>kubernetes_host<span class="w"> </span>auth/kubernetes/config
+kubectl<span class="w"> </span>get<span class="w"> </span>clusterrolebinding<span class="w"> </span>-o<span class="w"> </span>wide<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>vault
 </code></pre></div>
 </li>
 </ol>
@@ -8331,7 +8422,7 @@ flags and connect with just <code>mongosh "&lt;connection-string&gt;"</code>.</p
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 14:00:56 UTC">November 17, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:43:10 UTC">December 15, 2026</span>
       
         <br>
         Created:

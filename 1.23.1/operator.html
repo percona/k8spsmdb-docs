@@ -6343,6 +6343,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#vaultsyncusersserviceaccountname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vault.syncUsers.serviceAccountName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vaultsyncuserstokensecret" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15193,6 +15204,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#vaultsyncusersserviceaccountname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vault.syncUsers.serviceAccountName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#vaultsyncuserstokensecret" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23019,9 +23041,25 @@ has only two of them:</p>
 </tr>
 </tbody>
 </table>
+<h3 id="vaultsyncusersserviceaccountname"><code>vault.syncUsers.serviceAccountName</code><a data-markdown-ignore class="headerlink" href="#vaultsyncusersserviceaccountname" title="Permanent link">¶</a></h3>
+<p>The service account in the cluster namespace that the Operator uses for Vault Kubernetes authentication. The Operator requests a short-lived token for this service account with the audience <code>vault</code>. Ensure the Vault role is bound to this service account and has <code>audience=vault</code>. Required when <code>vault.syncUsers.tokenSecret</code> is not set. With <code>crVersion</code> 1.24.0 or later, the Operator doesn’t reconcile the cluster until this field is set. See <a href="system-users-vault-setup.html#kubernetes-service-account-authentication">Kubernetes Service Account authentication</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>vault-sync</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="vaultsyncuserstokensecret"><code>vault.syncUsers.tokenSecret</code><a data-markdown-ignore class="headerlink" href="#vaultsyncuserstokensecret" title="Permanent link">¶</a></h3>
 <p>The Kubernetes Secret that contains a Vault token for token-based
-authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set and authentication with Kubernetes service account is also enabled, the Operator will use its service account with Vault Kubernetes authentication. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for <code>vault.reinitInterval</code>.</p>
+authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set, the Operator uses Vault Kubernetes authentication with the service account named in <code>vault.syncUsers.serviceAccountName</code>. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for <code>vault.reinitInterval</code>.</p>
 <table>
 <thead>
 <tr>
@@ -32358,7 +32396,7 @@ Percona Server for MongoDB backups.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:35:56 UTC">December 15, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:43:10 UTC">December 15, 2026</span>
       
         <br>
         Created:

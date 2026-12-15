@@ -7103,7 +7103,7 @@ window.addEventListener('afterprint', (event) => {
 <h3 id="authentication-options-for-vault">Authentication options for Vault<a data-markdown-ignore class="headerlink" href="#authentication-options-for-vault" title="Permanent link">¶</a></h3>
 <p>The Operator can authenticate in Vault in two ways:</p>
 <ul>
-<li><strong>Using Kubernetes service accounts</strong> - The Operator authenticates to Vault using its Service Account JWT. This method is recommended when Vault runs in the same Kubernetes cluster</li>
+<li><strong>Using Kubernetes service accounts</strong> - The Operator authenticates to Vault with a short-lived token of a service account that you create in the cluster namespace and reference in the <code>syncUsers.serviceAccountName</code>. This method is recommended when Vault runs in the same Kubernetes cluster</li>
 <li><strong>Using Vault tokens</strong> - The Operator authenticates to Vault using a pre-created Vault token. This method is used when Vault is deployed outside Kubernetes or in another cluster.</li>
 </ul>
 <h2 id="control-how-often-the-operator-contacts-vault">Control how often the Operator contacts Vault<a data-markdown-ignore class="headerlink" href="#control-how-often-the-operator-contacts-vault" title="Permanent link">¶</a></h2>
@@ -7132,7 +7132,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 5, 2026 10:58:51 UTC">October 5, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:43:10 UTC">December 15, 2026</span>
       
         <br>
         Created:
