@@ -97,7 +97,7 @@ kubectl get psmdb <cluster-name> -n <namespace>
 kubectl logs deploy/<operator-deployment-name> -n <namespace>
 ```
 
-For general checks of the cluster, see [Troubleshooting database cluster issues](troubleshoot-operator.md#troubleshooting-database-cluster-issues).
+For general checks of the cluster, see [Troubleshoot the Operator](troubleshoot-operator.md).
 
 ## See also
 
