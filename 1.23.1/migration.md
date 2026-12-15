@@ -53,9 +53,22 @@ Whichever method you choose, make these checks. Each guide lists the checks spec
 
 - **Version:** on the source, find the MongoDB version and Feature Compatibility Version (FCV):
 
+  **Replica set**
+
+  Run these commands on the primary:
+
   ```javascript
   db.version()
   db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })
+  ```
+
+  **Sharded cluster**
+
+  Run these commands on `mongos`:
+
+  ```javascript
+  db.version()
+  db.getSiblingDB("admin").getCollection("system.version").findOne({ _id: "featureCompatibilityVersion" })
   ```
 
   Use them to pick the target version. Use the same major version for cross-site replication and for backup and restore. Use the same or higher version for migration with PCSM.

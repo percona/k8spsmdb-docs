@@ -11217,9 +11217,22 @@ requirements:</p>
 <ul>
 <li>
 <p><strong>Version:</strong> on the source, find the MongoDB version and Feature Compatibility Version (FCV):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="migration-__tabbed_1_1" name="migration-__tabbed_1" type="radio"><input id="migration-__tabbed_1_2" name="migration-__tabbed_1" type="radio"><div class="tabbed-labels"><label for="migration-__tabbed_1_1">Replica set</label><label for="migration-__tabbed_1_2">Sharded cluster</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Run these commands on the primary:</p>
 <div class="language-javascript highlight" id="migration-__highlight_1"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">version</span><span class="p">()</span>
 <span class="nx">db</span><span class="p">.</span><span class="nx">adminCommand</span><span class="p">({</span><span class="w"> </span><span class="nx">getParameter</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">featureCompatibilityVersion</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">})</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Run these commands on <code>mongos</code>:</p>
+<div class="language-javascript highlight" id="migration-__highlight_2"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">version</span><span class="p">()</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">getSiblingDB</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">).</span><span class="nx">getCollection</span><span class="p">(</span><span class="s2">"system.version"</span><span class="p">).</span><span class="nx">findOne</span><span class="p">({</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="s2">"featureCompatibilityVersion"</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>Use them to pick the target version. Use the same major version for cross-site replication and for backup and restore. Use the same or higher version for migration with PCSM.</p>
 </li>
 <li>
@@ -30661,7 +30674,7 @@ kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </sp
 <ul>
 <li>The Operator 1.24.0 or later runs in the target Kubernetes cluster. It uses PCSM 1.1.0.</li>
 <li>You’ve made the checks listed in the <a href="#migration-before-you-start">Migrate to the Operator</a> section.</li>
-<li>The source runs MongoDB 6.0.17 or later. The target runs the same major version or higher: 6.0 to 6.0, 7.0 or 8.0, 7.0 to 7.0 or 8.0, 8.0 to 8.0 and 8.3 to 8.3. PCSM rejects a downgrade.</li>
+<li>Check the <a href="#clustersync-supported-mongodb-versions">supported MongoDB versions</a> for both clusters. For 6.0 the minimum is 6.0.17 and for 7.0 it’s 7.0.13. PCSM rejects a target with a lower major version than the source.</li>
 <li>The target Feature Compatibility Version (FCV) is the same as the source FCV or higher. PCSM doesn’t check it.</li>
 <li>For MongoDB Atlas, the cluster is M10 or higher. M0 and Flex clusters don’t support the <code>appendOplogNote</code> command that PCSM needs.</li>
 <li>PCSM can connect to the source with a SCRAM user. It can’t use LDAP, Kerberos or AWS IAM credentials.</li>
@@ -30784,12 +30797,15 @@ kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </sp
 <div class="language-bash highlight" id="migration-pcsm-__highlight_9"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>migration-source-secret.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>Keep credentials out of the source connection string. The Operator adds them from this Secret.</p>
-<p>Before you start the migration, check from the target namespace that the source accepts the user. The command starts a temporary Pod with <code>mongosh</code> and reads the password from the Secret. Replace <code>&lt;source-uri&gt;</code> with the connection string of the source without the credentials, and <code>&lt;psmdb-image&gt;</code> with the Percona Server for MongoDB image of your target cluster:</p>
+<p>Before you start the migration, check from the target namespace that the source accepts the user. The command starts a temporary Pod with <code>mongosh</code>, which reads the user name and password from the Secret, prints the result and deletes the Pod. Replace <code>&lt;source-uri&gt;</code> with the connection string of the source without the credentials, and <code>&lt;psmdb-image&gt;</code> with the Percona Server for MongoDB image of your target cluster:</p>
 <div class="language-bash highlight" id="migration-pcsm-__highlight_10"><pre><span></span><code>kubectl<span class="w"> </span>run<span class="w"> </span>pcsm-check<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--rm<span class="w"> </span>-i<span class="w"> </span>--restart<span class="o">=</span>Never<span class="w"> </span>--image<span class="o">=</span>&lt;psmdb-image&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--env<span class="o">=</span><span class="s2">"PCSM_PASSWORD=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-migration-source<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.password}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--command<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongosh "&lt;source-uri&gt;" --username pcsmSource --password "$PCSM_PASSWORD" --quiet --eval "db.adminCommand({ ping: 1 })"'</span>
+<span class="w">  </span>--override-type<span class="o">=</span>strategic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--overrides<span class="o">=</span><span class="s1">'{"spec":{"containers":[{"name":"pcsm-check","env":[</span>
+<span class="s1">    {"name":"PCSM_USER","valueFrom":{"secretKeyRef":{"name":"my-migration-source","key":"username"}}},</span>
+<span class="s1">    {"name":"PCSM_PASSWORD","valueFrom":{"secretKeyRef":{"name":"my-migration-source","key":"password"}}}]}]}}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--command<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'mongosh "&lt;source-uri&gt;" --username "$PCSM_USER" --password "$PCSM_PASSWORD" --quiet --eval "db.adminCommand({ ping: 1 })"'</span>
 </code></pre></div>
-<p><code>ok: 1</code> in the output means that the network path and the user work. A timeout points to the firewall or the IP access list, and an authentication error to the user or the password.</p>
+<p><code>ok: 1</code> in the output means that the network path and the user work. A timeout points to the firewall or the IP access list, and an authentication error to the user or the password. If the check fails, the command exits with a non-zero code. If an earlier run left a <code>pcsm-check</code> Pod behind, delete it before you run the command again.</p>
 <h2 aria-level="4" id="migration-pcsm-4-recreate-users-and-roles-on-the-target">4. Recreate users and roles on the target<a class="headerlink" href="#migration-pcsm-4-recreate-users-and-roles-on-the-target" title="Permanent link">¶</a></h2>
 <p>PCSM doesn’t copy users and roles. Create the roles and users your applications need on the target before the cutover, so applications can connect as soon as you switch them.</p>
 <ul>
@@ -30870,29 +30886,29 @@ my-migration   my-target-cluster   running   running   2        1       my-migra
 <div class="language-bash highlight" id="migration-pcsm-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-migration<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.activeInstance}'</span><span class="k">)</span><span class="w"> </span>--<span class="w"> </span>pcsm<span class="w"> </span>status
 </code></pre></div>
 <p>The initial copy is done when <code>initialSync.completed</code> is <code>true</code>. After that, <code>LAG(S)</code> shows how far the target trails the source. The <code>info</code> field shows the current phase, for example <code>Replicating Changes</code>.</p>
-<p>The state can be one of <code>idle</code>, <code>running</code>, <code>paused</code>, <code>finalizing</code>, <code>finalized</code> and <code>failed</code>. If it’s <code>failed</code>, read the reason:</p>
+<p>The state can be <code>idle</code>, <code>running</code>, <code>paused</code>, <code>finalizing</code>, <code>finalized</code>, or <code>failed</code>. While PCSM drains queued writes, the state is <code>pausing</code>. Replication has stopped when the state reaches <code>paused</code>. If the state is <code>failed</code>, read the reason:</p>
 <div class="language-bash highlight" id="migration-pcsm-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-migration<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.error}'</span>
 </code></pre></div>
-<p>To pause the migration, for example during a load peak on the source, set <code>spec.mode</code> to <code>paused</code>. Set it back to <code>running</code> to resume. While it’s paused, changes collect in the source oplog and <code>LAG(S)</code> grows, so keep pauses shorter than the oplog window. When you resume, PCSM continues from where it stopped, without a new initial copy.</p>
+<p>After the initial clone finishes, set <code>spec.mode</code> to <code>paused</code> to pause replication. Wait till <code>STATE</code> changes to <code>paused</code>. Set it back to <code>running</code> to resume. While it’s paused, changes collect in the source oplog and <code>LAG(S)</code> grows, so keep pauses shorter than the oplog window. When you resume, PCSM continues from where it stopped, without a new initial copy.</p>
 <div class="language-bash highlight" id="migration-pcsm-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-migration<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"mode":"paused"}}'</span>
 </code></pre></div>
 <h2 aria-level="4" id="migration-pcsm-7-cut-over">7. Cut over<a class="headerlink" href="#migration-pcsm-7-cut-over" title="Permanent link">¶</a></h2>
 <ol>
 <li>Confirm that <code>initialSync.completed</code> is <code>true</code> and the lag is low and stable.</li>
 <li>Stop writes to the source. Stop or drain the applications that write to it.</li>
-<li>Wait until <code>LAG(S)</code> reaches <code>0</code> or stops changing.</li>
+<li>With source writes stopped, run <code>pcsm status</code> on the active Pod as in <a href="#migration-pcsm-6-monitor-the-migration">step 6</a>. Check that replication is <code>running</code> and <code>lagTimeSeconds</code> reaches <code>0</code>. If the PCSM log shows <code>Status: get source cluster time</code> errors, restore connectivity and check again. Confirm the last application writes reached the target before you finalize.</li>
 <li>
 <p>Finalize the migration:</p>
 <div class="language-bash highlight" id="migration-pcsm-__highlight_20"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-migration<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--type<span class="o">=</span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec":{"mode":"finalized"}}'</span>
 </code></pre></div>
 </li>
 <li>
-<p>Wait until <code>STATE</code> is <code>finalized</code>. <code>pcsm status</code> then shows <code>finalization.completed: true</code>. PCSM builds the remaining indexes on the target and stops. Finalizing is final: the Operator accepts a change of <code>spec.mode</code> back to <code>running</code>, but <code>STATE</code> stays <code>finalized</code>. After finalizing, PCSM no longer replicates, so you can ignore <code>LAG(S)</code>.</p>
+<p>Wait until <code>STATE</code> is <code>finalized</code>. Check <code>finalization.completed</code> and review <code>finalization.unsuccessfulIndexes</code> in <code>pcsm status</code> on the active Pod. Resolve any index failures before cutover. Changing <code>spec.mode</code> back to <code>running</code> won’t restart replication.</p>
 </li>
-<li>Point your applications at the target cluster. Get the connection string from <a href="#connection-secrets-retrieve-a-connection-string">Connection secrets</a>.</li>
+<li><a href="#migration-pcsm-verify">Verify the migration</a> while application writes are still stopped. Only then point your applications at the target. Get the connection string from <a href="#connection-secrets-retrieve-a-connection-string">Connection secrets</a>.</li>
 </ol>
 <h2 aria-level="4" id="migration-pcsm-verify">Verify<a class="headerlink" href="#migration-pcsm-verify" title="Permanent link">¶</a></h2>
-<p>Compare the source and the target before you decommission the source:</p>
+<p>Compare the source and target before you switch applications over:</p>
 <ol>
 <li>
 <p>On both clusters, list databases and collections, and compare document counts for your largest collections. The target also has the <code>percona_clustersync_mongodb</code> database, where PCSM keeps its state. You remove it when you <a href="#migration-pcsm-clean-up">Clean up</a>. </p>
@@ -30914,8 +30930,9 @@ my-migration   my-target-cluster   running   running   2        1       my-migra
 <h2 aria-level="4" id="migration-pcsm-clean-up">Clean up<a class="headerlink" href="#migration-pcsm-clean-up" title="Permanent link">¶</a></h2>
 <ol>
 <li>
-<p>Delete the ClusterSync resource. This removes the PCSM Deployment and the Secrets the Operator created:</p>
-<div class="language-bash highlight" id="migration-pcsm-__highlight_23"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-migration<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<p>Delete the ClusterSync resource and wait for its PCSM Pods to terminate. Continue only after the command succeeds. If it times out, check which PCSM Pods are still terminating before you remove any data or replication state from the target:</p>
+<div class="language-bash highlight" id="migration-pcsm-__highlight_23"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>psmdb-clustersync<span class="w"> </span>my-migration<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$NAMESPACE</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cascade<span class="o">=</span>foreground<span class="w"> </span>--wait<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--timeout<span class="o">=</span>5m
 </code></pre></div>
 </li>
 <li>
@@ -30938,7 +30955,7 @@ my-migration   my-target-cluster   running   running   2        1       my-migra
 <p>Before the cutover, the source is still your live database, so you can stop at any time:</p>
 <ol>
 <li>Delete the ClusterSync resource and the source credentials Secret, as in <a href="#migration-pcsm-clean-up">Clean up</a>.</li>
-<li>Delete the partial data on the target, including the <code>percona_clustersync_mongodb</code> database, or delete the target cluster.</li>
+<li>Wait for all PCSM Pods for this migration to terminate. Delete the partial data on the target, including the <code>percona_clustersync_mongodb</code> database, or delete the target cluster.</li>
 <li>Drop the <code>pcsmSource</code> user on the source.</li>
 </ol>
 <p>To start again, create a new ClusterSync resource. PCSM starts with a full initial copy.</p>
@@ -30956,7 +30973,7 @@ my-migration   my-target-cluster   running   running   2        1       my-migra
 <li>
 <p>Fix the cause on the source.</p>
 </li>
-<li>Delete the ClusterSync resource. On the target, drop the copied databases and the <code>percona_clustersync_mongodb</code> database. Then create the resource again. PCSM starts a new full copy.</li>
+<li>Delete the ClusterSync resource with the foreground deletion command in <a href="#migration-pcsm-clean-up">Clean up</a>. On the target, remove the partial copy from this migration and the <code>percona_clustersync_mongodb</code> database. Recreate the resource to start a new full copy.</li>
 </ol>
 <h3 aria-level="5" id="migration-pcsm-lag-keeps-growing-but-the-state-is-running">Lag keeps growing but the state is running<a class="headerlink" href="#migration-pcsm-lag-keeps-growing-but-the-state-is-running" title="Permanent link">¶</a></h3>
 <p><strong>Symptom:</strong> <code>STATE</code> stays <code>running</code> and <code>status.error</code> is empty, but <code>LAG(S)</code> keeps growing. The PCSM log shows <code>Retryable error</code> lines with <code>(Unauthorized) not authorized</code>.</p>
@@ -30975,8 +30992,8 @@ my-migration   my-target-cluster   running   running   2        1       my-migra
 </ol>
 <h3 aria-level="5" id="migration-pcsm-the-migration-doesnt-start">The migration doesn’t start<a class="headerlink" href="#migration-pcsm-the-migration-doesnt-start" title="Permanent link">¶</a></h3>
 <p><strong>Symptom:</strong> <code>STATE</code> stays empty or <code>idle</code>, and <code>status.error</code> says <code>backup is in progress on cluster "&lt;cluster-name&gt;" (lease psmdb-&lt;cluster-name&gt;-backup-lock)</code>.</p>
-<p><strong>Cause:</strong> A backup is running on the target, or another ClusterSync resource already uses this target cluster.</p>
-<p><strong>Fix:</strong> Wait for the backup to finish. The migration then starts by itself. If another ClusterSync resource uses the target, delete it.</p>
+<p><strong>Cause:</strong> A backup is running on the target.</p>
+<p><strong>Fix:</strong> Wait for the backup to finish. The migration then starts by itself. If <code>status.error</code> instead reports that another ClusterSync holds the lease, check which migration owns it. Finish or explicitly abandon that migration before starting another one on the same target.</p>
 <h3 aria-level="5" id="migration-pcsm-a-backup-stays-in-the-waiting-state">A backup stays in the waiting state<a class="headerlink" href="#migration-pcsm-a-backup-stays-in-the-waiting-state" title="Permanent link">¶</a></h3>
 <p><strong>Symptom:</strong> A backup on the target has the <code>waiting</code> status, and <code>status.waitingReason</code> is <code>ClusterSync</code>. The Operator log shows <code>Waiting for ClusterSync to release the cluster.</code></p>
 <p><strong>Cause:</strong> A migration to this cluster is running. It holds the cluster until it’s finalized.</p>
