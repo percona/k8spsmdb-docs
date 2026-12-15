@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync-setup.html">
       
       
-        <link rel="prev" href="search-setup.html">
+        <link rel="prev" href="clustersync.html">
       
       
-        <link rel="next" href="backups-move-from-external-db.html">
+        <link rel="next" href="migration-pcsm.html">
       
       
         
@@ -44,7 +44,7 @@
 
     
       
-        <title>Set up and use PCSM for data migration - Percona Operator for MongoDB</title>
+        <title>Tutorial: try PCSM within one Kubernetes cluster - Percona Operator for MongoDB</title>
       
     
     
@@ -118,7 +118,7 @@
                  
                  
                  <meta property="og:type" content="website">
-                 <meta property="og:title" content="Percona Operator for MongoDB - Set up and use PCSM for data migration">
+                 <meta property="og:title" content="Percona Operator for MongoDB - Tutorial: try PCSM within one Kubernetes cluster">
                  
                  
                  
@@ -224,7 +224,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Set up and use PCSM for data migration
+              Tutorial: try PCSM within one Kubernetes cluster
             
           </span>
         </div>
@@ -873,7 +873,7 @@
   
   
     <li class="md-nav__item">
-      <a href="clustersync.html" class="md-nav__link">
+      <a href="migration.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4579,6 +4579,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -4608,6 +4614,26 @@
                 
   
   
+  
+    <li class="md-nav__item">
+      <a href="clustersync.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -4623,7 +4649,7 @@
           
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
   </span>
   
 
@@ -4634,7 +4660,7 @@
         
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
   </span>
   
 
@@ -4908,11 +4934,51 @@
   
   
     <li class="md-nav__item">
+      <a href="migration-pcsm.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with PCSM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-replication.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with cross-site replication
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
       <a href="backups-move-from-external-db.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -7430,7 +7496,7 @@ window.addEventListener('afterprint', (event) => {
     
     
       <li class="md-path__item">
-        <a href="clustersync-setup.html" class="md-path__link">
+        <a href="clustersync.html" class="md-path__link">
           
   <span class="md-ellipsis">
     Data migration
@@ -7465,7 +7531,7 @@ window.addEventListener('afterprint', (event) => {
 
 <h1 id="set-up-and-use-percona-clustersync-for-mongodb">Set up and use Percona ClusterSync for MongoDB<a data-markdown-ignore class="headerlink" href="#set-up-and-use-percona-clustersync-for-mongodb" title="Permanent link">¶</a></h1>
 <p>This tutorial shows how to configure <a href="https://docs.percona.com/percona-clustersync-for-mongodb/">Percona ClusterSync for MongoDB (PCSM) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> with the Operator, start replication from a source MongoDB deployment to an Operator-managed target cluster, and manage the replication lifecycle.</p>
-<p>For concepts, architecture, modes, and limitations, see <a href="clustersync.html">Real-time replication and near-zero downtime migration with PCSM</a>.</p>
+<p>For concepts, architecture, modes, and limitations, see <a href="clustersync.html">Real-time replication and near-zero downtime migration with PCSM</a>. To migrate a production deployment into the Operator, follow <a href="migration-pcsm.html">Migrate with PCSM</a> after this tutorial.</p>
 <h2 id="prerequisites">Prerequisites<a data-markdown-ignore class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
 <p>Before you start, make sure that:</p>
 <ul>
@@ -7882,7 +7948,7 @@ kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </sp
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 15:07:40 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:46:42 UTC">December 15, 2026</span>
       
         <br>
         Created:

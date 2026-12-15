@@ -841,6 +841,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Cross-site replication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unmanaged-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unmanaged mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -856,6 +873,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disaster-recovery-or-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disaster recovery or migration
+      
+    </span>
+  </a>
   
 </li>
       
@@ -998,7 +1026,7 @@
   
   
     <li class="md-nav__item">
-      <a href="clustersync.html" class="md-nav__link">
+      <a href="migration.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4700,6 +4728,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4731,11 +4765,71 @@
   
   
     <li class="md-nav__item">
+      <a href="clustersync.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
       <a href="clustersync-setup.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-pcsm.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with PCSM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-replication.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with cross-site replication
   </span>
   
 
@@ -4755,7 +4849,7 @@
         
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -6962,6 +7056,23 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Cross-site replication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unmanaged-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unmanaged mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -6977,6 +7088,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disaster-recovery-or-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disaster recovery or migration
+      
+    </span>
+  </a>
   
 </li>
       
@@ -7131,7 +7253,7 @@ window.addEventListener('afterprint', (event) => {
 <h2 id="deployment-models-multi-cluster-vs-multi-region">Deployment models: Multi-cluster vs Multi-region<a data-markdown-ignore class="headerlink" href="#deployment-models-multi-cluster-vs-multi-region" title="Permanent link">¶</a></h2>
 <p>At a glance, both models involve running Percona Server for MongoDB nodes across multiple environments. But their goals, scope, and setup differ.</p>
 <ul>
-<li><strong>Multi-cluster</strong> deployments span multiple Kubernetes clusters, typically within the same cloud provider or region. This model is ideal for high availability, staging/production isolation, or cluster migration.</li>
+<li><strong>Multi-cluster</strong> deployments span multiple Kubernetes clusters, typically within the same cloud provider or region. This model is ideal for high availability or staging/production isolation.</li>
 <li><strong>Multi-region</strong> deployments extend MongoDB across geographically distributed data centers or cloud regions. This setup supports disaster recovery, latency optimization, and jurisdictional data control.</li>
 </ul>
 <p>While the underlying mechanics such as replica sets, TLS, and service exposure are similar, multi-region deployments introduce additional complexity around DNS, network reachability, and manual configuration.</p>
@@ -7144,6 +7266,9 @@ window.addEventListener('afterprint', (event) => {
 <li><strong>Replica site</strong>: These are secondary clusters that host MongoDB nodes and replicate data from the Main site. The Operator deploys this site in passive mode and doesn’t control the replica set configuration there. The passive mode is set by the <code>unmanaged: true</code> flag in the Custom Resource.</li>
 </ul>
 <p>This separation ensures consistency and avoids conflicts when managing distributed deployments.</p>
+<h4 id="unmanaged-mode">Unmanaged mode<a data-markdown-ignore class="headerlink" href="#unmanaged-mode" title="Permanent link">¶</a></h4>
+<p>With <code>unmanaged: true</code>, the Operator deploys the <code>mongod</code> Pods, their Services and Secrets, but doesn’t configure the replica set. The Pods join the replica set of the Main site: through <code>replsets.externalNodes</code> when the Operator manages the Main site, or with <code>rs.add()</code> on the primary of a replica set outside the Operator. The Pods need the same internal authentication keyfile as that replica set. They copy its <code>admin</code> database, so the Operator’s system users must exist there with the passwords from the users Secret of the Replica site.</p>
+<p>When you set <code>unmanaged: false</code>, the Operator takes over the replica set configuration. It keeps the host names you set in <code>replsetOverrides</code> and removes every member that isn’t one of its Pods or listed in <code>externalNodes</code>.</p>
 <h3 id="voting-members-across-sites">Voting members across sites<a data-markdown-ignore class="headerlink" href="#voting-members-across-sites" title="Permanent link">¶</a></h3>
 <p>MongoDB needs an <strong>odd number of voting members</strong> in each replica set for reliable primary elections. When you interconnect Main and Replica sites, you typically add remote members through <code>replsets.externalNodes</code> and keep the total voter count odd. Common approaches:</p>
 <ul>
@@ -7151,12 +7276,50 @@ window.addEventListener('afterprint', (event) => {
 <li>Add an <strong>external arbiter</strong> as a voting member (<code>arbiterOnly: true</code>, <code>votes: 1</code>, <code>priority: 0</code>). The arbiter stores no data and cannot become primary, but it participates in elections. This is useful for a Primary-Secondary-Arbiter (PSA) layout distributed across data centers, or for two data-bearing sites plus a third arbiter site.</li>
 </ul>
 <p>For a full example that deploys two data-bearing clusters and an arbiter site, then registers the arbiter on the Main site, see <a href="replication-multi-dc.html">Splitting a replica set across multiple data centers</a>.</p>
+<h2 id="disaster-recovery-or-migration">Disaster recovery or migration<a data-markdown-ignore class="headerlink" href="#disaster-recovery-or-migration" title="Permanent link">¶</a></h2>
+<p>Cross-site replication serves two goals. The mechanism is the same, but the end state differs:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Disaster recovery</th>
+<th>Migration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Keep a standby copy at another site</td>
+<td>Move a deployment into the Operator</td>
+</tr>
+<tr>
+<td>End state</td>
+<td>Both sites stay connected</td>
+<td>Only the target stays. The source is decommissioned</td>
+</tr>
+<tr>
+<td>Kubernetes members</td>
+<td>Stay unmanaged on the Replica site</td>
+<td>Unmanaged only until the handover. Then the Operator manages them</td>
+</tr>
+<tr>
+<td>Last step</td>
+<td>None. The sites keep replicating</td>
+<td>Move the primary, remove the source members and hand the replica set to the Operator</td>
+</tr>
+<tr>
+<td>Guide</td>
+<td><a href="replication-plan-deployment.html">Plan your deployment</a></td>
+<td><a href="migration-replication.html">Migrate with cross-site replication</a></td>
+</tr>
+</tbody>
+</table>
+<p>This section covers disaster recovery and other long-lived multi-site setups. To compare all ways to move into the Operator, see <a href="migration.html">Migrate to the Operator</a>.</p>
 <h2 id="why-to-use-multi-cluster-or-multi-region">Why to use multi-cluster or multi-region?<a data-markdown-ignore class="headerlink" href="#why-to-use-multi-cluster-or-multi-region" title="Permanent link">¶</a></h2>
 <p>Choosing the right topology depends on your goals. Here are common use cases that you can achieve with these models:</p>
 <ul>
 <li>High availability - Spread MongoDB nodes across clusters to avoid single points of failure. If one cluster goes down, others remain operational.</li>
 <li>Staging vs Production Isolation - Run isolated environments with shared data topology. Test changes safely without impacting production.</li>
-<li>Cluster migration - Move workloads between clusters or cloud providers with minimal downtime.</li>
 <li>Disaster recovery - Replicate data across regions to survive outages. Even if an entire data center fails, your application stays online.</li>
 <li>Geo-distributed applications - Serve users from the nearest region to reduce latency and improve experience.</li>
 <li>Compliance isolation - Keep data within specific jurisdictions to meet regulatory requirements.</li>
@@ -7213,7 +7376,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 4, 2026 15:03:52 UTC">September 4, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:46:42 UTC">December 15, 2026</span>
       
         <br>
         Created:

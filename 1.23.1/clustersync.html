@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://docs.percona.com/percona-operator-for-mongodb/latest/clustersync.html">
       
       
-        <link rel="prev" href="search-overview.html">
+        <link rel="prev" href="search-setup.html">
       
       
-        <link rel="next" href="expose.html">
+        <link rel="next" href="clustersync-setup.html">
       
       
         
@@ -44,7 +44,7 @@
 
     
       
-        <title>Data migration - Percona Operator for MongoDB</title>
+        <title>About Percona ClusterSync for MongoDB - Percona Operator for MongoDB</title>
       
     
     
@@ -118,7 +118,7 @@
                  
                  
                  <meta property="og:type" content="website">
-                 <meta property="og:title" content="Percona Operator for MongoDB - Data migration">
+                 <meta property="og:title" content="Percona Operator for MongoDB - About Percona ClusterSync for MongoDB">
                  
                  
                  
@@ -224,7 +224,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Data migration
+              About Percona ClusterSync for MongoDB
             
           </span>
         </div>
@@ -670,8 +670,6 @@
       
   
   
-    
-  
   
     
     
@@ -698,7 +696,7 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_4" checked="">
@@ -722,7 +720,7 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             Features
@@ -873,29 +871,9 @@
                 
   
   
-    
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  <span class="md-ellipsis">
-    Data migration
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="clustersync.html" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="migration.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -904,186 +882,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#how-it-works-with-the-operator" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How it works with the Operator
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#architecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Architecture
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tls-connections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TLS connections
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#high-availability" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        High availability
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="High availability">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#change-the-lease-duration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Change the lease duration
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#supported-mongodb-deployments" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported MongoDB deployments
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#supported-mongodb-versions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported MongoDB versions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#replication-modes-and-states" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Replication modes and states
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sharding-support" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sharding support
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#backup-and-restore-management" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Backup and restore management
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#implementation-specifics" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Implementation specifics
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#next-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Next steps
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        See also
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -2427,6 +2225,8 @@
       
   
   
+    
+  
   
     
     
@@ -2453,10 +2253,10 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9">
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9" checked="">
         
           <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
@@ -2469,7 +2269,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             User guides
@@ -4769,6 +4569,8 @@
                 
   
   
+    
+  
   
     
     
@@ -4777,12 +4579,18 @@
       
         
       
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+        
       
         
-        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_8">
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_8" checked="">
         
           <label class="md-nav__link" for="__nav_9_8" id="__nav_9_8_label" tabindex="0">
             
@@ -4795,12 +4603,249 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_9_8">
             <span class="md-nav__icon md-icon"></span>
             Data migration
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="clustersync.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works-with-the-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works with the Operator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-pcsm-connects-to-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How PCSM connects to the source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS connections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#high-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        High availability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="High availability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-the-lease-duration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the lease duration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-mongodb-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported MongoDB deployments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-mongodb-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supported MongoDB versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replication-modes-and-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replication modes and states
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sharding-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharding support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backup-and-restore-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backup and restore management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-specifics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation specifics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
             
               
                 
@@ -4812,7 +4857,47 @@
         
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-pcsm.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with PCSM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-replication.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with cross-site replication
   </span>
   
 
@@ -4832,7 +4917,7 @@
         
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -7038,6 +7123,23 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-pcsm-connects-to-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How PCSM connects to the source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7245,11 +7347,37 @@ window.addEventListener('afterprint', (event) => {
   
     
     
+      
+  
+  
+    
+    
       <li class="md-path__item">
-        <a href="ha-topology.html" class="md-path__link">
+        <a href="sharding.html" class="md-path__link">
           
   <span class="md-ellipsis">
-    Features
+    User guides
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="clustersync.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Data migration
   </span>
 
         </a>
@@ -7292,25 +7420,22 @@ window.addEventListener('afterprint', (event) => {
 <p>You can replicate the full data set or exclude specific namespaces. In either case, PCSM creates the required indexes on the target.</p>
 <p>For more information on PCSM, refer to <a href="https://docs.percona.com/percona-clustersync-for-mongodb/index.html#features">PCSM documentation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <h2 id="how-it-works-with-the-operator">How it works with the Operator<a data-markdown-ignore class="headerlink" href="#how-it-works-with-the-operator" title="Permanent link">¶</a></h2>
-<p>The Operator deploys and manages PCSM through a dedicated <strong><code>PerconaServerMongoDBClusterSync</code></strong> Custom Resource (<code>psmdb-clustersync</code>). PCSM runs as a separate Deployment in the same namespace as the target cluster. The Operator uses PCSM API to control the replication flow.</p>
-<p>You configure authentication for PCSM in the source cluster and
-provide the user credentials within the Kubernetes Secret and
-the cluster endpoint. Then define the source and target clusters
-and the replication mode in the <code>PerconaServerMongoDBClusterSync</code> custom
-resource. After you apply the configuration, the Operator does
-the following:</p>
+<p>You describe the replication in a <code>PerconaServerMongoDBClusterSync</code> Custom Resource. The Operator deploys and manages it. PCSM runs as a separate Deployment in the namespace of the target cluster, and the Operator controls it through the PCSM API.</p>
+<p>You do three things:</p>
+<ol>
+<li>On the source cluster, create a user for PCSM.</li>
+<li>In the target namespace, create a Secret with this user’s name and password.</li>
+<li>Create the <code>PerconaServerMongoDBClusterSync</code> Custom Resource. In it, name the target cluster, set the source address and the Secret from step 2, and choose the replication mode.</li>
+</ol>
+<p>When you apply the Custom Resource, the Operator:</p>
 <ul>
-<li>Deploys the PCSM Deployment</li>
-<li>Provisions a sync user on the target cluster</li>
-<li>Constructs MongoDB connection URIs to both source and target
-clusters.</li>
-<li>Starts the replication: first it does the initial sync and
-then replicates the changes from source to target in real time</li>
-<li>Monitors the replication mode changes and pauses, resumes or
-finalizes the replication depending on your settings</li>
-<li>Surfaces replication state and lag on the
-<code>PerconaServerMongoDBClusterSync</code> Custom Resource</li>
-<li>Coordinates backup and restore operations on the target cluster so they do not interfere with active replication</li>
+<li>Deploys PCSM.</li>
+<li>Creates a sync user on the target cluster.</li>
+<li>Builds the connection strings to the source and target clusters and passes them to PCSM. See <a href="#how-pcsm-connects-to-the-source">How PCSM connects to the source</a>.</li>
+<li>Starts the replication. PCSM first makes the initial data clone, then replicates changes from the source in real time.</li>
+<li>Pauses, resumes or finalizes the replication when you change the mode in the Custom Resource.</li>
+<li>Reports the replication state and lag in the status of the Custom Resource.</li>
+<li>Coordinates backups and restores on the target cluster so they don’t interfere with the replication. See <a href="#backup-and-restore-management">Backup and restore management</a>.</li>
 </ul>
 <p>You can monitor the replication progress. When the replication
 lag is acceptable for cutover, finalize the replication. Then
@@ -7330,11 +7455,18 @@ reconfigure client applications to point to the target cluster.</p>
 <p><strong>PCSM Deployment</strong> – One or more PCSM Pods managed by the Operator. After the initial clone, PCSM saves checkpoints, and the Operator resumes replication from the last checkpoint after a recoverable failure. The initial clone can’t resume: if it’s interrupted, start a new sync. See <a href="clustersync-setup.html#troubleshooting">Troubleshooting</a>.</p>
 </li>
 </ul>
+<h3 id="how-pcsm-connects-to-the-source">How PCSM connects to the source<a data-markdown-ignore class="headerlink" href="#how-pcsm-connects-to-the-source" title="Permanent link">¶</a></h3>
+<p>The Operator runs PCSM as the <code>&lt;clustersync-name&gt;-pcsm</code> Deployment in the namespace of the target cluster. It builds the source connection string from <code>spec.source.uri</code> and the user name and password in the Secret you name in <code>spec.source.credentialsSecret</code>. It passes the result to PCSM through the <code>&lt;clustersync-name&gt;-pcsm-secret</code> Secret. Options in the connection string, such as <code>replicaSet</code>, <code>tls</code> or <code>authSource</code>, reach PCSM unchanged. For the target, the Operator creates a sync user and connects PCSM to it for you.</p>
+<p>PCSM opens every connection from its Pod: to the source and to the target. What you provide:</p>
+<ul>
+<li>A user on the source with the roles PCSM needs.</li>
+<li>A network path from the Kubernetes nodes to the source, allowed by every firewall or access list on the way.</li>
+</ul>
 <h2 id="tls-connections">TLS connections<a data-markdown-ignore class="headerlink" href="#tls-connections" title="Permanent link">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
 </div>
-<p><strong>To the target cluster.</strong> If the target cluster has TLS turned on and its <code>crVersion</code> is 1.24.0 or later, PCSM connects to it over TLS. You don’t need to configure anything:</p>
+<p><strong>To the target cluster.</strong> If the target cluster has TLS turned on and its <code>spec.crVersion</code> in the Custom Resource is set to 1.24.0 or later, PCSM connects to it over TLS. You don’t need to configure anything:</p>
 <ul>
 <li>The Operator mounts the target cluster’s TLS Secret, set in <a href="operator.html#secretsssl"><code>secrets.ssl</code></a>, into the PCSM Pods.</li>
 <li>PCSM presents the certificate from this Secret and checks the target cluster’s certificate against the Secret’s <code>ca.crt</code>.</li>
@@ -7419,6 +7551,7 @@ reconfigure client applications to point to the target cluster.</p>
 <p><a class="md-button" href="clustersync-setup.html">Set up and use PCSM</a></p>
 <h2 id="see-also">See also<a data-markdown-ignore class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
 <ul>
+<li><a href="migration-pcsm.html">Migrate with PCSM</a> to move a production deployment into the Operator with PCSM</li>
 <li><a href="clustersync-upgrade.html">Upgrade PCSM from 0.9.0</a> if your ClusterSync was created with an Operator version earlier than 1.24.0</li>
 </ul>
 <hr>
@@ -7426,7 +7559,7 @@ reconfigure client applications to point to the target cluster.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 15:31:15 UTC">December 4, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:46:42 UTC">December 15, 2026</span>
       
         <br>
         Created:

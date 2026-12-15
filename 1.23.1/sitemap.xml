@@ -389,6 +389,18 @@
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
+         <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/migration-pcsm.html</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/migration-replication.html</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/migration.html</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
          <loc>https://docs.percona.com/percona-operator-for-mongodb/latest/minikube.html</loc>
          <lastmod>2026-12-15</lastmod>
     </url>

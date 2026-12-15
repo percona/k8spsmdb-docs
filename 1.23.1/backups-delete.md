@@ -79,4 +79,4 @@ To find and remove these legacy backups:
 ## See also
 
 - [Disaster recovery and multi-site](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/replication.md)
-- [Data migration](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md)
+- [Migrate to the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/migration.md)

@@ -17,17 +17,23 @@ For more information on PCSM, refer to [PCSM documentation](https://docs.percona
 
 ## How it works with the Operator
 
-The Operator deploys and manages PCSM through a dedicated **`PerconaServerMongoDBClusterSync`** Custom Resource (`psmdb-clustersync`). PCSM runs as a separate Deployment in the same namespace as the target cluster. The Operator uses PCSM API to control the replication flow.
+You describe the replication in a `PerconaServerMongoDBClusterSync` Custom Resource. The Operator deploys and manages it. PCSM runs as a separate Deployment in the namespace of the target cluster, and the Operator controls it through the PCSM API.
 
-You configure authentication for PCSM in the source cluster and provide the user credentials within the Kubernetes Secret and the cluster endpoint. Then define the source and target clusters and the replication mode in the `PerconaServerMongoDBClusterSync` custom resource. After you apply the configuration, the Operator does the following:
+You do three things:
 
-- Deploys the PCSM Deployment
-- Provisions a sync user on the target cluster
-- Constructs MongoDB connection URIs to both source and target clusters.
-- Starts the replication: first it does the initial sync and then replicates the changes from source to target in real time
-- Monitors the replication mode changes and pauses, resumes or finalizes the replication depending on your settings
-- Surfaces replication state and lag on the `PerconaServerMongoDBClusterSync` Custom Resource
-- Coordinates backup and restore operations on the target cluster so they do not interfere with active replication
+1. On the source cluster, create a user for PCSM.
+1. In the target namespace, create a Secret with this user’s name and password.
+1. Create the `PerconaServerMongoDBClusterSync` Custom Resource. In it, name the target cluster, set the source address and the Secret from step 2, and choose the replication mode.
+
+When you apply the Custom Resource, the Operator:
+
+- Deploys PCSM.
+- Creates a sync user on the target cluster.
+- Builds the connection strings to the source and target clusters and passes them to PCSM. See [How PCSM connects to the source](#how-pcsm-connects-to-the-source).
+- Starts the replication. PCSM first makes the initial data clone, then replicates changes from the source in real time.
+- Pauses, resumes or finalizes the replication when you change the mode in the Custom Resource.
+- Reports the replication state and lag in the status of the Custom Resource.
+- Coordinates backups and restores on the target cluster so they don’t interfere with the replication. See [Backup and restore management](#backup-and-restore-management).
 
 You can monitor the replication progress. When the replication lag is acceptable for cutover, finalize the replication. Then reconfigure client applications to point to the target cluster.
 
@@ -43,11 +49,20 @@ Components of this architecture are:
 - **Target cluster** – The cluster you replicate data to. It is managed by the Operator. The Operator creates the sync user and constructs the connection string automatically based on the cluster topology.
 - **PCSM Deployment** – One or more PCSM Pods managed by the Operator. After the initial clone, PCSM saves checkpoints, and the Operator resumes replication from the last checkpoint after a recoverable failure. The initial clone can’t resume: if it’s interrupted, start a new sync. See [Troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-setup.md#troubleshooting).
 
+### How PCSM connects to the source
+
+The Operator runs PCSM as the `<clustersync-name>-pcsm` Deployment in the namespace of the target cluster. It builds the source connection string from `spec.source.uri` and the user name and password in the Secret you name in `spec.source.credentialsSecret`. It passes the result to PCSM through the `<clustersync-name>-pcsm-secret` Secret. Options in the connection string, such as `replicaSet`, `tls` or `authSource`, reach PCSM unchanged. For the target, the Operator creates a sync user and connects PCSM to it for you.
+
+PCSM opens every connection from its Pod: to the source and to the target. What you provide:
+
+- A user on the source with the roles PCSM needs.
+- A network path from the Kubernetes nodes to the source, allowed by every firewall or access list on the way.
+
 ## TLS connections
 
 Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
 
-**To the target cluster.** If the target cluster has TLS turned on and its `crVersion` is 1.24.0 or later, PCSM connects to it over TLS. You don’t need to configure anything:
+**To the target cluster.** If the target cluster has TLS turned on and its `spec.crVersion` in the Custom Resource is set to 1.24.0 or later, PCSM connects to it over TLS. You don’t need to configure anything:
 
 - The Operator mounts the target cluster’s TLS Secret, set in [`secrets.ssl`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#secretsssl), into the PCSM Pods.
 - PCSM presents the certificate from this Secret and checks the target cluster’s certificate against the Secret’s `ca.crt`.
@@ -161,4 +176,5 @@ Notable constraints:
 
 ## See also
 
+- [Migrate with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/migration-pcsm.md) to move a production deployment into the Operator with PCSM
 - [Upgrade PCSM from 0.9.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync-upgrade.md) if your ClusterSync was created with an Operator version earlier than 1.24.0

@@ -70,4 +70,4 @@ Practise a restore before you need one. Restores are the only proof that backups
 
 ## See also
 
-Bringing data in from outside Kubernetes? See [Move an external database to Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups-move-from-external-db.md).
+Bringing data in from outside Kubernetes? See [Migrate to the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/migration.md).

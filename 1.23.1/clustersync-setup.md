@@ -4,7 +4,7 @@
 
 This tutorial shows how to configure [Percona ClusterSync for MongoDB (PCSM)](https://docs.percona.com/percona-clustersync-for-mongodb/) with the Operator, start replication from a source MongoDB deployment to an Operator-managed target cluster, and manage the replication lifecycle.
 
-For concepts, architecture, modes, and limitations, see [Real-time replication and near-zero downtime migration with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md).
+For concepts, architecture, modes, and limitations, see [Real-time replication and near-zero downtime migration with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/clustersync.md). To migrate a production deployment into the Operator, follow [Migrate with PCSM](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/migration-pcsm.md) after this tutorial.
 
 ## Prerequisites
 

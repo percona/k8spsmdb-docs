@@ -1014,7 +1014,7 @@
   
   
     <li class="md-nav__item">
-      <a href="clustersync.html" class="md-nav__link">
+      <a href="migration.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4716,6 +4716,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4747,11 +4753,71 @@
   
   
     <li class="md-nav__item">
+      <a href="clustersync.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
       <a href="clustersync-setup.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-pcsm.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with PCSM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-replication.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with cross-site replication
   </span>
   
 
@@ -4771,7 +4837,7 @@
         
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -7293,6 +7359,7 @@ window.addEventListener('afterprint', (event) => {
 <li>On a <a href="backups-restore.html#with-different-replica-set-names">new cluster with different replica set names</a></li>
 <li>A <a href="backups-restore-new-name.html">collection under a different name</a> (logical backups, replica set only)</li>
 <li>Selected namespaces from a full logical backup (<a href="backups-restore.html#selective-restore">selective restore</a>)</li>
+<li>A backup that PBM made on a MongoDB deployment outside Kubernetes, to <a href="backups-move-from-external-db.html">migrate it to the Operator</a></li>
 </ul>
 <p>Use <code>backupName</code> when the Backup object still exists in the cluster. Use <code>backupSource</code> when it does not — for example, when you restore to a new cluster.</p>
 <p><a class="md-button" href="backups-restore.html">Restore from a backup</a></p>
@@ -7325,7 +7392,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 09:26:20 UTC">December 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:46:42 UTC">December 15, 2026</span>
       
         <br>
         Created:

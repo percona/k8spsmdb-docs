@@ -4,7 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Percona Operator for MongoDB deploys and manages Percona Server for MongoDB replica sets and sharded clusters on Kubernetes, with backups, scaling, upgrades and monitoring.">
+        <meta name="description" content="This page helps you plan a deployment where the Main and Replica sites stay connected, for example for disaster recovery. To move an existing deployment into the Operator for good, see Migrate with cross-site replication.">
       
       
         <meta name="author" content="Percona LLC">
@@ -873,7 +873,7 @@
   
   
     <li class="md-nav__item">
-      <a href="clustersync.html" class="md-nav__link">
+      <a href="migration.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4691,6 +4691,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -4722,11 +4728,71 @@
   
   
     <li class="md-nav__item">
+      <a href="clustersync.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
       <a href="clustersync-setup.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-pcsm.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with PCSM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-replication.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with cross-site replication
   </span>
   
 
@@ -4746,7 +4812,7 @@
         
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -7132,6 +7198,7 @@ window.addEventListener('afterprint', (event) => {
 
 
 <h1 id="plan-your-multi-cluster-or-multi-region-deployment">Plan your multi-cluster or multi-region deployment<a data-markdown-ignore class="headerlink" href="#plan-your-multi-cluster-or-multi-region-deployment" title="Permanent link">¶</a></h1>
+<p>This page helps you plan a deployment where the Main and Replica sites stay connected, for example for disaster recovery. To move an existing deployment into the Operator for good, see <a href="migration-replication.html">Migrate with cross-site replication</a>.</p>
 <h2 id="requirements">Requirements<a data-markdown-ignore class="headerlink" href="#requirements" title="Permanent link">¶</a></h2>
 <p>Regardless of topology, successful deployments share several technical requirements:</p>
 <ul>
@@ -7187,7 +7254,7 @@ control.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="February 25, 2026 16:29:14 UTC">February 25, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:46:42 UTC">December 15, 2026</span>
       
         <br>
         Created:

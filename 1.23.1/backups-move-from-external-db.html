@@ -4,11 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="The Operator can restore a backup not only on the Kubernetes cluster where it was made, but
-on any Kubernetes-based environment running the Operator. Both sides use
-Percona Backup for MongoDB (PBM)  ,
-so a backup taken on an external MongoDB cluster can be restored into Kubernetes - which
-makes it a way to move that cluster in.">
+        <meta name="description" content="Move a MongoDB deployment into a cluster managed by the Operator by taking a backup of the source and restoring it into the target. This method needs no network path between the sites. Restore into the same MongoDB major version as the source. To compare methods and check your source first, see Migrate to the Operator.">
       
       
         <meta name="author" content="Percona LLC">
@@ -17,7 +13,7 @@ makes it a way to move that cluster in.">
         <link rel="canonical" href="https://docs.percona.com/percona-operator-for-mongodb/latest/backups-move-from-external-db.html">
       
       
-        <link rel="prev" href="clustersync-setup.html">
+        <link rel="prev" href="migration-replication.html">
       
       
         <link rel="next" href="options.html">
@@ -48,7 +44,7 @@ makes it a way to move that cluster in.">
 
     
       
-        <title>Use backups to move an external database to Kubernetes - Percona Operator for MongoDB</title>
+        <title>Migrate with backup and restore - Percona Operator for MongoDB</title>
       
     
     
@@ -122,7 +118,7 @@ makes it a way to move that cluster in.">
                  
                  
                  <meta property="og:type" content="website">
-                 <meta property="og:title" content="Percona Operator for MongoDB - Use backups to move an external database to Kubernetes">
+                 <meta property="og:title" content="Percona Operator for MongoDB - Migrate with backup and restore">
                  
                  
                  
@@ -162,7 +158,7 @@ makes it a way to move that cluster in.">
     <div data-md-component="skip">
       
         
-        <a href="#use-backups-to-move-an-external-database-to-kubernetes" class="md-skip">
+        <a href="#migrate-with-backup-and-restore" class="md-skip">
           Skip to content
         </a>
       
@@ -228,7 +224,7 @@ makes it a way to move that cluster in.">
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Use backups to move an external database to Kubernetes
+              Migrate with backup and restore
             
           </span>
         </div>
@@ -877,7 +873,7 @@ makes it a way to move that cluster in.">
   
   
     <li class="md-nav__item">
-      <a href="clustersync.html" class="md-nav__link">
+      <a href="migration.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
@@ -4583,6 +4579,12 @@ makes it a way to move that cluster in.">
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -4614,11 +4616,71 @@ makes it a way to move that cluster in.">
   
   
     <li class="md-nav__item">
+      <a href="clustersync.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About Percona ClusterSync for MongoDB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
       <a href="clustersync-setup.html" class="md-nav__link">
         
   
   <span class="md-ellipsis">
-    Set up and use PCSM for data migration
+    Tutorial: try PCSM within one Kubernetes cluster
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-pcsm.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with PCSM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="migration-replication.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Migrate with cross-site replication
   </span>
   
 
@@ -4647,7 +4709,7 @@ makes it a way to move that cluster in.">
           
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -4658,7 +4720,7 @@ makes it a way to move that cluster in.">
         
   
   <span class="md-ellipsis">
-    Use backups to move an external database to Kubernetes
+    Migrate with backup and restore
   </span>
   
 
@@ -4680,68 +4742,229 @@ makes it a way to move that cluster in.">
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#before-you-begin" class="md-nav__link">
+  <a href="#migrate-with-percona-backup-for-mongodb" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Before you begin
+        Migrate with Percona Backup for MongoDB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migrate with Percona Backup for MongoDB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#1-configure-backup-storage-on-the-source-cluster" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-the-operators-system-users-on-the-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Configure backup storage on the source cluster
+        1. Create the Operator’s system users on the source
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#2-start-pbm-agent" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#2-configure-storage-and-point-in-time-recovery-on-the-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Start pbm-agent
+        2. Configure storage and point-in-time recovery on the source
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#3-take-a-backup-on-the-source-cluster" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#3-take-a-base-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Take a backup on the source cluster
+        3. Take a base backup
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#4-restore-into-the-kubernetes-cluster" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#4-stop-writes-and-pick-the-restore-time" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Restore into the Kubernetes cluster
+        4. Stop writes and pick the restore time
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#verify-the-migration" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#5-restore-into-the-target-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verify the migration
+        5. Restore into the target cluster
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-finish-the-cutover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Finish the cutover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-cluster-is-in-the-error-state-after-the-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cluster is in the error state after the restore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-physical-restore-fails-with-a-wiredtiger-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A physical restore fails with a WiredTiger error
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migrate-with-mongodump-and-mongorestore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrate with mongodump and mongorestore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migrate with mongodump and mongorestore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-start_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-stop-writes-and-dump-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Stop writes and dump the source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-restore-the-data-into-the-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Restore the data into the target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-restore-or-recreate-users-and-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Restore or recreate users and roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-cut-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cut over
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6942,68 +7165,229 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#before-you-begin" class="md-nav__link">
+  <a href="#migrate-with-percona-backup-for-mongodb" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Before you begin
+        Migrate with Percona Backup for MongoDB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migrate with Percona Backup for MongoDB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#1-configure-backup-storage-on-the-source-cluster" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-the-operators-system-users-on-the-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Configure backup storage on the source cluster
+        1. Create the Operator’s system users on the source
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#2-start-pbm-agent" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#2-configure-storage-and-point-in-time-recovery-on-the-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Start pbm-agent
+        2. Configure storage and point-in-time recovery on the source
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#3-take-a-backup-on-the-source-cluster" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#3-take-a-base-backup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Take a backup on the source cluster
+        3. Take a base backup
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#4-restore-into-the-kubernetes-cluster" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#4-stop-writes-and-pick-the-restore-time" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Restore into the Kubernetes cluster
+        4. Stop writes and pick the restore time
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#verify-the-migration" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#5-restore-into-the-target-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verify the migration
+        5. Restore into the target cluster
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-finish-the-cutover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Finish the cutover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-cluster-is-in-the-error-state-after-the-restore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cluster is in the error state after the restore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-physical-restore-fails-with-a-wiredtiger-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A physical restore fails with a WiredTiger error
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migrate-with-mongodump-and-mongorestore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrate with mongodump and mongorestore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Migrate with mongodump and mongorestore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before-you-start_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-stop-writes-and-dump-the-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Stop writes and dump the source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-restore-the-data-into-the-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Restore the data into the target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-restore-or-recreate-users-and-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Restore or recreate users and roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-cut-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cut over
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7112,7 +7496,7 @@ window.addEventListener('afterprint', (event) => {
     
     
       <li class="md-path__item">
-        <a href="clustersync-setup.html" class="md-path__link">
+        <a href="clustersync.html" class="md-path__link">
           
   <span class="md-ellipsis">
     Data migration
@@ -7145,123 +7529,340 @@ window.addEventListener('afterprint', (event) => {
   
 
 
-<h1 id="use-backups-to-move-an-external-database-to-kubernetes">Use backups to move an external database to Kubernetes<a data-markdown-ignore class="headerlink" href="#use-backups-to-move-an-external-database-to-kubernetes" title="Permanent link">¶</a></h1>
-<p>The Operator can restore a backup not only on the Kubernetes cluster where it was made, but
-on any Kubernetes-based environment running the Operator. Both sides use
-<a href="https://github.com/percona/percona-backup-mongodb">Percona Backup for MongoDB (PBM)  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>,
-so a backup taken on an external MongoDB cluster can be restored into Kubernetes - which
-makes it a way to <em>move</em> that cluster in.</p>
-<p>This path requires downtime for the cutover, because the destination is restored from a
-backup taken at a point in time.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>There are other ways to migrate. For near-zero downtime, use
-<a href="clustersync.html">Percona ClusterSync for MongoDB</a>, which replicates changes continuously
-instead of restoring a snapshot. A migration based on regular MongoDB replication is
-described in <a href="https://www.percona.com/blog/migrating-mongodb-to-kubernetes">this blog post  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
-</div>
-<p>The backup must live on storage both clusters can reach, so use remote storage - Amazon S3
-or S3-compatible, Google Cloud Storage, or Azure Blob Storage. A backup written to local
-disk on the source cluster is not reachable from the destination.</p>
-<h2 id="before-you-begin">Before you begin<a data-markdown-ignore class="headerlink" href="#before-you-begin" title="Permanent link">¶</a></h2>
+<h1 id="migrate-with-backup-and-restore">Migrate with backup and restore<a data-markdown-ignore class="headerlink" href="#migrate-with-backup-and-restore" title="Permanent link">¶</a></h1>
+<p>Move a MongoDB deployment into a cluster managed by the Operator by taking a backup of the source and restoring it into the target. This method needs no network path between the sites. Restore into the same MongoDB major version as the source. To compare methods and check your source first, see <a href="migration.html">Migrate to the Operator</a>.</p>
+<p>Choose the tool that fits your source:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use it for</th>
+<th>Downtime</th>
+<th>What it moves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#migrate-with-percona-backup-for-mongodb">Percona Backup for MongoDB (PBM)</a></td>
+<td>Self-hosted MongoDB Community, MongoDB Enterprise Advanced and Percona Server for MongoDB, where you can install PBM on the source. Physical and incremental backups need Percona Server for MongoDB</td>
+<td>With point-in-time recovery, from the cutover until the restore finishes</td>
+<td>Data, indexes, users and roles</td>
+</tr>
+<tr>
+<td><a href="#migrate-with-mongodump-and-mongorestore"><code>mongodump</code> and <code>mongorestore</code></a></td>
+<td>MongoDB Atlas, and any source where you can’t install PBM</td>
+<td>From the dump until the restore finishes</td>
+<td>Data and indexes. Users and roles from a self-hosted source in a separate step. From MongoDB Atlas, you recreate users</td>
+</tr>
+</tbody>
+</table>
+<p>For near-zero downtime, use <a href="migration-pcsm.html">Percona ClusterSync for MongoDB</a> instead.</p>
+<h2 id="migrate-with-percona-backup-for-mongodb">Migrate with Percona Backup for MongoDB<a data-markdown-ignore class="headerlink" href="#migrate-with-percona-backup-for-mongodb" title="Permanent link">¶</a></h2>
+<p>The Operator restores backups with <a href="https://docs.percona.com/percona-backup-mongodb/">Percona Backup for MongoDB (PBM) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, so a backup that PBM takes on your source can be restored into a cluster that the Operator runs. With <a href="https://docs.percona.com/percona-backup-mongodb/features/point-in-time-recovery.html">point-in-time recovery <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, PBM also uploads the source oplog after the backup. Applications keep writing to the source until the cutover, and the restore replays every change up to the moment writes stopped.</p>
+<p>The source and the target never connect to each other. Both read and write the same remote storage: Amazon S3 or S3-compatible storage, Google Cloud Storage or Azure Blob Storage.</p>
+<h3 id="before-you-start">Before you start<a data-markdown-ignore class="headerlink" href="#before-you-start" title="Permanent link">¶</a></h3>
 <ul>
-<li>PBM packages are installed on the replica set nodes of the <em>source</em> cluster, following the
-  <a href="https://docs.percona.com/percona-backup-mongodb/installation.html">official installation instructions  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>,
-  and <code>pbm-agent</code> authentication
-  <a href="https://docs.percona.com/percona-backup-mongodb/install/configure-authentication.html">is configured  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>
-  so it can access your database.</li>
-<li>The Operator and the <em>destination</em> cluster are <a href="quickstart.html">installed</a> in your
-  Kubernetes environment.</li>
-<li>Ideally the <em>source</em> and <em>destination</em> have the same topology. If they do not, PBM
-  supports <a href="backups-restore.html#with-different-replica-set-names">replica set remapping</a>.</li>
+<li>PBM is <a href="https://docs.percona.com/percona-backup-mongodb/installation.html">installed <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> on every member of the source, <code>pbm-agent</code> runs on every member, and the PBM user <a href="https://docs.percona.com/percona-backup-mongodb/install/configure-authentication.html">is created <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</li>
+<li>The Operator and the target cluster are <a href="kubectl.html">installed</a>. The target runs the same MongoDB major version as the source, and its replica set names match the source. If they don’t, see <a href="backups-restore.html#with-different-replica-set-names">replica set remapping</a>.</li>
+<li>Remote storage that both the source and the target can reach, and a Secret with its credentials in the target namespace. See <a href="backups-storage.html">Configure storage for backups</a>.</li>
+<li>
+<p>For physical and incremental backups:</p>
+<ul>
+<li>The source runs Percona Server for MongoDB. PBM takes physical backups with the backup cursor of Percona Server for MongoDB.</li>
+<li>Each <code>pbm-agent</code> has read access to the data directory of its member. If you run PBM in a container, mount the data volume and run the container as the same user as <code>mongod</code>.</li>
+<li>
+<p>The target has data-at-rest encryption turned off, because a physical backup of an unencrypted source can’t start on encrypted members. Add this to every replica set in the target Custom Resource before you restore:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">replsets</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
+<span class="w">  </span><span class="nt">configuration</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">security:</span>
+<span class="w">      </span><span class="no">enableEncryption: false</span>
+</code></pre></div>
+</li>
 </ul>
-<h2 id="1-configure-backup-storage-on-the-source-cluster">1. Configure backup storage on the source cluster<a data-markdown-ignore class="headerlink" href="#1-configure-backup-storage-on-the-source-cluster" title="Permanent link">¶</a></h2>
-<p>Follow the <a href="https://docs.percona.com/percona-backup-mongodb/details/storage-configuration.html">PBM storage configuration guide  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.
-For Amazon S3, the config file looks like this:</p>
+</li>
+<li>
+<p>You’ve made the checks in <a href="migration.html#before-you-start">Migrate to the Operator</a>.</p>
+</li>
+</ul>
+<p>Export the namespace of the target cluster. Replace <code>&lt;namespace&gt;</code> with your value:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+</code></pre></div>
+<h3 id="1-create-the-operators-system-users-on-the-source">1. Create the Operator’s system users on the source<a data-markdown-ignore class="headerlink" href="#1-create-the-operators-system-users-on-the-source" title="Permanent link">¶</a></h3>
+<p>A PBM restore replaces the users and roles on the target with the ones in the backup. The Operator connects to the cluster with its own system users, so these users must be in the backup, with the passwords from the target’s users Secret. Otherwise the Operator can’t connect after the restore, and the cluster goes to the <code>error</code> state.</p>
+<ol>
+<li>
+<p>Get the passwords from the target’s users Secret. Its name is in <code>spec.secrets.users</code> of the target Custom Resource, <code>my-cluster-name-secrets</code> in <code>deploy/cr.yaml</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>k<span class="w"> </span><span class="k">in</span><span class="w"> </span>BACKUP<span class="w"> </span>DATABASE_ADMIN<span class="w"> </span>CLUSTER_ADMIN<span class="w"> </span>CLUSTER_MONITOR<span class="w"> </span>USER_ADMIN<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$k</span><span class="s2">: </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s2">"{.data.MONGODB_</span><span class="si">${</span><span class="nv">k</span><span class="si">}</span><span class="s2">_PASSWORD}"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div>
+</li>
+<li>
+<p>Connect to the source primary as a user that can create users and roles, and create them with these passwords. Skip <code>pbmAnyAction</code> if your PBM setup already created it. Skip a user that already exists: for example a <code>backup</code> user from an earlier PBM setup. <code>createUser</code> fails for an existing user. If you skip a user, set its password to the one from the target Secret with <code>db.changeUserPassword("&lt;user&gt;", "&lt;password&gt;")</code>:</p>
+<div class="language-javascript highlight"><pre><span></span><code><span class="nx">use</span><span class="w"> </span><span class="nx">admin</span>
+
+<span class="nx">db</span><span class="p">.</span><span class="nx">createRole</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"explainRole"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">privileges</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">resource</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">db</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nx">collection</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">actions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"listIndexes"</span><span class="p">,</span><span class="w"> </span><span class="s2">"listCollections"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dbStats"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dbHash"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collStats"</span><span class="p">,</span><span class="w"> </span><span class="s2">"find"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">resource</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">db</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nx">collection</span><span class="o">:</span><span class="w"> </span><span class="s2">"system.profile"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">actions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"indexStats"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dbStats"</span><span class="p">,</span><span class="w"> </span><span class="s2">"collStats"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">resource</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">db</span><span class="o">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w"> </span><span class="nx">collection</span><span class="o">:</span><span class="w"> </span><span class="s2">"system.version"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">actions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"find"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">})</span>
+
+<span class="nx">db</span><span class="p">.</span><span class="nx">createRole</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"pbmAnyAction"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">privileges</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resource</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">anyResource</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">actions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"anyAction"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">  </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">})</span>
+
+<span class="nx">db</span><span class="p">.</span><span class="nx">createUser</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"userAdmin"</span><span class="p">,</span><span class="w"> </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"&lt;userAdmin-password&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"userAdminAnyDatabase"</span><span class="p">]</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">createUser</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"clusterAdmin"</span><span class="p">,</span><span class="w"> </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"&lt;clusterAdmin-password&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"clusterAdmin"</span><span class="p">,</span><span class="w"> </span><span class="s2">"directShardOperations"</span><span class="p">]</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">createUser</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"clusterMonitor"</span><span class="p">,</span><span class="w"> </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"&lt;clusterMonitor-password&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"clusterMonitor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"explainRole"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"read"</span><span class="p">,</span><span class="w"> </span><span class="nx">db</span><span class="o">:</span><span class="w"> </span><span class="s2">"local"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="s2">"directShardOperations"</span><span class="p">]</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">createUser</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"backup"</span><span class="p">,</span><span class="w"> </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"&lt;backup-password&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"backup"</span><span class="p">,</span><span class="w"> </span><span class="s2">"readWrite"</span><span class="p">,</span><span class="w"> </span><span class="s2">"clusterMonitor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"restore"</span><span class="p">,</span><span class="w"> </span><span class="s2">"pbmAnyAction"</span><span class="p">]</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">db</span><span class="p">.</span><span class="nx">createUser</span><span class="p">({</span><span class="w"> </span><span class="nx">user</span><span class="o">:</span><span class="w"> </span><span class="s2">"databaseAdmin"</span><span class="p">,</span><span class="w"> </span><span class="nx">pwd</span><span class="o">:</span><span class="w"> </span><span class="s2">"&lt;databaseAdmin-password&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nx">roles</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"readWriteAnyDatabase"</span><span class="p">,</span><span class="w"> </span><span class="s2">"readAnyDatabase"</span><span class="p">,</span><span class="w"> </span><span class="s2">"restore"</span><span class="p">,</span><span class="w"> </span><span class="s2">"backup"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dbAdminAnyDatabase"</span><span class="p">,</span><span class="w"> </span><span class="s2">"clusterMonitor"</span><span class="p">]</span><span class="w"> </span><span class="p">})</span>
+</code></pre></div>
+<p>This guide uses MongoDB and Percona Server for MongoDB 8.0. On MongoDB 6.0 and 7.0, leave out the <code>directShardOperations</code> role. It exists from MongoDB 8.0.</p>
+</li>
+</ol>
+<p>Create the users before you take the base backup in step 3.</p>
+<h3 id="2-configure-storage-and-point-in-time-recovery-on-the-source">2. Configure storage and point-in-time recovery on the source<a data-markdown-ignore class="headerlink" href="#2-configure-storage-and-point-in-time-recovery-on-the-source" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Create the PBM configuration file. Use the same bucket and prefix that you’ll give the target in step 5. For Amazon S3:</p>
 <div class="language-yaml highlight"><span class="filename">pbm_config.yaml</span><pre><span></span><code><span class="nt">storage</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3</span>
 <span class="w">  </span><span class="nt">s3</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-west-2</span>
-<span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pbm-test-bucket</span>
+<span class="w">    </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-east-1</span>
+<span class="w">    </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-bucket</span>
+<span class="w">    </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prefix</span>
 <span class="w">    </span><span class="nt">credentials</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">access-key-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-access-key-id-here&gt;</span>
-<span class="w">      </span><span class="nt">secret-access-key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-secret-key-here&gt;</span>
+<span class="w">      </span><span class="nt">access-key-id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-access-key-id&gt;</span>
+<span class="w">      </span><span class="nt">secret-access-key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;your-secret-access-key&gt;</span>
 </code></pre></div>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>The <code>s3</code> block sits under a top-level <code>storage:</code> key. Without it, PBM does not pick up
-the storage configuration.</p>
-</div>
-<p>Fill in your own bucket, region, and credentials, then apply the file to <code>pbm-agent</code> on all
-nodes:</p>
+<p>The <code>s3</code> block sits under the top-level <code>storage:</code> key. Without it, PBM doesn’t pick up the storage configuration. For other storage types, see the <a href="https://docs.percona.com/percona-backup-mongodb/details/storage-configuration.html">PBM storage configuration guide <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
+</li>
+<li>
+<p>Apply the configuration and turn on point-in-time recovery:</p>
 <div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span>pbm_config.yaml
+pbm<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>pitr.enabled<span class="o">=</span><span class="nb">true</span>
 </code></pre></div>
-<h2 id="2-start-pbm-agent">2. Start pbm-agent<a data-markdown-ignore class="headerlink" href="#2-start-pbm-agent" title="Permanent link">¶</a></h2>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>pbm-agent
+</li>
+<li>
+<p>Check that every agent is <code>OK</code> and the storage path is the one you configured:</p>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>status
 </code></pre></div>
-<h2 id="3-take-a-backup-on-the-source-cluster">3. Take a backup on the source cluster<a data-markdown-ignore class="headerlink" href="#3-take-a-backup-on-the-source-cluster" title="Permanent link">¶</a></h2>
+</li>
+</ol>
+<h3 id="3-take-a-base-backup">3. Take a base backup<a data-markdown-ignore class="headerlink" href="#3-take-a-base-backup" title="Permanent link">¶</a></h3>
+<p>Applications keep writing to the source.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><input id="__tabbed_1_3" name="__tabbed_1" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Logical</label><label for="__tabbed_1_2">Physical</label><label for="__tabbed_1_3">Incremental</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--wait
 </code></pre></div>
-<p>The output contains the <em>backup name</em>, which you need for the restore:</p>
-<div class="language-text highlight"><pre><span></span><code>Starting backup '2022-06-15T08:18:44Z'....
-Waiting for '2022-06-15T08:18:44Z' backup.......... done
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>physical<span class="w"> </span>--wait
 </code></pre></div>
-<p>Confirm the backup is on the storage you configured:</p>
-<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>status<span class="w"> </span>-s<span class="w"> </span>backups
+</div>
+<div class="tabbed-block">
+<p>Take the base of the chain, then increments as often as you need. The last increment before the cutover is the one you restore:</p>
+<div class="language-bash highlight"><pre><span></span><code>pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>incremental<span class="w"> </span>--base<span class="w"> </span>--wait
+pbm<span class="w"> </span>backup<span class="w"> </span>--type<span class="w"> </span>incremental<span class="w"> </span>--wait
 </code></pre></div>
-<div class="language-text highlight"><pre><span></span><code>Backups:
-========
-S3 us-west-2/pbm-test-bucket
-  Snapshots:
-    2022-06-15T08:18:44Z 28.23KB &lt;logical&gt; [complete: 2022-06-15T08:18:49Z]
+</div>
+</div>
+</div>
+<p>The output contains the backup name, for example <code>2026-11-12T09:10:50Z</code>. You need it in step 5.</p>
+<p>After a few minutes, <code>pbm status</code> lists the backup and a <code>PITR chunks</code> time range that keeps growing:</p>
+<div class="language-text no-copy highlight"><pre><span></span><code>Snapshots:
+  NAME                      SIZE        TYPE          ...   RESTORE TIME         STATUS
+  2026-11-12T09:10:50Z      19.65MB     logical       ...   2026-11-12T09:11:02  done
+PITR chunks [237.30KB]:
+  2026-11-12T09:11:03 - 2026-11-12T09:15:33
 </code></pre></div>
-<p>If the storage line shows something other than the bucket you configured, <code>pbm config</code> did
-not take effect - check the <code>storage:</code> key in the config file.</p>
-<h2 id="4-restore-into-the-kubernetes-cluster">4. Restore into the Kubernetes cluster<a data-markdown-ignore class="headerlink" href="#4-restore-into-the-kubernetes-cluster" title="Permanent link">¶</a></h2>
-<p>The remaining work happens on the <em>destination</em> cluster and is described in
-<a href="backups-restore.html#restore-on-a-new-cluster">Restore from a backup to a new Kubernetes-based environment</a>.
-Use the backup name from the previous step and the storage parameters you configured on the
-source, so the destination reads from the same bucket.</p>
-<h2 id="verify-the-migration">Verify the migration<a data-markdown-ignore class="headerlink" href="#verify-the-migration" title="Permanent link">¶</a></h2>
-<p>Export the <em>destination</em> cluster’s namespace, replacing <code>&lt;namespace&gt;</code> with your value:</p>
-<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
-</code></pre></div>
-<p>Storage problems surface as failed backups, not as errors when you apply the Custom
-Resource. Confirm the configuration by taking a backup and watching it finish.</p>
-<p>Set <code>spec.storageName</code> to the storage name you defined under <code>backup.storages</code> (and
-<code>spec.clusterName</code> to your cluster):</p>
-<div class="language-yaml highlight"><span class="filename">deploy/backup/backup.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
-<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBBackup</span>
+<h3 id="4-stop-writes-and-pick-the-restore-time">4. Stop writes and pick the restore time<a data-markdown-ignore class="headerlink" href="#4-stop-writes-and-pick-the-restore-time" title="Permanent link">¶</a></h3>
+<ol>
+<li>Stop the applications that write to the source.</li>
+<li>Find the time of the last write in UTC, for example from your application logs or from the newest document of a busy collection.</li>
+<li>Wait until the end of the <code>PITR chunks</code> range in <code>pbm status</code> is later than the last write. By default, PBM uploads the oplog every 10 minutes.</li>
+</ol>
+<p>The restore time is the next full second after the last write. For example, for a last write at <code>09:56:09.942</code>, restore to <code>09:56:10</code>. The restore only replays changes up to the full second you set, so a write later in that second would be lost.</p>
+<h3 id="5-restore-into-the-target-cluster">5. Restore into the target cluster<a data-markdown-ignore class="headerlink" href="#5-restore-into-the-target-cluster" title="Permanent link">¶</a></h3>
+<p>Create a Restore object. Set <code>backupSource.type</code> to the type of your base backup, <code>logical</code>, <code>physical</code> or <code>incremental</code>. For an incremental backup, <code>destination</code> names the last increment, not the base. <code>destination</code> is the full path to the backup, including the prefix:</p>
+<div class="language-yaml highlight"><span class="filename">restore.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">psmdb.percona.com/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PerconaServerMongoDBRestore</span>
 <span class="nt">metadata</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">backup1</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">migration-restore</span>
 <span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">clusterName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name</span>
-<span class="w">  </span><span class="nt">storageName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;storage-name&gt;</span>
+<span class="w">  </span><span class="nt">pitr</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">date</span>
+<span class="w">    </span><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="s">"2026-11-12</span><span class="nv"> </span><span class="s">09:56:10"</span>
+<span class="w">  </span><span class="nt">backupSource</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">logical</span>
+<span class="w">    </span><span class="nt">destination</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">s3://my-bucket/my-prefix/2026-11-12T09:10:50Z</span>
+<span class="w">    </span><span class="nt">s3</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">credentialsSecret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-backup-s3</span>
+<span class="w">      </span><span class="nt">region</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">us-east-1</span>
+<span class="w">      </span><span class="nt">bucket</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-bucket</span>
+<span class="w">      </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-prefix</span>
 </code></pre></div>
-<p>Apply it and watch the backup:</p>
-<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/backup/backup.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
-kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-backup<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<p>Apply it and wait until the restore is <code>ready</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>restore.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>migration-restore<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-w
 </code></pre></div>
-<p>The backup must reach the <code>ready</code> state. A backup that lands in <code>error</code>, or stays in
-<code>running</code> or <code>waiting</code>, usually means the bucket, the endpoint, the region, or the
-credentials are wrong. Check the backup object’s status message and the <code>pbm-agent</code> logs,
-and see <a href="debug-backup-restore.html">Troubleshoot backups and restores</a>.</p>
-<p>Then confirm the data itself arrived: connect to the destination cluster and compare
-database and collection names, and document counts for your largest collections, with the
-source. A restore that reports success still needs this check, because a backup taken from a
-partially configured source can restore cleanly and be incomplete.</p>
+<p>A physical or incremental restore stops <code>mongod</code> on every member, replaces the data files and restarts the Pods, so it takes longer.</p>
+<h3 id="6-finish-the-cutover">6. Finish the cutover<a data-markdown-ignore class="headerlink" href="#6-finish-the-cutover" title="Permanent link">¶</a></h3>
+<ol>
+<li>Point your applications at the target cluster. The connection strings are in <a href="connection-secrets.html#retrieve-a-connection-string">Connection secrets</a>.</li>
+<li>Configure backup storage on the target with a different prefix from the source backups. If both clusters use the same prefix, their PBM metadata mixes. See <a href="backups-storage.html">Configure storage for backups</a>.</li>
+<li>Take a full backup on the target, then turn on point-in-time recovery. See <a href="backups-ondemand.html">Make an on-demand backup</a> and <a href="backups-pitr.html">Enable point-in-time recovery</a>.</li>
+</ol>
+<h3 id="verify">Verify<a data-markdown-ignore class="headerlink" href="#verify" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Check that the cluster is <code>ready</code> and that the Operator logs no authentication errors:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+kubectl<span class="w"> </span>logs<span class="w"> </span>deploy/percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>--since<span class="o">=</span>10m<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span>AuthenticationFailed
+</code></pre></div>
+<p>The count must be <code>0</code>.</p>
+</li>
+<li>
+<p>Compare database names, collection names and document counts for your largest collections with the source. The newest document of a busy collection must match the last write you found in step 4.</p>
+</li>
+<li>Connect as one of your application users and run a read your application depends on.</li>
+</ol>
+<h3 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h3>
+<h4 id="the-cluster-is-in-the-error-state-after-the-restore">The cluster is in the error state after the restore<a data-markdown-ignore class="headerlink" href="#the-cluster-is-in-the-error-state-after-the-restore" title="Permanent link">¶</a></h4>
+<p><strong>Symptom:</strong> After the restore, the cluster is in the <code>error</code> state and the Operator log shows <code>AuthenticationFailed</code> on every reconcile.</p>
+<p><strong>Cause:</strong> The backup didn’t contain the Operator’s system users with the target’s passwords, so the restore removed them. Only the <code>backup</code> user, which PBM uses on the target, is kept.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Connect to the target as a user from the source with the <code>root</code> or <code>userAdminAnyDatabase</code> role. The restore brought these users to the target.</li>
+<li>Create the missing system users and the <code>explainRole</code> role as in <a href="#1-create-the-operators-system-users-on-the-source">step 1</a>, with the passwords from the target’s users Secret.</li>
+<li>Wait a minute. The Operator connects again and the cluster returns to <code>ready</code>.</li>
+</ol>
+<h4 id="a-physical-restore-fails-with-a-wiredtiger-error">A physical restore fails with a WiredTiger error<a data-markdown-ignore class="headerlink" href="#a-physical-restore-fails-with-a-wiredtiger-error" title="Permanent link">¶</a></h4>
+<p><strong>Symptom:</strong> The restore is in the <code>error</code> state. <code>status.error</code> contains <code>prepare data: connect to mongo: mongo failed with [E] WiredTiger error message</code>, and the <code>mongod</code> log shows <code>WiredTiger metadata corruption detected</code> and <code>Fatal assertion</code>.</p>
+<p><strong>Cause:</strong> The target has data-at-rest encryption turned on, and the backup comes from an unencrypted source.</p>
+<p><strong>Fix:</strong> A failed physical restore isn’t rolled back. Deploy a target cluster with <code>security.enableEncryption: false</code> as in <a href="#before-you-start">Before you start</a> and restore into it. Then delete the failed cluster and its PersistentVolumeClaims.</p>
+<h2 id="migrate-with-mongodump-and-mongorestore">Migrate with mongodump and mongorestore<a data-markdown-ignore class="headerlink" href="#migrate-with-mongodump-and-mongorestore" title="Permanent link">¶</a></h2>
+<p>Use the MongoDB Database Tools to export the data from the source and import it into the target. This is the only offline method for MongoDB Atlas, which doesn’t allow PBM or physical backups.</p>
+<h3 id="before-you-start_1">Before you start<a data-markdown-ignore class="headerlink" href="#before-you-start_1" title="Permanent link">¶</a></h3>
+<ul>
+<li>The target cluster is deployed and <code>ready</code>. Its MongoDB major version is the same as the source. See <a href="kubectl.html">Install the Operator</a>.</li>
+<li><a href="https://www.mongodb.com/docs/database-tools/installation/">MongoDB Database Tools <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> are installed on a host that can reach the source and has <code>kubectl</code> access to the target. The host needs enough disk space for the dump. Use the same Database Tools version for <code>mongodump</code> and <code>mongorestore</code>.</li>
+<li>A source user with the <code>backup</code> role, or <code>readAnyDatabase</code> on MongoDB Atlas.</li>
+</ul>
+<p>Export the target namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+</code></pre></div>
+<h3 id="1-stop-writes-and-dump-the-source">1. Stop writes and dump the source<a data-markdown-ignore class="headerlink" href="#1-stop-writes-and-dump-the-source" title="Permanent link">¶</a></h3>
+<ol>
+<li>Stop the applications that write to the source.</li>
+<li>
+<p>Dump all databases. <code>mongodump</code> has no option to leave out the <code>admin</code> database. You choose what to restore in the next step:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_2_1">Self-hosted source</label><label for="__tabbed_2_2">MongoDB Atlas</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>mongodump<span class="w"> </span>--uri<span class="w"> </span><span class="s2">"mongodb://&lt;user&gt;:&lt;password&gt;@mongo1.example.com:27017,mongo2.example.com:27017/?replicaSet=rs0&amp;authSource=admin"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>./dump
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>mongodump<span class="w"> </span>--uri<span class="w"> </span><span class="s2">"mongodb+srv://&lt;user&gt;:&lt;password&gt;@cluster0.abcde.mongodb.net/"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span>./dump
+</code></pre></div>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<h3 id="2-restore-the-data-into-the-target">2. Restore the data into the target<a data-markdown-ignore class="headerlink" href="#2-restore-the-data-into-the-target" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p>Get the <code>databaseAdmin</code> password of the target cluster. The users Secret name is in <code>spec.secrets.users</code> of the target Custom Resource, <code>my-cluster-name-secrets</code> in <code>deploy/cr.yaml</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ADMIN_PASSWORD</span><span class="o">=</span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w"> </span>my-cluster-name-secrets<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.data.MONGODB_DATABASE_ADMIN_PASSWORD}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>base64<span class="w"> </span>--decode<span class="k">)</span>
+</code></pre></div>
+</li>
+<li>
+<p>Open a connection to the target from your host:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_3_1">Replica set target</label><label for="__tabbed_3_2">Sharded target</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Find the primary Pod, then forward its port. The Pod name is the part of the host name before the first dot, for example <code>my-cluster-name-rs0-0</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mongosh<span class="w"> </span>-u<span class="w"> </span>databaseAdmin<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$ADMIN_PASSWORD</span><span class="s2">"</span><span class="w"> </span>--quiet<span class="w"> </span>--eval<span class="w"> </span><span class="s1">'db.hello().primary'</span>
+kubectl<span class="w"> </span>port-forward<span class="w"> </span>pod/&lt;primary-pod-name&gt;<span class="w"> </span><span class="m">27017</span>:27017<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>svc/my-cluster-name-mongos<span class="w"> </span><span class="m">27017</span>:27017<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>In another terminal, restore everything except the <code>admin</code> and <code>config</code> databases:</p>
+<div class="language-bash highlight"><pre><span></span><code>mongorestore<span class="w"> </span>--uri<span class="w"> </span><span class="s2">"mongodb://databaseAdmin:</span><span class="nv">$ADMIN_PASSWORD</span><span class="s2">@localhost:27017/?authSource=admin&amp;directConnection=true"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--nsExclude<span class="o">=</span><span class="s2">"admin.*"</span><span class="w"> </span>--nsExclude<span class="o">=</span><span class="s2">"config.*"</span><span class="w"> </span>./dump
+</code></pre></div>
+<p><code>mongorestore</code> rebuilds the indexes after it loads each collection.</p>
+</li>
+</ol>
+<h3 id="3-restore-or-recreate-users-and-roles">3. Restore or recreate users and roles<a data-markdown-ignore class="headerlink" href="#3-restore-or-recreate-users-and-roles" title="Permanent link">¶</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_4_1">Self-hosted source</label><label for="__tabbed_4_2">MongoDB Atlas</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Restore the users and roles from the dump. <code>mongorestore</code> needs the three collections in this command. It adds the source users and keeps the target users with the same names, including the Operator’s system users:</p>
+<div class="language-bash highlight"><pre><span></span><code>mongorestore<span class="w"> </span>--uri<span class="w"> </span><span class="s2">"mongodb://databaseAdmin:</span><span class="nv">$ADMIN_PASSWORD</span><span class="s2">@localhost:27017/?authSource=admin&amp;directConnection=true"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--nsInclude<span class="o">=</span><span class="s2">"admin.system.users"</span><span class="w"> </span>--nsInclude<span class="o">=</span><span class="s2">"admin.system.roles"</span><span class="w"> </span>--nsInclude<span class="o">=</span><span class="s2">"admin.system.version"</span><span class="w"> </span>./dump
+</code></pre></div>
+<p>The output reports <code>0 document(s) restored</code>, because users and roles aren’t counted as documents.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Don’t add <code>--drop</code>, and don’t restore the whole <code>admin</code> database. The <code>admin</code> database of the source can also hold PBM control collections and other data that doesn’t belong on the target.</p>
+</div>
+</div>
+<div class="tabbed-block">
+<p>Create the users your applications need on the target. See <a href="app-users.html">Application-level users</a>.</p>
+</div>
+</div>
+</div>
+<h3 id="4-cut-over">4. Cut over<a data-markdown-ignore class="headerlink" href="#4-cut-over" title="Permanent link">¶</a></h3>
+<ol>
+<li>Point your applications at the target. The connection strings are in <a href="connection-secrets.html#retrieve-a-connection-string">Connection secrets</a>.</li>
+<li>Configure backups on the target. See <a href="backups-configure.html">Configure backups</a>.</li>
+</ol>
+<h3 id="verify_1">Verify<a data-markdown-ignore class="headerlink" href="#verify_1" title="Permanent link">¶</a></h3>
+<ol>
+<li>Compare database names, collection names, document counts and indexes for your largest collections between the source and the target.</li>
+<li>
+<p>Check that the cluster is <code>ready</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>Connect as an application user and run a read your application depends on.</p>
+</li>
+</ol>
 <h2 id="see-also">See also<a data-markdown-ignore class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="clustersync.html">Percona ClusterSync for MongoDB</a> - migrate with near-zero downtime instead</li>
+<li><a href="migration-pcsm.html">Migrate with Percona ClusterSync for MongoDB</a> to migrate with near-zero downtime instead</li>
 <li><a href="backups-restore.html#with-different-replica-set-names">Restore to a new cluster with different replica set names</a></li>
-<li><a href="replication.html">Disaster recovery and multi-site</a></li>
+<li><a href="migration.html">Migrate to the Operator</a> to compare all migration methods</li>
 </ul>
 <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 10:32:35 UTC">November 19, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 13:46:42 UTC">December 15, 2026</span>
       
         <br>
         Created:
