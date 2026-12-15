@@ -65,7 +65,7 @@ See [Generate TLS certificates manually](../tls-manual.md#the-cluster-stops-reco
 
 Operator 1.24.0 uses Percona ClusterSync for MongoDB 1.1.1. Version 1.x cannot continue a sync that 0.9.0 started, so changing the image is not enough.
 
-Stop ClusterSync, delete its stored state on the target cluster with `pcsm reset`, set the new image, and start a new sync. The new sync runs a full initial clone and replaces the replicated collections on the target. Follow the instruction in the [Upgrade PCSM from 0.9.0 to 1.1.1](../update-clustersync.md) guide.
+Stop ClusterSync, delete its stored state on the target cluster with `pcsm reset`, set the new image, and start a new sync. The new sync runs a full initial clone and replaces the replicated collections on the target. Follow the instruction in the [Upgrade PCSM from 0.9.0 to 1.1.1](../clustersync-upgrade.md) guide.
 
 ### Use of default PBM priorities for backups
 
@@ -121,7 +121,7 @@ The Operator can now size CPU and memory for database Pods from recommendations 
 
 Pods restart one at a time, with the primary last. A resources change can also be applied in place, without a restart, when in-place resize is on. See [What happens when you change a field](../architecture-reconciliation.md#what-happens-when-i-change-a-field). The Custom Resource spec does not change, so a GitOps tool does not see a spec edit.
 
-The feature is off by default. Learn how it works in [Vertical scaling](../scaling-vertical.md), then [Configure vertical autoscaling](scaling-vpa.md).
+The feature is off by default. Learn how it works in [Vertical scaling](../scaling-vertical.md), then [Configure vertical autoscaling](../scaling-vpa.md).
 
 ### Shrink storage to cut costs after your data shrinks
 
