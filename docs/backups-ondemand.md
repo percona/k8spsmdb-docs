@@ -1,6 +1,6 @@
 # Making on-demand backups
 
-An on-demand backup is a backup that you start manually at any time. You create a Backup resource and the Operator uses it to make a backup. A backup can be any of the [supported backup types](backups.md#backup-types).
+An on-demand backup is a backup that you start manually at any time. You create a Backup resource and the Operator uses it to make a backup. A backup can be any of the [supported backup types](backups-types.md).
 
 If you want to run backups automatically, according to the schedule, see [Make scheduled backups](backups-scheduled.md) tutorial.
 
@@ -41,7 +41,7 @@ To create a Backup resource, you need a special custom resource manifest. The [d
 
     * `spec.storageName` is the name of your [already configured storage](backups-storage.md).
 
-    * `spec.type` is the [backup type](backups.md#backup-types). If you leave it empty, the Operator makes a logical backup by default.
+    * `spec.type` is the [backup type](backups-types.md). If you leave it empty, the Operator makes a logical backup by default.
 
     * `spec.volumeSnapshotClass` is the Kubernetes `VolumeSnapshotClass` name. You must specify it when you [make an on-demand PVC snapshot backup](backups-pvc-usage.md#make-an-on-demand-backup-from-a-pvc-snapshot).
 
@@ -85,7 +85,9 @@ To create a Backup resource, you need a special custom resource manifest. The [d
 
         2. Use the same storage for base backup and increments. 
 
-        3. The `percona.com/delete-backup` finalizer is considered for incremental base backup but is ignored for increments. This means that when a base backup is deleted, PBM deletes all increments that derive from it.
+        3. Don't set [`backup.configuration.backupOptions.priority`](operator.md#backupconfigurationbackupoptionspriority). If you set priorities, the Operator applies them, and the next increment can run on another member than the base backup and fail.
+
+        4. The `percona.com/delete-backup` finalizer is considered for incremental base backup but is ignored for increments. This means that when a base backup is deleted, PBM deletes all increments that derive from it.
 
            There is the limitation that the Backup resource for the base incremental backup is deleted but the Backup resources for increments remain in the Operator. This is because the Operator doesn't control their deletion outsourcing this task to PBM. This limitation will be fixed in future releases.
 

@@ -31,8 +31,9 @@ Protect your data with Percona Backup for MongoDB, which runs as a sidecar in yo
 Scale your database infrastructure as demand grows:
 
 * **Horizontal scaling** — [Add replica set members](scaling.md) or scale [shards and mongos](sharding.md) when sharding is enabled.
-* **Vertical scaling** — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.
-* **Storage expansion** — Expand PersistentVolumeClaims for database volumes when your storage class supports it.
+* **Vertical scaling** — [Adjust CPU and memory](scaling-vertical.md) manually, or let the Operator size them from [Vertical Pod Autoscaler recommendations](scaling-vertical.md#scale-automatically-with-vpa).
+* **Storage scaling** — [Expand PersistentVolumeClaims](scaling-storage-resize.md) for database volumes when your storage class supports it, or [shrink them](scaling-storage-resize.md#shrink-storage) to cut storage costs after your data size decreases.
+* **Separate journal and log volumes** — [Store the WiredTiger journal and the logs on dedicated volumes](storage-journal-logs.md). For example, to put the journal on faster storage.
 * **Pod placement** — Use [affinity and anti-affinity](constraints.md) to control which nodes run MongoDB Pods, arbiters, or mongos.
 
 ### Security and compliance

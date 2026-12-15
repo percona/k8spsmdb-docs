@@ -89,7 +89,7 @@ flowchart LR
   RS -- "backup-agent containers" --> ST[("Backup storage")]
 ```
 
-Each `mongod` Pod has its own [PersistentVolumeClaim](glossary.md#pvc) for the data directory and, when backups are enabled, a `backup-agent` sidecar container with the PBM agent. Any data-bearing voting member can become the primary. The diagram shows `my-cluster-name-rs0-0` as the primary only as an example.
+Each `mongod` Pod has its own [PersistentVolumeClaim](glossary.md#pvc) for the data directory. Optionally, it can have separate PVCs for the journal and the logs (see [Use separate volumes for the journal and logs](storage-journal-logs.md)). When backups are enabled, it also has a `backup-agent` sidecar container with the PBM agent. Any data-bearing voting member can become the primary. The diagram shows `my-cluster-name-rs0-0` as the primary only as an example.
 
 ### Sharded cluster
 

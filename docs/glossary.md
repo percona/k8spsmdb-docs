@@ -66,6 +66,12 @@ A data-bearing replica set member that applications don't see and that can't bec
 
 See [Arbiter, non-voting and hidden nodes](arbiter.md#hidden-nodes).
 
+## Incremental backup {: #incremental-backup}
+
+A physical backup that copies only the data changed since the previous backup. A chain starts with an `incremental-base` backup, and PBM makes all its increments on the same member.
+
+See [Physical incremental backups](backups-types.md#physical-incremental-backups).
+
 ## Initial sync {: #initial-sync}
 
 A full copy of the data from another member to a member that starts with an empty data directory or fell too far behind. During an initial sync, the member is in the `STARTUP2` state.
@@ -77,6 +83,12 @@ See [Health checks and probes](architecture-probes.md).
 A small Kubernetes object that works as a lock. The Operator uses a Lease so that only one backup runs at a time.
 
 See [Objects the Operator creates](objects-created.md).
+
+## Logical backup {: #logical-backup}
+
+A backup that reads the documents through MongoDB and uploads them to backup storage. It's the default backup type and supports selective restore.
+
+See [Logical backups](backups-types.md#logical-backups).
 
 ## mongos {: #mongos}
 
@@ -114,6 +126,12 @@ A request for storage. Each data-bearing member has a PVC that holds its data. T
 
 See [Resize storage](scaling-storage-resize.md).
 
+## Physical backup {: #physical-backup}
+
+A backup that copies the MongoDB data files to backup storage. It's faster than a logical backup for large datasets.
+
+See [Physical backups](backups-types.md#physical-backups).
+
 ## PodDisruptionBudget (PDB) {: #pdb}
 
 A Kubernetes object that limits how many Pods of a StatefulSet can be unavailable during voluntary disruptions such as a node drain. The Operator creates one for each StatefulSet.
@@ -125,6 +143,12 @@ See [Pod Disruption Budgets](constraints.md#pod-disruption-budgets).
 The replica set member that accepts writes. A replica set has at most one primary. The other data-bearing members are secondaries.
 
 See [Design and architecture](architecture.md#percona-server-for-mongodb-in-brief).
+
+## PVC snapshot backup {: #pvc-snapshot-backup}
+
+A backup of type `external` that uses Kubernetes volume snapshots of the data volumes. The data stays on the storage backend.
+
+See [PVC snapshot backups](backups-types.md#pvc-snapshot-backups).
 
 ## Reconcile {: #reconcile}
 

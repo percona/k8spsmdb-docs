@@ -130,6 +130,99 @@ Starting with version 1.24.0, the backup agent checks the MongoDB server certifi
 
 You can also run PBM diagnostics inside the container. See [Exec into the container](debug-shell.md) and the [PBM troubleshooting guide :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/troubleshoot/troubleshooting.html).
 
+### Backups or restores fail with an access error with temporary S3 credentials
+
+**Symptom:** backups or restores to Amazon S3 or MinIO fail with HTTP status 403 or an expired token error, although the IAM policy allows access to the bucket. The Secret holds temporary credentials, for example from AWS Security Token Service.
+
+**Cause:** the Secret has no `AWS_SESSION_TOKEN` key, the credentials have expired, or the Operator version is earlier than 1.24.0 and doesn't pass the token to PBM.
+
+**Fix:**
+
+1. Check that the Secret has the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_SESSION_TOKEN` keys. The command lists the keys without their values:
+
+    ```bash
+    kubectl describe secret <secret-name> -n $NAMESPACE
+    ```
+
+2. Request new credentials and update the Secret. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials) for how the Operator applies them.
+3. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md).
+
+### An incremental backup fails with `NoSuchKey`
+
+**Symptom:** an `incremental` backup goes to `error`, and the error contains `get backup files: create backupCursor: (NoSuchKey) 2: No such file or directory`.
+
+**Cause:** the increment ran on another member than the `incremental-base` backup of its chain, usually because `backup.configuration.backupOptions.priority` is set or changed. Only the member that made the base backup can make its increments.
+
+**Fix:**
+
+1. If the Operator version is earlier than 1.24.0, [upgrade the Operator](update-operator.md) so it no longer generates backup priorities.
+2. Remove `backup.configuration.backupOptions.priority` from the Custom Resource and apply it.
+3. Start a new chain with an `incremental-base` backup. See [Make an on-demand backup](backups-ondemand.md).
+
+### A PVC snapshot backup fails with `cannot find CSI PersistentVolumeSource` and new backups stay `requested`
+
+**Symptom:** a PVC snapshot backup stays in the `running` state for about 5 minutes and then goes to the `error` state. Its `status.error` shows:
+
+```{.text .no-copy}
+reconcile snapshots: snapshot error: Failed to create snapshot content with error cannot find CSI PersistentVolumeSource for volume pvc-<uid>
+```
+
+`pvc-<uid>` is the name of a PersistentVolume. To find its PVC, run `kubectl get pv pvc-<uid> -o jsonpath='{.spec.claimRef.name}'`.
+
+The next backup you start stays in the `requested` state and never starts. Backups after it, including scheduled and logical backups, stay in the `waiting` state with the `BackupLease` reason. The `pbm status` output still shows the failed backup as running:
+
+```{.text .no-copy}
+Currently running:
+==================
+Snapshot backup "2026-12-04T16:45:35Z", started at 2026-12-04T16:45:35Z. Status: copyReady. [op id: 6b12ee2feaf2c4a09c171a26]
+```
+
+**Cause:** one of the cluster volumes uses a StorageClass whose `provisioner` the VolumeSnapshotClass driver doesn't support. This can be a data volume or a [journal volume](storage-journal-logs.md). For example, the in-tree `kubernetes.io/gce-pd` provisioner with the `pd.csi.storage.gke.io` driver. Kubernetes can't create the snapshot. The Operator marks the backup `error`, but doesn't stop it in Percona Backup for MongoDB (PBM). PBM keeps the backup open and holds its lock, so it rejects all later backups. 
+
+The `percona.com/cancel-backup` annotation doesn't help here, because it has no effect on a backup in the `error` state.
+
+**Fix:**
+
+1. Check that PBM still runs the failed backup. Use the `backup-agent` container of any database Pod of the cluster:
+
+    ```bash
+    kubectl exec <pod-name> -n $NAMESPACE -c backup-agent -- pbm status
+    ```
+
+2. Cancel the backup in PBM:
+
+    ```bash
+    kubectl exec <pod-name> -n $NAMESPACE -c backup-agent -- pbm cancel-backup
+    ```
+
+    The command prints `Backup cancellation has started` even if no backup runs.
+
+3. Run `pbm status` again and check that the `Currently running` section shows `(none)`. PBM lists the canceled backup with the `canceled` status.
+4. If the cluster has scheduled PVC snapshot backups, set `enabled: false` for these tasks in `backup.tasks` and apply the Custom Resource. Otherwise, new scheduled backups fail in the same way until you fix the mismatch.
+5. Delete all Backup objects in the `waiting` state first and wait until they are gone. Then delete the Backup object in the `requested` state.
+
+    ```bash
+    kubectl get psmdb-backup -n $NAMESPACE
+    kubectl delete psmdb-backup <backup-name> -n $NAMESPACE
+    ```
+
+    Deleting a backup in the `requested` state takes about 2 minutes.
+
+6. Delete the failed Backup object and its VolumeSnapshot objects. The Operator doesn't delete the snapshots of a failed backup, and some of them can be ready snapshots that use storage. The snapshot names start with the backup name:
+
+    ```bash
+    kubectl delete psmdb-backup <failed-backup-name> -n $NAMESPACE
+    kubectl get volumesnapshot -n $NAMESPACE | grep <failed-backup-name>
+    kubectl delete volumesnapshot <snapshot-name> -n $NAMESPACE
+    ```
+
+7. Fix the mismatch before you start a new snapshot backup. See [PVC snapshot requirements](backups-pvc-snapshots.md#requirements). You can't change the StorageClass of an existing volume. 
+   
+   * If the StorageClass `provisioner` is a CSI driver that supports snapshots, create a VolumeSnapshotClass with this driver and use it in `volumeSnapshotClass` of your backups. See [Add a VolumeSnapshotClass](backups-pvc-setup.md#add-a-volumesnapshotclass).
+   * If the volume uses an in-tree provisioner such as `kubernetes.io/gce-pd`, creating a VolumeSnapshotClass isn't sufficient: migrate the data to snapshot-capable CSI-backed PVCs before retrying snapshot backups, for example by [restoring a logical or physical backup on a new cluster](backups-restore.md#restore-on-a-new-cluster) configured with suitable storage. Until then, keep scheduled PVC snapshot backups disabled and use logical or physical backups instead.
+
+8. Start a new backup and turn the scheduled tasks back on if you turned them off. See [Use PVC snapshots for backups and restores](backups-pvc-usage.md).
+
 ## Restores
 
 ### Check restore status
@@ -210,6 +303,31 @@ kubectl exec -it <pod-name> -c mongod -n $NAMESPACE -- ls -la /data/db/pbm-resto
 
 PBM keeps only the latest restore logs because it cleans up the data directory during the process.
 
+### A restore with `backupSource` can't find the backup
+
+When you restore from another cluster's backup with `backupSource`, PBM may fail to find the backup. You see one of these symptoms:
+
+* The restore doesn't progress, and the Operator log repeats this message:
+
+    ```{.text .no-copy}
+    backup not found in PBM metadata. we need to resync...
+    ```
+
+* The restore goes to the `error` state with an error like this (S3-compatible storage):
+
+    ```{.text .no-copy}
+    failed to validate restore: failed to validate backup: validate backup in storage: get backup metadata from storage: get from store: get file stat: ...
+    ```
+
+Both mean that PBM looks for the backup in a location other than the one in `destination`. The most common cause is a missing prefix: the `destination` path includes a prefix, for example `s3://my-bucket/my-prefix/2025-11-19T12:00:09Z`, but the storage configuration doesn't set it. The Operator takes only the backup name from `destination` and connects to the storage using the storage configuration, so PBM looks for the backup in the bucket root.
+
+To fix it, make sure that:
+
+* `bucket` and `prefix` in `backupSource.s3` (or in the storage referenced by `storageName`) match the bucket and prefix in `destination`
+* the Secret in `credentialsSecret` exists in the namespace of the Restore object and grants read access to the bucket
+
+Then delete the Restore object, whether it is stuck or failed, and create it again. See [Restore from a backup with a prefix in a bucket path](backups-restore.md#restore-from-a-backup-with-a-prefix-in-a-bucket-path).
+
 ### All Pods terminate when a physical or snapshot restore starts
 
 Starting with Operator 1.24.0, a physical or PVC snapshot restore deletes the replica set and config server replica set Pods together, after it stops the `mongos` and arbiter Pods. This is expected, and you don't need to take any action. See [Downtime to expect](backups-restore.md#downtime-to-expect).
@@ -253,26 +371,36 @@ The Operator cannot guarantee data consistency after a failed restore because it
 
 See also [If a physical restore fails](backups-restore.md#if-a-physical-restore-fails) in the restore guide.
 
-### Physical restore finishes with CrashLoopBackOff
+### A Pod is in `CrashLoopBackOff` after a physical or snapshot restore
 
-A physical restore can finish successfully, but one of the Pods may end up in the `CrashLoopBackOff` state. This is a known issue in Percona Backup for MongoDB. See [PBM-1554](https://perconadev.atlassian.net/browse/PBM-1554) for details.
+**Symptom:** a physical, incremental or PVC snapshot restore is `ready`, but one `mongod` Pod, often a config server Pod, goes into `CrashLoopBackOff` soon after the Pods start again. The cluster stays in `initializing`. The log of the previous `mongod` container ends with a fatal assertion `31049`:
 
-To recover the affected Pod, delete its PVC and the Pod so the Operator can recreate them and the member can resync from the other replica set members:
+```bash
+kubectl logs <pod-name> -c mongod --previous -n $NAMESPACE | grep 31049
+```
 
-1. Identify the affected Pod and its PVC:
+??? example "Sample output"
 
-    ```bash
-    kubectl get pods -n $NAMESPACE
-    kubectl get pvc -n $NAMESPACE
+    ```{.text .no-copy}
+    {"t":{"$date":"2026-12-08T12:24:19.074+00:00"},"s":"F",  "c":"ASSERT",   "id":23093,   "svc":"S", "ctx":"BackgroundSync","msg":"Fatal assertion","attr":{"msgid":31049,"error":"UnrecoverableRollbackError: No stable timestamp available to recover to. Initial data timestamp: Timestamp(1796732637, 1), Stable timestamp: Timestamp(0, 0)", ...}}
     ```
 
-2. Delete the PVC and the Pod. For example, for the `my-cluster-name-rs0-2` Pod:
+**Cause:** after the restore, the members start one by one. One member can become primary for a moment and write to its oplog before the other members can reach it. When another member becomes primary, the first member has to roll back that write. The restored data has no stable checkpoint to roll back to, so `mongod` stops, and it stops again on every start. The restored data on the other members is not affected. See [PBM-1554 :octicons-link-external-16:](https://perconadev.atlassian.net/browse/PBM-1554).
+
+**Fix:** recreate the affected member with an empty volume. It then runs an [initial sync](glossary.md#initial-sync) from the other members. The data on the member's volume is deleted. **Do this for one member at a time, and only while the rest of the replica set has a primary and a majority.**
+
+1. Check that the other members of the affected replica set are healthy. Open [mongosh](connection-secrets.md#open-an-interactive-shell-with-mongosh), connecting to a healthy member of the affected shard or config server replica set (`cfg`), not through `mongos`. Authenticate as a user authorized to run `replSetGetStatus`, and run `rs.status()`. One member must be `PRIMARY`, and together with the `SECONDARY` members it must be a majority of the replica set.
+
+2. Delete the PVC and the Pod of the affected member:
 
     ```bash
-    kubectl delete pod/my-cluster-name-rs0-2 pvc/mongod-data-my-cluster-name-rs0-2 -n $NAMESPACE
+    kubectl delete pvc mongod-data-<pod-name> -n $NAMESPACE --wait=false
+    kubectl delete pod <pod-name> -n $NAMESPACE
     ```
 
-The Operator automatically recreates the Pod and PVC after deletion.
+    The `--wait=false` option keeps the first command from blocking while the Pod still uses the claim. The StatefulSet recreates the Pod with a new, empty PVC.
+
+3. Wait until the recreated member is `SECONDARY` in `rs.status()`. For up to a minute, the other members can report it as `not reachable/healthy` with `Host not found` while DNS catches up. The initial sync takes longer for a larger data set. `kubectl get psmdb` can show `ready` before the initial sync finishes.
 
 ## See also
 

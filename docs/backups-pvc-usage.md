@@ -280,6 +280,7 @@ To make a restore to a new cluster, do the following:
 
 | Symptom | What to check |
 | --- | --- |
+| Backup fails with `cannot find CSI PersistentVolumeSource`, and new backups stay `requested` or `waiting` | The VolumeSnapshotClass driver doesn't match a StorageClass provisioner, and PBM keeps the failed backup open. See [Troubleshoot backups and restores](debug-backup-restore.md#a-pvc-snapshot-backup-fails-with-cannot-find-csi-persistentvolumesource-and-new-backups-stay-requested) |
 | Restore stuck in `requested` | PBM restore status: `pbm describe-restore` in a database Pod; nodes must reach `copyReady` |
 | Restore stuck in `running` | `kubectl get pvc`; snapshot names in `backupSource` / backup status; `kubectl describe psmdb-restore` conditions |
 | PVC not recreated | Source `VolumeSnapshot` exists and is `readyToUse`; name matches `status.snapshots` |

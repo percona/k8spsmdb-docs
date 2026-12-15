@@ -184,3 +184,4 @@ Notable constraints:
 ## See also
 
 * [Migrate with PCSM](migration-pcsm.md) to move a production deployment into the Operator with PCSM
+* [Upgrade PCSM from 0.9.0](clustersync-upgrade.md) if your ClusterSync was created with an Operator version earlier than 1.24.0

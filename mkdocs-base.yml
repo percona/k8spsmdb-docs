@@ -154,6 +154,10 @@ plugins:
   # https://pypi.org/project/mkdocs-htmlproofer-plugin/
   #    htmlproofer: {}
   section-index: {}
+  # Point canonical URLs and the sitemap of every version at /latest/
+  # so search engines index the latest docs.
+  mike:
+    canonical_version: latest
   # llms.txt, llms-full.txt and a .md copy of every page, for AI agents.
   # percona-llmstxt fills in the sections (from nav), base_url and the rest.
   llmstxt:
@@ -245,6 +249,7 @@ nav:
           - "Rancher Kubernetes Engine (RKE2)": rke2.md
        - Install in a single namespace:
           - From Helm charts: helm.md
+          - From Rancher Apps: rancher.md
           - Using manifests: kubernetes.md
           - "Install the database with customized parameters": custom-install.md
           - "Install on OpenShift": openshift.md
@@ -259,7 +264,9 @@ nav:
             - update-operator.md
             - update-crd-manual.md
             - update-crd-helm.md
+            - update-rancher.md
             - update-crd-olm.md
+        - "Upgrade PCSM from 0.9.0": clustersync-upgrade.md
         - Apply security builds: security-builds.md
         - Upgrade Percona Server for MongoDB: 
           - update-db.md
@@ -275,6 +282,7 @@ nav:
             - "Arbiter, non-voting and hidden nodes": arbiter.md
             - "Control Pod scheduling": constraints.md
         - Backup and restore:
+            - "Backup types": backups-types.md
             - backups-configure.md
             - "Configure storage for backups":
                 - backups-storage.md
@@ -317,8 +325,12 @@ nav:
                 - "Backups with cross-site replication": replication-backups.md
                 - "Splitting replica set across multiple data centers": replication-multi-dc.md
         - Scaling and storage:
-            - scaling.md
+            - Vertical scaling:
+                - scaling-vertical.md
+                - "Configure vertical autoscaling": scaling-vpa.md
+            - "Scale replica sets and shards": scaling.md
             - "Resize storage": scaling-storage-resize.md
+            - "Separate volumes for the journal and logs": storage-journal-logs.md
             - "Manage local storage": storage.md
             - "Configure VolumeAttributesClass": volume-attributes-class.md
         - Monitoring and observability:
@@ -342,6 +354,7 @@ nav:
                 - "Generate certificates manually": tls-manual.md
                 - "Update certificates": tls-update.md
                 - "Configure the TLS certificate management policy": tls-cert-management-policy.md
+                - "Migrate from cert-manager to custom TLS certificates": tls-migrate-from-cert-manager.md
                 - "Disable TLS": tls-disable.md
             - Data-at-rest encryption:
                 - encryption.md
@@ -385,6 +398,7 @@ nav:
         - "Troubleshoot upgrades and crVersion": debug-upgrade.md
         - "Special debug images": debug-images.md
         - "Storage resizing": debug-storage.md
+        - "Vertical autoscaling": debug-vpa.md
 
     - Reference:
           - Custom Resource reference:

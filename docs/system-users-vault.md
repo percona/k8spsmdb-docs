@@ -47,7 +47,7 @@ You can override this path using the `vault.syncUsers.mountPath` and `vault.sync
 
 The Operator can authenticate in Vault in two ways:
 
-* **Using Kubernetes service accounts** - The Operator authenticates to Vault using its Service Account JWT. This method is recommended when Vault runs in the same Kubernetes cluster
+* **Using Kubernetes service accounts** - The Operator authenticates to Vault with a short-lived token of a service account that you create in the cluster namespace and reference in the `syncUsers.serviceAccountName`. This method is recommended when Vault runs in the same Kubernetes cluster
 * **Using Vault tokens** - The Operator authenticates to Vault using a pre-created Vault token. This method is used when Vault is deployed outside Kubernetes or in another cluster.
 
 ## Control how often the Operator contacts Vault

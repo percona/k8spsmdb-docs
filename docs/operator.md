@@ -102,6 +102,22 @@ Enables or disables [volume expansion](scaling-storage-resize.md#resize-storage-
 | ----------- | ---------- |
 | :material-toggle-switch-outline: boolean     | `false`  |
 
+### `storageScaling.enableVolumeShrink`
+
+Enables or disables [shrinking storage](scaling-storage-resize.md#shrink-storage). When enabled and you set a smaller storage size, the Operator replaces the PVCs one member at a time, and each member resyncs its data through an initial sync. Turned off by default. Available starting with version 1.24.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `false`  |
+
+### `storageScaling.shrinkOpts.maxDiskUsagePercent`
+
+The maximum disk usage on any Pod, as a percentage of the new, smaller size. If the usage is higher, the Operator rejects the shrink. Minimum value is 1, maximum is 99. Default value is 80. Available starting with version 1.24.0.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `80`        |
+
 ### `storageScaling.enableExternalAutoscaling`
 
 Enables or disables the use of external volume autoscaler. When disabled, the Operator uses its own expansion logic with Volume Expansion capability. Read more about it in [Use an external autoscaler](scaling-storage-resize.md#use-an-external-autoscaler)
@@ -293,6 +309,82 @@ The `wtimeout` field (in milliseconds) of the default write concern: how long to
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `5000`      |
+
+## <a name="operator-vpa-section"></a>VPA section
+
+The `vpa` section controls how the Operator reads and applies [Vertical Pod Autoscaler :octicons-link-external-16:](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler) recommendations for CPU and memory. The Operator only reads VerticalPodAutoscaler objects. It doesn't install VPA or create the objects. Each replica set, non-voting and hidden member group, config server replica set and `mongos` can override some options in its own `vpa` subsection. Learn more in [Vertical scaling](scaling-vertical.md#scale-automatically-with-vpa) and [Configure vertical autoscaling](scaling-vpa.md).
+
+### `vpa.enabled`
+
+Enables reading VPA recommendations. Defaults to `false`. Required when the `vpa` section is present.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `false`  |
+
+### `vpa.updateMode`
+
+Controls what the Operator does with recommendations. `Off` records them in `status.vpaStatus` without changing Pods. `Auto` applies them within the bounds and the stabilization window. Defaults to `Off`. Quote the value, because YAML reads an unquoted `Off` as a boolean.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"Off"`    |
+
+### `vpa.controlledValues`
+
+Controls which resource values the Operator changes. `RequestsOnly` changes requests and caps them at the declared limits. `RequestsAndLimits` changes requests and scales limits to keep the declared ratio between limit and request. Defaults to `RequestsOnly`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `RequestsOnly` |
+
+### `vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to any component. Must not exceed [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). The Custom Resource is rejected otherwise.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `100m`     |
+
+### `vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to any component. Must not exceed [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). The Custom Resource is rejected otherwise.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `256Mi`    |
+
+### `vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to any component.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"8"`      |
+
+### `vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to any component.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `16Gi`     |
+
+### `vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts. Edits to `resources` in the spec aren't delayed by it. Defaults to `5m`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2h`       |
+
+### `vpa.inPlaceResize`
+
+Resizes running Pods in place instead of recreating them, and adjusts the WiredTiger cache size at runtime. Requires `updateStrategy: SmartUpdate`, `crVersion` 1.24.0 or later and `vpa.updateMode: Auto`. Turning it on or off causes one rolling restart. Defaults to `false`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-toggle-switch-outline: boolean     | `true`   |
 
 ## <a name="operator-unsafeflags-section"></a>Unsafe flags section
 
@@ -620,10 +712,18 @@ The Vault path where system user credentials are stored.
 | ----------- | ---------- |
 | :material-code-string: string     | `psmdb/operator/{namespace}/my-cluster-name/users` |
 
+### `vault.syncUsers.serviceAccountName`
+
+The service account in the cluster namespace that the Operator uses for Vault Kubernetes authentication. The Operator requests a short-lived token for this service account with the audience `vault`. Ensure the Vault role is bound to this service account and has `audience=vault`. Required when `vault.syncUsers.tokenSecret` is not set. With `crVersion` 1.24.0 or later, the Operator doesn't reconcile the cluster until this field is set. See [Kubernetes Service Account authentication](system-users-vault-setup.md#kubernetes-service-account-authentication).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `vault-sync` |
+
 ### `vault.syncUsers.tokenSecret`
 
 The Kubernetes Secret that contains a Vault token for token-based
-authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set and authentication with Kubernetes service account is also enabled, the Operator will use its service account with Vault Kubernetes authentication. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for `vault.reinitInterval`.
+authentication. If this value is set, the Operator uses the provided token to authenticate with Vault. If this value is not set, the Operator uses Vault Kubernetes authentication with the service account named in `vault.syncUsers.serviceAccountName`. If you change the data in this Secret, the Operator creates a new Vault client on the next reconciliation. It does not wait for `vault.reinitInterval`.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -909,7 +1009,7 @@ The [Kubernetes nodeSelector  :octicons-link-external-16:](https://kubernetes.io
 
 ### `replsets.storage.engine`
 
-Sets the storage.engine option <https://docs.mongodb.com/manual/reference/configuration-options/#storage.engine>\`_ for the Replica Set nodes.
+Sets the [Storage engine](https://www.mongodb.com/docs/manual/core/storage-engines/) for the Replica Set nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1001,7 +1101,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `replsets.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`replsets.startupProbe.failureThreshold`](#replsetsstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1046,6 +1146,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `replsets.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start. Non-voting, hidden members and the arbiter inherit the startup probe of their replica set unless you set `replsets.nonvoting.startupProbe` or `replsets.hidden.startupProbe`.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `replsets.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `replsets.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `replsets.containerSecurityContext`
 
@@ -1488,6 +1612,54 @@ The [Kubernetes Memory requests  :octicons-link-external-16:](https://kubernetes
 | ----------- | ---------- |
 | :material-code-string: string     | `0.5G`     |
 
+### `replsets.nonvoting.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<replset-name>-nv-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `my-custom-vpa` |
+
+### `replsets.nonvoting.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `500m`     |
+
+### `replsets.nonvoting.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `512Mi`    |
+
+### `replsets.nonvoting.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"4"`      |
+
+### `replsets.nonvoting.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `16Gi`     |
+
+### `replsets.nonvoting.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `4h`       |
+
 ### `replsets.nonvoting.volumeSpec.emptyDir`
 
 The [Kubernetes emptyDir volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir), i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.
@@ -1560,6 +1732,22 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
 
+
+### `replsets.nonvoting.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of non-voting members. Required when the `replsets.nonvoting.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.nonvoting.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of non-voting members. Required when the `replsets.nonvoting.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 ### `replsets.hidden.enabled`
 
 Enable or disable creation of [Replica Set hidden instances](arbiter.md#hidden-nodes) within the cluster.
@@ -1720,6 +1908,54 @@ The [Kubernetes Pod distribution budget  :octicons-link-external-16:](https://ku
 | ----------- | ---------- |
 | :material-code-string: string     | `0.5G`     |
 
+### `replsets.hidden.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<replset-name>-hidden-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `my-custom-vpa` |
+
+### `replsets.hidden.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `500m`     |
+
+### `replsets.hidden.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `512Mi`    |
+
+### `replsets.hidden.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"4"`      |
+
+### `replsets.hidden.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `16Gi`     |
+
+### `replsets.hidden.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `4h`       |
+
 ### `replsets.hidden.volumeSpec.emptyDir`
 
 The [Kubernetes emptyDir volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir), i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.
@@ -1791,6 +2027,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
+
+
+### `replsets.hidden.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of hidden members. Required when the `replsets.hidden.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.hidden.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of hidden members. Required when the `replsets.hidden.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 
 ### `replsets.arbiter.enabled`
 
@@ -1936,6 +2189,54 @@ The [Kubernetes Memory requests  :octicons-link-external-16:](https://kubernetes
 | ----------- | ---------- |
 | :material-code-string: string     | `0.5G`     |
 
+### `replsets.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<replset-name>-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `my-custom-vpa` |
+
+### `replsets.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `500m`     |
+
+### `replsets.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `512Mi`    |
+
+### `replsets.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"4"`      |
+
+### `replsets.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `16Gi`     |
+
+### `replsets.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `4h`       |
+
 ### `replsets.volumeSpec.emptyDir`
 
 The [Kubernetes emptyDir volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir), i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.
@@ -2007,6 +2308,55 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
+
+
+### `replsets.journalStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores the WiredTiger journal of replica set members, mounted at `/data/db/journal`. Starting with version 1.24.0, setting `journalStorage` moves the WiredTiger journal off the data volume. Can't be removed once set. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.journalStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores the WiredTiger journal of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of replica set members. Required when the `replsets.journalStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `replsets.logStorage.persistentVolumeClaim.storageClassName`
+
+The [Kubernetes Storage Class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/storage-classes/) for the PVC that stores `mongod` logs of replica set members, mounted at `/data/db/logs`. Starting with version 1.24.0, setting `logStorage` moves `mongod` logs off the data volume. Requires the log collector. See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `standard` |
+
+### `replsets.logStorage.persistentVolumeClaim.accessModes`
+
+The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) access modes for the PVC that stores `mongod` logs of replica set members. Defaults to `ReadWriteOnce` if not set.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-application-array-outline: array       | `[ "ReadWriteOnce" ]` |
+
+### `replsets.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of replica set members. Required when the `replsets.logStorage.persistentVolumeClaim` subsection is set. The Operator creates one PVC of this size per Pod.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 
 ### `replsets.hostAliases.ip`
 
@@ -2804,7 +3154,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.configsvrReplSet.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect. To give `mongod` more time to start, use [`sharding.configsvrReplSet.startupProbe.failureThreshold`](#shardingconfigsvrreplsetstartupprobefailurethreshold).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2849,6 +3199,30 @@ Number of seconds after which the [readiness probe  :octicons-link-external-16:]
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-numeric-1-box: int         | `2`        |
+
+### `sharding.configsvrReplSet.startupProbe.failureThreshold`
+
+Number of consecutive failed tries of the [startup probe](architecture-probes.md#mongod-pods) before the kubelet restarts the `mongod` container. The startup probe checks that `mongod` accepts connections. Kubernetes runs the liveness and readiness probes only after it passes. With the default period, the default value gives `mongod` 24 hours to start.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `8640`     |
+
+### `sharding.configsvrReplSet.startupProbe.periodSeconds`
+
+How often to perform the [startup probe](architecture-probes.md#mongod-pods), in seconds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
+
+### `sharding.configsvrReplSet.startupProbe.timeoutSeconds`
+
+Number of seconds after which the [startup probe](architecture-probes.md#mongod-pods) times out.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-numeric-1-box: int         | `10`       |
 
 ### `sharding.configsvrReplSet.containerSecurityContext`
 
@@ -2984,6 +3358,54 @@ The [Kubernetes Memory requests  :octicons-link-external-16:](https://kubernetes
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `0.5G`     |
+
+### `sharding.configsvrReplSet.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<configsvrReplSet.name>-vpa`, which is `<cluster-name>-cfg-vpa` by default. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `my-custom-vpa` |
+
+### `sharding.configsvrReplSet.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `500m`     |
+
+### `sharding.configsvrReplSet.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `512Mi`    |
+
+### `sharding.configsvrReplSet.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"4"`      |
+
+### `sharding.configsvrReplSet.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `16Gi`     |
+
+### `sharding.configsvrReplSet.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `4h`       |
 
 ### `sharding.configsvrReplSet.expose.enabled`
 
@@ -3152,6 +3574,23 @@ The [Kubernetes Persistent Volume  :octicons-link-external-16:](https://kubernet
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `3Gi`      |
+
+
+### `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores the WiredTiger journal of config server replica set members. Required when the `sharding.configsvrReplSet.journalStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.journalStorage.persistentVolumeClaim`](#replsetsjournalstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
+
+### `sharding.configsvrReplSet.logStorage.persistentVolumeClaim.resources.requests.storage`
+
+The size of the PVC that stores `mongod` logs of config server replica set members. Required when the `sharding.configsvrReplSet.logStorage.persistentVolumeClaim` subsection is set. Supports the same options as [`replsets.logStorage.persistentVolumeClaim`](#replsetslogstoragepersistentvolumeclaimstorageclassname). See [Use separate volumes for the journal and logs](storage-journal-logs.md).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `2Gi` |
 
 ### `sharding.configsvrReplSet.hostAliases.ip`
 
@@ -3395,7 +3834,7 @@ Number of seconds after which the [liveness probe  :octicons-link-external-16:](
 
 ### `sharding.mongos.livenessProbe.startupDelaySeconds`
 
-Time after which the liveness probe is failed if the MongoDB instance didn’t finish its full startup yet.
+Deprecated. Starting with version 1.23.0, this option has no effect.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3551,6 +3990,54 @@ The [Kubernetes Memory requests  :octicons-link-external-16:](https://kubernetes
 | ----------- | ---------- |
 | :material-code-string: string     | `0.5G`     |
 
+### `sharding.mongos.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-mongos-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `my-custom-vpa` |
+
+### `sharding.mongos.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.cpu`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `500m`     |
+
+### `sharding.mongos.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component's `maxAllowed.memory`, or the Operator doesn't update the cluster until you fix the bounds.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `512Mi`    |
+
+### `sharding.mongos.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `"4"`      |
+
+### `sharding.mongos.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `16Gi`     |
+
+### `sharding.mongos.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type  | Example    |
+| ----------- | ---------- |
+| :material-code-string: string     | `4h`       |
+
 ### `sharding.mongos.expose.type`
 
 The [IP address type  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types) to be exposed.
@@ -3561,7 +4048,7 @@ The [IP address type  :octicons-link-external-16:](https://kubernetes.io/docs/co
 
 ### `sharding.mongos.expose.servicePerPod`
 
-If set to `true`, a separate ClusterIP Service is created for each mongos instance.
+If set to `true`, a separate ClusterIP Service is created for each mongos instance. Starting with version 1.24.0, the certificates that the Operator issues include the hostnames of these Services. See [Hostnames in the certificates](TLS.md#hostnames-in-the-certificates).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4047,7 +4534,7 @@ Enable or disable verification of the storage server TLS certificate. Disabling 
 
 ### `backup.storages.STORAGE-NAME.s3.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It should contain `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. For temporary credentials, it also contains the `AWS_SESSION_TOKEN` key, starting with version 1.24.0. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4175,7 +4662,7 @@ Disables verification of the storage server TLS certificate. This enables data u
 
 ### `backup.storages.STORAGE-NAME.minio.credentialsSecret`
 
-The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the  `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys.
+The [Kubernetes secret  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/secret/) for backups. It contains the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` keys. Starting with version 1.24.0, it also contains the `AWS_SESSION_TOKEN` key, if your storage gives you temporary credentials, for example through MinIO Security Token Service. See [Use temporary credentials](backups-storage-s3.md#use-temporary-credentials).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4625,7 +5112,17 @@ The point-in-time-recovery chunks compression level ([higher values result in be
 
 ### `backup.configuration.backupOptions.priority`
 
-The list of mongod nodes and their priority for making backups.
+The list of `mongod` members and their priority for making backups. In each replica set, PBM makes the backup on the member with the highest priority. Only members with a running PBM agent count. See [Adjust node priority for backups in the PBM documentation :octicons-link-external-16:](https://docs.percona.com/percona-backup-mongodb/usage/backup-priority.html).
+
+The Operator passes your list to PBM unchanged, in every version, and PBM uses it for every backup, incremental ones included. Members you don't list get priority 1.0, the same as secondaries. This includes the primary and hidden members, which then lose their default order.
+
+If you don't set this option, PBM uses its default order: hidden members first, then secondaries, the primary last. Starting with version 1.24.0, the Operator adds no priorities of its own. In earlier versions, it gave priority 0.5 to the primary and to external members, so backups ran on the secondaries of the local cluster.
+
+**External members.** In [cross-site deployments](replication-backups.md), an [external member](replication-main.md) can make backups when a PBM agent runs next to it, for example when the cluster at the other site has backups enabled. Starting with version 1.24.0, these members rank the same as local secondaries, so a backup can run in the other cluster. To keep backups in one cluster, give its members a higher priority. Priorities break incremental backups, so you can't combine the two.
+
+!!! warning
+
+    Don't set this option if you use [physical incremental backups](backups-types.md#physical-incremental-backups). The Operator applies your priorities, and PBM chooses the member for each increment by them. The next increment can then run on another member than the base backup of its chain, and that increment fails. If you have set or changed priorities, remove them and start a new chain with an `incremental-base` backup.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4931,7 +5428,7 @@ How often to perform the readiness probe (in seconds)
 
 ### `logcollector.logrotate.configuration`
 
-Overrides the default logrotate configuration used by the log collector sidecar container.
+Replaces the default logrotate configuration used by the `logrotate` sidecar container. You must provide the full configuration. See [Override the default logrotate configuration](logrotate.md#override-the-default-logrotate-configuration).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -4947,11 +5444,11 @@ References a ConfigMap or a Secret containing additional logrotate configuration
 
 ### `logcollector.logrotate.schedule`
 
-The scheduled time to rotate logs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 0 * * *` (midnight).
+How often the `logrotate` sidecar runs, specified in the [crontab format  :octicons-link-external-16:](https://en.wikipedia.org/wiki/Cron). The default is `0 * * * *`, every hour. The rotation rules in the configuration decide whether a file is rotated on a run. See [Log rotation](logrotate.md#set-a-custom-schedule).
 
 | Value type  | Example    |
 | ----------- | ---------- |
-| :material-code-string: string     | `0 0 * * *` |
+| :material-code-string: string     | `0 * * * *` |
 
 ### `logcollector.logrotate.livenessProbe`
 
