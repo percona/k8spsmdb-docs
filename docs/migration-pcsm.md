@@ -10,7 +10,7 @@ Check that:
 
 * The Operator 1.24.0 or later runs in the target Kubernetes cluster. It uses PCSM {{clustersync}}.
 * You've made the checks listed in the [Migrate to the Operator](migration.md#before-you-start) section.
-* The source runs MongoDB 6.0.17 or later. The target runs the same major version or higher: 6.0 to 6.0, 7.0 or 8.0, 7.0 to 7.0 or 8.0, 8.0 to 8.0 and 8.3 to 8.3. PCSM rejects a downgrade.
+* Check the [supported MongoDB versions](clustersync.md#supported-mongodb-versions) for both clusters. For 6.0 the minimum is 6.0.17 and for 7.0 it's 7.0.13. PCSM rejects a target with a lower major version than the source.
 * The target Feature Compatibility Version (FCV) is the same as the source FCV or higher. PCSM doesn't check it.
 * For MongoDB Atlas, the cluster is M10 or higher. M0 and Flex clusters don't support the `appendOplogNote` command that PCSM needs.
 * PCSM can connect to the source with a SCRAM user. It can't use LDAP, Kerberos or AWS IAM credentials.
@@ -134,15 +134,41 @@ kubectl apply -f migration-source-secret.yaml -n $NAMESPACE
 
 Keep credentials out of the source connection string. The Operator adds them from this Secret.
 
-Before you start the migration, check from the target namespace that the source accepts the user. The command starts a temporary Pod with `mongosh` and reads the password from the Secret. Replace `<source-uri>` with the connection string of the source without the credentials, and `<psmdb-image>` with the Percona Server for MongoDB image of your target cluster:
+Before you start the migration, check from the target namespace that the source accepts the user. The command starts a temporary Pod with `mongosh` that reads the user name and password from the Secret, prints the result and deletes the Pod. Replace `<source-uri>` with the connection string of the source without the credentials, and `<psmdb-image>` with the Percona Server for MongoDB image of your target cluster:
 
 ```bash
-kubectl run pcsm-check -n $NAMESPACE --rm -i --restart=Never --image=<psmdb-image> \
-  --env="PCSM_PASSWORD=$(kubectl get secret my-migration-source -n $NAMESPACE -o jsonpath='{.data.password}' | base64 --decode)" \
-  --command -- sh -c 'mongosh "<source-uri>" --username pcsmSource --password "$PCSM_PASSWORD" --quiet --eval "db.adminCommand({ ping: 1 })"'
+if pod=$(kubectl create -n "$NAMESPACE" -o name -f - <<'YAML'
+apiVersion: v1
+kind: Pod
+metadata:
+  generateName: pcsm-check-
+spec:
+  restartPolicy: Never
+  containers:
+    - name: check
+      image: <psmdb-image>
+      env:
+        - name: PCSM_USER
+          valueFrom:
+            secretKeyRef:
+              name: my-migration-source
+              key: username
+        - name: PCSM_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-migration-source
+              key: password
+      command: ["sh", "-c"]
+      args:
+        - 'mongosh "<source-uri>" --username "$PCSM_USER" --password "$PCSM_PASSWORD" --quiet --eval "db.adminCommand({ ping: 1 })"'
+YAML
+); then
+  kubectl logs -f "$pod" -n "$NAMESPACE" --pod-running-timeout=90s
+  kubectl delete "$pod" -n "$NAMESPACE"
+fi
 ```
 
-`ok: 1` in the output means that the network path and the user work. A timeout points to the firewall or the IP access list, and an authentication error to the user or the password.
+`ok: 1` in the output means that the network path and the user work. A connection timeout from `mongosh` points to the firewall or the IP access list, and an authentication error to the user or the password. If `kubectl logs` times out before the Pod starts, for example while the image is pulled, run the command again.
 
 ## 4. Recreate users and roles on the target
 
@@ -247,13 +273,13 @@ kubectl exec -n $NAMESPACE $(kubectl get psmdb-clustersync my-migration -n $NAME
 
 The initial copy is done when `initialSync.completed` is `true`. After that, `LAG(S)` shows how far the target trails the source. The `info` field shows the current phase, for example `Replicating Changes`.
 
-The state can be one of `idle`, `running`, `paused`, `finalizing`, `finalized` and `failed`. If it's `failed`, read the reason:
+The state can be one of `idle`, `running`, `pausing`, `finalizing`, `finalized` and `failed`. If it's `failed`, read the reason:
 
 ```bash
 kubectl get psmdb-clustersync my-migration -n $NAMESPACE -o jsonpath='{.status.error}'
 ```
 
-To pause the migration, for example during a load peak on the source, set `spec.mode` to `paused`. Set it back to `running` to resume. While it's paused, changes collect in the source oplog and `LAG(S)` grows, so keep pauses shorter than the oplog window. When you resume, PCSM continues from where it stopped, without a new initial copy.
+After the initial clone finishes, set `spec.mode` to `paused` to pause replication. Wait till `STATE` changes to `paused`. Set it back to `running` to resume. While it's paused, changes collect in the source oplog and `LAG(S)` grows, so keep pauses shorter than the oplog window. When you resume, PCSM continues from where it stopped, without a new initial copy.
 
 ```bash
 kubectl patch psmdb-clustersync my-migration -n $NAMESPACE --type=merge -p '{"spec":{"mode":"paused"}}'
@@ -263,19 +289,19 @@ kubectl patch psmdb-clustersync my-migration -n $NAMESPACE --type=merge -p '{"sp
 
 1. Confirm that `initialSync.completed` is `true` and the lag is low and stable.
 2. Stop writes to the source. Stop or drain the applications that write to it.
-3. Wait until `LAG(S)` reaches `0` or stops changing.
+3. With source writes stopped, run `pcsm status` on the active Pod as in [step 6](#6-monitor-the-migration). Check that replication is `running` and `lagTimeSeconds` reaches `0`. If the PCSM log shows `Status: get source cluster time` errors, restore connectivity and check again. Confirm the last application writes reached the target before you finalize.
 4. Finalize the migration:
 
     ```bash
     kubectl patch psmdb-clustersync my-migration -n $NAMESPACE --type=merge -p '{"spec":{"mode":"finalized"}}'
     ```
 
-5. Wait until `STATE` is `finalized`. `pcsm status` then shows `finalization.completed: true`. PCSM builds the remaining indexes on the target and stops. Finalizing is final: the Operator accepts a change of `spec.mode` back to `running`, but `STATE` stays `finalized`. After finalizing, PCSM no longer replicates, so you can ignore `LAG(S)`.
-6. Point your applications at the target cluster. Get the connection string from [Connection secrets](connection-secrets.md#retrieve-a-connection-string).
+5. Wait until `STATE` is `finalized`. Check `finalization.completed` and review `finalization.unsuccessfulIndexes` in `pcsm status` on the active Pod. Resolve any index failures before cutover. Changing `spec.mode` back to `running` won't restart replication.
+6. [Verify the migration](#verify) while application writes are still stopped. Only then point your applications at the target. Get the connection string from [Connection secrets](connection-secrets.md#retrieve-a-connection-string).
 
 ## Verify
 
-Compare the source and the target before you decommission the source:
+Compare the source and target before you switch applications over:
 
 1. On both clusters, list databases and collections, and compare document counts for your largest collections. The target also has the `percona_clustersync_mongodb` database, where PCSM keeps its state. You remove it when you [Clean up](#clean-up). 
 
@@ -297,7 +323,7 @@ Also see how you can [abandon migration](#abandon-the-migration).
 
 ## Clean up
 
-1. Delete the ClusterSync resource. This removes the PCSM Deployment and the Secrets the Operator created:
+1. Delete the ClusterSync resource. Wait for all its PCSM Pods to terminate before you remove any data or replication state from the target:
 
     ```bash
     kubectl delete psmdb-clustersync my-migration -n $NAMESPACE
@@ -324,7 +350,7 @@ Also see how you can [abandon migration](#abandon-the-migration).
 Before the cutover, the source is still your live database, so you can stop at any time:
 
 1. Delete the ClusterSync resource and the source credentials Secret, as in [Clean up](#clean-up).
-2. Delete the partial data on the target, including the `percona_clustersync_mongodb` database, or delete the target cluster.
+2. Wait for all PCSM Pods for this migration to terminate. Delete the partial data on the target, including the `percona_clustersync_mongodb` database, or delete the target cluster.
 3. Drop the `pcsmSource` user on the source.
 
 To start again, create a new ClusterSync resource. PCSM starts with a full initial copy.
@@ -346,7 +372,7 @@ To start again, create a new ClusterSync resource. PCSM starts with a full initi
     ```
 
 2. Fix the cause on the source.
-3. Delete the ClusterSync resource. On the target, drop the copied databases and the `percona_clustersync_mongodb` database. Then create the resource again. PCSM starts a new full copy.
+3. Delete the ClusterSync resource and wait for its PCSM Pods to terminate. On the target, remove the partial copy from this migration and the `percona_clustersync_mongodb` database. Recreate the resource to start a new full copy.
 
 ### Lag keeps growing but the state is running
 
@@ -369,9 +395,9 @@ To start again, create a new ClusterSync resource. PCSM starts with a full initi
 
 **Symptom:** `STATE` stays empty or `idle`, and `status.error` says `backup is in progress on cluster "<cluster-name>" (lease psmdb-<cluster-name>-backup-lock)`.
 
-**Cause:** A backup is running on the target, or another ClusterSync resource already uses this target cluster.
+**Cause:** A backup is running on the target.
 
-**Fix:** Wait for the backup to finish. The migration then starts by itself. If another ClusterSync resource uses the target, delete it.
+**Fix:** Wait for the backup to finish. The migration then starts by itself. If `status.error` instead reports that another ClusterSync holds the lease, check which migration owns it. Finish or explicitly abandon that migration before starting another one on the same target.
 
 ### A backup stays in the waiting state
 
