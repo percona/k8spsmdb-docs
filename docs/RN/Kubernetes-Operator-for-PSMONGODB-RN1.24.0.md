@@ -354,7 +354,7 @@ Validation changes:
 
 * [K8SPSMDB-1657](https://perconadev.atlassian.net/browse/K8SPSMDB-1657) - Snapshot restores of a sharded cluster now recreate volumes for every shard and the config server replica set at the same time. Restore time follows the slowest replica set instead of the sum of every shard.
 
-- [K8SPSMDB-1658](https://perconadev.atlassian.net/browse/K8SPSMDB-1658) - Added a restore setting so physical and PVC snapshot restores can start sooner. The Operator stops mongos and arbiter Pods first, then deletes the replica set and config server Pods together instead of shutting members down one at a time.
+- [K8SPSMDB-1658](https://perconadev.atlassian.net/browse/K8SPSMDB-1658) - Improved the flow for physical and PVC snapshot restores to start sooner. The Operator stops mongos and arbiter Pods first, then deletes the replica set and config server Pods together instead of shutting members down one at a time.
 
 * [K8SPSMDB-1677](https://perconadev.atlassian.net/browse/K8SPSMDB-1677) - The Operator now retries short-lived MongoDB connection failures instead of aborting the reconcile on the first timeout or dropped connection. Authentication and other definitive errors still fail immediately. (Thank you @mve720 for reporting this issue)
 
@@ -465,6 +465,8 @@ Validation changes:
 * [K8SPSMDB-1804](https://perconadev.atlassian.net/browse/K8SPSMDB-1804) - Added a troubleshooting guide for Pods that stay Pending because they cannot be scheduled. [Troubleshoot Pod scheduling](../debug-scheduling.md) walks from the symptom to the cause and the change to make, including resource requests, affinity, and taints.
 
 * [K8SPSMDB-1805](https://perconadev.atlassian.net/browse/K8SPSMDB-1805) - Added a troubleshooting guide for out-of-memory restarts so you can tell what an `OOMKilled` container means and what to change. [Troubleshoot out-of-memory errors](../debug-oom.md) shows how to confirm memory pressure and how to resize requests and limits.
+
+* [K8SPSMDB-1824](https://perconadev.atlassian.net/browse/K8SPSMDB-1824) - Added migration guides so you can move a MongoDB deployment from MongoDB Atlas or an on-premises server to a cluster the Operator runs. [Migrate to the Operator](../migration.md) compares Percona ClusterSync for MongoDB, cross-site replication, and backup and restore, then links the procedure for the method you choose.
 
 * [K8SPSMDB-1885](https://perconadev.atlassian.net/browse/K8SPSMDB-1885) - Rewrote the architecture documentation so you can see which layer owns a failure or a change. [Design and architecture](../architecture.md) and [Who owns what](../architecture-responsibilities.md) separate the Operator, the database, Kubernetes, and the steps you still take.
 
