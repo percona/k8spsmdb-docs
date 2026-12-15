@@ -497,6 +497,9 @@ Percona Operators are designed for compatibility with all [CNCF-certified :octic
 * [OpenShift Container Platform :octicons-link-external-16:](https://www.redhat.com/en/technologies/cloud-computing/openshift) 4.19 - 5.0
 * [Rancher :octicons-link-external-16:](https://www.rancher.com/) with Rancher Kubernetes Engine (RKE2) 1.34 - 1.36
 * [Minikube :octicons-link-external-16:](https://github.com/kubernetes/minikube) 1.39.0 with Kubernetes v1.37.0
+
+For details on how these versions were tested, see [release testing for Operator 1.24.0](https://github.com/percona/percona-server-mongodb-operator/issues/2828).
+
 --8<-- [end:platforms]
 
 This list only includes the platforms that the Percona Operators are specifically tested on as part of the release process. Other Kubernetes flavors and versions depend on the backward compatibility offered by Kubernetes itself.
