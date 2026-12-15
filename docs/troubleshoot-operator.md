@@ -289,6 +289,8 @@ Then find the matching entry.
 
 If the problem started after an upgrade or a `crVersion` change, see [Troubleshoot upgrades and `crVersion`](debug-upgrade.md).
 
+For vertical autoscaling failures, such as a cluster in the `error` state after a VerticalPodAutoscaler object was deleted, see [Troubleshoot vertical autoscaling](debug-vpa.md).
+
 ## See also
 
 * [Initial troubleshooting](debug.md) for problems with the database Pods, a quick health check and a symptom table for every layer.

@@ -325,7 +325,10 @@ nav:
                 - "Backups with cross-site replication": replication-backups.md
                 - "Splitting replica set across multiple data centers": replication-multi-dc.md
         - Scaling and storage:
-            - scaling.md
+            - Vertical scaling:
+                - scaling-vertical.md
+                - "Configure vertical autoscaling": scaling-vpa.md
+            - "Scale replica sets and shards": scaling.md
             - "Resize storage": scaling-storage-resize.md
             - "Separate volumes for the journal and logs": storage-journal-logs.md
             - "Manage local storage": storage.md
@@ -392,6 +395,7 @@ nav:
         - "Troubleshoot upgrades and crVersion": debug-upgrade.md
         - "Special debug images": debug-images.md
         - "Storage resizing": debug-storage.md
+        - "Vertical autoscaling": debug-vpa.md
 
     - Reference:
           - Custom Resource reference:
