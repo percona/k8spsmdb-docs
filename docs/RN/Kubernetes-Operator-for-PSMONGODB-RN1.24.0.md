@@ -196,7 +196,7 @@ See [How the Operator reads the credentials](../backups-storage-azure.md#how-the
 
 A long migration or a continuous replica no longer depends on a single Percona ClusterSync for MongoDB (PCSM) Pod. Set `spec.size` to two or more in the `PerconaServerMongoDBClusterSync` Custom Resource. One instance replicates, and the others wait as standbys. If the active instance fails, a standby takes over and continues from the last checkpoint.
 
-The Operator sends replication commands to the active instance, records a `PCSMFailover` event when another instance takes over, and creates a PodDisruptionBudget so a node drain cannot stop every PCSM Pod at once. High availability applies **after** the initial data clone. If the active instance fails during the clone, start the sync again.
+The Operator sends replication commands to the active instance, records a `PCSMFailover` event when another instance takes over, and creates a PodDisruptionBudget so a node drain cannot stop every PCSM Pod at once. High availability applies **after** the initial data clone. If failover interrupts the clone, follow step 3 of [the initial copy recovery procedure](../migration-pcsm.md#the-initial-copy-stops-progressing) to start a new full copy.
 
 See [High availability](../clustersync.md#high-availability).
 
