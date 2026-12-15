@@ -7375,6 +7375,20 @@ window.addEventListener('afterprint', (event) => {
 </li>
 </ol>
 <p>PBM must know where the backup and oplog live. Define storage in the Restore object, or pre-configure it on the target cluster and reference it by name.</p>
+<div class="admonition warning">
+<p class="admonition-title">The target cluster needs write access to the source storage</p>
+<p>For a point-in-time restore, the Operator makes the source storage the target’s PBM main storage for the duration of the restore, and PBM resyncs it. During the resync, PBM deletes and re-creates the <code>.pbm.init</code> file in the backup path of the source storage. This applies to both ways of defining storage below.</p>
+<p>So the credentials the target cluster uses for the source storage need write access, not only read access. For S3, allow <code>s3:PutObject</code> and <code>s3:DeleteObject</code> on <code>.pbm.init</code> in addition to <code>s3:ListBucket</code> and <code>s3:GetObject</code>. With read-only credentials, the restore fails with <code>get backup meta: not found</code>.</p>
+<p>For other storage types, refer to its respective documentation:</p>
+<ul>
+<li>AWS documentation: <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/walkthrough1.html">Controlling access to a bucket with user policies <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></li>
+<li>Google Cloud Storage documentation: <a href="https://cloud.google.com/storage/docs/access-control">Overview of access control <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></li>
+<li>Microsoft Azure documentation: <a href="https://docs.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access?tabs=portal">Assign an Azure role for access to blob data <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></li>
+<li>MinIO documentation: <a href="https://docs.min.io/minio/baremetal/security/minio-identity-management/policy-based-access-control.html">Policy Management <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></li>
+<li>Alibaba Cloud documentation: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/permissions-and-access-control">Permissions and access control <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a></li>
+</ul>
+<p>If the source cluster still runs and writes backups to the same storage, it may briefly see the storage as not initialized while PBM re-creates <code>.pbm.init</code>. Restoring a backup without point-in-time recovery needs only read access.</p>
+</div>
 <p>If the target replica set names differ from the source, add <code>replsetRemapping</code>. See <a href="backups-restore.html#with-different-replica-set-names">Restore to a new cluster with different replica set names</a>.</p>
 <h3 id="storage-defined-in-the-restore-object">Storage defined in the Restore object<a data-markdown-ignore class="headerlink" href="#storage-defined-in-the-restore-object" title="Permanent link">¶</a></h3>
 <ol>
@@ -7484,7 +7498,7 @@ names, and document counts for your largest collections, against what you expect
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 10:35:58 UTC">December 9, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 15:07:57 UTC">December 15, 2026</span>
       
         <br>
         Created:
