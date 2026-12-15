@@ -1480,7 +1480,7 @@ Protect your data with Percona Backup for MongoDB, which runs as a sidecar in yo
 Scale your database infrastructure as demand grows:
 
 - **Horizontal scaling** — [Add replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md) or scale [shards and mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md) when sharding is enabled.
-- **Vertical scaling** — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.
+- **Vertical scaling** — [Adjust CPU and memory](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md) manually, or let the Operator size them from [Vertical Pod Autoscaler recommendations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-automatically-with-vpa).
 - **Storage scaling** — [Expand PersistentVolumeClaims](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) for database volumes when your storage class supports it, or [shrink them](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#shrink-storage) to cut storage costs after your data size decreases.
 - **Separate journal and log volumes** — [Store the WiredTiger journal and the logs on dedicated volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md). For example, to put the journal on faster storage.
 - **Pod placement** — Use [affinity and anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md) to control which nodes run MongoDB Pods, arbiters, or mongos.
@@ -1821,13 +1821,13 @@ A cluster rarely stays the size you first deployed it at. This page covers the t
 
 ## Ways to scale
 
-| Approach             | What changes                                                                   | Choose it when                                                                               |
-| -------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| *Horizontal scaling* | The number of replica set members (`replsets.size`).                           | You need more redundancy or more read capacity.                                              |
-| *Vertical scaling*   | CPU and memory requests and limits (`resources`).                              | Members are resource-bound rather than too few.                                              |
-| *Storage scaling*    | The size of the persistent volumes behind the members (`replsets.volumeSpec`). | The dataset outgrows the disks. Alternatively, it shrinks and you want to cut storage costs. |
+| Approach             | What changes                                                                               | Choose it when                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| *Horizontal scaling* | The number of replica set members (`replsets.size`).                                       | You need more redundancy or more read capacity.                                              |
+| *Vertical scaling*   | CPU and memory requests and limits (`resources`), set by hand or from VPA recommendations. | Members are resource-bound rather than too few.                                              |
+| *Storage scaling*    | The size of the persistent volumes behind the members (`replsets.volumeSpec`).             | The dataset outgrows the disks. Alternatively, it shrinks and you want to cut storage costs. |
 
-Horizontal and vertical scaling are covered in [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md).
+For horizontal scaling, see [Scale replica sets and shards](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md). To change CPU and memory either manually or from VPA recommendations, see [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md).
 
 ## Storage
 
@@ -1839,7 +1839,7 @@ Volume expansion is controlled by the `storageScaling` section of the Custom Res
 
 - `storageScaling.autoscaling` - lets the Operator grow the volumes when their usage crosses a threshold. Autoscaling covers replica set and config server volumes. Starting with version 1.24.0, it also covers the volumes that store `mongos` logs and search index data when they are enabled. The Operator uses the same scaling settings for all of them. See [Volumes and their size](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#volumes-and-their-size).
 - `storageScaling.enableVolumeScaling` - lets the Operator resize PVCs when you change the size in the spec. When it is disabled, PVC sizes stay as they are even if the spec changes.
-- `storageScaling.enableExternalAutoscaling` - hands volume autoscaling to an external system such as the Kubernetes Vertical Pod Autoscaler. When enabled, the Operator skips its own autoscaling and resize operations.
+- `storageScaling.enableExternalAutoscaling` - hands volume autoscaling to an external storage autoscaler. When enabled, the Operator skips its own autoscaling and resize operations. This option is unrelated to the Vertical Pod Autoscaler (VPA), which sizes CPU and memory only.
 
 Not every storage class supports expansion. If a resize does not take effect, start with [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md).
 
@@ -1872,7 +1872,9 @@ The cluster must return to `ready`, and PVC capacity must show the new size. A P
 
 ## See also
 
-- [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md)
+- [Scale replica sets and shards](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md)
+- [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md)
+- [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md)
 - [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
 - [Local storage support](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)
 - [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md)
@@ -13927,41 +13929,456 @@ You can scale the same idea beyond single-member sites. For example, deploy two 
 - [Backup and restore](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/backups.md)
 - [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md)
 
-# Scale Percona Server for MongoDB on Kubernetes
+# Vertical scaling
 
-One of the great advantages brought by Kubernetes is the ease of an application scaling. Scaling a Deployment up or down ensures new Pods are created and set to available Kubernetes nodes.
+Vertical scaling gives each database Pod more or less CPU and memory. Use it when members are resource-bound, for example when queries slow down under CPU pressure or `mongod` runs out of memory. To add members instead, see [Scale replica sets and shards](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md).
 
-This page covers [vertical](#vertical-scaling) and [horizontal](#horizontal-scaling) scaling. Vertical scaling adds more compute (CPU and memory) to MongoDB nodes; horizontal scaling is about adding more nodes to the cluster. Storage capacity is scaled separately - see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md). [High availability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md) looks technically similar to horizontal scaling, because it also involves additional nodes, but the reason is maintaining liveness of the system in case of server or network failures.
+You can set resources by hand, or let the Operator size them from Kubernetes [Vertical Pod Autoscaler (VPA)](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler) recommendations.
 
-## Vertical scaling
+## How changes apply
 
-### Scale compute resources
+Whether you change resources by hand or VPA does it, the result rolls out the same way:
 
-The Operator deploys and manages multiple components, such as MongoDB replica set instances, `mongos` and config server replica set instances, and others. You can manage CPU or memory for every component separately by editing corresponding sections in the Custom Resource. We follow the structure for requests and limits that [Kubernetes provides](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) .
+- **Pods restart one at a time.** With the default [Smart Update](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/update.md#smart-update) strategy, the Operator recreates the Pods of the changed component one by one and restarts the primary last, so the replica set stays available.
+- **The WiredTiger cache follows the memory limit.** The Operator sizes the `mongod` cache as [`cacheSizeRatio`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#replsetsstoragewiredtigerengineconfigcachesizeratio) multiplied by the memory limit minus 1 GiB, with a minimum of 0.25 GiB. If no memory limit is set, the Operator doesn’t set the cache size. Changing the memory limit changes the cache. Changing only requests leaves the cache as it is.
+- **New requests must fit on a node.** The scheduler adds up the requests of all containers in the Pod, sidecars included. A Pod whose requests don’t fit on any node stays `Pending`, and lowering the requests afterwards doesn’t fix it by itself. See [Troubleshoot Pods stuck in Pending](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md) to diagnose and recover.
 
-To add more resources to your MongoDB replica set instances, edit the following section in the Custom Resource:
+## Choose manual or automatic sizing
+
+|                      | By hand                                     | With VPA                                                  |
+| -------------------- | ------------------------------------------- | --------------------------------------------------------- |
+| Who picks the values | You                                         | The VPA Recommender, within bounds you set                |
+| When values change   | When you edit the Custom Resource           | When a new recommendation passes the stabilization window |
+| What you install     | Nothing                                     | The VPA Recommender and one VPA object per component      |
+| Fits best            | Steady load, a quick fix during an incident | Load that changes over time                               |
+
+## Scale by hand
+
+1. Export your namespace. Replace `<namespace>` with your value:
+
+   ```bash
+   export NAMESPACE=<namespace>
+   ```
+
+1. Edit the component’s `resources` in `deploy/cr.yaml`. This example gives the members of the replica set `rs0` 2 CPUs and 4 GB of memory:
+
+   ```yaml
+   spec:
+     replsets:
+     - name: rs0
+       resources:
+         requests:
+           cpu: "2"
+           memory: 4G
+         limits:
+           cpu: "2"
+           memory: 4G
+   ```
+
+   Requests must not exceed limits. Kubernetes rejects the change otherwise.
+
+   Where each component’s resources are set
+
+   | Component                 | Custom Resource subsection            |
+   | ------------------------- | ------------------------------------- |
+   | Replica set members       | `replsets[].resources`                |
+   | Non-voting members        | `replsets[].nonvoting.resources`      |
+   | Hidden members            | `replsets[].hidden.resources`         |
+   | Config server replica set | `sharding.configsvrReplSet.resources` |
+   | `mongos`                  | `sharding.mongos.resources`           |
+
+   Sidecar containers such as the backup agent, PMM client and log collector have their own `resources` subsections. See [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md) for every field.
+
+1. Apply the Custom Resource:
+
+   ```bash
+   kubectl apply -f deploy/cr.yaml -n $NAMESPACE
+   ```
+
+1. After the Pods restart, check the new resources and that the cluster is `ready`:
+
+   ```bash
+   kubectl get pod my-cluster-name-rs0-0 -n $NAMESPACE -o jsonpath='{.spec.containers[?(@.name=="mongod")].resources}'
+   kubectl get psmdb -n $NAMESPACE
+   ```
+
+## Scale automatically with VPA
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+Over time, real usage moves away from the numbers you set at deploy time. Requests that are too high waste node capacity and money. Memory that is too low leads to Out of Memory (OOM) kills and cache pressure. Finding the right values by hand means watching metrics and editing the Custom Resource again and again.
+
+Kubernetes [Vertical Pod Autoscaler (VPA)](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler) watches actual usage and calculates recommended requests for each container. With this feature, the Operator applies those recommendations to your cluster for you, within the limits you set.
+
+What you get:
+
+- **Right-sized Pods.** CPU and memory follow real usage instead of a guess made at deploy time.
+- **Bounded, paced changes.** The Operator never applies a value outside your floor and ceiling, and waits between changes.
+- **A spec that stays yours.** The Operator never writes recommendations back into the Custom Resource, so GitOps tools such as Argo CD or Flux see no drift.
+- **Optional resize without restarts.** The Operator can resize running Pods in place and adjust the WiredTiger cache to match.
+
+VPA is off by default. Upgrading the Operator doesn’t change how existing clusters are sized until you enable it.
+
+### How it works
+
+The Operator only reads recommendations. It doesn’t install VPA, create VPA objects or calculate recommendations itself. You install the VPA Custom Resource Definition and a recommender, and you create one VPA object for each component you want VPA to manage. See [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md) for the steps.
+
+```
+flowchart LR
+    R[VPA Recommender<br/>or Goldilocks] -->|writes recommendation| V[VPA object<br/>targets the StatefulSet]
+    V -->|Operator reads| O[Operator]
+    O -->|clamps, waits for window,<br/>records| S[status.vpaStatus]
+    S -->|StatefulSet is built from| SS[StatefulSet]
+    SS -->|Smart Update or<br/>in-place resize| P[Database Pods]
+```
+
+1. **A recommender writes a recommendation.** The upstream VPA Recommender, [Goldilocks](https://goldilocks.docs.fairwinds.com/) or any other tool writes recommended requests into the `status.recommendation` field of a VPA object. Each VPA object targets one component’s StatefulSet.
+1. **The Operator reads the recommendation.** On every reconcile, the Operator reads the recommendation for each managed component.
+1. **The Operator decides what to apply.** It clamps the recommendation to your `minAllowed` and `maxAllowed` bounds and checks the stabilization window. It records the result in `status.vpaStatus` of the Custom Resource.
+1. **The cluster converges.** The Operator generates the component’s StatefulSet from the recorded values and rolls the change out.
+
+Your `resources` in the spec stay as you declared them. They are the baseline the Operator falls back to whenever VPA isn’t managing a component.
+
+Don’t let VPA change Pods itself
+
+VPA objects have their own `spec.updatePolicy.updateMode`. Keep it at `Off` on every VPA object the Operator reads. Any other value lets the VPA Updater evict or resize Pods behind the Operator’s back. For the same reason, install only the VPA Recommender, not the Updater or the Admission Controller.
+
+### Observe and apply modes
+
+The `spec.vpa.updateMode` option in the Custom Resource controls what the Operator does with a recommendation. Don’t confuse it with the VPA object’s own `updateMode`, which must always be `Off`.
+
+| Mode               | What the Operator does                                                   | Use it to                                  |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------------------ |
+| `Off`, the default | Records each recommendation in `status.vpaStatus`. Pods don’t change.    | See what VPA would do before you trust it. |
+| `Auto`             | Applies recommendations within your bounds and the stabilization window. | Let the cluster size itself.               |
+
+Start with `Off`, review the recommendations for a while, then switch to `Auto`. Switching from `Auto` back to `Off` returns every component to its declared `resources`, which rolls the Pods again.
+
+### Stabilization window
+
+The stabilization window is the minimum time between two recommendations the Operator accepts. A newer recommendation waits until the window passes. Edits you make to `resources` in the spec aren’t delayed by it. When each change restarts Pods, a window of a few hours avoids frequent rolling restarts.
+
+### Requests, limits and the WiredTiger cache
+
+VPA recommends requests. The `spec.vpa.controlledValues` option controls what happens to limits.
+
+| Value                       | Requests                  | Limits                                                                                                    |
+| --------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `RequestsOnly`, the default | Set to the recommendation | Stay as declared. Requests are capped at the declared limits, so tight limits stop requests from growing. |
+| `RequestsAndLimits`         | Set to the recommendation | Scaled to keep your declared ratio between limit and request.                                             |
+
+Because the WiredTiger cache follows the memory limit, `RequestsOnly` leaves the cache as it is, while `RequestsAndLimits` resizes it together with memory.
+
+### Restart or resize in place
+
+By default, the Operator applies a change by recreating Pods one at a time through Smart Update.
+
+With `spec.vpa.inPlaceResize` enabled, the Operator resizes running Pods instead and changes the WiredTiger cache size at runtime. If anything else in the Pod template changes in the same rollout, such as the image, the Operator recreates the Pod instead.
+
+### What VPA manages and its limits
+
+- VPA manages replica set members, non-voting and hidden members, the config server replica set and `mongos`. Each can have its own bounds and stabilization window.
+- Only CPU and memory are managed. For storage, see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
+- Arbiters and sidecar containers, such as the backup agent, PMM client and log collector, aren’t managed.
+- There’s no maintenance window. The Operator applies a change as soon as it accepts a recommendation. To limit how often changes land, use a longer `stabilizationWindow`.
+- The Operator reports VPA activity in `status.vpaStatus`, the `VPAReady` condition and its logs. It doesn’t emit Kubernetes Events for VPA. With in-place resize, the kubelet records `ResizeStarted` and `ResizeCompleted` events on the Pods.
+- While the cluster is [paused](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.md), the Operator doesn’t read recommendations.
+- In `Auto` mode, if a VPA object that has already been applied is deleted, the Operator stops reconciling the cluster. It doesn’t guess new resources. Recreate the object or switch to `Off`.
+
+## Next steps
+
+[Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md)
+
+## See also
+
+- [Troubleshoot vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-vpa.md) for VPA-specific failures
+- [Troubleshoot the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md) for other problems
+- [Scale replica sets and shards](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md) to add members instead of resources
+- [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) to grow volumes, which vertical scaling doesn’t change
+- [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-vpa-section) for every `vpa` option and its default
+
+# Configure vertical autoscaling
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+Set up the Operator to size CPU and memory from Vertical Pod Autoscaler (VPA) recommendations: install VPA, start in observe mode, then switch to automatic mode. For how the Operator decides what to apply, see [Scale automatically with VPA](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-automatically-with-vpa).
+
+## Before you start
+
+- A Kubernetes cluster version 1.33 or later
+- A running Percona Server for MongoDB cluster deployed with the Operator 1.24.0 or later, with `crVersion` 1.24.0 or later. To deploy one, see [Install the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/kubectl.md).
+- `updateStrategy: SmartUpdate` in the Custom Resource. It is the default.
+- [metrics-server](https://github.com/kubernetes-sigs/metrics-server) running in the Kubernetes cluster. The VPA Recommender needs it to read Pod usage. [Install it](https://github.com/kubernetes-sigs/metrics-server#installation) if it’s not running in your cluster.
+- `resources` set for each component you want VPA to manage. See [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-by-hand).
+
+Export your namespace. Replace `<namespace>` with your value:
+
+```bash
+export NAMESPACE=<namespace>
+```
+
+## Install VPA
+
+The Operator doesn’t ship VPA. Install the VPA Custom Resource Definition and the VPA Recommender from the upstream [kubernetes/autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler) repository. Install only the Recommender. The Updater and Admission Controller would change Pods behind the Operator’s back.
+
+Replace `<vpa-release-tag>` with the VPA release you use:
+
+```bash
+VPA_RAW=https://raw.githubusercontent.com/kubernetes/autoscaler/<vpa-release-tag>/vertical-pod-autoscaler/deploy
+kubectl apply -f $VPA_RAW/vpa-v1-crd-gen.yaml
+kubectl apply -f $VPA_RAW/vpa-rbac.yaml
+kubectl apply -f $VPA_RAW/recommender-deployment.yaml
+```
+
+Check that the Custom Resource Definition is established and the Recommender is running:
+
+```bash
+kubectl wait crd/verticalpodautoscalers.autoscaling.k8s.io --for=condition=Established --timeout=60s
+kubectl rollout status deployment/vpa-recommender -n kube-system
+```
+
+The Operator’s RBAC already lets it read VPA objects. If you deployed the Operator with your own RBAC, add `get`, `list` and `watch` on `verticalpodautoscalers` in the `autoscaling.k8s.io` API group. For in-place resize, also add `patch` on `pods/resize`, and `get`, `list` and `watch` on `controllerrevisions` in the `apps` API group.
+
+## Create VPA objects
+
+Create one VPA object for each component you want the Operator to manage. Each object must:
+
+- target the component’s StatefulSet, not the `PerconaServerMongoDB` resource. The Recommender can’t resolve a Custom Resource as a target.
+- set `updatePolicy.updateMode: "Off"`. With any other mode, the Operator doesn’t apply recommendations for that component and keeps its declared resources. If you leave out `updatePolicy`, VPA uses `Recreate`.
+- use the name the Operator looks for: `<cluster-name>-<component>-vpa`. For other names, see [Use your own VPA object names](#use-your-own-vpa-object-names).
+
+This example covers the replica set `rs0` of the cluster `my-cluster-name`:
+
+vpa-rs0.yaml
+
+```yaml
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: my-cluster-name-rs0-vpa
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: my-cluster-name-rs0
+  updatePolicy:
+    updateMode: "Off"
+```
+
+Create the VPA object:
+
+```bash
+kubectl apply -f vpa-rs0.yaml -n $NAMESPACE
+```
+
+For the other components, change the name and the target in the configuration file:
+
+| Component                   | VPA object name                  | Target StatefulSet           | Container       |
+| --------------------------- | -------------------------------- | ---------------------------- | --------------- |
+| Replica set `rs0`           | `my-cluster-name-rs0-vpa`        | `my-cluster-name-rs0`        | `mongod`        |
+| Non-voting members of `rs0` | `my-cluster-name-rs0-nv-vpa`     | `my-cluster-name-rs0-nv`     | `mongod-nv`     |
+| Hidden members of `rs0`     | `my-cluster-name-rs0-hidden-vpa` | `my-cluster-name-rs0-hidden` | `mongod-hidden` |
+| Config server replica set   | `my-cluster-name-cfg-vpa`        | `my-cluster-name-cfg`        | `mongod`        |
+| `mongos`                    | `my-cluster-name-mongos-vpa`     | `my-cluster-name-mongos`     | `mongos`        |
+
+The Operator reads the recommendation for the container in the last column and ignores recommendations for sidecar containers.
+
+Check that the VPA objects are created successfully:
+
+```bash
+kubectl get vpa -n $NAMESPACE
+```
+
+Sample output
+
+```text
+NAME                         MODE   CPU   MEM        PROVIDED   AGE
+my-cluster-name-cfg-vpa      Off    11m   65536k     True       47m
+my-cluster-name-mongos-vpa   Off    11m   87381333   True       33m
+my-cluster-name-rs0-vpa      Off    11m   65536k     True       49m
+```
+
+The `CPU` and `MEM` columns show the first container in the recommendation, which can be a sidecar. To see the values for the database container, read `status.vpaStatus` as shown in [Observe recommendations](#observe-recommendations).
+
+The first recommendation usually appears a few minutes after the Pods have been running, once metrics-server has some history.
+
+## Observe recommendations
+
+Enable VPA in the observe mode. The Operator records recommendations but doesn’t change any Pods. Edit `deploy/cr.yaml`:
+
+```yaml
+spec:
+  vpa:
+    enabled: true
+    updateMode: "Off"
+```
+
+Keep the quotes around `"Off"`. Without them, YAML reads `Off` as the boolean `false` and the Custom Resource is rejected.
+
+Apply it:
+
+```bash
+kubectl apply -f deploy/cr.yaml -n $NAMESPACE
+```
+
+Read what the Operator sees for each component:
+
+```bash
+kubectl get psmdb my-cluster-name -n $NAMESPACE -o jsonpath='{.status.vpaStatus}' | jq
+```
+
+Sample output
+
+```json
+{
+  "rs0": {
+    "lastObservedAt": "2026-11-05T10:12:40Z",
+    "message": "recommendation recorded only, spec.vpa.updateMode is Off",
+    "recommended": {
+      "cpu": "250m",
+      "memory": "1Gi"
+    }
+  }
+}
+```
+
+Memory values from the VPA Recommender are in bytes, for example `351198544`.
+
+Keep observe mode on long enough to cover your normal load pattern, for example a full business week. Compare `recommended` with your declared `resources` and decide on safe bounds.
+
+## Apply recommendations automatically
+
+Switch to `Auto` and set bounds and a stabilization window:
+
+```yaml
+spec:
+  vpa:
+    enabled: true
+    updateMode: Auto
+    controlledValues: RequestsOnly
+    minAllowed:
+      cpu: 500m
+      memory: 2Gi
+    maxAllowed:
+      cpu: "4"
+      memory: 16Gi
+    stabilizationWindow: 2h
+```
+
+The Custom Resource is rejected if `spec.vpa.minAllowed` exceeds `spec.vpa.maxAllowed`. The Operator also checks each component’s bounds after it combines them with `spec.vpa`. If a component’s `minAllowed` exceeds its `maxAllowed` for a resource, the Operator doesn’t update the cluster until you fix the bounds, and its log shows `minAllowed for resource <resource> is greater than maxAllowed`. The `stabilizationWindow` default is `5m`. To choose `controlledValues` and the window, see [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#requests-limits-and-the-wiredtiger-cache).
+
+Apply the change:
+
+```bash
+kubectl apply -f deploy/cr.yaml -n $NAMESPACE
+```
+
+The Operator applies the current recommendation and rolls the Pods through Smart Update.
+
+Warning
+
+Setting `updateMode` back to `Off` returns every component to its declared `resources` and rolls the Pods again. To stop new changes without a restart, keep `Auto` and raise `stabilizationWindow`.
+
+## Resize Pods in place
+
+In-place resize needs `updateStrategy: SmartUpdate`, `crVersion` 1.24.0 or later and `updateMode: Auto`.
+
+```yaml
+spec:
+  vpa:
+    enabled: true
+    updateMode: Auto
+    inPlaceResize: true
+    stabilizationWindow: 15m
+```
+
+Turning `inPlaceResize` on or off causes one rolling restart of the `mongod` Pods, because the Operator changes how it passes the WiredTiger cache size to `mongod`. `mongos` Pods aren’t restarted. For the same reason, switching `updateMode` between `Auto` and `"Off"` while `inPlaceResize` is on also restarts the `mongod` Pods. After that, applied changes don’t restart Pods, so a shorter stabilization window is fine.
+
+## Override settings per component
+
+Each component can override the bounds and the stabilization window. Component bounds override `spec.vpa` per resource: a resource you set on the component replaces its global bound, and a resource you leave out keeps its global bound. Supported sections are `replsets[]`, `replsets[].nonvoting`, `replsets[].hidden`, `sharding.configsvrReplSet` and `sharding.mongos`:
 
 ```yaml
 spec:
   replsets:
-    resources:
-      requests: 
-        memory: 4G
-        cpu: 2
-      limits:
-        memory: 4G
-        cpu: 2
+  - name: rs0
+    vpa:
+      minAllowed:
+        memory: 4Gi
+      stabilizationWindow: 4h
+  sharding:
+    mongos:
+      vpa:
+        maxAllowed:
+          cpu: "2"
 ```
 
-Use our reference documentation for the [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md) for more details about other components.
+With the global bounds from [Apply recommendations automatically](#apply-recommendations-automatically), `rs0` keeps the global CPU minimum of `500m`, and `mongos` keeps the global memory maximum of `16Gi`.
 
-If a container is restarted with `OOMKilled` after you lower a memory limit, or because the workload grew, see [Troubleshoot out-of-memory errors](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md).
+### Use your own VPA object names
 
-Storage capacity is scaled separately - see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
+Set `vpa.objectName` on a component when its VPA object doesn’t follow the default name. For example, Goldilocks names its objects `goldilocks-<statefulset-name>`:
 
-## Horizontal scaling
+```yaml
+spec:
+  replsets:
+  - name: rs0
+    vpa:
+      objectName: goldilocks-my-cluster-name-rs0
+```
 
-### Replica Sets
+## Turn off vertical autoscaling
+
+Set `spec.vpa.enabled: false` and apply the Custom Resource. The Operator stops reading recommendations, clears `status.vpaStatus` and returns every component to its declared `resources`, which rolls the Pods. You can then delete the VPA objects.
+
+## Verify
+
+1. Check that the Operator can read VPA:
+
+   ```bash
+   kubectl get psmdb my-cluster-name -n $NAMESPACE -o jsonpath='{.status.conditions[?(@.type=="VPAReady")]}' | jq
+   ```
+
+   The condition must show `"status": "True"`.
+
+1. Check what the Operator applied:
+
+   ```bash
+   kubectl get psmdb my-cluster-name -n $NAMESPACE -o jsonpath='{.status.vpaStatus}' | jq
+   ```
+
+   In `Auto` mode, each component shows `applied` resources and a `lastAppliedAt` time. If a component has no `message` field, it follows the latest recommendation.
+
+1. Check that the Pods run with the applied resources:
+
+   ```bash
+   kubectl get pod my-cluster-name-rs0-0 -n $NAMESPACE -o jsonpath='{.spec.containers[?(@.name=="mongod")].resources}' | jq
+   ```
+
+1. Check that the cluster is `ready`:
+
+   ```bash
+   kubectl get psmdb -n $NAMESPACE
+   ```
+
+For every status field, see [Custom Resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md).
+
+## Troubleshooting
+
+If the Operator doesn’t read or apply recommendations as you expect, see [Troubleshoot vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-vpa.md).
+
+## See also
+
+- [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md) for how the Operator decides what to apply
+- [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-vpa-section) for every `vpa` option and its default
+
+# Scale replica sets and shards
+
+Horizontal scaling changes the number of members in the cluster. Add replica set members for redundancy and read capacity, or add shards when one replica set can no longer hold the data or the write load. To give existing members more CPU and memory instead, see [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md). To grow volumes, see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
+
+Changing the member count changes the replica set’s voting membership. Review [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md) before you scale.
+
+## Replica sets
 
 You can change the size separately for different components of your MongoDB replica set by setting these options in the appropriate subsections:
 
@@ -14001,7 +14418,7 @@ kubectl get psmdb -n $NAMESPACE
 
 The cluster must show the `ready` state, and `status.ready`/`status.size` in `kubectl get psmdb <cluster-name> -n $NAMESPACE -o yaml` must both reflect the new member count. See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md) for the full status field reference.
 
-### Sharding
+## Sharding
 
 You can change the size for different components of your MongoDB sharded cluster by setting these options in the appropriate subsections:
 
@@ -14022,7 +14439,7 @@ kubectl get pods -n $NAMESPACE -l app.kubernetes.io/component=mongod,app.kuberne
 
 The number of Pods must match `sharding.configsvrReplSet.size` or your custom config server replica set name if you changed it. For more details, see the section on [Configuring instances of a sharded cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md#configuring-instances-of-a-sharded-cluster).
 
-#### Changing the number of shards
+### Changing the number of shards
 
 You can change the number of shards of an existing cluster by adding or removing members in the [spec.replsets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-replsets-section) subsection.
 
@@ -14075,6 +14492,7 @@ The Operator will not allow you to remove existing shards unless they don’t ha
 ## See also
 
 - [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
+- [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md)
 - [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
 - [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)
 - [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md)
@@ -24751,6 +25169,8 @@ Then find the matching entry.
 
 If the problem started after an upgrade or a `crVersion` change, see [Troubleshoot upgrades and `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.md).
 
+For vertical autoscaling failures, such as a cluster in the `error` state after a VerticalPodAutoscaler object was deleted, see [Troubleshoot vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-vpa.md).
+
 ## See also
 
 - [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md) for problems with the database Pods, a quick health check and a symptom table for every layer.
@@ -26195,6 +26615,163 @@ Use this guidance if [shrinking storage](https://docs.percona.com/percona-operat
 
 - [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
 - [Storage problems that keep Pods in the `Pending` state](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md#storage-problems)
+
+# Troubleshoot vertical autoscaling
+
+Use this page when the Operator doesn’t read or apply Vertical Pod Autoscaler (VPA) recommendations as you expect. To set up vertical autoscaling, see [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md). To learn more about VPA, read [Scale automatically with VPA](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-automatically-with-vpa).
+
+## Before you start
+
+Export your namespace. Replace `<namespace>` with your value:
+
+```bash
+export NAMESPACE=<namespace>
+```
+
+Most problems show up in two places. Check them first:
+
+1. The `message` field for each component in `status.vpaStatus`. It says why the Operator isn’t applying a recommendation:
+
+   ```bash
+   kubectl get psmdb my-cluster-name -n $NAMESPACE -o jsonpath='{.status.vpaStatus}'
+   ```
+
+1. The `VPAReady` condition. It says whether the Operator can read VerticalPodAutoscaler objects at all:
+
+   ```bash
+   kubectl get psmdb my-cluster-name -n $NAMESPACE -o jsonpath='{.status.conditions[?(@.type=="VPAReady")]}'
+   ```
+
+For every status field, see [Custom Resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md#vpa-status).
+
+## VPAReady is False with reason APINotInstalled
+
+**Symptom:** The `VPAReady` condition is `False` with the message “spec.vpa.enabled is set but the autoscaling.k8s.io/v1.VerticalPodAutoscaler is not installed in the cluster”.
+
+**Cause:** The VPA Custom Resource Definition isn’t installed.
+
+**Fix:**
+
+1. [Install VPA](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#install-vpa).
+1. Wait for the next reconcile. The condition turns `True`.
+
+If you removed the VPA Custom Resource Definition while the Operator was running, the condition stays `True` until the Operator restarts.
+
+## The VPA object carries no recommendation
+
+**Symptom:** The message says the VPA object “exists but carries no recommendation”.
+
+**Cause:** The Recommender hasn’t produced a recommendation yet, or the object’s `targetRef` doesn’t point at the component’s StatefulSet. A `targetRef` that names the `PerconaServerMongoDB` resource can’t be resolved by the Recommender.
+
+**Fix:**
+
+1. Wait a few minutes after the Pods start. The Recommender needs usage history.
+1. Check that the Recommender and metrics-server are running.
+1. Check that `spec.targetRef` names the StatefulSet, for example `my-cluster-name-rs0`.
+
+## The VPA object has no recommendation for the container
+
+**Symptom:** The message says the VPA object “carries recommendations for […] but none for container”.
+
+**Cause:** The VPA object describes a different workload.
+
+**Fix:** Point `targetRef` at the right StatefulSet, or set `vpa.objectName` on the component to the right object.
+
+## The VPA object is not found
+
+**Symptom:** The message says the VPA object “not found”.
+
+**Cause:** No VPA object exists with the name the Operator looks for.
+
+**Fix:** Create the object with the [default name](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#create-vpa-objects), or set `vpa.objectName` to the name you used.
+
+## The cluster is in error after a VPA object was deleted
+
+**Symptom:** In `Auto` mode, the cluster goes to the `error` state. The message says the component “is still sized from the last applied recommendation and reconciliation is stopped”. The cluster’s `status.message` reads `failed to reconcile VPA for component '<container>' in replset '<name>': VerticalPodAutoscaler "<name>" not found`. Changes you make to the Custom Resource aren’t applied until you fix this.
+
+**Cause:** The Operator already applied a recommendation from this object, and the object is gone. The Operator stops reconciling rather than guess new resources.
+
+**Fix:** Do one of the following:
+
+- Recreate the VPA object.
+- Set `spec.vpa.updateMode: "Off"` to return to the declared resources. This rolls the Pods.
+
+## A new recommendation isn’t applied
+
+**Symptom:** `recommended` doesn’t change although the VPA object has a newer value. The message names a recommendation waiting for the stabilization window.
+
+**Cause:** The stabilization window since the last accepted recommendation hasn’t passed.
+
+**Fix:** Wait until the time in the message, or lower the `vpa.stabilizationWindow` value in the Custom Resource.
+
+## The component stays at its declared resources
+
+**Symptom:** With `spec.vpa.updateMode: Auto`, `recommended` updates but `applied` stays empty, and the component runs with its declared resources. The message starts with `VerticalPodAutoscaler "<name>" has updatePolicy.updateMode=<mode>, so the VPA updater applies its recommendations itself`.
+
+**Cause:** The VPA object’s `updatePolicy.updateMode` isn’t `"Off"`. This also happens if the object has no `updatePolicy`, because VPA then defaults to `Recreate`. The Operator leaves the component to the VPA Updater: it stops applying recommendations, returns the component to its declared resources and only records `recommended`.
+
+**Fix:**
+
+1. Set `updatePolicy.updateMode: "Off"` in the VPA object. See [Create VPA objects](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#create-vpa-objects) for an example.
+1. Apply the VPA object. The Operator applies recommendations again on the next reconcile.
+
+## Requests stop growing at a certain value
+
+**Symptom:** `applied` requests stay below `recommended`.
+
+**Cause:** The recommendation is clamped by `maxAllowed`, or, with `vpa.controlledValues: RequestsOnly`, capped at your declared limits.
+
+**Fix:** Raise `maxAllowed`, raise the declared limits, or use `vpa.controlledValues: RequestsAndLimits`.
+
+## Pods restart although inPlaceResize is enabled
+
+**Symptom:** Applied changes recreate Pods instead of resizing them.
+
+**Cause:** A prerequisite isn’t met: the Kubernetes API server doesn’t serve the `pods/resize` subresource, `updateStrategy` is other than `SmartUpdate`, `crVersion` is earlier than 1.24.0, or `updateMode` is `Off`. The API server serves `pods/resize` on Kubernetes 1.33 and later, and on 1.32 with the `InPlacePodVerticalScaling` feature gate turned on.
+
+The Operator checks for `pods/resize` once and caches the result. If you upgrade Kubernetes while the Operator runs, the Operator keeps recreating Pods until you restart it.
+
+A Pod is also recreated in these cases:
+
+- Anything else in its template changes in the same rollout, such as the image.
+- The kubelet rejects the resize or doesn’t finish it within 2 minutes.
+- The memory limit changes and the storage engine isn’t WiredTiger.
+
+Switching `updateMode` between `Auto` and `"Off"` while `inPlaceResize` is on also recreates the `mongod` Pods, because the Operator changes how it passes the WiredTiger cache size.
+
+**Fix:**
+
+1. Check the Operator logs for `recreating pod instead of resizing in place`. The `reason` field names the cause, for example `spec.vpa.inPlaceResize needs spec.vpa.updateMode Auto, this cluster uses Off`.
+
+1. Fix the setting and apply the Custom Resource.
+
+1. If the reason is `the API server does not serve pods/resize` and you’ve upgraded Kubernetes since the Operator started, restart the Operator. Replace `<operator-namespace>` with the namespace of the Operator:
+
+   ```bash
+   kubectl rollout restart deployment percona-server-mongodb-operator -n <operator-namespace>
+   ```
+
+## The message shows an API error
+
+**Symptom:** The component’s `message` contains a Kubernetes API error instead of one of the messages on this page.
+
+**Cause:** The Operator can’t read the VPA object for another reason, for example missing RBAC permissions.
+
+**Fix:** Fix the cause the error names. For RBAC, see the permissions in [Install VPA](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#install-vpa).
+
+## Nothing changes
+
+**Symptom:** `status.vpaStatus` doesn’t update.
+
+**Cause:** The cluster is [paused](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/pause.md). The Operator doesn’t read recommendations while it is paused.
+
+**Fix:** Unpause the cluster.
+
+## See also
+
+- [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md) for how the Operator decides what to apply
+- [Troubleshoot Pods stuck in Pending](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-scheduling.md) when new requests don’t fit on any node
+- [Troubleshoot the Operator](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/troubleshoot-operator.md) for other problems
 # Reference
 
 # Custom Resource options
@@ -26505,6 +27082,82 @@ The `wtimeout` field (in milliseconds) of the default write concern: how long to
 | Value type | Example |
 | ---------- | ------- |
 | int        | `5000`  |
+
+## VPA section
+
+The `vpa` section controls how the Operator reads and applies [Vertical Pod Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler) recommendations for CPU and memory. The Operator only reads VerticalPodAutoscaler objects. It doesn’t install VPA or create the objects. Each replica set, non-voting and hidden member group, config server replica set and `mongos` can override some options in its own `vpa` subsection. Learn more in [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-automatically-with-vpa) and [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md).
+
+### `vpa.enabled`
+
+Enables reading VPA recommendations. Defaults to `false`. Required when the `vpa` section is present.
+
+| Value type | Example |
+| ---------- | ------- |
+| boolean    | `false` |
+
+### `vpa.updateMode`
+
+Controls what the Operator does with recommendations. `Off` records them in `status.vpaStatus` without changing Pods. `Auto` applies them within the bounds and the stabilization window. Defaults to `Off`. Quote the value, because YAML reads an unquoted `Off` as a boolean.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"Off"` |
+
+### `vpa.controlledValues`
+
+Controls which resource values the Operator changes. `RequestsOnly` changes requests and caps them at the declared limits. `RequestsAndLimits` changes requests and scales limits to keep the declared ratio between limit and request. Defaults to `RequestsOnly`.
+
+| Value type | Example        |
+| ---------- | -------------- |
+| string     | `RequestsOnly` |
+
+### `vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to any component. Must not exceed [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). The Custom Resource is rejected otherwise.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `100m`  |
+
+### `vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to any component. Must not exceed [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). The Custom Resource is rejected otherwise.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `256Mi` |
+
+### `vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to any component.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"8"`   |
+
+### `vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to any component.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `16Gi`  |
+
+### `vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts. Edits to `resources` in the spec aren’t delayed by it. Defaults to `5m`.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `2h`    |
+
+### `vpa.inPlaceResize`
+
+Resizes running Pods in place instead of recreating them, and adjusts the WiredTiger cache size at runtime. Requires `updateStrategy: SmartUpdate`, `crVersion` 1.24.0 or later and `vpa.updateMode: Auto`. Turning it on or off causes one rolling restart. Defaults to `false`.
+
+| Value type | Example |
+| ---------- | ------- |
+| boolean    | `true`  |
 
 ## Unsafe flags section
 
@@ -27710,6 +28363,54 @@ The [Kubernetes Memory requests](https://kubernetes.io/docs/concepts/configurati
 | ---------- | ------- |
 | string     | `0.5G`  |
 
+### `replsets.nonvoting.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<replset-name>-nv-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type | Example         |
+| ---------- | --------------- |
+| string     | `my-custom-vpa` |
+
+### `replsets.nonvoting.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.cpu`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `500m`  |
+
+### `replsets.nonvoting.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.memory`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `512Mi` |
+
+### `replsets.nonvoting.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"4"`   |
+
+### `replsets.nonvoting.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `16Gi`  |
+
+### `replsets.nonvoting.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `4h`    |
+
 ### `replsets.nonvoting.volumeSpec.emptyDir`
 
 The [Kubernetes emptyDir volume](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) , i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.
@@ -27957,6 +28658,54 @@ The [Kubernetes Pod distribution budget](https://kubernetes.io/docs/concepts/wor
 | ---------- | ------- |
 | string     | `0.5G`  |
 
+### `replsets.hidden.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<replset-name>-hidden-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type | Example         |
+| ---------- | --------------- |
+| string     | `my-custom-vpa` |
+
+### `replsets.hidden.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.cpu`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `500m`  |
+
+### `replsets.hidden.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.memory`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `512Mi` |
+
+### `replsets.hidden.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"4"`   |
+
+### `replsets.hidden.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `16Gi`  |
+
+### `replsets.hidden.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `4h`    |
+
 ### `replsets.hidden.volumeSpec.emptyDir`
 
 The [Kubernetes emptyDir volume](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) , i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.
@@ -28188,6 +28937,54 @@ The [Kubernetes Memory requests](https://kubernetes.io/docs/concepts/configurati
 | Value type | Example |
 | ---------- | ------- |
 | string     | `0.5G`  |
+
+### `replsets.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<replset-name>-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type | Example         |
+| ---------- | --------------- |
+| string     | `my-custom-vpa` |
+
+### `replsets.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.cpu`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `500m`  |
+
+### `replsets.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.memory`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `512Mi` |
+
+### `replsets.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"4"`   |
+
+### `replsets.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `16Gi`  |
+
+### `replsets.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `4h`    |
 
 ### `replsets.volumeSpec.emptyDir`
 
@@ -29244,6 +30041,54 @@ The [Kubernetes Memory requests](https://kubernetes.io/docs/concepts/configurati
 | ---------- | ------- |
 | string     | `0.5G`  |
 
+### `sharding.configsvrReplSet.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-<configsvrReplSet.name>-vpa`, which is `<cluster-name>-cfg-vpa` by default. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type | Example         |
+| ---------- | --------------- |
+| string     | `my-custom-vpa` |
+
+### `sharding.configsvrReplSet.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.cpu`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `500m`  |
+
+### `sharding.configsvrReplSet.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.memory`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `512Mi` |
+
+### `sharding.configsvrReplSet.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"4"`   |
+
+### `sharding.configsvrReplSet.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `16Gi`  |
+
+### `sharding.configsvrReplSet.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `4h`    |
+
 ### `sharding.configsvrReplSet.expose.enabled`
 
 Enable or disable exposing [Config Server](https://www.mongodb.com/docs/manual/core/sharded-cluster-config-servers/) nodes with dedicated IP addresses.
@@ -29819,6 +30664,54 @@ The [Kubernetes Memory requests](https://kubernetes.io/docs/concepts/configurati
 | Value type | Example |
 | ---------- | ------- |
 | string     | `0.5G`  |
+
+### `sharding.mongos.vpa.objectName`
+
+The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses `<cluster-name>-mongos-vpa`. Requires [`vpa.enabled`](#vpaenabled). See [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md#use-your-own-vpa-object-names).
+
+| Value type | Example         |
+| ---------- | --------------- |
+| string     | `my-custom-vpa` |
+
+### `sharding.mongos.vpa.minAllowed.cpu`
+
+The minimum CPU request the Operator applies to this component. Overrides [`vpa.minAllowed.cpu`](#vpaminallowedcpu). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.cpu`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `500m`  |
+
+### `sharding.mongos.vpa.minAllowed.memory`
+
+The minimum memory request the Operator applies to this component. Overrides [`vpa.minAllowed.memory`](#vpaminallowedmemory). If you leave it out, the global value applies. Must not exceed the component’s `maxAllowed.memory`, or the Operator doesn’t update the cluster until you fix the bounds.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `512Mi` |
+
+### `sharding.mongos.vpa.maxAllowed.cpu`
+
+The maximum CPU request the Operator applies to this component. Overrides [`vpa.maxAllowed.cpu`](#vpamaxallowedcpu). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `"4"`   |
+
+### `sharding.mongos.vpa.maxAllowed.memory`
+
+The maximum memory request the Operator applies to this component. Overrides [`vpa.maxAllowed.memory`](#vpamaxallowedmemory). If you leave it out, the global value applies.
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `16Gi`  |
+
+### `sharding.mongos.vpa.stabilizationWindow`
+
+The minimum time between two recommendations the Operator accepts for this component. Overrides [`vpa.stabilizationWindow`](#vpastabilizationwindow).
+
+| Value type | Example |
+| ---------- | ------- |
+| string     | `4h`    |
 
 ### `sharding.mongos.expose.type`
 
@@ -32006,6 +32899,7 @@ Common fields:
 - `status.storageAutoscaling` – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the `mongos` log PVCs and the search PVCs. See [Check the resize status](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#check-the-resize-status) for more information about this feature.
 - `status.pvcShrink` – progress of a storage shrink, with one entry per StatefulSet: `targetSize`, `startedAt`, `phase`, `processedPods` and `primaryPod`. Present only while a shrink runs. See [Monitor the shrink](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#monitor-the-shrink).
 - `status.vaultLastRequestedAt` – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when [`spec.vault.requestInterval`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#vaultrequestinterval) is set.
+- `status.vpaStatus` – the VPA recommendation and the resources the Operator applied for each component. Available when `spec.vpa.enabled` is `true`. See [VPA status](#vpa-status).
 
 ### Cluster state values
 
@@ -32156,6 +33050,37 @@ Sample output
 {"rs0":{"size":1,"ready":1,"status":"ready"}}
 ```
 
+### VPA status
+
+Version added: [1.24.0](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md)
+
+If [`spec.vpa.enabled`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#vpaenabled) is set to `true`, the Operator records what it reads from each component’s VerticalPodAutoscaler object in `status.vpaStatus`. When VPA is turned off, the Operator clears this field.
+
+Each entry is keyed by component: the replica set name for replica set members and the config server replica set, `<replset-name>-nv` for non-voting members, `<replset-name>-hidden` for hidden members, and `mongos`.
+
+Fields under `status.vpaStatus.<component>`:
+
+- `recommended` – the latest CPU and memory recommendation the Operator accepted from the VPA object, before it’s limited to `minAllowed` and `maxAllowed`. In `Auto` mode, a newer recommendation replaces it only after the stabilization window passes
+- `applied` – the requests and limits the Operator applied to the StatefulSet in `Auto` mode. After you switch to `Off`, the last value stays in the status but isn’t used.
+- `lastObservedAt` – when the Operator read the recommendation in `recommended`. The stabilization window is measured from this time
+- `lastAppliedAt` – when `applied` last changed
+- `message` – why the component isn’t following the latest recommendation. For example, because of a missing VPA object or a recommendation waiting for the stabilization window. Absent when the component follows the latest recommendation
+
+**Example. View VPA status:**
+
+```bash
+kubectl get psmdb <cluster-name> -n <namespace> \
+  -o jsonpath='{.status.vpaStatus}' && echo
+```
+
+Sample output
+
+```json
+{"rs0":{"applied":{"limits":{"cpu":"4","memory":"4Gi"},"requests":{"cpu":"250m","memory":"1Gi"}},"lastAppliedAt":"2026-11-05T10:20:02Z","lastObservedAt":"2026-11-05T10:20:02Z","recommended":{"cpu":"250m","memory":"1Gi"}}}
+```
+
+To learn how the Operator uses these values, see [Scale automatically with VPA](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-automatically-with-vpa).
+
 ### Conditions
 
 Conditions show more detail about cluster state changes. You can see them in `status.conditions[]`.
@@ -32181,6 +33106,7 @@ Common condition fields:
 | `pendingSmartUpdate`     | A smart update is pending but has not started.                                                                                                                                                                                                                                                                                                                                                                        |
 | `TLSSecretsReady`        | TLS Secrets referenced in the Custom Resource exist and are available to the Operator. Available since Operator 1.23.0. Starting with version 1.24.0, when backups are enabled and `certManagementPolicy` is `userProvidedOnly`, a missing PBM client Secret also sets this condition to `False`. If you provide your own external Secret, a missing PBM client Secret puts the cluster in the `error` state instead. |
 | `ImageUpgradeInProgress` | An image change is still in progress, or it has finished and the cluster is not `ready` yet.                                                                                                                                                                                                                                                                                                                          |
+| `VPAReady`               | The VPA API is installed. `False` with reason `APINotInstalled` when `spec.vpa.enabled` is `true` but the VPA Custom Resource Definition isn’t installed. A `True` value doesn’t confirm read permissions; API read errors appear in each component’s `status.vpaStatus` message. Not set when VPA is turned off. Available since Operator 1.24.0.                                                                    |
 
 `status.conditions[].status` values:
 
@@ -32189,7 +33115,7 @@ Common condition fields:
 | `True`  | The condition is currently true.  |
 | `False` | The condition is currently false. |
 
-The Operator sets `reason` and `message` values as free-form strings. Common reasons include `ErrorReconcile`, `RSReady`, `RSStopping`, `RSPaused`, `MongosReady`, `MongosStopping`, `MongosPaused`, `PBMConfigurationIsUpToDate`, `PBMConfigurationIsChanged`, `TLSSecretNotFound`, `ImageUpgrade`.
+The Operator sets `reason` and `message` values as free-form strings. Common reasons include `ErrorReconcile`, `RSReady`, `RSStopping`, `RSPaused`, `MongosReady`, `MongosStopping`, `MongosPaused`, `PBMConfigurationIsUpToDate`, `PBMConfigurationIsChanged`, `TLSSecretNotFound`, `ImageUpgrade`, `CRDInstalled`, `APINotInstalled`.
 
 When `ImageUpgradeInProgress` is `True`, `reason` is `ImageUpgrade`. While a container still differs from the StatefulSet template, `message` names the containers that are changing, including init containers and containers the template adds that are not on the Pod yet. For example: `Image upgrade is in progress for container(s) mongod, backup-agent`. After every container matches, the message changes to `Image upgrade is waiting for the cluster to be ready`. The Operator removes the condition when `status.state` is `ready`.
 

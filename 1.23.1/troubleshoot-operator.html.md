@@ -290,6 +290,8 @@ Then find the matching entry.
 
 If the problem started after an upgrade or a `crVersion` change, see [Troubleshoot upgrades and `crVersion`](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-upgrade.md).
 
+For vertical autoscaling failures, such as a cluster in the `error` state after a VerticalPodAutoscaler object was deleted, see [Troubleshoot vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-vpa.md).
+
 ## See also
 
 - [Initial troubleshooting](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug.md) for problems with the database Pods, a quick health check and a symptom table for every layer.

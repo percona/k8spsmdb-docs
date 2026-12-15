@@ -1,40 +1,12 @@
 > For the complete documentation index, see [llms.txt](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/llms.txt).
 
-# Scale Percona Server for MongoDB on Kubernetes
+# Scale replica sets and shards
 
-One of the great advantages brought by Kubernetes is the ease of an application scaling. Scaling a Deployment up or down ensures new Pods are created and set to available Kubernetes nodes.
+Horizontal scaling changes the number of members in the cluster. Add replica set members for redundancy and read capacity, or add shards when one replica set can no longer hold the data or the write load. To give existing members more CPU and memory instead, see [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md). To grow volumes, see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
 
-This page covers [vertical](#vertical-scaling) and [horizontal](#horizontal-scaling) scaling. Vertical scaling adds more compute (CPU and memory) to MongoDB nodes; horizontal scaling is about adding more nodes to the cluster. Storage capacity is scaled separately - see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md). [High availability](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md) looks technically similar to horizontal scaling, because it also involves additional nodes, but the reason is maintaining liveness of the system in case of server or network failures.
+Changing the member count changes the replica set’s voting membership. Review [High availability and topology](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/ha-topology.md) before you scale.
 
-## Vertical scaling
-
-### Scale compute resources
-
-The Operator deploys and manages multiple components, such as MongoDB replica set instances, `mongos` and config server replica set instances, and others. You can manage CPU or memory for every component separately by editing corresponding sections in the Custom Resource. We follow the structure for requests and limits that [Kubernetes provides](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) .
-
-To add more resources to your MongoDB replica set instances, edit the following section in the Custom Resource:
-
-```yaml
-spec:
-  replsets:
-    resources:
-      requests: 
-        memory: 4G
-        cpu: 2
-      limits:
-        memory: 4G
-        cpu: 2
-```
-
-Use our reference documentation for the [Custom Resource options](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md) for more details about other components.
-
-If a container is restarted with `OOMKilled` after you lower a memory limit, or because the workload grew, see [Troubleshoot out-of-memory errors](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-oom.md).
-
-Storage capacity is scaled separately - see [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md).
-
-## Horizontal scaling
-
-### Replica Sets
+## Replica sets
 
 You can change the size separately for different components of your MongoDB replica set by setting these options in the appropriate subsections:
 
@@ -74,7 +46,7 @@ kubectl get psmdb -n $NAMESPACE
 
 The cluster must show the `ready` state, and `status.ready`/`status.size` in `kubectl get psmdb <cluster-name> -n $NAMESPACE -o yaml` must both reflect the new member count. See [Custom resource statuses](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/cr-statuses.md) for the full status field reference.
 
-### Sharding
+## Sharding
 
 You can change the size for different components of your MongoDB sharded cluster by setting these options in the appropriate subsections:
 
@@ -95,7 +67,7 @@ kubectl get pods -n $NAMESPACE -l app.kubernetes.io/component=mongod,app.kuberne
 
 The number of Pods must match `sharding.configsvrReplSet.size` or your custom config server replica set name if you changed it. For more details, see the section on [Configuring instances of a sharded cluster](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md#configuring-instances-of-a-sharded-cluster).
 
-#### Changing the number of shards
+### Changing the number of shards
 
 You can change the number of shards of an existing cluster by adding or removing members in the [spec.replsets](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/operator.md#operator-replsets-section) subsection.
 
@@ -148,6 +120,7 @@ The Operator will not allow you to remove existing shards unless they don’t ha
 ## See also
 
 - [Scaling and storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-about.md)
+- [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md)
 - [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
 - [Manage local storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)
 - [Configure VolumeAttributesClass](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/volume-attributes-class.md)

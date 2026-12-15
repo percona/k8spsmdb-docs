@@ -3460,6 +3460,10 @@
       
         
       
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3467,24 +3471,16 @@
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4">
         
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="scaling.html" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Scaling and storage
   </span>
   
 
-            </a>
-            
-              <label class="md-nav__link " for="__nav_9_4">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9_4">
@@ -3492,6 +3488,97 @@
             Scaling and storage
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="scaling-vertical.html" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Vertical scaling
+  </span>
+  
+
+            </a>
+            
+              <label class="md-nav__link " for="__nav_9_4_1">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Vertical scaling
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configure vertical autoscaling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scale replica sets and shards
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -4920,6 +5007,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -5124,6 +5213,26 @@
   
   <span class="md-ellipsis">
     Storage resizing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="debug-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vertical autoscaling
   </span>
   
 
@@ -6889,7 +6998,7 @@ window.addEventListener('afterprint', (event) => {
 <p>Scale your database infrastructure as demand grows:</p>
 <ul>
 <li><strong>Horizontal scaling</strong> — <a href="scaling.html">Add replica set members</a> or scale <a href="sharding.html">shards and mongos</a> when sharding is enabled.</li>
-<li><strong>Vertical scaling</strong> — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.</li>
+<li><strong>Vertical scaling</strong> — <a href="scaling-vertical.html">Adjust CPU and memory</a> manually, or let the Operator size them from <a href="scaling-vertical.html#scale-automatically-with-vpa">Vertical Pod Autoscaler recommendations</a>.</li>
 <li><strong>Storage scaling</strong> — <a href="scaling-storage-resize.html">Expand PersistentVolumeClaims</a> for database volumes when your storage class supports it, or <a href="scaling-storage-resize.html#shrink-storage">shrink them</a> to cut storage costs after your data size decreases.</li>
 <li><strong>Separate journal and log volumes</strong> — <a href="storage-journal-logs.html">Store the WiredTiger journal and the logs on dedicated volumes</a>. For example, to put the journal on faster storage.</li>
 <li><strong>Pod placement</strong> — Use <a href="constraints.html">affinity and anti-affinity</a> to control which nodes run MongoDB Pods, arbiters, or mongos.</li>
@@ -6921,7 +7030,7 @@ window.addEventListener('afterprint', (event) => {
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 10:52:28 UTC">December 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:35:56 UTC">December 15, 2026</span>
       
         <br>
         Created:

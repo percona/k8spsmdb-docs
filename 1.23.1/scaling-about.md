@@ -6,13 +6,13 @@ A cluster rarely stays the size you first deployed it at. This page covers the t
 
 ## Ways to scale
 
-| Approach             | What changes                                                                   | Choose it when                                                                               |
-| -------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| *Horizontal scaling* | The number of replica set members (`replsets.size`).                           | You need more redundancy or more read capacity.                                              |
-| *Vertical scaling*   | CPU and memory requests and limits (`resources`).                              | Members are resource-bound rather than too few.                                              |
-| *Storage scaling*    | The size of the persistent volumes behind the members (`replsets.volumeSpec`). | The dataset outgrows the disks. Alternatively, it shrinks and you want to cut storage costs. |
+| Approach             | What changes                                                                               | Choose it when                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| *Horizontal scaling* | The number of replica set members (`replsets.size`).                                       | You need more redundancy or more read capacity.                                              |
+| *Vertical scaling*   | CPU and memory requests and limits (`resources`), set by hand or from VPA recommendations. | Members are resource-bound rather than too few.                                              |
+| *Storage scaling*    | The size of the persistent volumes behind the members (`replsets.volumeSpec`).             | The dataset outgrows the disks. Alternatively, it shrinks and you want to cut storage costs. |
 
-Horizontal and vertical scaling are covered in [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md).
+For horizontal scaling, see [Scale replica sets and shards](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md). To change CPU and memory either manually or from VPA recommendations, see [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md).
 
 ## Storage
 
@@ -24,7 +24,7 @@ Volume expansion is controlled by the `storageScaling` section of the Custom Res
 
 - `storageScaling.autoscaling` - lets the Operator grow the volumes when their usage crosses a threshold. Autoscaling covers replica set and config server volumes. Starting with version 1.24.0, it also covers the volumes that store `mongos` logs and search index data when they are enabled. The Operator uses the same scaling settings for all of them. See [Volumes and their size](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#volumes-and-their-size).
 - `storageScaling.enableVolumeScaling` - lets the Operator resize PVCs when you change the size in the spec. When it is disabled, PVC sizes stay as they are even if the spec changes.
-- `storageScaling.enableExternalAutoscaling` - hands volume autoscaling to an external system such as the Kubernetes Vertical Pod Autoscaler. When enabled, the Operator skips its own autoscaling and resize operations.
+- `storageScaling.enableExternalAutoscaling` - hands volume autoscaling to an external storage autoscaler. When enabled, the Operator skips its own autoscaling and resize operations. This option is unrelated to the Vertical Pod Autoscaler (VPA), which sizes CPU and memory only.
 
 Not every storage class supports expansion. If a resize does not take effect, start with [Troubleshoot storage resizing](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/debug-storage.md).
 
@@ -57,7 +57,9 @@ The cluster must return to `ready`, and PVC capacity must show the new size. A P
 
 ## See also
 
-- [Horizontal and vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md)
+- [Scale replica sets and shards](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md)
+- [Vertical scaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md)
+- [Configure vertical autoscaling](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vpa.md)
 - [Resize storage](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md)
 - [Local storage support](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage.md)
 - [Known limitations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/limitations.md)

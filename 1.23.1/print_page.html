@@ -3460,6 +3460,10 @@
       
         
       
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3467,24 +3471,16 @@
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4" >
         
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="scaling.html" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Scaling and storage
   </span>
   
 
-            </a>
-            
-              <label class="md-nav__link " for="__nav_9_4">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9_4">
@@ -3492,6 +3488,97 @@
             Scaling and storage
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4_1" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="scaling-vertical.html" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Vertical scaling
+  </span>
+  
+
+            </a>
+            
+              <label class="md-nav__link " for="__nav_9_4_1">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Vertical scaling
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configure vertical autoscaling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scale replica sets and shards
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -4920,6 +5007,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -5124,6 +5213,26 @@
   
   <span class="md-ellipsis">
     Storage resizing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="debug-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vertical autoscaling
   </span>
   
 
@@ -7292,7 +7401,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
-  <a href="#scaling" class="md-nav__link">
+  <a href="#section-9-4" class="md-nav__link">
     <span class="md-ellipsis">
       
         9.4 Scaling and storage
@@ -7478,6 +7587,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <span class="md-ellipsis">
       
         10.9 Storage resizing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-vpa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10 Vertical autoscaling
       
     </span>
   </a>
@@ -8047,7 +8167,7 @@ window.addEventListener('afterprint', (event) => {
 
 <h1>Percona Operator for MongoDB deploys and manages Percona Server for MongoDB replica sets and sharded clusters on Kubernetes, with backups, scaling, upgrades and monitoring.</h1>
  
-<h2> 1.23.1 (October 5, 2026)</h2></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">1 Welcome</a></li><li><a href="#get-help">2 Get help from Percona</a></li><li><a href="#section-3">3 About</a><ul><li><a href="#architecture">3.1 Design and architecture</a></li><li><a href="#compare">3.2 Comparison with other solutions</a></li><li><a href="#limitations">3.3 Known limitations</a></li></ul></li><li><a href="#features">4 Features</a><ul><li><a href="#ha-topology">4.1 High availability and topology</a></li><li><a href="#backups">4.2 Backup and restore</a></li><li><a href="#replication">4.3 Disaster recovery and multi-site</a></li><li><a href="#scaling-about">4.4 Scaling and storage</a></li><li><a href="#security">4.5 Security</a></li><li><a href="#monitoring-observability">4.6 Monitoring and observability</a></li><li><a href="#search-overview">4.7 Search and vector search</a></li><li><a href="#clustersync">4.8 Data migration</a></li><li><a href="#expose">4.9 Networking and external access</a></li><li><a href="#customization">4.10 Customization and extensibility</a></li></ul></li><li><a href="#quickstart">5 Try the Operator</a><ul><li><a href="#kubectl">5.1 Quick install</a></li><li><a href="#connect">5.2 Connect and insert sample data</a></li><li><a href="#backup-tutorial">5.3 Take your first backup</a></li><li><a href="#restore-tutorial">5.4 Restore sample data</a></li><li><a href="#delete">5.5 Delete the Operator and database</a></li><li><a href="#what-next-operations">5.6 What&rsquo;s next for operators</a></li></ul></li><li><a href="#section-6">6 Integrate your application</a><ul><li><a href="#get-a-cluster">6.1 Get a cluster</a></li><li><a href="#connect-from-app">6.2 Connect your application</a></li><li><a href="#app-credentials">6.3 Get credentials for your app</a></li><li><a href="#connect-from-outside">6.4 Connect from your laptop or CI</a></li><li><a href="#connection-examples">6.5 Connection examples (Node, Python, Go)</a></li><li><a href="#troubleshoot-connection">6.6 Troubleshoot connection issues</a></li><li><a href="#what-next">6.7 What&rsquo;s next for developers</a></li></ul></li><li><a href="#section-7">7 Installation</a><ul><li><a href="#section-7-1">7.1 Plan your installation</a></li><li><a href="#section-7-2">7.2 Create a Kubernetes cluster</a></li><li><a href="#section-7-3">7.3 Install in a single namespace</a></li><li><a href="#cluster-wide">7.4 Install in multi-namespace (cluster-wide) mode</a></li><li><a href="#everest">7.5 Install with OpenEverest</a></li><li><a href="#verify-cluster">7.6 Verify the cluster operation</a></li></ul></li><li><a href="#update">8 Upgrade and version management</a><ul><li><a href="#update-crversion">8.1 How crVersion works</a></li><li><a href="#update-operator">8.2 Upgrade CRD and the Operator</a></li><li><a href="#clustersync-upgrade">8.3 Upgrade PCSM from 0.9.0</a></li><li><a href="#security-builds">8.4 Apply security builds</a></li><li><a href="#update-db">8.5 Upgrade Percona Server for MongoDB</a></li></ul></li><li><a href="#section-9">9 User guides</a><ul><li><a href="#section-9-1">9.1 High availability and topology</a></li><li><a href="#section-9-2">9.2 Backup and restore</a></li><li><a href="#section-9-3">9.3 Disaster recovery and multi-site</a></li><li><a href="#scaling">9.4 Scaling and storage</a></li><li><a href="#section-9-5">9.5 Monitoring and observability</a></li><li><a href="#section-9-6">9.6 Security</a></li><li><a href="#search-setup">9.7 Configure search and vector search</a></li><li><a href="#section-9-8">9.8 Data migration</a></li><li><a href="#section-9-9">9.9 Customization and extensibility</a></li><li><a href="#pause">9.10 Pause or resume the cluster</a></li></ul></li><li><a href="#debug">10 Troubleshooting</a><ul><li><a href="#troubleshoot-operator">10.1 Troubleshoot the Operator</a></li><li><a href="#debug-scheduling">10.2 Troubleshoot Pod scheduling</a></li><li><a href="#debug-oom">10.3 Troubleshoot out-of-memory errors</a></li><li><a href="#debug-shell">10.4 Exec into the container</a></li><li><a href="#debug-logs">10.5 Check the logs</a></li><li><a href="#debug-backup-restore">10.6 Troubleshoot backups and restores</a></li><li><a href="#debug-upgrade">10.7 Troubleshoot upgrades and crVersion</a></li><li><a href="#debug-images">10.8 Special debug images</a></li><li><a href="#debug-storage">10.9 Storage resizing</a></li></ul></li><li><a href="#section-11">11 Reference</a><ul><li><a href="#section-11-1">11.1 Custom Resource reference</a></li><li><a href="#cr-statuses">11.2 Custom resource statuses</a></li><li><a href="#services">11.3 Services and ports</a></li><li><a href="#objects-created">11.4 Objects the Operator creates</a></li><li><a href="#api">11.5 Operator API</a></li><li><a href="#images">11.6 Certified images</a></li><li><a href="#versions">11.7 Versions compatibility</a></li><li><a href="#faq">11.8 Frequently asked questions</a></li><li><a href="#glossary">11.9 Glossary</a></li><li><a href="#telemetry">11.10 Telemetry</a></li><li><a href="#section-11-11">11.11 Legal</a></li></ul></li><li><a href="#rn-index">12 Release notes</a><ul><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.1">12.1 Percona Operator for MongoDB 1.23.1 (2026-10-05)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.0">12.2 Percona Operator for MongoDB 1.23.0 (2026-07-23)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.22.0">12.3 Percona Operator for MongoDB 1.22.0 (2026-02-25)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.2">12.4 Percona Operator for MongoDB 1.21.2 (2026-01-12)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.1">12.5 Percona Operator for MongoDB 1.21.1 (2025-10-30)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.0">12.6 Percona Operator for MongoDB 1.21.0 (2025-10-20)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.1">12.7 Percona Operator for MongoDB 1.20.1 (2025-06-04)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.0">12.8 Percona Operator for MongoDB 1.20.0 (2025-05-19)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.1">12.9 Percona Operator for MongoDB 1.19.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.0">12.10 Percona Operator for MongoDB 1.19.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.18.0">12.11 Percona Operator for MongoDB 1.18.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.17.0">12.12 Percona Operator for MongoDB 1.17.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.2">12.13 Percona Operator for MongoDB 1.16.2</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.1">12.14 Percona Operator for MongoDB 1.16.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.0">12.15 Percona Operator for MongoDB 1.16.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.15.0">12.16 Percona Operator for MongoDB 1.15.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.14.0">12.17 Percona Operator for MongoDB 1.14.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.13.0">12.18 Percona Operator for MongoDB 1.13.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.12.0">12.19 Percona Operator for MongoDB 1.12.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.11.0">12.20 Percona Distribution for MongoDB Operator 1.11.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.10.0">12.21 Percona Distribution for MongoDB Operator 1.10.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.9.0">12.22 Percona Distribution for MongoDB Operator 1.9.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.8.0">12.23 Percona Kubernetes Operator for Percona Server for MongoDB 1.8.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.7.0">12.24 Percona Kubernetes Operator for Percona Server for MongoDB 1.7.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.6.0">12.25 Percona Kubernetes Operator for Percona Server for MongoDB 1.6.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.5.0">12.26 Percona Kubernetes Operator for Percona Server for MongoDB 1.5.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.4.0">12.27 Percona Kubernetes Operator for Percona Server for MongoDB 1.4.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.3.0">12.28 Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.2.0">12.29 Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.1.0">12.30 Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.0.0">12.31 Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0</a></li></ul></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><html><head></head><body><h1 id="index-percona-operator-for-mongodb">Percona Operator for MongoDB<a class="headerlink" href="#index-percona-operator-for-mongodb" title="Permanent link">¶</a></h1>
+<h2> 1.23.1 (October 5, 2026)</h2></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">1 Welcome</a></li><li><a href="#get-help">2 Get help from Percona</a></li><li><a href="#section-3">3 About</a><ul><li><a href="#architecture">3.1 Design and architecture</a></li><li><a href="#compare">3.2 Comparison with other solutions</a></li><li><a href="#limitations">3.3 Known limitations</a></li></ul></li><li><a href="#features">4 Features</a><ul><li><a href="#ha-topology">4.1 High availability and topology</a></li><li><a href="#backups">4.2 Backup and restore</a></li><li><a href="#replication">4.3 Disaster recovery and multi-site</a></li><li><a href="#scaling-about">4.4 Scaling and storage</a></li><li><a href="#security">4.5 Security</a></li><li><a href="#monitoring-observability">4.6 Monitoring and observability</a></li><li><a href="#search-overview">4.7 Search and vector search</a></li><li><a href="#clustersync">4.8 Data migration</a></li><li><a href="#expose">4.9 Networking and external access</a></li><li><a href="#customization">4.10 Customization and extensibility</a></li></ul></li><li><a href="#quickstart">5 Try the Operator</a><ul><li><a href="#kubectl">5.1 Quick install</a></li><li><a href="#connect">5.2 Connect and insert sample data</a></li><li><a href="#backup-tutorial">5.3 Take your first backup</a></li><li><a href="#restore-tutorial">5.4 Restore sample data</a></li><li><a href="#delete">5.5 Delete the Operator and database</a></li><li><a href="#what-next-operations">5.6 What&rsquo;s next for operators</a></li></ul></li><li><a href="#section-6">6 Integrate your application</a><ul><li><a href="#get-a-cluster">6.1 Get a cluster</a></li><li><a href="#connect-from-app">6.2 Connect your application</a></li><li><a href="#app-credentials">6.3 Get credentials for your app</a></li><li><a href="#connect-from-outside">6.4 Connect from your laptop or CI</a></li><li><a href="#connection-examples">6.5 Connection examples (Node, Python, Go)</a></li><li><a href="#troubleshoot-connection">6.6 Troubleshoot connection issues</a></li><li><a href="#what-next">6.7 What&rsquo;s next for developers</a></li></ul></li><li><a href="#section-7">7 Installation</a><ul><li><a href="#section-7-1">7.1 Plan your installation</a></li><li><a href="#section-7-2">7.2 Create a Kubernetes cluster</a></li><li><a href="#section-7-3">7.3 Install in a single namespace</a></li><li><a href="#cluster-wide">7.4 Install in multi-namespace (cluster-wide) mode</a></li><li><a href="#everest">7.5 Install with OpenEverest</a></li><li><a href="#verify-cluster">7.6 Verify the cluster operation</a></li></ul></li><li><a href="#update">8 Upgrade and version management</a><ul><li><a href="#update-crversion">8.1 How crVersion works</a></li><li><a href="#update-operator">8.2 Upgrade CRD and the Operator</a></li><li><a href="#clustersync-upgrade">8.3 Upgrade PCSM from 0.9.0</a></li><li><a href="#security-builds">8.4 Apply security builds</a></li><li><a href="#update-db">8.5 Upgrade Percona Server for MongoDB</a></li></ul></li><li><a href="#section-9">9 User guides</a><ul><li><a href="#section-9-1">9.1 High availability and topology</a></li><li><a href="#section-9-2">9.2 Backup and restore</a></li><li><a href="#section-9-3">9.3 Disaster recovery and multi-site</a></li><li><a href="#section-9-4">9.4 Scaling and storage</a></li><li><a href="#section-9-5">9.5 Monitoring and observability</a></li><li><a href="#section-9-6">9.6 Security</a></li><li><a href="#search-setup">9.7 Configure search and vector search</a></li><li><a href="#section-9-8">9.8 Data migration</a></li><li><a href="#section-9-9">9.9 Customization and extensibility</a></li><li><a href="#pause">9.10 Pause or resume the cluster</a></li></ul></li><li><a href="#debug">10 Troubleshooting</a><ul><li><a href="#troubleshoot-operator">10.1 Troubleshoot the Operator</a></li><li><a href="#debug-scheduling">10.2 Troubleshoot Pod scheduling</a></li><li><a href="#debug-oom">10.3 Troubleshoot out-of-memory errors</a></li><li><a href="#debug-shell">10.4 Exec into the container</a></li><li><a href="#debug-logs">10.5 Check the logs</a></li><li><a href="#debug-backup-restore">10.6 Troubleshoot backups and restores</a></li><li><a href="#debug-upgrade">10.7 Troubleshoot upgrades and crVersion</a></li><li><a href="#debug-images">10.8 Special debug images</a></li><li><a href="#debug-storage">10.9 Storage resizing</a></li><li><a href="#debug-vpa">10.10 Vertical autoscaling</a></li></ul></li><li><a href="#section-11">11 Reference</a><ul><li><a href="#section-11-1">11.1 Custom Resource reference</a></li><li><a href="#cr-statuses">11.2 Custom resource statuses</a></li><li><a href="#services">11.3 Services and ports</a></li><li><a href="#objects-created">11.4 Objects the Operator creates</a></li><li><a href="#api">11.5 Operator API</a></li><li><a href="#images">11.6 Certified images</a></li><li><a href="#versions">11.7 Versions compatibility</a></li><li><a href="#faq">11.8 Frequently asked questions</a></li><li><a href="#glossary">11.9 Glossary</a></li><li><a href="#telemetry">11.10 Telemetry</a></li><li><a href="#section-11-11">11.11 Legal</a></li></ul></li><li><a href="#rn-index">12 Release notes</a><ul><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.1">12.1 Percona Operator for MongoDB 1.23.1 (2026-10-05)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.23.0">12.2 Percona Operator for MongoDB 1.23.0 (2026-07-23)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.22.0">12.3 Percona Operator for MongoDB 1.22.0 (2026-02-25)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.2">12.4 Percona Operator for MongoDB 1.21.2 (2026-01-12)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.1">12.5 Percona Operator for MongoDB 1.21.1 (2025-10-30)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.21.0">12.6 Percona Operator for MongoDB 1.21.0 (2025-10-20)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.1">12.7 Percona Operator for MongoDB 1.20.1 (2025-06-04)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.20.0">12.8 Percona Operator for MongoDB 1.20.0 (2025-05-19)</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.1">12.9 Percona Operator for MongoDB 1.19.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.19.0">12.10 Percona Operator for MongoDB 1.19.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.18.0">12.11 Percona Operator for MongoDB 1.18.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.17.0">12.12 Percona Operator for MongoDB 1.17.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.2">12.13 Percona Operator for MongoDB 1.16.2</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.1">12.14 Percona Operator for MongoDB 1.16.1</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.16.0">12.15 Percona Operator for MongoDB 1.16.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.15.0">12.16 Percona Operator for MongoDB 1.15.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.14.0">12.17 Percona Operator for MongoDB 1.14.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.13.0">12.18 Percona Operator for MongoDB 1.13.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.12.0">12.19 Percona Operator for MongoDB 1.12.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.11.0">12.20 Percona Distribution for MongoDB Operator 1.11.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.10.0">12.21 Percona Distribution for MongoDB Operator 1.10.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.9.0">12.22 Percona Distribution for MongoDB Operator 1.9.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.8.0">12.23 Percona Kubernetes Operator for Percona Server for MongoDB 1.8.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.7.0">12.24 Percona Kubernetes Operator for Percona Server for MongoDB 1.7.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.6.0">12.25 Percona Kubernetes Operator for Percona Server for MongoDB 1.6.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.5.0">12.26 Percona Kubernetes Operator for Percona Server for MongoDB 1.5.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.4.0">12.27 Percona Kubernetes Operator for Percona Server for MongoDB 1.4.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.3.0">12.28 Percona Kubernetes Operator for Percona Server for MongoDB 1.3.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.2.0">12.29 Percona Kubernetes Operator for Percona Server for MongoDB 1.2.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.1.0">12.30 Percona Kubernetes Operator for Percona Server for MongoDB 1.1.0</a></li><li><a href="#rn-kubernetes-operator-for-psmongodb-rn1.0.0">12.31 Percona Kubernetes Operator for Percona Server for MongoDB 1.0.0</a></li></ul></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><html><head></head><body><h1 id="index-percona-operator-for-mongodb">Percona Operator for MongoDB<a class="headerlink" href="#index-percona-operator-for-mongodb" title="Permanent link">¶</a></h1>
 <p>The Percona Operator for MongoDB runs and manages Percona Server for MongoDB inside Kubernetes for you. You describe the database you want (for example how many nodes, where to store backups), and the Operator keeps the cluster running that way: it creates the right pods, handles failures, and applies upgrades when you ask for them.</p>
 <p><strong>Why use it?</strong> You get a production-ready MongoDB cluster on Kubernetes without wiring every detail yourself. The Operator handles provisioning, scaling, backups, and high availability so you can focus on building your application or operating the platform.</p>
 <p><a class="md-button" href="#index-get-started">Get started <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"></path></svg></span></a>
@@ -10018,7 +10138,7 @@ and when to expect it in the
 <p>Scale your database infrastructure as demand grows:</p>
 <ul>
 <li><strong>Horizontal scaling</strong> — <a href="#scaling">Add replica set members</a> or scale <a href="#sharding">shards and mongos</a> when sharding is enabled.</li>
-<li><strong>Vertical scaling</strong> — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.</li>
+<li><strong>Vertical scaling</strong> — <a href="#scaling-vertical">Adjust CPU and memory</a> manually, or let the Operator size them from <a href="#scaling-vertical-scale-automatically-with-vpa">Vertical Pod Autoscaler recommendations</a>.</li>
 <li><strong>Storage scaling</strong> — <a href="#scaling-storage-resize">Expand PersistentVolumeClaims</a> for database volumes when your storage class supports it, or <a href="#scaling-storage-resize-shrink-storage">shrink them</a> to cut storage costs after your data size decreases.</li>
 <li><strong>Separate journal and log volumes</strong> — <a href="#storage-journal-logs">Store the WiredTiger journal and the logs on dedicated volumes</a>. For example, to put the journal on faster storage.</li>
 <li><strong>Pod placement</strong> — Use <a href="#constraints">affinity and anti-affinity</a> to control which nodes run MongoDB Pods, arbiters, or mongos.</li>
@@ -10421,7 +10541,7 @@ which of them need planning before you deploy.</p>
 </tr>
 <tr>
 <td><em>Vertical scaling</em></td>
-<td>CPU and memory requests and limits (<code>resources</code>).</td>
+<td>CPU and memory requests and limits (<code>resources</code>), set by hand or from VPA recommendations.</td>
 <td>Members are resource-bound rather than too few.</td>
 </tr>
 <tr>
@@ -10431,8 +10551,8 @@ which of them need planning before you deploy.</p>
 </tr>
 </tbody>
 </table>
-<p>Horizontal and vertical scaling are covered in
-<a href="#scaling">Horizontal and vertical scaling</a>.</p>
+<p>For horizontal scaling, see <a href="#scaling">Scale replica sets and shards</a>. To change CPU and memory either manually or from VPA recommendations,
+see <a href="#scaling-vertical">Vertical scaling</a>. </p>
 <h2 aria-level="3" id="scaling-about-storage">Storage<a class="headerlink" href="#scaling-about-storage" title="Permanent link">¶</a></h2>
 <p>Each data-bearing member gets its own persistent volume, defined in
 <code>replsets.volumeSpec</code>. By default, this volume holds the data, the WiredTiger journal and
@@ -10453,8 +10573,9 @@ see <a href="#storage">Manage local storage</a>.</p>
   the size in the spec. When it is disabled, PVC sizes stay as they are even if the spec
   changes.</li>
 <li><code>storageScaling.enableExternalAutoscaling</code> - hands volume autoscaling to an external
-  system such as the Kubernetes Vertical Pod Autoscaler. When enabled, the Operator skips
-  its own autoscaling and resize operations.</li>
+  storage autoscaler. When enabled, the Operator skips its own autoscaling and resize
+  operations. This option is unrelated to the Vertical Pod Autoscaler (VPA), which sizes CPU and
+  memory only.</li>
 </ul>
 <p>Not every storage class supports expansion. If a resize does not take effect, start with
 <a href="#debug-storage">Troubleshoot storage resizing</a>.</p>
@@ -10494,7 +10615,9 @@ the old size with the cluster otherwise healthy means the storage class did not 
 expansion - check the PVC events.</p>
 <h2 aria-level="3" id="scaling-about-see-also">See also<a class="headerlink" href="#scaling-about-see-also" title="Permanent link">¶</a></h2>
 <ul>
-<li><a href="#scaling">Horizontal and vertical scaling</a></li>
+<li><a href="#scaling">Scale replica sets and shards</a></li>
+<li><a href="#scaling-vertical">Vertical scaling</a></li>
+<li><a href="#scaling-vpa">Configure vertical autoscaling</a></li>
 <li><a href="#scaling-storage-resize">Resize storage</a></li>
 <li><a href="#storage">Local storage support</a></li>
 <li><a href="#limitations">Known limitations</a></li>
@@ -22006,41 +22129,456 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> <
 <li><a href="#replication">About multi-cluster and multi-region deployments</a></li>
 <li><a href="#backups">Backup and restore</a></li>
 <li><a href="#ha-topology">High availability and topology</a></li>
-</ul></body></html></section></section></section><section class="print-page" id="scaling" heading-number="9.4"><html><head></head><body><h1 aria-level="2" id="scaling-scale-percona-server-for-mongodb-on-kubernetes">Scale Percona Server for MongoDB on Kubernetes<a class="headerlink" href="#scaling-scale-percona-server-for-mongodb-on-kubernetes" title="Permanent link">¶</a></h1>
-<p>One of the great advantages brought by Kubernetes is
-the ease of an application scaling. Scaling a Deployment up or down ensures new
-Pods are created and set to available Kubernetes nodes.</p>
-<p>This page covers <a href="#scaling-vertical-scaling">vertical</a> and <a href="#scaling-horizontal-scaling">horizontal</a>
-scaling. Vertical scaling adds more compute (CPU and memory) to MongoDB nodes;
-horizontal scaling is about adding more nodes to the cluster. Storage capacity is
-scaled separately - see <a href="#scaling-storage-resize">Resize storage</a>. <a href="#ha-topology">High availability</a>
-looks technically similar to horizontal scaling, because it also involves additional
-nodes, but the reason is maintaining liveness of the system in case of server or
-network failures.</p>
-<h2 aria-level="3" id="scaling-vertical-scaling">Vertical scaling<a class="headerlink" href="#scaling-vertical-scaling" title="Permanent link">¶</a></h2>
-<h3 aria-level="4" id="scaling-scale-compute-resources">Scale compute resources<a class="headerlink" href="#scaling-scale-compute-resources" title="Permanent link">¶</a></h3>
-<p>The Operator deploys and manages multiple components, such as MongoDB replica
-set instances, <code>mongos</code> and config server replica set instances, and others. You can manage CPU or memory for every component separately by editing corresponding sections in the Custom Resource. We follow
-the structure for requests and limits that <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes provides  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
-<p>To add more resources to your MongoDB replica set instances, edit the following
-section in the Custom Resource:</p>
-<div class="language-yaml highlight" id="scaling-__highlight_1"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">requests</span><span class="p">:</span><span class="w"> </span>
-<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4G</span>
-<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">      </span><span class="nt">limits</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4G</span>
-<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</ul></body></html></section></section></section><section class='print-page md-section' id='section-9-4' heading-number='9.4'><h1 aria-level="2">Scaling and storage<a class='headerlink' href='#section-9-4' title='Permanent link'></a></h1><section class="print-page" id="scaling-vertical" heading-number="9.4.1"><html><head></head><body><h1 aria-level="3" id="scaling-vertical-vertical-scaling">Vertical scaling<a class="headerlink" href="#scaling-vertical-vertical-scaling" title="Permanent link">¶</a></h1>
+<p>Vertical scaling gives each database Pod more or less CPU and memory. Use it when members are resource-bound, for example when queries slow down under CPU pressure or <code>mongod</code> runs out of memory. To add members instead, see <a href="#scaling">Scale replica sets and shards</a>.</p>
+<p>You can set resources by hand, or let the Operator size them from Kubernetes <a href="https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler">Vertical Pod Autoscaler (VPA) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> recommendations.</p>
+<h2 aria-level="4" id="scaling-vertical-how-changes-apply">How changes apply<a class="headerlink" href="#scaling-vertical-how-changes-apply" title="Permanent link">¶</a></h2>
+<p>Whether you change resources by hand or VPA does it, the result rolls out the same way:</p>
+<ul>
+<li><strong>Pods restart one at a time.</strong> With the default <a href="#update-smart-update">Smart Update</a> strategy, the Operator recreates the Pods of the changed component one by one and restarts the primary last, so the replica set stays available.</li>
+<li><strong>The WiredTiger cache follows the memory limit.</strong> The Operator sizes the <code>mongod</code> cache as <a href="#operator-replsetsstoragewiredtigerengineconfigcachesizeratio"><code>cacheSizeRatio</code></a> multiplied by the memory limit minus 1 GiB, with a minimum of 0.25 GiB. If no memory limit is set, the Operator doesn’t set the cache size. Changing the memory limit changes the cache. Changing only requests leaves the cache as it is.</li>
+<li><strong>New requests must fit on a node.</strong> The scheduler adds up the requests of all containers in the Pod, sidecars included. A Pod whose requests don’t fit on any node stays <code>Pending</code>, and lowering the requests afterwards doesn’t fix it by itself. See <a href="#debug-scheduling">Troubleshoot Pods stuck in Pending</a> to diagnose and recover.</li>
+</ul>
+<h2 aria-level="4" id="scaling-vertical-choose-manual-or-automatic-sizing">Choose manual or automatic sizing<a class="headerlink" href="#scaling-vertical-choose-manual-or-automatic-sizing" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>By hand</th>
+<th>With VPA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who picks the values</td>
+<td>You</td>
+<td>The VPA Recommender, within bounds you set</td>
+</tr>
+<tr>
+<td>When values change</td>
+<td>When you edit the Custom Resource</td>
+<td>When a new recommendation passes the stabilization window</td>
+</tr>
+<tr>
+<td>What you install</td>
+<td>Nothing</td>
+<td>The VPA Recommender and one VPA object per component</td>
+</tr>
+<tr>
+<td>Fits best</td>
+<td>Steady load, a quick fix during an incident</td>
+<td>Load that changes over time</td>
+</tr>
+</tbody>
+</table>
+<h2 aria-level="4" id="scaling-vertical-scale-by-hand">Scale by hand<a class="headerlink" href="#scaling-vertical-scale-by-hand" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Export your namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
+<div class="language-bash highlight" id="scaling-vertical-__highlight_1"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
-<p>Use our reference documentation for the <a href="#operator">Custom Resource options</a> 
-for more details about other components.</p>
-<p>If a container is restarted with <code>OOMKilled</code> after you lower a memory limit, or because the workload grew, see <a href="#debug-oom">Troubleshoot out-of-memory errors</a>.</p>
-<p><a name="scale-storage"></a></p>
-<p>Storage capacity is scaled separately - see <a href="#scaling-storage-resize">Resize storage</a>.</p>
-<h2 aria-level="3" id="scaling-horizontal-scaling">Horizontal scaling<a class="headerlink" href="#scaling-horizontal-scaling" title="Permanent link">¶</a></h2>
-<h3 aria-level="4" id="scaling-replica-sets">Replica Sets<a class="headerlink" href="#scaling-replica-sets" title="Permanent link">¶</a></h3>
+</li>
+<li>
+<p>Edit the component’s <code>resources</code> in <code>deploy/cr.yaml</code>. This example gives the members of the replica set <code>rs0</code> 2 CPUs and 4 GB of memory:</p>
+<div class="language-yaml highlight" id="scaling-vertical-__highlight_2"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
+<span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">requests</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
+<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4G</span>
+<span class="w">      </span><span class="nt">limits</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
+<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4G</span>
+</code></pre></div>
+<p>Requests must not exceed limits. Kubernetes rejects the change otherwise.</p>
+<details class="info">
+<summary>Where each component’s resources are set</summary>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Custom Resource subsection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replica set members</td>
+<td><code>replsets[].resources</code></td>
+</tr>
+<tr>
+<td>Non-voting members</td>
+<td><code>replsets[].nonvoting.resources</code></td>
+</tr>
+<tr>
+<td>Hidden members</td>
+<td><code>replsets[].hidden.resources</code></td>
+</tr>
+<tr>
+<td>Config server replica set</td>
+<td><code>sharding.configsvrReplSet.resources</code></td>
+</tr>
+<tr>
+<td><code>mongos</code></td>
+<td><code>sharding.mongos.resources</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sidecar containers such as the backup agent, PMM client and log collector have their own <code>resources</code> subsections. See <a href="#operator">Custom Resource options</a> for every field.</p>
+</details>
+</li>
+<li>
+<p>Apply the Custom Resource:</p>
+<div class="language-bash highlight" id="scaling-vertical-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+<li>
+<p>After the Pods restart, check the new resources and that the cluster is <code>ready</code>:</p>
+<div class="language-bash highlight" id="scaling-vertical-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.containers[?(@.name=="mongod")].resources}'</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+</ol>
+<h2 aria-level="4" id="scaling-vertical-scale-automatically-with-vpa">Scale automatically with VPA<a class="headerlink" href="#scaling-vertical-scale-automatically-with-vpa" title="Permanent link">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
+</div>
+<p>Over time, real usage moves away from the numbers you set at deploy time. Requests that are too high waste node capacity and money. Memory that is too low leads to Out of Memory (OOM) kills and cache pressure. Finding the right values by hand means watching metrics and editing the Custom Resource again and again.</p>
+<p>Kubernetes <a href="https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler">Vertical Pod Autoscaler (VPA) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> watches actual usage and calculates recommended requests for each container. With this feature, the Operator applies those recommendations to your cluster for you, within the limits you set.</p>
+<p>What you get:</p>
+<ul>
+<li><strong>Right-sized Pods.</strong> CPU and memory follow real usage instead of a guess made at deploy time.</li>
+<li><strong>Bounded, paced changes.</strong> The Operator never applies a value outside your floor and ceiling, and waits between changes.</li>
+<li><strong>A spec that stays yours.</strong> The Operator never writes recommendations back into the Custom Resource, so GitOps tools such as Argo CD or Flux see no drift.</li>
+<li><strong>Optional resize without restarts.</strong> The Operator can resize running Pods in place and adjust the WiredTiger cache to match.</li>
+</ul>
+<p>VPA is off by default. Upgrading the Operator doesn’t change how existing clusters are sized until you enable it.</p>
+<h3 aria-level="5" id="scaling-vertical-how-it-works">How it works<a class="headerlink" href="#scaling-vertical-how-it-works" title="Permanent link">¶</a></h3>
+<p>The Operator only reads recommendations. It doesn’t install VPA, create VPA objects or calculate recommendations itself. You install the VPA Custom Resource Definition and a recommender, and you create one VPA object for each component you want VPA to manage. See <a href="#scaling-vpa">Configure vertical autoscaling</a> for the steps.</p>
+<pre class="mermaid"><code>flowchart LR
+    R[VPA Recommender&lt;br/&gt;or Goldilocks] --&gt;|writes recommendation| V[VPA object&lt;br/&gt;targets the StatefulSet]
+    V --&gt;|Operator reads| O[Operator]
+    O --&gt;|clamps, waits for window,&lt;br/&gt;records| S[status.vpaStatus]
+    S --&gt;|StatefulSet is built from| SS[StatefulSet]
+    SS --&gt;|Smart Update or&lt;br/&gt;in-place resize| P[Database Pods]</code></pre>
+<ol>
+<li><strong>A recommender writes a recommendation.</strong> The upstream VPA Recommender, <a href="https://goldilocks.docs.fairwinds.com/">Goldilocks <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> or any other tool writes recommended requests into the <code>status.recommendation</code> field of a VPA object. Each VPA object targets one component’s StatefulSet.</li>
+<li><strong>The Operator reads the recommendation.</strong> On every reconcile, the Operator reads the recommendation for each managed component.</li>
+<li><strong>The Operator decides what to apply.</strong> It clamps the recommendation to your <code>minAllowed</code> and <code>maxAllowed</code> bounds and checks the stabilization window. It records the result in <code>status.vpaStatus</code> of the Custom Resource.</li>
+<li><strong>The cluster converges.</strong> The Operator generates the component’s StatefulSet from the recorded values and rolls the change out.</li>
+</ol>
+<p>Your <code>resources</code> in the spec stay as you declared them. They are the baseline the Operator falls back to whenever VPA isn’t managing a component.</p>
+<div class="admonition warning">
+<p class="admonition-title">Don’t let VPA change Pods itself</p>
+<p>VPA objects have their own <code>spec.updatePolicy.updateMode</code>. Keep it at <code>Off</code> on every VPA object the Operator reads. Any other value lets the VPA Updater evict or resize Pods behind the Operator’s back. For the same reason, install only the VPA Recommender, not the Updater or the Admission Controller.</p>
+</div>
+<h3 aria-level="5" id="scaling-vertical-observe-and-apply-modes">Observe and apply modes<a class="headerlink" href="#scaling-vertical-observe-and-apply-modes" title="Permanent link">¶</a></h3>
+<p>The <code>spec.vpa.updateMode</code> option in the Custom Resource controls what the Operator does with a recommendation. Don’t confuse it with the VPA object’s own <code>updateMode</code>, which must always be <code>Off</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What the Operator does</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Off</code>, the default</td>
+<td>Records each recommendation in <code>status.vpaStatus</code>. Pods don’t change.</td>
+<td>See what VPA would do before you trust it.</td>
+</tr>
+<tr>
+<td><code>Auto</code></td>
+<td>Applies recommendations within your bounds and the stabilization window.</td>
+<td>Let the cluster size itself.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with <code>Off</code>, review the recommendations for a while, then switch to <code>Auto</code>. Switching from <code>Auto</code> back to <code>Off</code> returns every component to its declared <code>resources</code>, which rolls the Pods again.</p>
+<h3 aria-level="5" id="scaling-vertical-stabilization-window">Stabilization window<a class="headerlink" href="#scaling-vertical-stabilization-window" title="Permanent link">¶</a></h3>
+<p>The stabilization window is the minimum time between two recommendations the Operator accepts. A newer recommendation waits until the window passes. Edits you make to <code>resources</code> in the spec aren’t delayed by it. When each change restarts Pods, a window of a few hours avoids frequent rolling restarts.</p>
+<h3 aria-level="5" id="scaling-vertical-requests-limits-and-the-wiredtiger-cache">Requests, limits and the WiredTiger cache<a class="headerlink" href="#scaling-vertical-requests-limits-and-the-wiredtiger-cache" title="Permanent link">¶</a></h3>
+<p>VPA recommends requests. The <code>spec.vpa.controlledValues</code> option controls what happens to limits.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Requests</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RequestsOnly</code>, the default</td>
+<td>Set to the recommendation</td>
+<td>Stay as declared. Requests are capped at the declared limits, so tight limits stop requests from growing.</td>
+</tr>
+<tr>
+<td><code>RequestsAndLimits</code></td>
+<td>Set to the recommendation</td>
+<td>Scaled to keep your declared ratio between limit and request.</td>
+</tr>
+</tbody>
+</table>
+<p>Because the WiredTiger cache follows the memory limit, <code>RequestsOnly</code> leaves the cache as it is, while <code>RequestsAndLimits</code> resizes it together with memory.</p>
+<h3 aria-level="5" id="scaling-vertical-restart-or-resize-in-place">Restart or resize in place<a class="headerlink" href="#scaling-vertical-restart-or-resize-in-place" title="Permanent link">¶</a></h3>
+<p>By default, the Operator applies a change by recreating Pods one at a time through Smart Update.</p>
+<p>With <code>spec.vpa.inPlaceResize</code> enabled, the Operator resizes running Pods instead and changes the WiredTiger cache size at runtime. If anything else in the Pod template changes in the same rollout, such as the image, the Operator recreates the Pod instead.</p>
+<h3 aria-level="5" id="scaling-vertical-what-vpa-manages-and-its-limits">What VPA manages and its limits<a class="headerlink" href="#scaling-vertical-what-vpa-manages-and-its-limits" title="Permanent link">¶</a></h3>
+<ul>
+<li>VPA manages replica set members, non-voting and hidden members, the config server replica set and <code>mongos</code>. Each can have its own bounds and stabilization window.</li>
+<li>Only CPU and memory are managed. For storage, see <a href="#scaling-storage-resize">Resize storage</a>.</li>
+<li>Arbiters and sidecar containers, such as the backup agent, PMM client and log collector, aren’t managed.</li>
+<li>There’s no maintenance window. The Operator applies a change as soon as it accepts a recommendation. To limit how often changes land, use a longer <code>stabilizationWindow</code>.</li>
+<li>The Operator reports VPA activity in <code>status.vpaStatus</code>, the <code>VPAReady</code> condition and its logs. It doesn’t emit Kubernetes Events for VPA. With in-place resize, the kubelet records <code>ResizeStarted</code> and <code>ResizeCompleted</code> events on the Pods.</li>
+<li>While the cluster is <a href="#pause">paused</a>, the Operator doesn’t read recommendations.</li>
+<li>In <code>Auto</code> mode, if a VPA object that has already been applied is deleted, the Operator stops reconciling the cluster. It doesn’t guess new resources. Recreate the object or switch to <code>Off</code>.</li>
+</ul>
+<h2 aria-level="4" id="scaling-vertical-next-steps">Next steps<a class="headerlink" href="#scaling-vertical-next-steps" title="Permanent link">¶</a></h2>
+<p><a class="md-button" href="#scaling-vpa">Configure vertical autoscaling</a></p>
+<h2 aria-level="4" id="scaling-vertical-see-also">See also<a class="headerlink" href="#scaling-vertical-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#debug-vpa">Troubleshoot vertical autoscaling</a> for VPA-specific failures</li>
+<li><a href="#troubleshoot-operator">Troubleshoot the Operator</a> for other problems</li>
+<li><a href="#scaling">Scale replica sets and shards</a> to add members instead of resources</li>
+<li><a href="#scaling-storage-resize">Resize storage</a> to grow volumes, which vertical scaling doesn’t change</li>
+<li><a href="#operator-operator-vpa-section">Custom Resource options</a> for every <code>vpa</code> option and its default</li>
+</ul></body></html></section><section class="print-page" id="scaling-vpa" heading-number="9.4.1.1"><html><head></head><body><h1 aria-level="4" id="scaling-vpa-configure-vertical-autoscaling">Configure vertical autoscaling<a class="headerlink" href="#scaling-vpa-configure-vertical-autoscaling" title="Permanent link">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
+</div>
+<p>Set up the Operator to size CPU and memory from Vertical Pod Autoscaler (VPA) recommendations: install VPA, start in observe mode, then switch to automatic mode. For how the Operator decides what to apply, see <a href="#scaling-vertical-scale-automatically-with-vpa">Scale automatically with VPA</a>.</p>
+<h2 aria-level="5" id="scaling-vpa-before-you-start">Before you start<a class="headerlink" href="#scaling-vpa-before-you-start" title="Permanent link">¶</a></h2>
+<ul>
+<li>A Kubernetes cluster version 1.33 or later</li>
+<li>A running Percona Server for MongoDB cluster deployed with the Operator 1.24.0 or later, with <code>crVersion</code> 1.24.0 or later. To deploy one, see <a href="#kubectl">Install the Operator</a>.</li>
+<li><code>updateStrategy: SmartUpdate</code> in the Custom Resource. It is the default.</li>
+<li><a href="https://github.com/kubernetes-sigs/metrics-server">metrics-server <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> running in the Kubernetes cluster. The VPA Recommender needs it to read Pod usage. <a href="https://github.com/kubernetes-sigs/metrics-server#installation">Install it <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> if it’s not running in your cluster.</li>
+<li><code>resources</code> set for each component you want VPA to manage. See <a href="#scaling-vertical-scale-by-hand">Vertical scaling</a>.</li>
+</ul>
+<p>Export your namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_1"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+</code></pre></div>
+<h2 aria-level="5" id="scaling-vpa-install-vpa">Install VPA<a class="headerlink" href="#scaling-vpa-install-vpa" title="Permanent link">¶</a></h2>
+<p>The Operator doesn’t ship VPA. Install the VPA Custom Resource Definition and the VPA Recommender from the upstream <a href="https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler">kubernetes/autoscaler <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> repository. Install only the Recommender. The Updater and Admission Controller would change Pods behind the Operator’s back.</p>
+<p>Replace <code>&lt;vpa-release-tag&gt;</code> with the VPA release you use:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_2"><pre><span></span><code><span class="nv">VPA_RAW</span><span class="o">=</span>https://raw.githubusercontent.com/kubernetes/autoscaler/&lt;vpa-release-tag&gt;/vertical-pod-autoscaler/deploy
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$VPA_RAW</span>/vpa-v1-crd-gen.yaml
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$VPA_RAW</span>/vpa-rbac.yaml
+kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span><span class="nv">$VPA_RAW</span>/recommender-deployment.yaml
+</code></pre></div>
+<p>Check that the Custom Resource Definition is established and the Recommender is running:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>crd/verticalpodautoscalers.autoscaling.k8s.io<span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Established<span class="w"> </span>--timeout<span class="o">=</span>60s
+kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/vpa-recommender<span class="w"> </span>-n<span class="w"> </span>kube-system
+</code></pre></div>
+<p>The Operator’s RBAC already lets it read VPA objects. If you deployed the Operator with your own RBAC, add <code>get</code>, <code>list</code> and <code>watch</code> on <code>verticalpodautoscalers</code> in the <code>autoscaling.k8s.io</code> API group. For in-place resize, also add <code>patch</code> on <code>pods/resize</code>, and <code>get</code>, <code>list</code> and <code>watch</code> on <code>controllerrevisions</code> in the <code>apps</code> API group.</p>
+<h2 aria-level="5" id="scaling-vpa-create-vpa-objects">Create VPA objects<a class="headerlink" href="#scaling-vpa-create-vpa-objects" title="Permanent link">¶</a></h2>
+<p>Create one VPA object for each component you want the Operator to manage. Each object must:</p>
+<ul>
+<li>target the component’s StatefulSet, not the <code>PerconaServerMongoDB</code> resource. The Recommender can’t resolve a Custom Resource as a target.</li>
+<li>set <code>updatePolicy.updateMode: "Off"</code>. With any other mode, the Operator doesn’t apply recommendations for that component and keeps its declared resources. If you leave out <code>updatePolicy</code>, VPA uses <code>Recreate</code>.</li>
+<li>use the name the Operator looks for: <code>&lt;cluster-name&gt;-&lt;component&gt;-vpa</code>. For other names, see <a href="#scaling-vpa-use-your-own-vpa-object-names">Use your own VPA object names</a>.</li>
+</ul>
+<p>This example covers the replica set <code>rs0</code> of the cluster <code>my-cluster-name</code>:</p>
+<div class="language-yaml highlight" id="scaling-vpa-__highlight_4"><span class="filename">vpa-rs0.yaml</span><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">autoscaling.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">VerticalPodAutoscaler</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-rs0-vpa</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">targetRef</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apps/v1</span>
+<span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StatefulSet</span>
+<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-cluster-name-rs0</span>
+<span class="w">  </span><span class="nt">updatePolicy</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">updateMode</span><span class="p">:</span><span class="w"> </span><span class="s">"Off"</span>
+</code></pre></div>
+<p>Create the VPA object:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_5"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>vpa-rs0.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p>For the other components, change the name and the target in the configuration file:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>VPA object name</th>
+<th>Target StatefulSet</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replica set <code>rs0</code></td>
+<td><code>my-cluster-name-rs0-vpa</code></td>
+<td><code>my-cluster-name-rs0</code></td>
+<td><code>mongod</code></td>
+</tr>
+<tr>
+<td>Non-voting members of <code>rs0</code></td>
+<td><code>my-cluster-name-rs0-nv-vpa</code></td>
+<td><code>my-cluster-name-rs0-nv</code></td>
+<td><code>mongod-nv</code></td>
+</tr>
+<tr>
+<td>Hidden members of <code>rs0</code></td>
+<td><code>my-cluster-name-rs0-hidden-vpa</code></td>
+<td><code>my-cluster-name-rs0-hidden</code></td>
+<td><code>mongod-hidden</code></td>
+</tr>
+<tr>
+<td>Config server replica set</td>
+<td><code>my-cluster-name-cfg-vpa</code></td>
+<td><code>my-cluster-name-cfg</code></td>
+<td><code>mongod</code></td>
+</tr>
+<tr>
+<td><code>mongos</code></td>
+<td><code>my-cluster-name-mongos-vpa</code></td>
+<td><code>my-cluster-name-mongos</code></td>
+<td><code>mongos</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Operator reads the recommendation for the container in the last column and ignores recommendations for sidecar containers.</p>
+<p>Check that the VPA objects are created successfully:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_6"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>vpa<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-text highlight" id="scaling-vpa-__highlight_7"><pre><span></span><code>NAME                         MODE   CPU   MEM        PROVIDED   AGE
+my-cluster-name-cfg-vpa      Off    11m   65536k     True       47m
+my-cluster-name-mongos-vpa   Off    11m   87381333   True       33m
+my-cluster-name-rs0-vpa      Off    11m   65536k     True       49m
+</code></pre></div>
+</details>
+<p>The <code>CPU</code> and <code>MEM</code> columns show the first container in the recommendation, which can be a sidecar. To see the values for the database container, read <code>status.vpaStatus</code> as shown in <a href="#scaling-vpa-observe-recommendations">Observe recommendations</a>.</p>
+<p>The first recommendation usually appears a few minutes after the Pods have been running, once metrics-server has some history.</p>
+<h2 aria-level="5" id="scaling-vpa-observe-recommendations">Observe recommendations<a class="headerlink" href="#scaling-vpa-observe-recommendations" title="Permanent link">¶</a></h2>
+<p>Enable VPA in the observe mode. The Operator records recommendations but doesn’t change any Pods. Edit <code>deploy/cr.yaml</code>:</p>
+<div class="language-yaml highlight" id="scaling-vpa-__highlight_8"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vpa</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">updateMode</span><span class="p">:</span><span class="w"> </span><span class="s">"Off"</span>
+</code></pre></div>
+<p>Keep the quotes around <code>"Off"</code>. Without them, YAML reads <code>Off</code> as the boolean <code>false</code> and the Custom Resource is rejected.</p>
+<p>Apply it:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_9"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p>Read what the Operator sees for each component:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_10"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.vpaStatus}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-json no-copy highlight" id="scaling-vpa-__highlight_11"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"rs0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"lastObservedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-05T10:12:40Z"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"recommendation recorded only, spec.vpa.updateMode is Off"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recommended"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"cpu"</span><span class="p">:</span><span class="w"> </span><span class="s2">"250m"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"memory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1Gi"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+<p>Memory values from the VPA Recommender are in bytes, for example <code>351198544</code>.</p>
+<p>Keep observe mode on long enough to cover your normal load pattern, for example a full business week. Compare <code>recommended</code> with your declared <code>resources</code> and decide on safe bounds.</p>
+<h2 aria-level="5" id="scaling-vpa-apply-recommendations-automatically">Apply recommendations automatically<a class="headerlink" href="#scaling-vpa-apply-recommendations-automatically" title="Permanent link">¶</a></h2>
+<p>Switch to <code>Auto</code> and set bounds and a stabilization window:</p>
+<div class="language-yaml highlight" id="scaling-vpa-__highlight_12"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vpa</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">updateMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Auto</span>
+<span class="w">    </span><span class="nt">controlledValues</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RequestsOnly</span>
+<span class="w">    </span><span class="nt">minAllowed</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500m</span>
+<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2Gi</span>
+<span class="w">    </span><span class="nt">maxAllowed</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
+<span class="w">      </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16Gi</span>
+<span class="w">    </span><span class="nt">stabilizationWindow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2h</span>
+</code></pre></div>
+<p>The Custom Resource is rejected if <code>spec.vpa.minAllowed</code> exceeds <code>spec.vpa.maxAllowed</code>. The Operator also checks each component’s bounds after it combines them with <code>spec.vpa</code>. If a component’s <code>minAllowed</code> exceeds its <code>maxAllowed</code> for a resource, the Operator doesn’t update the cluster until you fix the bounds, and its log shows <code>minAllowed for resource &lt;resource&gt; is greater than maxAllowed</code>. The <code>stabilizationWindow</code> default is <code>5m</code>. To choose <code>controlledValues</code> and the window, see <a href="#scaling-vertical-requests-limits-and-the-wiredtiger-cache">Vertical scaling</a>.</p>
+<p>Apply the change:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_13"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+<p>The Operator applies the current recommendation and rolls the Pods through Smart Update.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Setting <code>updateMode</code> back to <code>Off</code> returns every component to its declared <code>resources</code> and rolls the Pods again. To stop new changes without a restart, keep <code>Auto</code> and raise <code>stabilizationWindow</code>.</p>
+</div>
+<h2 aria-level="5" id="scaling-vpa-resize-pods-in-place">Resize Pods in place<a class="headerlink" href="#scaling-vpa-resize-pods-in-place" title="Permanent link">¶</a></h2>
+<p>In-place resize needs <code>updateStrategy: SmartUpdate</code>, <code>crVersion</code> 1.24.0 or later and <code>updateMode: Auto</code>.</p>
+<div class="language-yaml highlight" id="scaling-vpa-__highlight_14"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vpa</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">updateMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Auto</span>
+<span class="w">    </span><span class="nt">inPlaceResize</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">stabilizationWindow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">15m</span>
+</code></pre></div>
+<p>Turning <code>inPlaceResize</code> on or off causes one rolling restart of the <code>mongod</code> Pods, because the Operator changes how it passes the WiredTiger cache size to <code>mongod</code>. <code>mongos</code> Pods aren’t restarted. For the same reason, switching <code>updateMode</code> between <code>Auto</code> and <code>"Off"</code> while <code>inPlaceResize</code> is on also restarts the <code>mongod</code> Pods. After that, applied changes don’t restart Pods, so a shorter stabilization window is fine.</p>
+<h2 aria-level="5" id="scaling-vpa-override-settings-per-component">Override settings per component<a class="headerlink" href="#scaling-vpa-override-settings-per-component" title="Permanent link">¶</a></h2>
+<p>Each component can override the bounds and the stabilization window. Component bounds override <code>spec.vpa</code> per resource: a resource you set on the component replaces its global bound, and a resource you leave out keeps its global bound. Supported sections are <code>replsets[]</code>, <code>replsets[].nonvoting</code>, <code>replsets[].hidden</code>, <code>sharding.configsvrReplSet</code> and <code>sharding.mongos</code>:</p>
+<div class="language-yaml highlight" id="scaling-vpa-__highlight_15"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
+<span class="w">    </span><span class="nt">vpa</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">minAllowed</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4Gi</span>
+<span class="w">      </span><span class="nt">stabilizationWindow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4h</span>
+<span class="w">  </span><span class="nt">sharding</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">mongos</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">vpa</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">maxAllowed</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
+</code></pre></div>
+<p>With the global bounds from <a href="#scaling-vpa-apply-recommendations-automatically">Apply recommendations automatically</a>, <code>rs0</code> keeps the global CPU minimum of <code>500m</code>, and <code>mongos</code> keeps the global memory maximum of <code>16Gi</code>.</p>
+<h3 aria-level="6" id="scaling-vpa-use-your-own-vpa-object-names">Use your own VPA object names<a class="headerlink" href="#scaling-vpa-use-your-own-vpa-object-names" title="Permanent link">¶</a></h3>
+<p>Set <code>vpa.objectName</code> on a component when its VPA object doesn’t follow the default name. For example, Goldilocks names its objects <code>goldilocks-&lt;statefulset-name&gt;</code>:</p>
+<div class="language-yaml highlight" id="scaling-vpa-__highlight_16"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
+<span class="w">    </span><span class="nt">vpa</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">objectName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">goldilocks-my-cluster-name-rs0</span>
+</code></pre></div>
+<h2 aria-level="5" id="scaling-vpa-turn-off-vertical-autoscaling">Turn off vertical autoscaling<a class="headerlink" href="#scaling-vpa-turn-off-vertical-autoscaling" title="Permanent link">¶</a></h2>
+<p>Set <code>spec.vpa.enabled: false</code> and apply the Custom Resource. The Operator stops reading recommendations, clears <code>status.vpaStatus</code> and returns every component to its declared <code>resources</code>, which rolls the Pods. You can then delete the VPA objects.</p>
+<h2 aria-level="5" id="scaling-vpa-verify">Verify<a class="headerlink" href="#scaling-vpa-verify" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Check that the Operator can read VPA:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions[?(@.type=="VPAReady")]}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</code></pre></div>
+<p>The condition must show <code>"status": "True"</code>.</p>
+</li>
+<li>
+<p>Check what the Operator applied:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.vpaStatus}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</code></pre></div>
+<p>In <code>Auto</code> mode, each component shows <code>applied</code> resources and a <code>lastAppliedAt</code> time. If a component has no <code>message</code> field, it follows the latest recommendation.</p>
+</li>
+<li>
+<p>Check that the Pods run with the applied resources:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pod<span class="w"> </span>my-cluster-name-rs0-0<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.containers[?(@.name=="mongod")].resources}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq
+</code></pre></div>
+</li>
+<li>
+<p>Check that the cluster is <code>ready</code>:</p>
+<div class="language-bash highlight" id="scaling-vpa-__highlight_20"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+</code></pre></div>
+</li>
+</ol>
+<p>For every status field, see <a href="#cr-statuses">Custom Resource statuses</a>.</p>
+<h2 aria-level="5" id="scaling-vpa-troubleshooting">Troubleshooting<a class="headerlink" href="#scaling-vpa-troubleshooting" title="Permanent link">¶</a></h2>
+<p>If the Operator doesn’t read or apply recommendations as you expect, see <a href="#debug-vpa">Troubleshoot vertical autoscaling</a>.</p>
+<h2 aria-level="5" id="scaling-vpa-see-also">See also<a class="headerlink" href="#scaling-vpa-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#scaling-vertical">Vertical scaling</a> for how the Operator decides what to apply</li>
+<li><a href="#operator-operator-vpa-section">Custom Resource options</a> for every <code>vpa</code> option and its default</li>
+</ul></body></html></section><section class="print-page" id="scaling" heading-number="9.4.2"><html><head></head><body><h1 aria-level="3" id="scaling-scale-replica-sets-and-shards">Scale replica sets and shards<a class="headerlink" href="#scaling-scale-replica-sets-and-shards" title="Permanent link">¶</a></h1>
+<p>Horizontal scaling changes the number of members in the cluster. Add replica set members for redundancy and read capacity, or add shards when one replica set can no longer hold the data or the write load. To give existing members more CPU and memory instead, see <a href="#scaling-vertical">Vertical scaling</a>. To grow volumes, see <a href="#scaling-storage-resize">Resize storage</a>.</p>
+<p>Changing the member count changes the replica set’s voting membership. Review <a href="#ha-topology">High availability and topology</a> before you scale.</p>
+<h2 aria-level="4" id="scaling-replica-sets">Replica sets<a class="headerlink" href="#scaling-replica-sets" title="Permanent link">¶</a></h2>
 <p>You can change the size separately for different components of your MongoDB replica set by setting these options in the appropriate subsections:</p>
 <ul>
 <li><a href="#operator-replsetssize">replsets.size</a> allows you to set the size of the MongoDB Replica Set,</li>
@@ -22048,7 +22586,7 @@ for more details about other components.</p>
 <li><a href="#operator-replsetsarbitersize">replsets.arbiter.size</a> allows you to set the number of <a href="#arbiter">Replica Set Arbiter instances</a>,</li>
 </ul>
 <p>For example, the following update in <code>deploy/cr.yaml</code> sets the size of the MongoDB Replica Set <code>rs0</code> to <code>5</code> nodes:</p>
-<div class="language-yaml highlight" id="scaling-__highlight_2"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight" id="scaling-__highlight_1"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">replsets</span><span class="p p-Indicator">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
@@ -22061,35 +22599,35 @@ for more details about other components.</p>
 <p>The Operator will not allow to scale Percona Server for MongoDB with the <code>kubectl scale statefulset &lt;StatefulSet name&gt;</code> command as it puts <code>size</code> configuration options out of sync.</p>
 </div>
 <p><strong>Verify the change.</strong> Export your namespace, replacing <code>&lt;namespace&gt;</code> with your value, then count the <code>mongod</code> Pods for the replica set:</p>
-<div class="language-bash highlight" id="scaling-__highlight_3"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+<div class="language-bash highlight" id="scaling-__highlight_2"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
 kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>mongod,app.kubernetes.io/replset<span class="o">=</span>rs0
 </code></pre></div>
 <p>The number of Pods returned must match the <code>size</code> you set. You can also check the
 cluster’s overall readiness:</p>
-<div class="language-bash highlight" id="scaling-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
+<div class="language-bash highlight" id="scaling-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span>
 </code></pre></div>
 <p>The cluster must show the <code>ready</code> state, and <code>status.ready</code>/<code>status.size</code> in
 <code>kubectl get psmdb &lt;cluster-name&gt; -n $NAMESPACE -o yaml</code> must both reflect the new
 member count. See <a href="#cr-statuses">Custom resource statuses</a> for the full status field
 reference.</p>
-<h3 aria-level="4" id="scaling-sharding">Sharding<a class="headerlink" href="#scaling-sharding" title="Permanent link">¶</a></h3>
+<h2 aria-level="4" id="scaling-sharding">Sharding<a class="headerlink" href="#scaling-sharding" title="Permanent link">¶</a></h2>
 <p>You can change the size for different components of your MongoDB sharded cluster by setting these options in the appropriate subsections:</p>
 <ul>
 <li><a href="#operator-shardingconfigsvrreplsetsize">sharding.configsvrReplSet.size</a> allows you to set the number of <a href="https://docs.mongodb.com/manual/core/sharded-cluster-config-servers/">Config Server instances  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> in a sharded cluster,</li>
 <li><a href="#operator-shardingmongossize">sharding.mongos.size</a> allows you to set the number of <a href="https://docs.mongodb.com/manual/core/sharded-cluster-query-router/">mongos <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> instances in a sharded cluster.</li>
 </ul>
 <p><strong>Verify the change.</strong> Count the <code>mongos</code> Pods:</p>
-<div class="language-bash highlight" id="scaling-__highlight_5"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>mongos
+<div class="language-bash highlight" id="scaling-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>mongos
 </code></pre></div>
 <p>The number of Pods must match <code>sharding.mongos.size</code>. Check the config server replica
 set the same way, by its component label:</p>
-<div class="language-bash highlight" id="scaling-__highlight_6"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>mongod,app.kubernetes.io/replset<span class="o">=</span>cfg
+<div class="language-bash highlight" id="scaling-__highlight_5"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>mongod,app.kubernetes.io/replset<span class="o">=</span>cfg
 </code></pre></div>
 <p>The number of Pods must match <code>sharding.configsvrReplSet.size</code> or your custom config server replica set name if you changed it. For more details, see the section on <a href="#sharding-configuring-instances-of-a-sharded-cluster">Configuring instances of a sharded cluster</a>.</p>
-<h4 aria-level="5" id="scaling-changing-the-number-of-shards">Changing the number of shards<a class="headerlink" href="#scaling-changing-the-number-of-shards" title="Permanent link">¶</a></h4>
+<h3 aria-level="5" id="scaling-changing-the-number-of-shards">Changing the number of shards<a class="headerlink" href="#scaling-changing-the-number-of-shards" title="Permanent link">¶</a></h3>
 <p>You can change the number of shards of an existing cluster by adding or removing members in the <a href="#operator-operator-replsets-section">spec.replsets</a> subsection.</p>
 <p>For example, given the following cluster that has 2 shards:</p>
-<div class="language-yaml highlight" id="scaling-__highlight_7"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight" id="scaling-__highlight_6"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">replsets</span><span class="p p-Indicator">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
@@ -22100,7 +22638,7 @@ set the same way, by its component label:</p>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 </code></pre></div>
 <p>You can add an extra shard by applying the following configuration:</p>
-<div class="language-yaml highlight" id="scaling-__highlight_8"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight" id="scaling-__highlight_7"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">replsets</span><span class="p p-Indicator">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
@@ -22114,7 +22652,7 @@ set the same way, by its component label:</p>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 </code></pre></div>
 <p>Similarly, you can reduce the number of shards by removing the <code>rs1</code> and <code>rs2</code> elements:</p>
-<div class="language-yaml highlight" id="scaling-__highlight_9"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<div class="language-yaml highlight" id="scaling-__highlight_8"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">replsets</span><span class="p p-Indicator">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rs0</span>
@@ -22125,13 +22663,14 @@ set the same way, by its component label:</p>
 <p class="admonition-title">Note</p>
 <p>The Operator will not allow you to remove existing shards unless they don’t have any user-created collections. It is your responsibility to ensure the shard’s data is <a href="https://www.mongodb.com/docs/manual/tutorial/remove-shards-from-cluster">migrated to the remaining shards</a> in the cluster before trying to applying this change.</p>
 </div>
-<h2 aria-level="3" id="scaling-see-also">See also<a class="headerlink" href="#scaling-see-also" title="Permanent link">¶</a></h2>
+<h2 aria-level="4" id="scaling-see-also">See also<a class="headerlink" href="#scaling-see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="#scaling-about">Scaling and storage</a></li>
+<li><a href="#scaling-vertical">Vertical scaling</a></li>
 <li><a href="#scaling-storage-resize">Resize storage</a></li>
 <li><a href="#storage">Manage local storage</a></li>
 <li><a href="#volume-attributes-class">Configure VolumeAttributesClass</a></li>
-</ul></body></html></section><section class="print-page" id="scaling-storage-resize" heading-number="9.4.1"><html><head></head><body><h1 aria-level="3" id="scaling-storage-resize-resize-storage">Resize storage<a class="headerlink" href="#scaling-storage-resize-resize-storage" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="scaling-storage-resize" heading-number="9.4.3"><html><head></head><body><h1 aria-level="3" id="scaling-storage-resize-resize-storage">Resize storage<a class="headerlink" href="#scaling-storage-resize-resize-storage" title="Permanent link">¶</a></h1>
 <p>The Operator stores the database data, and optionally <code>mongos</code> logs and search indexes, on PersistentVolumeClaims (PVCs). When a volume runs out of space, you can make it bigger without downtime.</p>
 <p>Resizing works the same way for every volume: the storage size in the Custom Resource goes up, and the Operator grows the PVCs to match. The size can go up in two ways:</p>
 <ul>
@@ -22693,7 +23232,7 @@ kubectl<span class="w"> </span>delete<span class="w"> </span>pod<span class="w">
 <li><a href="#debug-storage">Troubleshooting storage</a> if a volume doesn’t grow</li>
 <li><a href="#volume-attributes-class">Configure VolumeAttributesClass</a> to change IOPS or throughput of the volumes</li>
 <li><a href="#storage">Manage local storage</a></li>
-</ul></body></html></section><section class="print-page" id="storage-journal-logs" heading-number="9.4.2"><html><head></head><body><h1 aria-level="3" id="storage-journal-logs-use-separate-volumes-for-the-journal-and-logs">Use separate volumes for the journal and logs<a class="headerlink" href="#storage-journal-logs-use-separate-volumes-for-the-journal-and-logs" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="storage-journal-logs" heading-number="9.4.4"><html><head></head><body><h1 aria-level="3" id="storage-journal-logs-use-separate-volumes-for-the-journal-and-logs">Use separate volumes for the journal and logs<a class="headerlink" href="#storage-journal-logs-use-separate-volumes-for-the-journal-and-logs" title="Permanent link">¶</a></h1>
 <div class="admonition note">
 <p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
 </div>
@@ -22945,7 +23484,7 @@ journal migrated to /mnt/journal
 <p><strong>Fix:</strong> add <code>journalStorage</code> to the target cluster, wait until it’s <code>ready</code>, and start the restore again.</p>
 <p>For other storage problems, see <a href="#debug-storage">Troubleshoot storage</a>.</p>
 <h2 aria-level="4" id="storage-journal-logs-next-steps">Next steps<a class="headerlink" href="#storage-journal-logs-next-steps" title="Permanent link">¶</a></h2>
-<p><a class="md-button" href="#scaling-storage-resize">Resize storage</a></p></body></html></section><section class="print-page" id="storage" heading-number="9.4.3"><html><head></head><body><h1 aria-level="3" id="storage-local-storage-support-for-the-percona-operator-for-mongodb">Local Storage support for the Percona Operator for MongoDB<a class="headerlink" href="#storage-local-storage-support-for-the-percona-operator-for-mongodb" title="Permanent link">¶</a></h1>
+<p><a class="md-button" href="#scaling-storage-resize">Resize storage</a></p></body></html></section><section class="print-page" id="storage" heading-number="9.4.5"><html><head></head><body><h1 aria-level="3" id="storage-local-storage-support-for-the-percona-operator-for-mongodb">Local Storage support for the Percona Operator for MongoDB<a class="headerlink" href="#storage-local-storage-support-for-the-percona-operator-for-mongodb" title="Permanent link">¶</a></h1>
 <p>Among the wide rage of volume types, supported by Kubernetes, there are two
 volume types which allow Pod containers to access part of the local filesystem
 on the node the <em>emptyDir</em> and <em>hostPath</em>.</p>
@@ -22997,7 +23536,7 @@ different hardware in case of a reboot or a hardware failure.</p>
 <li><a href="#scaling-storage-resize">Resize storage</a></li>
 <li><a href="#volume-attributes-class">Configure VolumeAttributesClass</a></li>
 <li><a href="#backups-pvc-snapshots">PVC snapshots</a></li>
-</ul></body></html></section><section class="print-page" id="volume-attributes-class" heading-number="9.4.4"><html><head></head><body><h1 aria-level="3" id="volume-attributes-class-configure-volumeattributesclass-for-persistent-volumes">Configure VolumeAttributesClass for Persistent Volumes<a class="headerlink" href="#volume-attributes-class-configure-volumeattributesclass-for-persistent-volumes" title="Permanent link">¶</a></h1>
+</ul></body></html></section><section class="print-page" id="volume-attributes-class" heading-number="9.4.6"><html><head></head><body><h1 aria-level="3" id="volume-attributes-class-configure-volumeattributesclass-for-persistent-volumes">Configure VolumeAttributesClass for Persistent Volumes<a class="headerlink" href="#volume-attributes-class-configure-volumeattributesclass-for-persistent-volumes" title="Permanent link">¶</a></h1>
 <p>A <code>VolumeAttributesClass</code> is a Kubernetes resource that enables you to modify the attributes of an existing Persistent Volume (PV) without recreating it. </p>
 <p>It defines a group of storage attributes that you can change on an existing volume. These settings act as a “profile” that you attach to a PersistentVolumeClaim (PVC). To use this feature, the underlying CSI driver must support the Kubernetes <code>ModifyVolume</code> API.</p>
 <p>Percona Operator for MongoDB supports VolumeAttributesClass through references in the PVC templates you define in the cluster’s Custom Resource (CR). </p>
@@ -23118,7 +23657,7 @@ spec:
 <li><a href="#scaling-storage-resize">Resize storage</a></li>
 <li><a href="#monitoring-observability">Monitoring and observability</a></li>
 <li><a href="#ha-topology">High availability and topology</a></li>
-</ul></body></html></section><section class='print-page md-section' id='section-9-5' heading-number='9.5'><h1 aria-level="2">Monitoring and observability<a class='headerlink' href='#section-9-5' title='Permanent link'></a></h1><section class="print-page" id="monitoring" heading-number="9.5.1"><html><head></head><body><h1 aria-level="3" id="monitoring-monitor-database-with-percona-monitoring-and-management-pmm">Monitor database with Percona Monitoring and Management (PMM)<a class="headerlink" href="#monitoring-monitor-database-with-percona-monitoring-and-management-pmm" title="Permanent link">¶</a></h1>
+</ul></body></html></section></section><section class='print-page md-section' id='section-9-5' heading-number='9.5'><h1 aria-level="2">Monitoring and observability<a class='headerlink' href='#section-9-5' title='Permanent link'></a></h1><section class="print-page" id="monitoring" heading-number="9.5.1"><html><head></head><body><h1 aria-level="3" id="monitoring-monitor-database-with-percona-monitoring-and-management-pmm">Monitor database with Percona Monitoring and Management (PMM)<a class="headerlink" href="#monitoring-monitor-database-with-percona-monitoring-and-management-pmm" title="Permanent link">¶</a></h1>
 <p>In this section you will learn how to monitor the health of Percona Server for MongoDB with <a href="https://docs.percona.com/percona-monitoring-and-management/3/install-pmm/install-pmm-client/connect-database/mongodb.html">Percona Monitoring and Management (PMM) <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <p>PMM is a client/server application. It includes the <a href="https://docs.percona.com/percona-monitoring-and-management/3/reference/index.html#pmm-server">PMM Server <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> and the number of <a href="https://docs.percona.com/percona-monitoring-and-management/3/reference/index.html#pmm-client">PMM Clients <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> running on each node with the
 database you wish to monitor.</p>
@@ -32356,6 +32895,7 @@ kubectl<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w">
 <li>Add nodes or relax the scheduling rules. See <a href="#debug-scheduling">Troubleshoot Pod scheduling</a>.</li>
 </ol>
 <p>If the problem started after an upgrade or a <code>crVersion</code> change, see <a href="#debug-upgrade">Troubleshoot upgrades and <code>crVersion</code></a>.</p>
+<p>For vertical autoscaling failures, such as a cluster in the <code>error</code> state after a VerticalPodAutoscaler object was deleted, see <a href="#debug-vpa">Troubleshoot vertical autoscaling</a>.</p>
 <h2 aria-level="3" id="troubleshoot-operator-see-also">See also<a class="headerlink" href="#troubleshoot-operator-see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="#debug">Initial troubleshooting</a> for problems with the database Pods, a quick health check and a symptom table for every layer.</li>
@@ -33642,6 +34182,110 @@ to apply image changes.</p>
 <ul>
 <li><a href="#scaling-about">Scaling and storage</a></li>
 <li><a href="#debug-scheduling-storage-problems">Storage problems that keep Pods in the <code>Pending</code> state</a></li>
+</ul></body></html></section><section class="print-page" id="debug-vpa" heading-number="10.10"><html><head></head><body><h1 aria-level="2" id="debug-vpa-troubleshoot-vertical-autoscaling">Troubleshoot vertical autoscaling<a class="headerlink" href="#debug-vpa-troubleshoot-vertical-autoscaling" title="Permanent link">¶</a></h1>
+<p>Use this page when the Operator doesn’t read or apply Vertical Pod Autoscaler (VPA) recommendations as you expect. To set up vertical autoscaling, see <a href="#scaling-vpa">Configure vertical autoscaling</a>. To learn more about VPA, read <a href="#scaling-vertical-scale-automatically-with-vpa">Scale automatically with VPA</a>.</p>
+<h2 aria-level="3" id="debug-vpa-before-you-start">Before you start<a class="headerlink" href="#debug-vpa-before-you-start" title="Permanent link">¶</a></h2>
+<p>Export your namespace. Replace <code>&lt;namespace&gt;</code> with your value:</p>
+<div class="language-bash highlight" id="debug-vpa-__highlight_1"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NAMESPACE</span><span class="o">=</span>&lt;namespace&gt;
+</code></pre></div>
+<p>Most problems show up in two places. Check them first:</p>
+<ol>
+<li>
+<p>The <code>message</code> field for each component in <code>status.vpaStatus</code>. It says why the Operator isn’t applying a recommendation:</p>
+<div class="language-bash highlight" id="debug-vpa-__highlight_2"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.vpaStatus}'</span>
+</code></pre></div>
+</li>
+<li>
+<p>The <code>VPAReady</code> condition. It says whether the Operator can read VerticalPodAutoscaler objects at all:</p>
+<div class="language-bash highlight" id="debug-vpa-__highlight_3"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions[?(@.type=="VPAReady")]}'</span>
+</code></pre></div>
+</li>
+</ol>
+<p>For every status field, see <a href="#cr-statuses-vpa-status">Custom Resource statuses</a>.</p>
+<h2 aria-level="3" id="debug-vpa-vpaready-is-false-with-reason-apinotinstalled">VPAReady is False with reason APINotInstalled<a class="headerlink" href="#debug-vpa-vpaready-is-false-with-reason-apinotinstalled" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> The <code>VPAReady</code> condition is <code>False</code> with the message “spec.vpa.enabled is set but the autoscaling.k8s.io/v1.VerticalPodAutoscaler is not installed in the cluster”.</p>
+<p><strong>Cause:</strong> The VPA Custom Resource Definition isn’t installed.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li><a href="#scaling-vpa-install-vpa">Install VPA</a>.</li>
+<li>Wait for the next reconcile. The condition turns <code>True</code>.</li>
+</ol>
+<p>If you removed the VPA Custom Resource Definition while the Operator was running, the condition stays <code>True</code> until the Operator restarts.</p>
+<h2 aria-level="3" id="debug-vpa-the-vpa-object-carries-no-recommendation">The VPA object carries no recommendation<a class="headerlink" href="#debug-vpa-the-vpa-object-carries-no-recommendation" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> The message says the VPA object “exists but carries no recommendation”.</p>
+<p><strong>Cause:</strong> The Recommender hasn’t produced a recommendation yet, or the object’s <code>targetRef</code> doesn’t point at the component’s StatefulSet. A <code>targetRef</code> that names the <code>PerconaServerMongoDB</code> resource can’t be resolved by the Recommender.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Wait a few minutes after the Pods start. The Recommender needs usage history.</li>
+<li>Check that the Recommender and metrics-server are running.</li>
+<li>Check that <code>spec.targetRef</code> names the StatefulSet, for example <code>my-cluster-name-rs0</code>.</li>
+</ol>
+<h2 aria-level="3" id="debug-vpa-the-vpa-object-has-no-recommendation-for-the-container">The VPA object has no recommendation for the container<a class="headerlink" href="#debug-vpa-the-vpa-object-has-no-recommendation-for-the-container" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> The message says the VPA object “carries recommendations for […] but none for container”.</p>
+<p><strong>Cause:</strong> The VPA object describes a different workload.</p>
+<p><strong>Fix:</strong> Point <code>targetRef</code> at the right StatefulSet, or set <code>vpa.objectName</code> on the component to the right object.</p>
+<h2 aria-level="3" id="debug-vpa-the-vpa-object-is-not-found">The VPA object is not found<a class="headerlink" href="#debug-vpa-the-vpa-object-is-not-found" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> The message says the VPA object “not found”.</p>
+<p><strong>Cause:</strong> No VPA object exists with the name the Operator looks for.</p>
+<p><strong>Fix:</strong> Create the object with the <a href="#scaling-vpa-create-vpa-objects">default name</a>, or set <code>vpa.objectName</code> to the name you used.</p>
+<h2 aria-level="3" id="debug-vpa-the-cluster-is-in-error-after-a-vpa-object-was-deleted">The cluster is in error after a VPA object was deleted<a class="headerlink" href="#debug-vpa-the-cluster-is-in-error-after-a-vpa-object-was-deleted" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> In <code>Auto</code> mode, the cluster goes to the <code>error</code> state. The message says the component “is still sized from the last applied recommendation and reconciliation is stopped”. The cluster’s <code>status.message</code> reads <code>failed to reconcile VPA for component '&lt;container&gt;' in replset '&lt;name&gt;': VerticalPodAutoscaler "&lt;name&gt;" not found</code>. Changes you make to the Custom Resource aren’t applied until you fix this.</p>
+<p><strong>Cause:</strong> The Operator already applied a recommendation from this object, and the object is gone. The Operator stops reconciling rather than guess new resources.</p>
+<p><strong>Fix:</strong> Do one of the following:</p>
+<ul>
+<li>Recreate the VPA object.</li>
+<li>Set <code>spec.vpa.updateMode: "Off"</code> to return to the declared resources. This rolls the Pods.</li>
+</ul>
+<h2 aria-level="3" id="debug-vpa-a-new-recommendation-isnt-applied">A new recommendation isn’t applied<a class="headerlink" href="#debug-vpa-a-new-recommendation-isnt-applied" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> <code>recommended</code> doesn’t change although the VPA object has a newer value. The message names a recommendation waiting for the stabilization window.</p>
+<p><strong>Cause:</strong> The stabilization window since the last accepted recommendation hasn’t passed.</p>
+<p><strong>Fix:</strong> Wait until the time in the message, or lower the <code>vpa.stabilizationWindow</code> value in the Custom Resource.</p>
+<h2 aria-level="3" id="debug-vpa-the-component-stays-at-its-declared-resources">The component stays at its declared resources<a class="headerlink" href="#debug-vpa-the-component-stays-at-its-declared-resources" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> With <code>spec.vpa.updateMode: Auto</code>, <code>recommended</code> updates but <code>applied</code> stays empty, and the component runs with its declared resources. The message starts with <code>VerticalPodAutoscaler "&lt;name&gt;" has updatePolicy.updateMode=&lt;mode&gt;, so the VPA updater applies its recommendations itself</code>.</p>
+<p><strong>Cause:</strong> The VPA object’s <code>updatePolicy.updateMode</code> isn’t <code>"Off"</code>. This also happens if the object has no <code>updatePolicy</code>, because VPA then defaults to <code>Recreate</code>. The Operator leaves the component to the VPA Updater: it stops applying recommendations, returns the component to its declared resources and only records <code>recommended</code>.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Set <code>updatePolicy.updateMode: "Off"</code> in the VPA object. See <a href="#scaling-vpa-create-vpa-objects">Create VPA objects</a> for an example.</li>
+<li>Apply the VPA object. The Operator applies recommendations again on the next reconcile.</li>
+</ol>
+<h2 aria-level="3" id="debug-vpa-requests-stop-growing-at-a-certain-value">Requests stop growing at a certain value<a class="headerlink" href="#debug-vpa-requests-stop-growing-at-a-certain-value" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> <code>applied</code> requests stay below <code>recommended</code>.</p>
+<p><strong>Cause:</strong> The recommendation is clamped by <code>maxAllowed</code>, or, with <code>vpa.controlledValues: RequestsOnly</code>, capped at your declared limits.</p>
+<p><strong>Fix:</strong> Raise <code>maxAllowed</code>, raise the declared limits, or use <code>vpa.controlledValues: RequestsAndLimits</code>.</p>
+<h2 aria-level="3" id="debug-vpa-pods-restart-although-inplaceresize-is-enabled">Pods restart although inPlaceResize is enabled<a class="headerlink" href="#debug-vpa-pods-restart-although-inplaceresize-is-enabled" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> Applied changes recreate Pods instead of resizing them.</p>
+<p><strong>Cause:</strong> A prerequisite isn’t met: the Kubernetes API server doesn’t serve the <code>pods/resize</code> subresource, <code>updateStrategy</code> is other than <code>SmartUpdate</code>, <code>crVersion</code> is earlier than 1.24.0, or <code>updateMode</code> is <code>Off</code>. The API server serves <code>pods/resize</code> on Kubernetes 1.33 and later, and on 1.32 with the <code>InPlacePodVerticalScaling</code> feature gate turned on.</p>
+<p>The Operator checks for <code>pods/resize</code> once and caches the result. If you upgrade Kubernetes while the Operator runs, the Operator keeps recreating Pods until you restart it.</p>
+<p>A Pod is also recreated in these cases:</p>
+<ul>
+<li>Anything else in its template changes in the same rollout, such as the image.</li>
+<li>The kubelet rejects the resize or doesn’t finish it within 2 minutes.</li>
+<li>The memory limit changes and the storage engine isn’t WiredTiger.</li>
+</ul>
+<p>Switching <code>updateMode</code> between <code>Auto</code> and <code>"Off"</code> while <code>inPlaceResize</code> is on also recreates the <code>mongod</code> Pods, because the Operator changes how it passes the WiredTiger cache size.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Check the Operator logs for <code>recreating pod instead of resizing in place</code>. The <code>reason</code> field names the cause, for example <code>spec.vpa.inPlaceResize needs spec.vpa.updateMode Auto, this cluster uses Off</code>.</li>
+<li>Fix the setting and apply the Custom Resource.</li>
+<li>
+<p>If the reason is <code>the API server does not serve pods/resize</code> and you’ve upgraded Kubernetes since the Operator started, restart the Operator. Replace <code>&lt;operator-namespace&gt;</code> with the namespace of the Operator:</p>
+<div class="language-bash highlight" id="debug-vpa-__highlight_4"><pre><span></span><code>kubectl<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment<span class="w"> </span>percona-server-mongodb-operator<span class="w"> </span>-n<span class="w"> </span>&lt;operator-namespace&gt;
+</code></pre></div>
+</li>
+</ol>
+<h2 aria-level="3" id="debug-vpa-the-message-shows-an-api-error">The message shows an API error<a class="headerlink" href="#debug-vpa-the-message-shows-an-api-error" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> The component’s <code>message</code> contains a Kubernetes API error instead of one of the messages on this page.</p>
+<p><strong>Cause:</strong> The Operator can’t read the VPA object for another reason, for example missing RBAC permissions.</p>
+<p><strong>Fix:</strong> Fix the cause the error names. For RBAC, see the permissions in <a href="#scaling-vpa-install-vpa">Install VPA</a>.</p>
+<h2 aria-level="3" id="debug-vpa-nothing-changes">Nothing changes<a class="headerlink" href="#debug-vpa-nothing-changes" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> <code>status.vpaStatus</code> doesn’t update.</p>
+<p><strong>Cause:</strong> The cluster is <a href="#pause">paused</a>. The Operator doesn’t read recommendations while it is paused.</p>
+<p><strong>Fix:</strong> Unpause the cluster.</p>
+<h2 aria-level="3" id="debug-vpa-see-also">See also<a class="headerlink" href="#debug-vpa-see-also" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="#scaling-vertical">Vertical scaling</a> for how the Operator decides what to apply</li>
+<li><a href="#debug-scheduling">Troubleshoot Pods stuck in Pending</a> when new requests don’t fit on any node</li>
+<li><a href="#troubleshoot-operator">Troubleshoot the Operator</a> for other problems</li>
 </ul></body></html></section><section class='print-page md-section' id='section-11' heading-number='11'><h1>Reference<a class='headerlink' href='#section-11' title='Permanent link'></a></h1><section class='print-page md-section' id='section-11-1' heading-number='11.1'><h1 aria-level="2">Custom Resource reference<a class='headerlink' href='#section-11-1' title='Permanent link'></a></h1><section class="print-page" id="operator" heading-number="11.1.1"><html><head></head><body><h1 aria-level="3" id="operator-custom-resource-options">Custom Resource options<a class="headerlink" href="#operator-custom-resource-options" title="Permanent link">¶</a></h1>
 <p>The Operator uses Custom Resources (CRs) to manage the database cluster and related objects such as backups and restores. A CR defines the desired state of an object. The Operator reads the CR and reconciles that object to bring it to the state you define.</p>
 <p>There are the following Custom Resources:</p>
@@ -34184,6 +34828,152 @@ to apply image changes.</p>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg></span> int</td>
 <td><code>5000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 aria-level="4" id="operator-vpa-section"><a name="operator-vpa-section"></a>VPA section<a class="headerlink" href="#operator-vpa-section" title="Permanent link">¶</a></h2>
+<p>The <code>vpa</code> section controls how the Operator reads and applies <a href="https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler">Vertical Pod Autoscaler <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> recommendations for CPU and memory. The Operator only reads VerticalPodAutoscaler objects. It doesn’t install VPA or create the objects. Each replica set, non-voting and hidden member group, config server replica set and <code>mongos</code> can override some options in its own <code>vpa</code> subsection. Learn more in <a href="#scaling-vertical-scale-automatically-with-vpa">Vertical scaling</a> and <a href="#scaling-vpa">Configure vertical autoscaling</a>.</p>
+<h3 aria-level="5" id="operator-vpaenabled"><code>vpa.enabled</code><a class="headerlink" href="#operator-vpaenabled" title="Permanent link">¶</a></h3>
+<p>Enables reading VPA recommendations. Defaults to <code>false</code>. Required when the <code>vpa</code> section is present.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4m0-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span> boolean</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpaupdatemode"><code>vpa.updateMode</code><a class="headerlink" href="#operator-vpaupdatemode" title="Permanent link">¶</a></h3>
+<p>Controls what the Operator does with recommendations. <code>Off</code> records them in <code>status.vpaStatus</code> without changing Pods. <code>Auto</code> applies them within the bounds and the stabilization window. Defaults to <code>Off</code>. Quote the value, because YAML reads an unquoted <code>Off</code> as a boolean.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"Off"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpacontrolledvalues"><code>vpa.controlledValues</code><a class="headerlink" href="#operator-vpacontrolledvalues" title="Permanent link">¶</a></h3>
+<p>Controls which resource values the Operator changes. <code>RequestsOnly</code> changes requests and caps them at the declared limits. <code>RequestsAndLimits</code> changes requests and scales limits to keep the declared ratio between limit and request. Defaults to <code>RequestsOnly</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>RequestsOnly</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpaminallowedcpu"><code>vpa.minAllowed.cpu</code><a class="headerlink" href="#operator-vpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to any component. Must not exceed <a href="#operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. The Custom Resource is rejected otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>100m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpaminallowedmemory"><code>vpa.minAllowed.memory</code><a class="headerlink" href="#operator-vpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to any component. Must not exceed <a href="#operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. The Custom Resource is rejected otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>256Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code><a class="headerlink" href="#operator-vpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to any component.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"8"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code><a class="headerlink" href="#operator-vpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to any component.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpastabilizationwindow"><code>vpa.stabilizationWindow</code><a class="headerlink" href="#operator-vpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts. Edits to <code>resources</code> in the spec aren’t delayed by it. Defaults to <code>5m</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>2h</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-vpainplaceresize"><code>vpa.inPlaceResize</code><a class="headerlink" href="#operator-vpainplaceresize" title="Permanent link">¶</a></h3>
+<p>Resizes running Pods in place instead of recreating them, and adjusts the WiredTiger cache size at runtime. Requires <code>updateStrategy: SmartUpdate</code>, <code>crVersion</code> 1.24.0 or later and <code>vpa.updateMode: Auto</code>. Turning it on or off causes one rolling restart. Defaults to <code>false</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4m0-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span> boolean</td>
+<td><code>true</code></td>
 </tr>
 </tbody>
 </table>
@@ -36510,6 +37300,102 @@ authentication. If this value is set, the Operator uses the provided token to au
 </tr>
 </tbody>
 </table>
+<h3 aria-level="5" id="operator-replsetsnonvotingvpaobjectname"><code>replsets.nonvoting.vpa.objectName</code><a class="headerlink" href="#operator-replsetsnonvotingvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;replset-name&gt;-nv-vpa</code>. Requires <a href="#operator-vpaenabled"><code>vpa.enabled</code></a>. See <a href="#scaling-vpa-use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsnonvotingvpaminallowedcpu"><code>replsets.nonvoting.vpa.minAllowed.cpu</code><a class="headerlink" href="#operator-replsetsnonvotingvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsnonvotingvpaminallowedmemory"><code>replsets.nonvoting.vpa.minAllowed.memory</code><a class="headerlink" href="#operator-replsetsnonvotingvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsnonvotingvpamaxallowedcpu"><code>replsets.nonvoting.vpa.maxAllowed.cpu</code><a class="headerlink" href="#operator-replsetsnonvotingvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsnonvotingvpamaxallowedmemory"><code>replsets.nonvoting.vpa.maxAllowed.memory</code><a class="headerlink" href="#operator-replsetsnonvotingvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsnonvotingvpastabilizationwindow"><code>replsets.nonvoting.vpa.stabilizationWindow</code><a class="headerlink" href="#operator-replsetsnonvotingvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#operator-vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
+</tr>
+</tbody>
+</table>
 <h3 aria-level="5" id="operator-replsetsnonvotingvolumespecemptydir"><code>replsets.nonvoting.volumeSpec.emptyDir</code><a class="headerlink" href="#operator-replsetsnonvotingvolumespecemptydir" title="Permanent link">¶</a></h3>
 <p>The <a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">Kubernetes emptyDir volume  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.</p>
 <table>
@@ -37009,6 +37895,102 @@ authentication. If this value is set, the Operator uses the provided token to au
 </tr>
 </tbody>
 </table>
+<h3 aria-level="5" id="operator-replsetshiddenvpaobjectname"><code>replsets.hidden.vpa.objectName</code><a class="headerlink" href="#operator-replsetshiddenvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;replset-name&gt;-hidden-vpa</code>. Requires <a href="#operator-vpaenabled"><code>vpa.enabled</code></a>. See <a href="#scaling-vpa-use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetshiddenvpaminallowedcpu"><code>replsets.hidden.vpa.minAllowed.cpu</code><a class="headerlink" href="#operator-replsetshiddenvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetshiddenvpaminallowedmemory"><code>replsets.hidden.vpa.minAllowed.memory</code><a class="headerlink" href="#operator-replsetshiddenvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetshiddenvpamaxallowedcpu"><code>replsets.hidden.vpa.maxAllowed.cpu</code><a class="headerlink" href="#operator-replsetshiddenvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetshiddenvpamaxallowedmemory"><code>replsets.hidden.vpa.maxAllowed.memory</code><a class="headerlink" href="#operator-replsetshiddenvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetshiddenvpastabilizationwindow"><code>replsets.hidden.vpa.stabilizationWindow</code><a class="headerlink" href="#operator-replsetshiddenvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#operator-vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
+</tr>
+</tbody>
+</table>
 <h3 aria-level="5" id="operator-replsetshiddenvolumespecemptydir"><code>replsets.hidden.volumeSpec.emptyDir</code><a class="headerlink" href="#operator-replsetshiddenvolumespecemptydir" title="Permanent link">¶</a></h3>
 <p>The <a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">Kubernetes emptyDir volume  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.</p>
 <table>
@@ -37470,6 +38452,102 @@ authentication. If this value is set, the Operator uses the provided token to au
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
 <td><code>0.5G</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsvpaobjectname"><code>replsets.vpa.objectName</code><a class="headerlink" href="#operator-replsetsvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;replset-name&gt;-vpa</code>. Requires <a href="#operator-vpaenabled"><code>vpa.enabled</code></a>. See <a href="#scaling-vpa-use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsvpaminallowedcpu"><code>replsets.vpa.minAllowed.cpu</code><a class="headerlink" href="#operator-replsetsvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsvpaminallowedmemory"><code>replsets.vpa.minAllowed.memory</code><a class="headerlink" href="#operator-replsetsvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsvpamaxallowedcpu"><code>replsets.vpa.maxAllowed.cpu</code><a class="headerlink" href="#operator-replsetsvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsvpamaxallowedmemory"><code>replsets.vpa.maxAllowed.memory</code><a class="headerlink" href="#operator-replsetsvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-replsetsvpastabilizationwindow"><code>replsets.vpa.stabilizationWindow</code><a class="headerlink" href="#operator-replsetsvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#operator-vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
 </tr>
 </tbody>
 </table>
@@ -39609,6 +40687,102 @@ options for Percona Server for MondoDB <a href="#sharding">sharding</a>.</p>
 </tr>
 </tbody>
 </table>
+<h3 aria-level="5" id="operator-shardingconfigsvrreplsetvpaobjectname"><code>sharding.configsvrReplSet.vpa.objectName</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;configsvrReplSet.name&gt;-vpa</code>, which is <code>&lt;cluster-name&gt;-cfg-vpa</code> by default. Requires <a href="#operator-vpaenabled"><code>vpa.enabled</code></a>. See <a href="#scaling-vpa-use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingconfigsvrreplsetvpaminallowedcpu"><code>sharding.configsvrReplSet.vpa.minAllowed.cpu</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingconfigsvrreplsetvpaminallowedmemory"><code>sharding.configsvrReplSet.vpa.minAllowed.memory</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingconfigsvrreplsetvpamaxallowedcpu"><code>sharding.configsvrReplSet.vpa.maxAllowed.cpu</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingconfigsvrreplsetvpamaxallowedmemory"><code>sharding.configsvrReplSet.vpa.maxAllowed.memory</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingconfigsvrreplsetvpastabilizationwindow"><code>sharding.configsvrReplSet.vpa.stabilizationWindow</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#operator-vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
+</tr>
+</tbody>
+</table>
 <h3 aria-level="5" id="operator-shardingconfigsvrreplsetexposeenabled"><code>sharding.configsvrReplSet.expose.enabled</code><a class="headerlink" href="#operator-shardingconfigsvrreplsetexposeenabled" title="Permanent link">¶</a></h3>
 <p>Enable or disable exposing <a href="https://www.mongodb.com/docs/manual/core/sharded-cluster-config-servers/">Config Server  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> nodes with dedicated IP addresses.</p>
 <table>
@@ -40753,6 +41927,102 @@ options for Percona Server for MondoDB <a href="#sharding">sharding</a>.</p>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
 <td><code>0.5G</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingmongosvpaobjectname"><code>sharding.mongos.vpa.objectName</code><a class="headerlink" href="#operator-shardingmongosvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-mongos-vpa</code>. Requires <a href="#operator-vpaenabled"><code>vpa.enabled</code></a>. See <a href="#scaling-vpa-use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingmongosvpaminallowedcpu"><code>sharding.mongos.vpa.minAllowed.cpu</code><a class="headerlink" href="#operator-shardingmongosvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingmongosvpaminallowedmemory"><code>sharding.mongos.vpa.minAllowed.memory</code><a class="headerlink" href="#operator-shardingmongosvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#operator-vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingmongosvpamaxallowedcpu"><code>sharding.mongos.vpa.maxAllowed.cpu</code><a class="headerlink" href="#operator-shardingmongosvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingmongosvpamaxallowedmemory"><code>sharding.mongos.vpa.maxAllowed.memory</code><a class="headerlink" href="#operator-shardingmongosvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#operator-vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 aria-level="5" id="operator-shardingmongosvpastabilizationwindow"><code>sharding.mongos.vpa.stabilizationWindow</code><a class="headerlink" href="#operator-shardingmongosvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#operator-vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
 </tr>
 </tbody>
 </table>
@@ -44711,6 +45981,7 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 <li><code>status.storageAutoscaling</code> – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the <code>mongos</code> log PVCs and the search PVCs. See <a href="#scaling-storage-resize-check-the-resize-status">Check the resize status</a> for more information about this feature.</li>
 <li><code>status.pvcShrink</code> – progress of a storage shrink, with one entry per StatefulSet: <code>targetSize</code>, <code>startedAt</code>, <code>phase</code>, <code>processedPods</code> and <code>primaryPod</code>. Present only while a shrink runs. See <a href="#scaling-storage-resize-monitor-the-shrink">Monitor the shrink</a>.</li>
 <li><code>status.vaultLastRequestedAt</code> – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when <a href="#operator-vaultrequestinterval"><code>spec.vault.requestInterval</code></a> is set.</li>
+<li><code>status.vpaStatus</code> – the VPA recommendation and the resources the Operator applied for each component. Available when <code>spec.vpa.enabled</code> is <code>true</code>. See <a href="#cr-statuses-vpa-status">VPA status</a>.</li>
 </ul>
 <h3 aria-level="4" id="cr-statuses-cluster-state-values">Cluster state values<a class="headerlink" href="#cr-statuses-cluster-state-values" title="Permanent link">¶</a></h3>
 <p><code>status.state</code> values are:</p>
@@ -44867,6 +46138,30 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <div class="language-json no-copy highlight" id="cr-statuses-__highlight_15"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"size"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"ready"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ready"</span><span class="p">}}</span>
 </code></pre></div>
 </details>
+<h3 aria-level="4" id="cr-statuses-vpa-status">VPA status<a class="headerlink" href="#cr-statuses-vpa-status" title="Permanent link">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
+</div>
+<p>If <a href="#operator-vpaenabled"><code>spec.vpa.enabled</code></a> is set to <code>true</code>, the Operator records what it reads from each component’s VerticalPodAutoscaler object in <code>status.vpaStatus</code>. When VPA is turned off, the Operator clears this field.</p>
+<p>Each entry is keyed by component: the replica set name for replica set members and the config server replica set, <code>&lt;replset-name&gt;-nv</code> for non-voting members, <code>&lt;replset-name&gt;-hidden</code> for hidden members, and <code>mongos</code>.</p>
+<p>Fields under <code>status.vpaStatus.&lt;component&gt;</code>:</p>
+<ul>
+<li><code>recommended</code> – the latest CPU and memory recommendation the Operator accepted from the VPA object, before it’s limited to <code>minAllowed</code> and <code>maxAllowed</code>. In <code>Auto</code> mode, a newer recommendation replaces it only after the stabilization window passes</li>
+<li><code>applied</code> – the requests and limits the Operator applied to the StatefulSet in <code>Auto</code> mode. After you switch to <code>Off</code>, the last value stays in the status but isn’t used.</li>
+<li><code>lastObservedAt</code> – when the Operator read the recommendation in <code>recommended</code>. The stabilization window is measured from this time</li>
+<li><code>lastAppliedAt</code> – when <code>applied</code> last changed</li>
+<li><code>message</code> – why the component isn’t following the latest recommendation. For example, because of a missing VPA object or a recommendation waiting for the stabilization window. Absent when the component follows the latest recommendation</li>
+</ul>
+<p><strong>Example. View VPA status:</strong></p>
+<div class="language-bash highlight" id="cr-statuses-__highlight_16"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.vpaStatus}'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-json no-copy highlight" id="cr-statuses-__highlight_17"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"applied"</span><span class="p">:{</span><span class="nt">"limits"</span><span class="p">:{</span><span class="nt">"cpu"</span><span class="p">:</span><span class="s2">"4"</span><span class="p">,</span><span class="nt">"memory"</span><span class="p">:</span><span class="s2">"4Gi"</span><span class="p">},</span><span class="nt">"requests"</span><span class="p">:{</span><span class="nt">"cpu"</span><span class="p">:</span><span class="s2">"250m"</span><span class="p">,</span><span class="nt">"memory"</span><span class="p">:</span><span class="s2">"1Gi"</span><span class="p">}},</span><span class="nt">"lastAppliedAt"</span><span class="p">:</span><span class="s2">"2026-11-05T10:20:02Z"</span><span class="p">,</span><span class="nt">"lastObservedAt"</span><span class="p">:</span><span class="s2">"2026-11-05T10:20:02Z"</span><span class="p">,</span><span class="nt">"recommended"</span><span class="p">:{</span><span class="nt">"cpu"</span><span class="p">:</span><span class="s2">"250m"</span><span class="p">,</span><span class="nt">"memory"</span><span class="p">:</span><span class="s2">"1Gi"</span><span class="p">}}}</span>
+</code></pre></div>
+</details>
+<p>To learn how the Operator uses these values, see <a href="#scaling-vertical-scale-automatically-with-vpa">Scale automatically with VPA</a>.</p>
 <h3 aria-level="4" id="cr-statuses-conditions">Conditions<a class="headerlink" href="#cr-statuses-conditions" title="Permanent link">¶</a></h3>
 <p>Conditions show more detail about cluster state changes. You can see them in <code>status.conditions[]</code>.</p>
 <p>Common condition fields:</p>
@@ -44925,6 +46220,10 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <td><code>ImageUpgradeInProgress</code></td>
 <td>An image change is still in progress, or it has finished and the cluster is not <code>ready</code> yet.</td>
 </tr>
+<tr>
+<td><code>VPAReady</code></td>
+<td>The VPA API is installed. <code>False</code> with reason <code>APINotInstalled</code> when <code>spec.vpa.enabled</code> is <code>true</code> but the VPA Custom Resource Definition isn’t installed. A <code>True</code> value doesn’t confirm read permissions; API read errors appear in each component’s <code>status.vpaStatus</code> message. Not set when VPA is turned off. Available since Operator 1.24.0.</td>
+</tr>
 </tbody>
 </table>
 <p><code>status.conditions[].status</code> values:</p>
@@ -44946,7 +46245,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 </tr>
 </tbody>
 </table>
-<p>The Operator sets <code>reason</code> and <code>message</code> values as free-form strings. Common reasons include <code>ErrorReconcile</code>, <code>RSReady</code>, <code>RSStopping</code>, <code>RSPaused</code>, <code>MongosReady</code>, <code>MongosStopping</code>, <code>MongosPaused</code>, <code>PBMConfigurationIsUpToDate</code>, <code>PBMConfigurationIsChanged</code>, <code>TLSSecretNotFound</code>, <code>ImageUpgrade</code>.</p>
+<p>The Operator sets <code>reason</code> and <code>message</code> values as free-form strings. Common reasons include <code>ErrorReconcile</code>, <code>RSReady</code>, <code>RSStopping</code>, <code>RSPaused</code>, <code>MongosReady</code>, <code>MongosStopping</code>, <code>MongosPaused</code>, <code>PBMConfigurationIsUpToDate</code>, <code>PBMConfigurationIsChanged</code>, <code>TLSSecretNotFound</code>, <code>ImageUpgrade</code>, <code>CRDInstalled</code>, <code>APINotInstalled</code>.</p>
 <p>When <code>ImageUpgradeInProgress</code> is <code>True</code>, <code>reason</code> is <code>ImageUpgrade</code>. While a container still differs from the StatefulSet template, <code>message</code> names the containers that are changing, including init containers and containers the template adds that are not on the Pod yet. For example: <code>Image upgrade is in progress for container(s) mongod, backup-agent</code>. After every container matches, the message changes to <code>Image upgrade is waiting for the cluster to be ready</code>. The Operator removes the condition when <code>status.state</code> is <code>ready</code>.</p>
 <h2 aria-level="3" id="cr-statuses-perconaservermongodbbackup-status">PerconaServerMongoDBBackup status<a class="headerlink" href="#cr-statuses-perconaservermongodbbackup-status" title="Permanent link">¶</a></h2>
 <p>Backup progress and results are in <code>status.state</code>. You also get destination and timing details that help you validate backups and Point-in-time recovery time ranges.</p>
@@ -45064,7 +46363,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <li><strong><code>failed</code></strong> – Not used for restores. On other resources (for example, <a href="#cr-statuses-perconaservermongodbclustersync-status">PerconaServerMongoDBClusterSync</a>), <code>failed</code> is a terminal failure: the Operator does not treat it as a fix-and-retry path, and you typically need a new object or an explicit recovery action.</li>
 </ul>
 <p>When a restore is in <code>error</code>, inspect the message:</p>
-<div class="language-bash highlight" id="cr-statuses-__highlight_16"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="cr-statuses-__highlight_18"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.state}{"\n"}{.status.error}{"\n"}'</span>
 </code></pre></div>
 <p>Fix the Restore CR (for example, add the missing field or correct <code>backupSource</code>), then confirm that <code>status.state</code> moves out of <code>error</code> after the next reconcile.</p>
@@ -45104,7 +46403,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <p>While <code>PBMAgentConfiguredForSnapshot</code> is <code>True</code> and <code>ReplsetPVCsRestoredFromSnapshot</code> is unset, the restore is recreating PVCs. On a sharded cluster, one PVC per shard and one PVC on the config server replica set can be changing together. The next member of the same replica set starts after the Operator has created the previous member’s PVC. The volume can still be provisioning. On a single replica set, one PVC changes at a time.</p>
 <p>If <code>PBMAgentConfiguredForSnapshot</code> is also unset, PVC recreation has not started. The restore is still preparing the cluster or waiting for PBM to reach <code>copyReady</code>.</p>
 <p>Example: list restore conditions:</p>
-<div class="language-bash highlight" id="cr-statuses-__highlight_17"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<div class="language-bash highlight" id="cr-statuses-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb-restore<span class="w"> </span>&lt;restore-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{range .status.conditions[*]}{.type}{"\t"}{.status}{"\t"}{.reason}{"\n"}{end}'</span>
 </code></pre></div>
 <p>For the restore sequence, see <a href="#backups-from-pvc-snapshot-external-backup">How backup and restore work</a>.</p>
@@ -45124,7 +46423,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <li><code>status.conditions</code> – condition list with reason and message</li>
 </ul>
 <p><code>kubectl get psmdb-clustersync</code> shows the main fields as columns:</p>
-<div class="language-text no-copy highlight" id="cr-statuses-__highlight_18"><pre><span></span><code>NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
+<div class="language-text no-copy highlight" id="cr-statuses-__highlight_20"><pre><span></span><code>NAME              CLUSTER             MODE      STATE     LAG(S)   READY   ACTIVE                                  AGE
 my-cluster-sync   my-target-cluster   running   running   2        2       my-cluster-sync-pcsm-6d9c7b8f5d-x2k8p   39m
 </code></pre></div>
 <h3 aria-level="4" id="cr-statuses-clustersync-mode-values">ClusterSync mode values<a class="headerlink" href="#cr-statuses-clustersync-mode-values" title="Permanent link">¶</a></h3>
@@ -45210,10 +46509,10 @@ my-cluster-sync   my-target-cluster   running   running   2        2       my-cl
 </table>
 <h3 aria-level="4" id="cr-statuses-events">Events<a class="headerlink" href="#cr-statuses-events" title="Permanent link">¶</a></h3>
 <p>When another PCSM instance becomes active, the Operator records a <code>PCSMFailover</code> event on the ClusterSync resource with the message <code>Active PCSM instance changed from "&lt;old-pod&gt;" to "&lt;new-pod&gt;"</code>. To see the events:</p>
-<div class="language-bash highlight" id="cr-statuses-__highlight_19"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-clustersync<span class="w"> </span>&lt;clustersync-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+<div class="language-bash highlight" id="cr-statuses-__highlight_21"><pre><span></span><code>kubectl<span class="w"> </span>describe<span class="w"> </span>psmdb-clustersync<span class="w"> </span>&lt;clustersync-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
 </code></pre></div>
 <h3 aria-level="4" id="cr-statuses-example-status">Example status<a class="headerlink" href="#cr-statuses-example-status" title="Permanent link">¶</a></h3>
-<div class="language-yaml highlight" id="cr-statuses-__highlight_20"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
+<div class="language-yaml highlight" id="cr-statuses-__highlight_22"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">running</span>
 <span class="w">  </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">running</span>
 <span class="w">  </span><span class="nt">lagTimeSeconds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">72</span>
@@ -45228,7 +46527,7 @@ my-cluster-sync   my-target-cluster   running   running   2        2       my-cl
 <span class="w">      </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PCSM is replicating from source to target</span>
 </code></pre></div>
 <p>On failure:</p>
-<div class="language-yaml highlight" id="cr-statuses-__highlight_21"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
+<div class="language-yaml highlight" id="cr-statuses-__highlight_23"><pre><span></span><code><span class="nt">status</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">running</span>
 <span class="w">  </span><span class="nt">state</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">failed</span>
 <span class="w">  </span><span class="nt">error</span><span class="p">:</span><span class="w"> </span><span class="s">"clone:</span><span class="nv"> </span><span class="s">copy:</span><span class="nv"> </span><span class="s">mydb.mycoll:</span><span class="nv"> </span><span class="s">connection</span><span class="nv"> </span><span class="s">refused"</span>
@@ -51953,43 +53252,54 @@ applications or code.</p>
 .print-site-enumerate-headings [id="replication-multi-dc"] > h1:before { content: '9.3.3.6 ' }
 .print-site-enumerate-headings [id="section-9-3-3"] > h1:before { content: '9.3.3 ' }
 .print-site-enumerate-headings [id="section-9-3"] > h1:before { content: '9.3 ' }
-.print-site-enumerate-headings [id="scaling"] h2:before { content: '9.4.' counter(counter-9-4-h2) ' ' }
-.print-site-enumerate-headings [id="scaling"] h2 { counter-reset: counter-9-4-h3 counter-9-4-h4 counter-9-4-h5; counter-increment: counter-9-4-h2 }
-.print-site-enumerate-headings [id="scaling"] h3:before { content: '9.4.' counter(counter-9-4-h2) '.' counter(counter-9-4-h3) ' ' }
-.print-site-enumerate-headings [id="scaling"] h3 { counter-reset: counter-9-4-h4 counter-9-4-h5; counter-increment: counter-9-4-h3 }
-.print-site-enumerate-headings [id="scaling"] h4:before { content: '9.4.' counter(counter-9-4-h2) '.' counter(counter-9-4-h3) '.' counter(counter-9-4-h4) ' ' }
-.print-site-enumerate-headings [id="scaling"] h4 { counter-reset: counter-9-4-h5; counter-increment: counter-9-4-h4 }
-.print-site-enumerate-headings [id="scaling"] h5:before { content: '9.4.' counter(counter-9-4-h2) '.' counter(counter-9-4-h3) '.' counter(counter-9-4-h4) '.' counter(counter-9-4-h5) ' ' }
-.print-site-enumerate-headings [id="scaling"] h5 { counter-increment: counter-9-4-h5 }
-.print-site-enumerate-headings [id="scaling-storage-resize"] h2:before { content: '9.4.1.' counter(counter-9-4-1-h2) ' ' }
-.print-site-enumerate-headings [id="scaling-storage-resize"] h2 { counter-reset: counter-9-4-1-h3 counter-9-4-1-h4; counter-increment: counter-9-4-1-h2 }
-.print-site-enumerate-headings [id="scaling-storage-resize"] h3:before { content: '9.4.1.' counter(counter-9-4-1-h2) '.' counter(counter-9-4-1-h3) ' ' }
-.print-site-enumerate-headings [id="scaling-storage-resize"] h3 { counter-reset: counter-9-4-1-h4; counter-increment: counter-9-4-1-h3 }
-.print-site-enumerate-headings [id="scaling-storage-resize"] h4:before { content: '9.4.1.' counter(counter-9-4-1-h2) '.' counter(counter-9-4-1-h3) '.' counter(counter-9-4-1-h4) ' ' }
-.print-site-enumerate-headings [id="scaling-storage-resize"] h4 { counter-increment: counter-9-4-1-h4 }
-.print-site-enumerate-headings [id="scaling-storage-resize"] > h1:before { content: '9.4.1 ' }
-.print-site-enumerate-headings [id="storage-journal-logs"] h2:before { content: '9.4.2.' counter(counter-9-4-2-h2) ' ' }
-.print-site-enumerate-headings [id="storage-journal-logs"] h2 { counter-reset: counter-9-4-2-h3 counter-9-4-2-h4; counter-increment: counter-9-4-2-h2 }
-.print-site-enumerate-headings [id="storage-journal-logs"] h3:before { content: '9.4.2.' counter(counter-9-4-2-h2) '.' counter(counter-9-4-2-h3) ' ' }
-.print-site-enumerate-headings [id="storage-journal-logs"] h3 { counter-reset: counter-9-4-2-h4; counter-increment: counter-9-4-2-h3 }
-.print-site-enumerate-headings [id="storage-journal-logs"] h4:before { content: '9.4.2.' counter(counter-9-4-2-h2) '.' counter(counter-9-4-2-h3) '.' counter(counter-9-4-2-h4) ' ' }
-.print-site-enumerate-headings [id="storage-journal-logs"] h4 { counter-increment: counter-9-4-2-h4 }
-.print-site-enumerate-headings [id="storage-journal-logs"] > h1:before { content: '9.4.2 ' }
-.print-site-enumerate-headings [id="storage"] h2:before { content: '9.4.3.' counter(counter-9-4-3-h2) ' ' }
-.print-site-enumerate-headings [id="storage"] h2 { counter-reset: counter-9-4-3-h3 counter-9-4-3-h4; counter-increment: counter-9-4-3-h2 }
-.print-site-enumerate-headings [id="storage"] h3:before { content: '9.4.3.' counter(counter-9-4-3-h2) '.' counter(counter-9-4-3-h3) ' ' }
-.print-site-enumerate-headings [id="storage"] h3 { counter-reset: counter-9-4-3-h4; counter-increment: counter-9-4-3-h3 }
-.print-site-enumerate-headings [id="storage"] h4:before { content: '9.4.3.' counter(counter-9-4-3-h2) '.' counter(counter-9-4-3-h3) '.' counter(counter-9-4-3-h4) ' ' }
-.print-site-enumerate-headings [id="storage"] h4 { counter-increment: counter-9-4-3-h4 }
-.print-site-enumerate-headings [id="storage"] > h1:before { content: '9.4.3 ' }
-.print-site-enumerate-headings [id="volume-attributes-class"] h2:before { content: '9.4.4.' counter(counter-9-4-4-h2) ' ' }
-.print-site-enumerate-headings [id="volume-attributes-class"] h2 { counter-reset: counter-9-4-4-h3 counter-9-4-4-h4; counter-increment: counter-9-4-4-h2 }
-.print-site-enumerate-headings [id="volume-attributes-class"] h3:before { content: '9.4.4.' counter(counter-9-4-4-h2) '.' counter(counter-9-4-4-h3) ' ' }
-.print-site-enumerate-headings [id="volume-attributes-class"] h3 { counter-reset: counter-9-4-4-h4; counter-increment: counter-9-4-4-h3 }
-.print-site-enumerate-headings [id="volume-attributes-class"] h4:before { content: '9.4.4.' counter(counter-9-4-4-h2) '.' counter(counter-9-4-4-h3) '.' counter(counter-9-4-4-h4) ' ' }
-.print-site-enumerate-headings [id="volume-attributes-class"] h4 { counter-increment: counter-9-4-4-h4 }
-.print-site-enumerate-headings [id="volume-attributes-class"] > h1:before { content: '9.4.4 ' }
-.print-site-enumerate-headings [id="scaling"] > h1:before { content: '9.4 ' }
+.print-site-enumerate-headings [id="scaling-vertical"] h2:before { content: '9.4.1.' counter(counter-9-4-1-h2) ' ' }
+.print-site-enumerate-headings [id="scaling-vertical"] h2 { counter-reset: counter-9-4-1-h3 counter-9-4-1-h4; counter-increment: counter-9-4-1-h2 }
+.print-site-enumerate-headings [id="scaling-vertical"] h3:before { content: '9.4.1.' counter(counter-9-4-1-h2) '.' counter(counter-9-4-1-h3) ' ' }
+.print-site-enumerate-headings [id="scaling-vertical"] h3 { counter-reset: counter-9-4-1-h4; counter-increment: counter-9-4-1-h3 }
+.print-site-enumerate-headings [id="scaling-vertical"] h4:before { content: '9.4.1.' counter(counter-9-4-1-h2) '.' counter(counter-9-4-1-h3) '.' counter(counter-9-4-1-h4) ' ' }
+.print-site-enumerate-headings [id="scaling-vertical"] h4 { counter-increment: counter-9-4-1-h4 }
+.print-site-enumerate-headings [id="scaling-vpa"] h2:before { content: '9.4.1.1.' counter(counter-9-4-1-1-h2) ' ' }
+.print-site-enumerate-headings [id="scaling-vpa"] h2 { counter-reset: counter-9-4-1-1-h3; counter-increment: counter-9-4-1-1-h2 }
+.print-site-enumerate-headings [id="scaling-vpa"] h3:before { content: '9.4.1.1.' counter(counter-9-4-1-1-h2) '.' counter(counter-9-4-1-1-h3) ' ' }
+.print-site-enumerate-headings [id="scaling-vpa"] h3 { counter-increment: counter-9-4-1-1-h3 }
+.print-site-enumerate-headings [id="scaling-vpa"] > h1:before { content: '9.4.1.1 ' }
+.print-site-enumerate-headings [id="scaling-vertical"] > h1:before { content: '9.4.1 ' }
+.print-site-enumerate-headings [id="scaling"] h2:before { content: '9.4.2.' counter(counter-9-4-2-h2) ' ' }
+.print-site-enumerate-headings [id="scaling"] h2 { counter-reset: counter-9-4-2-h3 counter-9-4-2-h4; counter-increment: counter-9-4-2-h2 }
+.print-site-enumerate-headings [id="scaling"] h3:before { content: '9.4.2.' counter(counter-9-4-2-h2) '.' counter(counter-9-4-2-h3) ' ' }
+.print-site-enumerate-headings [id="scaling"] h3 { counter-reset: counter-9-4-2-h4; counter-increment: counter-9-4-2-h3 }
+.print-site-enumerate-headings [id="scaling"] h4:before { content: '9.4.2.' counter(counter-9-4-2-h2) '.' counter(counter-9-4-2-h3) '.' counter(counter-9-4-2-h4) ' ' }
+.print-site-enumerate-headings [id="scaling"] h4 { counter-increment: counter-9-4-2-h4 }
+.print-site-enumerate-headings [id="scaling"] > h1:before { content: '9.4.2 ' }
+.print-site-enumerate-headings [id="scaling-storage-resize"] h2:before { content: '9.4.3.' counter(counter-9-4-3-h2) ' ' }
+.print-site-enumerate-headings [id="scaling-storage-resize"] h2 { counter-reset: counter-9-4-3-h3 counter-9-4-3-h4; counter-increment: counter-9-4-3-h2 }
+.print-site-enumerate-headings [id="scaling-storage-resize"] h3:before { content: '9.4.3.' counter(counter-9-4-3-h2) '.' counter(counter-9-4-3-h3) ' ' }
+.print-site-enumerate-headings [id="scaling-storage-resize"] h3 { counter-reset: counter-9-4-3-h4; counter-increment: counter-9-4-3-h3 }
+.print-site-enumerate-headings [id="scaling-storage-resize"] h4:before { content: '9.4.3.' counter(counter-9-4-3-h2) '.' counter(counter-9-4-3-h3) '.' counter(counter-9-4-3-h4) ' ' }
+.print-site-enumerate-headings [id="scaling-storage-resize"] h4 { counter-increment: counter-9-4-3-h4 }
+.print-site-enumerate-headings [id="scaling-storage-resize"] > h1:before { content: '9.4.3 ' }
+.print-site-enumerate-headings [id="storage-journal-logs"] h2:before { content: '9.4.4.' counter(counter-9-4-4-h2) ' ' }
+.print-site-enumerate-headings [id="storage-journal-logs"] h2 { counter-reset: counter-9-4-4-h3 counter-9-4-4-h4; counter-increment: counter-9-4-4-h2 }
+.print-site-enumerate-headings [id="storage-journal-logs"] h3:before { content: '9.4.4.' counter(counter-9-4-4-h2) '.' counter(counter-9-4-4-h3) ' ' }
+.print-site-enumerate-headings [id="storage-journal-logs"] h3 { counter-reset: counter-9-4-4-h4; counter-increment: counter-9-4-4-h3 }
+.print-site-enumerate-headings [id="storage-journal-logs"] h4:before { content: '9.4.4.' counter(counter-9-4-4-h2) '.' counter(counter-9-4-4-h3) '.' counter(counter-9-4-4-h4) ' ' }
+.print-site-enumerate-headings [id="storage-journal-logs"] h4 { counter-increment: counter-9-4-4-h4 }
+.print-site-enumerate-headings [id="storage-journal-logs"] > h1:before { content: '9.4.4 ' }
+.print-site-enumerate-headings [id="storage"] h2:before { content: '9.4.5.' counter(counter-9-4-5-h2) ' ' }
+.print-site-enumerate-headings [id="storage"] h2 { counter-reset: counter-9-4-5-h3 counter-9-4-5-h4; counter-increment: counter-9-4-5-h2 }
+.print-site-enumerate-headings [id="storage"] h3:before { content: '9.4.5.' counter(counter-9-4-5-h2) '.' counter(counter-9-4-5-h3) ' ' }
+.print-site-enumerate-headings [id="storage"] h3 { counter-reset: counter-9-4-5-h4; counter-increment: counter-9-4-5-h3 }
+.print-site-enumerate-headings [id="storage"] h4:before { content: '9.4.5.' counter(counter-9-4-5-h2) '.' counter(counter-9-4-5-h3) '.' counter(counter-9-4-5-h4) ' ' }
+.print-site-enumerate-headings [id="storage"] h4 { counter-increment: counter-9-4-5-h4 }
+.print-site-enumerate-headings [id="storage"] > h1:before { content: '9.4.5 ' }
+.print-site-enumerate-headings [id="volume-attributes-class"] h2:before { content: '9.4.6.' counter(counter-9-4-6-h2) ' ' }
+.print-site-enumerate-headings [id="volume-attributes-class"] h2 { counter-reset: counter-9-4-6-h3 counter-9-4-6-h4; counter-increment: counter-9-4-6-h2 }
+.print-site-enumerate-headings [id="volume-attributes-class"] h3:before { content: '9.4.6.' counter(counter-9-4-6-h2) '.' counter(counter-9-4-6-h3) ' ' }
+.print-site-enumerate-headings [id="volume-attributes-class"] h3 { counter-reset: counter-9-4-6-h4; counter-increment: counter-9-4-6-h3 }
+.print-site-enumerate-headings [id="volume-attributes-class"] h4:before { content: '9.4.6.' counter(counter-9-4-6-h2) '.' counter(counter-9-4-6-h3) '.' counter(counter-9-4-6-h4) ' ' }
+.print-site-enumerate-headings [id="volume-attributes-class"] h4 { counter-increment: counter-9-4-6-h4 }
+.print-site-enumerate-headings [id="volume-attributes-class"] > h1:before { content: '9.4.6 ' }
+.print-site-enumerate-headings [id="section-9-4"] > h1:before { content: '9.4 ' }
 .print-site-enumerate-headings [id="monitoring"] h2:before { content: '9.5.1.' counter(counter-9-5-1-h2) ' ' }
 .print-site-enumerate-headings [id="monitoring"] h2 { counter-reset: counter-9-5-1-h3 counter-9-5-1-h4; counter-increment: counter-9-5-1-h2 }
 .print-site-enumerate-headings [id="monitoring"] h3:before { content: '9.5.1.' counter(counter-9-5-1-h2) '.' counter(counter-9-5-1-h3) ' ' }
@@ -52315,6 +53625,15 @@ applications or code.</p>
 .print-site-enumerate-headings [id="debug-storage"] h5:before { content: '10.9.' counter(counter-10-9-h2) '.' counter(counter-10-9-h3) '.' counter(counter-10-9-h4) '.' counter(counter-10-9-h5) ' ' }
 .print-site-enumerate-headings [id="debug-storage"] h5 { counter-increment: counter-10-9-h5 }
 .print-site-enumerate-headings [id="debug-storage"] > h1:before { content: '10.9 ' }
+.print-site-enumerate-headings [id="debug-vpa"] h2:before { content: '10.10.' counter(counter-10-10-h2) ' ' }
+.print-site-enumerate-headings [id="debug-vpa"] h2 { counter-reset: counter-10-10-h3 counter-10-10-h4 counter-10-10-h5; counter-increment: counter-10-10-h2 }
+.print-site-enumerate-headings [id="debug-vpa"] h3:before { content: '10.10.' counter(counter-10-10-h2) '.' counter(counter-10-10-h3) ' ' }
+.print-site-enumerate-headings [id="debug-vpa"] h3 { counter-reset: counter-10-10-h4 counter-10-10-h5; counter-increment: counter-10-10-h3 }
+.print-site-enumerate-headings [id="debug-vpa"] h4:before { content: '10.10.' counter(counter-10-10-h2) '.' counter(counter-10-10-h3) '.' counter(counter-10-10-h4) ' ' }
+.print-site-enumerate-headings [id="debug-vpa"] h4 { counter-reset: counter-10-10-h5; counter-increment: counter-10-10-h4 }
+.print-site-enumerate-headings [id="debug-vpa"] h5:before { content: '10.10.' counter(counter-10-10-h2) '.' counter(counter-10-10-h3) '.' counter(counter-10-10-h4) '.' counter(counter-10-10-h5) ' ' }
+.print-site-enumerate-headings [id="debug-vpa"] h5 { counter-increment: counter-10-10-h5 }
+.print-site-enumerate-headings [id="debug-vpa"] > h1:before { content: '10.10 ' }
 .print-site-enumerate-headings [id="debug"] > h1:before { content: '10 ' }
 .print-site-enumerate-headings [id="operator"] h2:before { content: '11.1.1.' counter(counter-11-1-1-h2) ' ' }
 .print-site-enumerate-headings [id="operator"] h2 { counter-reset: counter-11-1-1-h3 counter-11-1-1-h4; counter-increment: counter-11-1-1-h2 }

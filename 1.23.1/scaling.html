@@ -4,9 +4,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="One of the great advantages brought by Kubernetes is
-the ease of an application scaling. Scaling a Deployment up or down ensures new
-Pods are created and set to available Kubernetes nodes.">
+        <meta name="description" content="Horizontal scaling changes the number of members in the cluster. Add replica set members for redundancy and read capacity, or add shards when one replica set can no longer hold the data or the write load. To give existing members more CPU and memory instead, see Vertical scaling. To grow volumes, see Resize storage.">
       
       
         <meta name="author" content="Percona LLC">
@@ -15,7 +13,7 @@ Pods are created and set to available Kubernetes nodes.">
         <link rel="canonical" href="https://docs.percona.com/percona-operator-for-mongodb/latest/scaling.html">
       
       
-        <link rel="prev" href="replication-multi-dc.html">
+        <link rel="prev" href="scaling-vpa.html">
       
       
         <link rel="next" href="scaling-storage-resize.html">
@@ -46,7 +44,7 @@ Pods are created and set to available Kubernetes nodes.">
 
     
       
-        <title>Scaling and storage - Percona Operator for MongoDB</title>
+        <title>Scale replica sets and shards - Percona Operator for MongoDB</title>
       
     
     
@@ -120,7 +118,7 @@ Pods are created and set to available Kubernetes nodes.">
                  
                  
                  <meta property="og:type" content="website">
-                 <meta property="og:title" content="Percona Operator for MongoDB - Scaling and storage">
+                 <meta property="og:title" content="Percona Operator for MongoDB - Scale replica sets and shards">
                  
                  
                  
@@ -160,7 +158,7 @@ Pods are created and set to available Kubernetes nodes.">
     <div data-md-component="skip">
       
         
-        <a href="#scale-percona-server-for-mongodb-on-kubernetes" class="md-skip">
+        <a href="#scale-replica-sets-and-shards" class="md-skip">
           Skip to content
         </a>
       
@@ -226,7 +224,7 @@ Pods are created and set to available Kubernetes nodes.">
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Scaling and storage
+              Scale replica sets and shards
             
           </span>
         </div>
@@ -3464,6 +3462,10 @@ Pods are created and set to available Kubernetes nodes.">
       
         
       
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
@@ -3471,24 +3473,16 @@ Pods are created and set to available Kubernetes nodes.">
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4" checked="">
         
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="scaling.html" class="md-nav__link md-nav__link--active">
-              
+          <label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Scaling and storage
   </span>
   
 
-            </a>
-            
-              <label class="md-nav__link md-nav__link--active" for="__nav_9_4">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_9_4">
@@ -3496,6 +3490,187 @@ Pods are created and set to available Kubernetes nodes.">
             Scaling and storage
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="scaling-vertical.html" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Vertical scaling
+  </span>
+  
+
+            </a>
+            
+              <label class="md-nav__link " for="__nav_9_4_1">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Vertical scaling
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configure vertical autoscaling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Scale replica sets and shards
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="scaling.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Scale replica sets and shards
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#replica-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replica sets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sharding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sharding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-the-number-of-shards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing the number of shards
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See also
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
             
               
                 
@@ -4924,6 +5099,8 @@ Pods are created and set to available Kubernetes nodes.">
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -5128,6 +5305,26 @@ Pods are created and set to available Kubernetes nodes.">
   
   <span class="md-ellipsis">
     Storage resizing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="debug-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vertical autoscaling
   </span>
   
 
@@ -6714,57 +6911,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#vertical-scaling" class="md-nav__link">
+  <a href="#replica-sets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Vertical scaling
+        Replica sets
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Vertical scaling">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#scale-compute-resources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Scale compute resources
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#horizontal-scaling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Horizontal scaling
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Horizontal scaling">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#replica-sets" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Replica Sets
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#sharding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6784,11 +6941,6 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
         
@@ -6896,6 +7048,32 @@ window.addEventListener('afterprint', (event) => {
   
 
       
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="scaling-vpa.html" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Scaling and storage
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
     </ol>
   </nav>
 
@@ -6917,41 +7095,10 @@ window.addEventListener('afterprint', (event) => {
   
 
 
-<h1 id="scale-percona-server-for-mongodb-on-kubernetes">Scale Percona Server for MongoDB on Kubernetes<a data-markdown-ignore class="headerlink" href="#scale-percona-server-for-mongodb-on-kubernetes" title="Permanent link">¶</a></h1>
-<p>One of the great advantages brought by Kubernetes is
-the ease of an application scaling. Scaling a Deployment up or down ensures new
-Pods are created and set to available Kubernetes nodes.</p>
-<p>This page covers <a href="#vertical-scaling">vertical</a> and <a href="#horizontal-scaling">horizontal</a>
-scaling. Vertical scaling adds more compute (CPU and memory) to MongoDB nodes;
-horizontal scaling is about adding more nodes to the cluster. Storage capacity is
-scaled separately - see <a href="scaling-storage-resize.html">Resize storage</a>. <a href="ha-topology.html">High availability</a>
-looks technically similar to horizontal scaling, because it also involves additional
-nodes, but the reason is maintaining liveness of the system in case of server or
-network failures.</p>
-<h2 id="vertical-scaling">Vertical scaling<a data-markdown-ignore class="headerlink" href="#vertical-scaling" title="Permanent link">¶</a></h2>
-<h3 id="scale-compute-resources">Scale compute resources<a data-markdown-ignore class="headerlink" href="#scale-compute-resources" title="Permanent link">¶</a></h3>
-<p>The Operator deploys and manages multiple components, such as MongoDB replica
-set instances, <code>mongos</code> and config server replica set instances, and others. You can manage CPU or memory for every component separately by editing corresponding sections in the Custom Resource. We follow
-the structure for requests and limits that <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes provides  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
-<p>To add more resources to your MongoDB replica set instances, edit the following
-section in the Custom Resource:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">replsets</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">resources</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">requests</span><span class="p">:</span><span class="w"> </span>
-<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4G</span>
-<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">      </span><span class="nt">limits</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4G</span>
-<span class="w">        </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-</code></pre></div>
-<p>Use our reference documentation for the <a href="operator.html">Custom Resource options</a> 
-for more details about other components.</p>
-<p>If a container is restarted with <code>OOMKilled</code> after you lower a memory limit, or because the workload grew, see <a href="debug-oom.html">Troubleshoot out-of-memory errors</a>.</p>
-<p><a name="scale-storage"></a></p>
-<p>Storage capacity is scaled separately - see <a href="scaling-storage-resize.html">Resize storage</a>.</p>
-<h2 id="horizontal-scaling">Horizontal scaling<a data-markdown-ignore class="headerlink" href="#horizontal-scaling" title="Permanent link">¶</a></h2>
-<h3 id="replica-sets">Replica Sets<a data-markdown-ignore class="headerlink" href="#replica-sets" title="Permanent link">¶</a></h3>
+<h1 id="scale-replica-sets-and-shards">Scale replica sets and shards<a data-markdown-ignore class="headerlink" href="#scale-replica-sets-and-shards" title="Permanent link">¶</a></h1>
+<p>Horizontal scaling changes the number of members in the cluster. Add replica set members for redundancy and read capacity, or add shards when one replica set can no longer hold the data or the write load. To give existing members more CPU and memory instead, see <a href="scaling-vertical.html">Vertical scaling</a>. To grow volumes, see <a href="scaling-storage-resize.html">Resize storage</a>.</p>
+<p>Changing the member count changes the replica set’s voting membership. Review <a href="ha-topology.html">High availability and topology</a> before you scale.</p>
+<h2 id="replica-sets">Replica sets<a data-markdown-ignore class="headerlink" href="#replica-sets" title="Permanent link">¶</a></h2>
 <p>You can change the size separately for different components of your MongoDB replica set by setting these options in the appropriate subsections:</p>
 <ul>
 <li><a href="operator.html#replsetssize">replsets.size</a> allows you to set the size of the MongoDB Replica Set,</li>
@@ -6983,7 +7130,7 @@ cluster’s overall readiness:</p>
 <code>kubectl get psmdb &lt;cluster-name&gt; -n $NAMESPACE -o yaml</code> must both reflect the new
 member count. See <a href="cr-statuses.html">Custom resource statuses</a> for the full status field
 reference.</p>
-<h3 id="sharding">Sharding<a data-markdown-ignore class="headerlink" href="#sharding" title="Permanent link">¶</a></h3>
+<h2 id="sharding">Sharding<a data-markdown-ignore class="headerlink" href="#sharding" title="Permanent link">¶</a></h2>
 <p>You can change the size for different components of your MongoDB sharded cluster by setting these options in the appropriate subsections:</p>
 <ul>
 <li><a href="operator.html#shardingconfigsvrreplsetsize">sharding.configsvrReplSet.size</a> allows you to set the number of <a href="https://docs.mongodb.com/manual/core/sharded-cluster-config-servers/">Config Server instances  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> in a sharded cluster,</li>
@@ -6997,7 +7144,7 @@ set the same way, by its component label:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span><span class="nv">$NAMESPACE</span><span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/component<span class="o">=</span>mongod,app.kubernetes.io/replset<span class="o">=</span>cfg
 </code></pre></div>
 <p>The number of Pods must match <code>sharding.configsvrReplSet.size</code> or your custom config server replica set name if you changed it. For more details, see the section on <a href="sharding.html#configuring-instances-of-a-sharded-cluster">Configuring instances of a sharded cluster</a>.</p>
-<h4 id="changing-the-number-of-shards">Changing the number of shards<a data-markdown-ignore class="headerlink" href="#changing-the-number-of-shards" title="Permanent link">¶</a></h4>
+<h3 id="changing-the-number-of-shards">Changing the number of shards<a data-markdown-ignore class="headerlink" href="#changing-the-number-of-shards" title="Permanent link">¶</a></h3>
 <p>You can change the number of shards of an existing cluster by adding or removing members in the <a href="operator.html#operator-replsets-section">spec.replsets</a> subsection.</p>
 <p>For example, given the following cluster that has 2 shards:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
@@ -7039,6 +7186,7 @@ set the same way, by its component label:</p>
 <h2 id="see-also">See also<a data-markdown-ignore class="headerlink" href="#see-also" title="Permanent link">¶</a></h2>
 <ul>
 <li><a href="scaling-about.html">Scaling and storage</a></li>
+<li><a href="scaling-vertical.html">Vertical scaling</a></li>
 <li><a href="scaling-storage-resize.html">Resize storage</a></li>
 <li><a href="storage.html">Manage local storage</a></li>
 <li><a href="volume-attributes-class.html">Configure VolumeAttributesClass</a></li>
@@ -7048,7 +7196,7 @@ set the same way, by its component label:</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 15:27:38 UTC">November 24, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:35:56 UTC">December 15, 2026</span>
       
         <br>
         Created:

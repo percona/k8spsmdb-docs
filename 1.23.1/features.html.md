@@ -33,7 +33,7 @@ Protect your data with Percona Backup for MongoDB, which runs as a sidecar in yo
 Scale your database infrastructure as demand grows:
 
 - **Horizontal scaling** — [Add replica set members](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling.md) or scale [shards and mongos](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/sharding.md) when sharding is enabled.
-- **Vertical scaling** — Adjust CPU and memory limits in the PerconaServerMongoDB custom resource.
+- **Vertical scaling** — [Adjust CPU and memory](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md) manually, or let the Operator size them from [Vertical Pod Autoscaler recommendations](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-vertical.md#scale-automatically-with-vpa).
 - **Storage scaling** — [Expand PersistentVolumeClaims](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md) for database volumes when your storage class supports it, or [shrink them](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/scaling-storage-resize.md#shrink-storage) to cut storage costs after your data size decreases.
 - **Separate journal and log volumes** — [Store the WiredTiger journal and the logs on dedicated volumes](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/storage-journal-logs.md). For example, to put the journal on faster storage.
 - **Pod placement** — Use [affinity and anti-affinity](https://docs.percona.com/percona-operator-for-mongodb/1.23.1/constraints.md) to control which nodes run MongoDB Pods, arbiters, or mongos.

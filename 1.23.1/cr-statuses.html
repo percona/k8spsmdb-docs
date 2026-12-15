@@ -3458,6 +3458,10 @@
       
         
       
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3465,24 +3469,16 @@
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4">
         
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="scaling.html" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Scaling and storage
   </span>
   
 
-            </a>
-            
-              <label class="md-nav__link " for="__nav_9_4">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9_4">
@@ -3490,6 +3486,97 @@
             Scaling and storage
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="scaling-vertical.html" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Vertical scaling
+  </span>
+  
+
+            </a>
+            
+              <label class="md-nav__link " for="__nav_9_4_1">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Vertical scaling
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configure vertical autoscaling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scale replica sets and shards
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -4918,6 +5005,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -5122,6 +5211,26 @@
   
   <span class="md-ellipsis">
     Storage resizing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="debug-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vertical autoscaling
   </span>
   
 
@@ -5475,6 +5584,17 @@
     <span class="md-ellipsis">
       
         Vector search status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpa-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VPA status
       
     </span>
   </a>
@@ -7128,6 +7248,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#vpa-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VPA status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#conditions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7475,6 +7606,7 @@ TLS secret my-cluster-name-ssl is missing, certManagementPolicy is userProvidedO
 <li><code>status.storageAutoscaling</code> – storage size, resize history, and the last error for each PVC. Available when automatic storage resizing is enabled. Starting with version 1.24.0, it also has entries for the <code>mongos</code> log PVCs and the search PVCs. See <a href="scaling-storage-resize.html#check-the-resize-status">Check the resize status</a> for more information about this feature.</li>
 <li><code>status.pvcShrink</code> – progress of a storage shrink, with one entry per StatefulSet: <code>targetSize</code>, <code>startedAt</code>, <code>phase</code>, <code>processedPods</code> and <code>primaryPod</code>. Present only while a shrink runs. See <a href="scaling-storage-resize.html#monitor-the-shrink">Monitor the shrink</a>.</li>
 <li><code>status.vaultLastRequestedAt</code> – time of the last system user credential read from HashiCorp Vault. The Operator sets this field only when <a href="operator.html#vaultrequestinterval"><code>spec.vault.requestInterval</code></a> is set.</li>
+<li><code>status.vpaStatus</code> – the VPA recommendation and the resources the Operator applied for each component. Available when <code>spec.vpa.enabled</code> is <code>true</code>. See <a href="#vpa-status">VPA status</a>.</li>
 </ul>
 <h3 id="cluster-state-values">Cluster state values<a data-markdown-ignore class="headerlink" href="#cluster-state-values" title="Permanent link">¶</a></h3>
 <p><code>status.state</code> values are:</p>
@@ -7631,6 +7763,30 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <div class="language-json no-copy highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"size"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"ready"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"ready"</span><span class="p">}}</span>
 </code></pre></div>
 </details>
+<h3 id="vpa-status">VPA status<a data-markdown-ignore class="headerlink" href="#vpa-status" title="Permanent link">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Version added: <a href="RN/Kubernetes-Operator-for-PSMONGODB-RN1.24.0.md">1.24.0</a></p>
+</div>
+<p>If <a href="operator.html#vpaenabled"><code>spec.vpa.enabled</code></a> is set to <code>true</code>, the Operator records what it reads from each component’s VerticalPodAutoscaler object in <code>status.vpaStatus</code>. When VPA is turned off, the Operator clears this field.</p>
+<p>Each entry is keyed by component: the replica set name for replica set members and the config server replica set, <code>&lt;replset-name&gt;-nv</code> for non-voting members, <code>&lt;replset-name&gt;-hidden</code> for hidden members, and <code>mongos</code>.</p>
+<p>Fields under <code>status.vpaStatus.&lt;component&gt;</code>:</p>
+<ul>
+<li><code>recommended</code> – the latest CPU and memory recommendation the Operator accepted from the VPA object, before it’s limited to <code>minAllowed</code> and <code>maxAllowed</code>. In <code>Auto</code> mode, a newer recommendation replaces it only after the stabilization window passes</li>
+<li><code>applied</code> – the requests and limits the Operator applied to the StatefulSet in <code>Auto</code> mode. After you switch to <code>Off</code>, the last value stays in the status but isn’t used.</li>
+<li><code>lastObservedAt</code> – when the Operator read the recommendation in <code>recommended</code>. The stabilization window is measured from this time</li>
+<li><code>lastAppliedAt</code> – when <code>applied</code> last changed</li>
+<li><code>message</code> – why the component isn’t following the latest recommendation. For example, because of a missing VPA object or a recommendation waiting for the stabilization window. Absent when the component follows the latest recommendation</li>
+</ul>
+<p><strong>Example. View VPA status:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>&lt;cluster-name&gt;<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.vpaStatus}'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span>
+</code></pre></div>
+<details class="example">
+<summary>Sample output</summary>
+<div class="language-json no-copy highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"rs0"</span><span class="p">:{</span><span class="nt">"applied"</span><span class="p">:{</span><span class="nt">"limits"</span><span class="p">:{</span><span class="nt">"cpu"</span><span class="p">:</span><span class="s2">"4"</span><span class="p">,</span><span class="nt">"memory"</span><span class="p">:</span><span class="s2">"4Gi"</span><span class="p">},</span><span class="nt">"requests"</span><span class="p">:{</span><span class="nt">"cpu"</span><span class="p">:</span><span class="s2">"250m"</span><span class="p">,</span><span class="nt">"memory"</span><span class="p">:</span><span class="s2">"1Gi"</span><span class="p">}},</span><span class="nt">"lastAppliedAt"</span><span class="p">:</span><span class="s2">"2026-11-05T10:20:02Z"</span><span class="p">,</span><span class="nt">"lastObservedAt"</span><span class="p">:</span><span class="s2">"2026-11-05T10:20:02Z"</span><span class="p">,</span><span class="nt">"recommended"</span><span class="p">:{</span><span class="nt">"cpu"</span><span class="p">:</span><span class="s2">"250m"</span><span class="p">,</span><span class="nt">"memory"</span><span class="p">:</span><span class="s2">"1Gi"</span><span class="p">}}}</span>
+</code></pre></div>
+</details>
+<p>To learn how the Operator uses these values, see <a href="scaling-vertical.html#scale-automatically-with-vpa">Scale automatically with VPA</a>.</p>
 <h3 id="conditions">Conditions<a data-markdown-ignore class="headerlink" href="#conditions" title="Permanent link">¶</a></h3>
 <p>Conditions show more detail about cluster state changes. You can see them in <code>status.conditions[]</code>.</p>
 <p>Common condition fields:</p>
@@ -7689,6 +7845,10 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 <td><code>ImageUpgradeInProgress</code></td>
 <td>An image change is still in progress, or it has finished and the cluster is not <code>ready</code> yet.</td>
 </tr>
+<tr>
+<td><code>VPAReady</code></td>
+<td>The VPA API is installed. <code>False</code> with reason <code>APINotInstalled</code> when <code>spec.vpa.enabled</code> is <code>true</code> but the VPA Custom Resource Definition isn’t installed. A <code>True</code> value doesn’t confirm read permissions; API read errors appear in each component’s <code>status.vpaStatus</code> message. Not set when VPA is turned off. Available since Operator 1.24.0.</td>
+</tr>
 </tbody>
 </table>
 <p><code>status.conditions[].status</code> values:</p>
@@ -7710,7 +7870,7 @@ my-cluster-name-rs0-2.my-cluster-name-rs0.psmdb.svc.cluster.local:27017 SECONDAR
 </tr>
 </tbody>
 </table>
-<p>The Operator sets <code>reason</code> and <code>message</code> values as free-form strings. Common reasons include <code>ErrorReconcile</code>, <code>RSReady</code>, <code>RSStopping</code>, <code>RSPaused</code>, <code>MongosReady</code>, <code>MongosStopping</code>, <code>MongosPaused</code>, <code>PBMConfigurationIsUpToDate</code>, <code>PBMConfigurationIsChanged</code>, <code>TLSSecretNotFound</code>, <code>ImageUpgrade</code>.</p>
+<p>The Operator sets <code>reason</code> and <code>message</code> values as free-form strings. Common reasons include <code>ErrorReconcile</code>, <code>RSReady</code>, <code>RSStopping</code>, <code>RSPaused</code>, <code>MongosReady</code>, <code>MongosStopping</code>, <code>MongosPaused</code>, <code>PBMConfigurationIsUpToDate</code>, <code>PBMConfigurationIsChanged</code>, <code>TLSSecretNotFound</code>, <code>ImageUpgrade</code>, <code>CRDInstalled</code>, <code>APINotInstalled</code>.</p>
 <p>When <code>ImageUpgradeInProgress</code> is <code>True</code>, <code>reason</code> is <code>ImageUpgrade</code>. While a container still differs from the StatefulSet template, <code>message</code> names the containers that are changing, including init containers and containers the template adds that are not on the Pod yet. For example: <code>Image upgrade is in progress for container(s) mongod, backup-agent</code>. After every container matches, the message changes to <code>Image upgrade is waiting for the cluster to be ready</code>. The Operator removes the condition when <code>status.state</code> is <code>ready</code>.</p>
 <h2 id="perconaservermongodbbackup-status">PerconaServerMongoDBBackup status<a data-markdown-ignore class="headerlink" href="#perconaservermongodbbackup-status" title="Permanent link">¶</a></h2>
 <p>Backup progress and results are in <code>status.state</code>. You also get destination and timing details that help you validate backups and Point-in-time recovery time ranges.</p>
@@ -8006,7 +8166,7 @@ my-cluster-sync   my-target-cluster   running   running   2        2       my-cl
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 09:25:07 UTC">November 30, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:35:56 UTC">December 15, 2026</span>
       
         <br>
         Created:

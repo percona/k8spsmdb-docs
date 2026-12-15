@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://docs.percona.com/percona-operator-for-mongodb/latest/operator.html">
       
       
-        <link rel="prev" href="debug-storage.html">
+        <link rel="prev" href="debug-vpa.html">
       
       
         <link rel="next" href="backup-resource-options.html">
@@ -3458,6 +3458,10 @@
       
         
       
+        
+      
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -3465,24 +3469,16 @@
         
         <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4">
         
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="scaling.html" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_9_4" id="__nav_9_4_label" tabindex="0">
+            
   
   <span class="md-ellipsis">
     Scaling and storage
   </span>
   
 
-            </a>
-            
-              <label class="md-nav__link " for="__nav_9_4">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9_4">
@@ -3490,6 +3486,97 @@
             Scaling and storage
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__nav_9_4_1">
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="scaling-vertical.html" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Vertical scaling
+  </span>
+  
+
+            </a>
+            
+              <label class="md-nav__link " for="__nav_9_4_1">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Vertical scaling
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configure vertical autoscaling
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scaling.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Scale replica sets and shards
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -4918,6 +5005,8 @@
       
         
       
+        
+      
     
     
     <li class="md-nav__item md-nav__item--nested">
@@ -5122,6 +5211,26 @@
   
   <span class="md-ellipsis">
     Storage resizing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="debug-vpa.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Vertical autoscaling
   </span>
   
 
@@ -5680,6 +5789,122 @@
     <span class="md-ellipsis">
       
         defaultRWConcern.writeConcern.wtimeout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vpa-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VPA section
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VPA section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vpaenabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.enabled
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpaupdatemode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.updateMode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpacontrolledvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.controlledValues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpainplaceresize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.inPlaceResize
       
     </span>
   </a>
@@ -7334,6 +7559,72 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#replsetsnonvotingvolumespecemptydir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7664,6 +7955,72 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#replsetshiddenvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#replsetshiddenvolumespecemptydir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7976,6 +8333,72 @@
     <span class="md-ellipsis">
       
         replsets.resources.requests.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.stabilizationWindow
       
     </span>
   </a>
@@ -9453,6 +9876,72 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#shardingconfigsvrreplsetexposeenabled" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10227,6 +10716,72 @@
     <span class="md-ellipsis">
       
         sharding.mongos.resources.requests.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.stabilizationWindow
       
     </span>
   </a>
@@ -14096,6 +14651,122 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#vpa-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VPA section
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VPA section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vpaenabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.enabled
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpaupdatemode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.updateMode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpacontrolledvalues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.controlledValues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vpainplaceresize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vpa.inPlaceResize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#unsafe-flags-section" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15738,6 +16409,72 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsnonvotingvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.nonvoting.vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#replsetsnonvotingvolumespecemptydir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -16068,6 +16805,72 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#replsetshiddenvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetshiddenvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.hidden.vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#replsetshiddenvolumespecemptydir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -16380,6 +17183,72 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <span class="md-ellipsis">
       
         replsets.resources.requests.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#replsetsvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        replsets.vpa.stabilizationWindow
       
     </span>
   </a>
@@ -17857,6 +18726,72 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingconfigsvrreplsetvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.configsvrReplSet.vpa.stabilizationWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#shardingconfigsvrreplsetexposeenabled" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -18631,6 +19566,72 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <span class="md-ellipsis">
       
         sharding.mongos.resources.requests.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpaobjectname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.objectName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpaminallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.minAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpaminallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.minAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpamaxallowedcpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.maxAllowed.cpu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpamaxallowedmemory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.maxAllowed.memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shardingmongosvpastabilizationwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sharding.mongos.vpa.stabilizationWindow
       
     </span>
   </a>
@@ -21307,6 +22308,152 @@ window.addEventListener('afterprint', (event) => {
 </tr>
 </tbody>
 </table>
+<h2 id="vpa-section"><a name="operator-vpa-section"></a>VPA section<a data-markdown-ignore class="headerlink" href="#vpa-section" title="Permanent link">¶</a></h2>
+<p>The <code>vpa</code> section controls how the Operator reads and applies <a href="https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler">Vertical Pod Autoscaler <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> recommendations for CPU and memory. The Operator only reads VerticalPodAutoscaler objects. It doesn’t install VPA or create the objects. Each replica set, non-voting and hidden member group, config server replica set and <code>mongos</code> can override some options in its own <code>vpa</code> subsection. Learn more in <a href="scaling-vertical.html#scale-automatically-with-vpa">Vertical scaling</a> and <a href="scaling-vpa.html">Configure vertical autoscaling</a>.</p>
+<h3 id="vpaenabled"><code>vpa.enabled</code><a data-markdown-ignore class="headerlink" href="#vpaenabled" title="Permanent link">¶</a></h3>
+<p>Enables reading VPA recommendations. Defaults to <code>false</code>. Required when the <code>vpa</code> section is present.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4m0-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span> boolean</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpaupdatemode"><code>vpa.updateMode</code><a data-markdown-ignore class="headerlink" href="#vpaupdatemode" title="Permanent link">¶</a></h3>
+<p>Controls what the Operator does with recommendations. <code>Off</code> records them in <code>status.vpaStatus</code> without changing Pods. <code>Auto</code> applies them within the bounds and the stabilization window. Defaults to <code>Off</code>. Quote the value, because YAML reads an unquoted <code>Off</code> as a boolean.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"Off"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpacontrolledvalues"><code>vpa.controlledValues</code><a data-markdown-ignore class="headerlink" href="#vpacontrolledvalues" title="Permanent link">¶</a></h3>
+<p>Controls which resource values the Operator changes. <code>RequestsOnly</code> changes requests and caps them at the declared limits. <code>RequestsAndLimits</code> changes requests and scales limits to keep the declared ratio between limit and request. Defaults to <code>RequestsOnly</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>RequestsOnly</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpaminallowedcpu"><code>vpa.minAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#vpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to any component. Must not exceed <a href="#vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. The Custom Resource is rejected otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>100m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpaminallowedmemory"><code>vpa.minAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#vpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to any component. Must not exceed <a href="#vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. The Custom Resource is rejected otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>256Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#vpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to any component.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"8"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#vpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to any component.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpastabilizationwindow"><code>vpa.stabilizationWindow</code><a data-markdown-ignore class="headerlink" href="#vpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts. Edits to <code>resources</code> in the spec aren’t delayed by it. Defaults to <code>5m</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>2h</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="vpainplaceresize"><code>vpa.inPlaceResize</code><a data-markdown-ignore class="headerlink" href="#vpainplaceresize" title="Permanent link">¶</a></h3>
+<p>Resizes running Pods in place instead of recreating them, and adjusts the WiredTiger cache size at runtime. Requires <code>updateStrategy: SmartUpdate</code>, <code>crVersion</code> 1.24.0 or later and <code>vpa.updateMode: Auto</code>. Turning it on or off causes one rolling restart. Defaults to <code>false</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4m0-7c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span> boolean</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="unsafe-flags-section"><a name="operator-unsafeflags-section"></a>Unsafe flags section<a data-markdown-ignore class="headerlink" href="#unsafe-flags-section" title="Permanent link">¶</a></h2>
 <p>The <code>unsafeFlags</code> section in the <a href="https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml">deploy/cr.yaml  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> file contains various configuration options to prevent users from configuring a cluster with unsafe parameters. </p>
 <p><em>Once you enable permissive mode with unsafe settings, you cannot disable it by simply turning the same settings back (e.g. by setting a configuration option to <code>false</code>). These settings will be ignored if you try to revert them. Reverting the cluster to a secure state may require additional steps or reinitialization.</em></p>
@@ -23630,6 +24777,102 @@ authentication. If this value is set, the Operator uses the provided token to au
 </tr>
 </tbody>
 </table>
+<h3 id="replsetsnonvotingvpaobjectname"><code>replsets.nonvoting.vpa.objectName</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;replset-name&gt;-nv-vpa</code>. Requires <a href="#vpaenabled"><code>vpa.enabled</code></a>. See <a href="scaling-vpa.html#use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsnonvotingvpaminallowedcpu"><code>replsets.nonvoting.vpa.minAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsnonvotingvpaminallowedmemory"><code>replsets.nonvoting.vpa.minAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsnonvotingvpamaxallowedcpu"><code>replsets.nonvoting.vpa.maxAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsnonvotingvpamaxallowedmemory"><code>replsets.nonvoting.vpa.maxAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsnonvotingvpastabilizationwindow"><code>replsets.nonvoting.vpa.stabilizationWindow</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="replsetsnonvotingvolumespecemptydir"><code>replsets.nonvoting.volumeSpec.emptyDir</code><a data-markdown-ignore class="headerlink" href="#replsetsnonvotingvolumespecemptydir" title="Permanent link">¶</a></h3>
 <p>The <a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">Kubernetes emptyDir volume  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.</p>
 <table>
@@ -24129,6 +25372,102 @@ authentication. If this value is set, the Operator uses the provided token to au
 </tr>
 </tbody>
 </table>
+<h3 id="replsetshiddenvpaobjectname"><code>replsets.hidden.vpa.objectName</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;replset-name&gt;-hidden-vpa</code>. Requires <a href="#vpaenabled"><code>vpa.enabled</code></a>. See <a href="scaling-vpa.html#use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetshiddenvpaminallowedcpu"><code>replsets.hidden.vpa.minAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetshiddenvpaminallowedmemory"><code>replsets.hidden.vpa.minAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetshiddenvpamaxallowedcpu"><code>replsets.hidden.vpa.maxAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetshiddenvpamaxallowedmemory"><code>replsets.hidden.vpa.maxAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetshiddenvpastabilizationwindow"><code>replsets.hidden.vpa.stabilizationWindow</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="replsetshiddenvolumespecemptydir"><code>replsets.hidden.volumeSpec.emptyDir</code><a data-markdown-ignore class="headerlink" href="#replsetshiddenvolumespecemptydir" title="Permanent link">¶</a></h3>
 <p>The <a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">Kubernetes emptyDir volume  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>, i.e. the directory which will be created on a node, and will be accessible to the MongoDB Pod containers.</p>
 <table>
@@ -24590,6 +25929,102 @@ authentication. If this value is set, the Operator uses the provided token to au
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
 <td><code>0.5G</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsvpaobjectname"><code>replsets.vpa.objectName</code><a data-markdown-ignore class="headerlink" href="#replsetsvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;replset-name&gt;-vpa</code>. Requires <a href="#vpaenabled"><code>vpa.enabled</code></a>. See <a href="scaling-vpa.html#use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsvpaminallowedcpu"><code>replsets.vpa.minAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#replsetsvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsvpaminallowedmemory"><code>replsets.vpa.minAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#replsetsvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsvpamaxallowedcpu"><code>replsets.vpa.maxAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#replsetsvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsvpamaxallowedmemory"><code>replsets.vpa.maxAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#replsetsvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="replsetsvpastabilizationwindow"><code>replsets.vpa.stabilizationWindow</code><a data-markdown-ignore class="headerlink" href="#replsetsvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
 </tr>
 </tbody>
 </table>
@@ -26729,6 +28164,102 @@ options for Percona Server for MondoDB <a href="sharding.html">sharding</a>.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="shardingconfigsvrreplsetvpaobjectname"><code>sharding.configsvrReplSet.vpa.objectName</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-&lt;configsvrReplSet.name&gt;-vpa</code>, which is <code>&lt;cluster-name&gt;-cfg-vpa</code> by default. Requires <a href="#vpaenabled"><code>vpa.enabled</code></a>. See <a href="scaling-vpa.html#use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetvpaminallowedcpu"><code>sharding.configsvrReplSet.vpa.minAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetvpaminallowedmemory"><code>sharding.configsvrReplSet.vpa.minAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetvpamaxallowedcpu"><code>sharding.configsvrReplSet.vpa.maxAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetvpamaxallowedmemory"><code>sharding.configsvrReplSet.vpa.maxAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingconfigsvrreplsetvpastabilizationwindow"><code>sharding.configsvrReplSet.vpa.stabilizationWindow</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="shardingconfigsvrreplsetexposeenabled"><code>sharding.configsvrReplSet.expose.enabled</code><a data-markdown-ignore class="headerlink" href="#shardingconfigsvrreplsetexposeenabled" title="Permanent link">¶</a></h3>
 <p>Enable or disable exposing <a href="https://www.mongodb.com/docs/manual/core/sharded-cluster-config-servers/">Config Server  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a> nodes with dedicated IP addresses.</p>
 <table>
@@ -27873,6 +29404,102 @@ options for Percona Server for MondoDB <a href="sharding.html">sharding</a>.</p>
 <tr>
 <td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
 <td><code>0.5G</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingmongosvpaobjectname"><code>sharding.mongos.vpa.objectName</code><a data-markdown-ignore class="headerlink" href="#shardingmongosvpaobjectname" title="Permanent link">¶</a></h3>
+<p>The name of the VerticalPodAutoscaler object the Operator reads recommendations from for this component. When not set, the Operator uses <code>&lt;cluster-name&gt;-mongos-vpa</code>. Requires <a href="#vpaenabled"><code>vpa.enabled</code></a>. See <a href="scaling-vpa.html#use-your-own-vpa-object-names">Configure vertical autoscaling</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>my-custom-vpa</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingmongosvpaminallowedcpu"><code>sharding.mongos.vpa.minAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#shardingmongosvpaminallowedcpu" title="Permanent link">¶</a></h3>
+<p>The minimum CPU request the Operator applies to this component. Overrides <a href="#vpaminallowedcpu"><code>vpa.minAllowed.cpu</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.cpu</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>500m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingmongosvpaminallowedmemory"><code>sharding.mongos.vpa.minAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#shardingmongosvpaminallowedmemory" title="Permanent link">¶</a></h3>
+<p>The minimum memory request the Operator applies to this component. Overrides <a href="#vpaminallowedmemory"><code>vpa.minAllowed.memory</code></a>. If you leave it out, the global value applies. Must not exceed the component’s <code>maxAllowed.memory</code>, or the Operator doesn’t update the cluster until you fix the bounds.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>512Mi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingmongosvpamaxallowedcpu"><code>sharding.mongos.vpa.maxAllowed.cpu</code><a data-markdown-ignore class="headerlink" href="#shardingmongosvpamaxallowedcpu" title="Permanent link">¶</a></h3>
+<p>The maximum CPU request the Operator applies to this component. Overrides <a href="#vpamaxallowedcpu"><code>vpa.maxAllowed.cpu</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>"4"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingmongosvpamaxallowedmemory"><code>sharding.mongos.vpa.maxAllowed.memory</code><a data-markdown-ignore class="headerlink" href="#shardingmongosvpamaxallowedmemory" title="Permanent link">¶</a></h3>
+<p>The maximum memory request the Operator applies to this component. Overrides <a href="#vpamaxallowedmemory"><code>vpa.maxAllowed.memory</code></a>. If you leave it out, the global value applies.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>16Gi</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="shardingmongosvpastabilizationwindow"><code>sharding.mongos.vpa.stabilizationWindow</code><a data-markdown-ignore class="headerlink" href="#shardingmongosvpastabilizationwindow" title="Permanent link">¶</a></h3>
+<p>The minimum time between two recommendations the Operator accepts for this component. Overrides <a href="#vpastabilizationwindow"><code>vpa.stabilizationWindow</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Value type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9.5 6h-1A1.5 1.5 0 0 1 10 9.5 1.5 1.5 0 0 1 11.5 8h1A1.5 1.5 0 0 1 14 9.5h2A3.5 3.5 0 0 0 12.5 6h-1A3.5 3.5 0 0 0 8 9.5a3.5 3.5 0 0 0 3.5 3.5h1a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5H8a3.5 3.5 0 0 0 3.5 3.5h1a3.5 3.5 0 0 0 3.5-3.5 3.5 3.5 0 0 0-3.5-3.5"></path></svg></span> string</td>
+<td><code>4h</code></td>
 </tr>
 </tbody>
 </table>
@@ -30731,7 +32358,7 @@ Percona Server for MongoDB backups.</p>
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 14:13:48 UTC">December 8, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 07:35:56 UTC">December 15, 2026</span>
       
         <br>
         Created:
