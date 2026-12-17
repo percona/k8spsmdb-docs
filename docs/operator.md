@@ -1748,6 +1748,7 @@ The size of the PVC that stores `mongod` logs of non-voting members. Required wh
 | Value type  | Example    |
 | ----------- | ---------- |
 | :material-code-string: string     | `2Gi` |
+
 ### `replsets.hidden.enabled`
 
 Enable or disable creation of [Replica Set hidden instances](arbiter.md#hidden-nodes) within the cluster.
