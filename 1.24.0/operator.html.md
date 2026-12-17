@@ -2570,7 +2570,7 @@ If omitted, the Operator does not pass the `--query-source` flag and PMM uses th
 
 ### `pmm.mongodParams`
 
-Additional parameters which will be passed to the [pmm-admin add mongodb](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html) command for `mongod` Pods.
+Additional parameters which will be passed to the [pmm-admin add mongodb](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html) command for `mongod` Pods. For example, pass `--enable-all-collectors` to [collect database and collection metrics](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/monitoring.md#collect-database-and-collection-metrics). Changing this value restarts the Pods.
 
 | Value type | Example                                         |
 | ---------- | ----------------------------------------------- |
@@ -2578,7 +2578,7 @@ Additional parameters which will be passed to the [pmm-admin add mongodb](https:
 
 ### `pmm.mongosParams`
 
-Additional parameters which will be passed to the [pmm-admin add mongodb](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html) command for `mongos` Pods.
+Additional parameters which will be passed to the [pmm-admin add mongodb](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html) command for `mongos` Pods. For example, pass `--enable-all-collectors` to [collect database and collection metrics](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/monitoring.md#collect-database-and-collection-metrics). Changing this value restarts the Pods.
 
 | Value type | Example                                         |
 | ---------- | ----------------------------------------------- |

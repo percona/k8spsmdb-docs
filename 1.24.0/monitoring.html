@@ -3894,6 +3894,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#collect-database-and-collection-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect database and collection metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collect database and collection metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collect-metrics-on-clusters-with-more-than-200-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect metrics on clusters with more than 200 collections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#update-the-secrets-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3901,6 +3929,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dashboards-show-no-database-or-collection-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboards show no database or collection data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7226,6 +7282,34 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
+  <a href="#collect-database-and-collection-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect database and collection metrics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Collect database and collection metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#collect-metrics-on-clusters-with-more-than-200-collections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collect metrics on clusters with more than 200 collections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#update-the-secrets-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7233,6 +7317,34 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dashboards-show-no-database-or-collection-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboards show no database or collection data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7538,6 +7650,40 @@ kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;cluster-name&gt;-
 <p>When done, apply the edited <code>deploy/cr.yaml</code> file:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml
 </code></pre></div>
+<h2 id="collect-database-and-collection-metrics">Collect database and collection metrics<a data-markdown-ignore class="headerlink" href="#collect-database-and-collection-metrics" title="Permanent link">¶</a></h2>
+<p>By default, the PMM Client collects only basic MongoDB metrics. It doesn’t collect per-database and per-collection statistics, so the database and collection panels in PMM dashboards stay empty.</p>
+<p>To collect these statistics, pass the <code>--enable-all-collectors</code> flag. For replica set deployments, pass it in <a href="operator.html#pmmmongodparams"><code>pmm.mongodParams</code></a>. For sharded clusters, pass the flag in both <a href="operator.html#pmmmongodparams"><code>pmm.mongodParams</code></a>  and <a href="operator.html#pmmmongosparams"><code>pmm.mongosParams</code></a> options:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pmm</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">mongodParams</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--enable-all-collectors</span>
+<span class="w">    </span><span class="nt">mongosParams</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--enable-all-collectors</span>
+</code></pre></div>
+<p>The flag turns on the <code>collstats</code>, <code>dbstats</code>, <code>indexstats</code> and <code>topmetrics</code> collectors. It also turns on the <code>shards</code> and <code>currentopmetrics</code> collectors.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These collectors run <code>collStats</code>, <code>dbStats</code>, <code>$indexStats</code> and <code>top</code> against every collection. On busy clusters or clusters with many collections, this adds load on the database. Turn them on only if you need these metrics, and watch the impact on the database.</p>
+</div>
+<p>Apply the configuration:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>deploy/cr.yaml<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;
+</code></pre></div>
+<p>The Operator passes these parameters to the PMM Client container as an environment variable, so the change restarts the <code>mongod</code> and <code>mongos</code> Pods.</p>
+<p>The monitoring user already has the privileges these collectors need so you don’t need to add these privileges manually.</p>
+<h3 id="collect-metrics-on-clusters-with-more-than-200-collections">Collect metrics on clusters with more than 200 collections<a data-markdown-ignore class="headerlink" href="#collect-metrics-on-clusters-with-more-than-200-collections" title="Permanent link">¶</a></h3>
+<p>PMM turns off the <code>collstats</code>, <code>dbstats</code>, <code>indexstats</code> and <code>topmetrics</code> collectors if the database has more than 200 collections, even with <code>--enable-all-collectors</code> set. Add these flags to <code>pmm.mongodParams</code> and <code>pmm.mongosParams</code> to change this:</p>
+<ul>
+<li><code>--max-collections-limit=&lt;n&gt;</code>: sets the collection limit. <code>0</code> removes the limit.</li>
+<li><code>--stats-collections=&lt;db&gt;[.&lt;collection&gt;],...</code>: collects collection and index statistics only for the listed databases or collections. This reduces the load on large clusters. The limit still counts all collections, so combine this flag with <code>--max-collections-limit</code>.</li>
+<li><code>--disable-collectors=&lt;name&gt;,...</code>: turns off the listed collectors, for example <code>topmetrics</code>.</li>
+</ul>
+<p>This example removes the limit and collects collection statistics only for the <code>sales</code> database and the <code>inventory.orders</code> collection:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pmm</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">mongodParams</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--enable-all-collectors --max-collections-limit=0 --stats-collections=sales,inventory.orders</span>
+<span class="w">    </span><span class="nt">mongosParams</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--enable-all-collectors --max-collections-limit=0 --stats-collections=sales,inventory.orders</span>
+</code></pre></div>
+<p>For all flags, see the <a href="https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html?h=pmm+admin#__tabbed_1_1"><code>pmm-admin add mongodb</code> reference  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"></path></svg></span></a>.</p>
 <h2 id="update-the-secrets-file">Update the secrets file<a data-markdown-ignore class="headerlink" href="#update-the-secrets-file" title="Permanent link">¶</a></h2>
 <p>The <code>deploy/secrets.yaml</code> file contains all values for each key/value pair in a convenient plain text format. But the resulting Secrets Objects contains passwords stored as base64-encoded strings. If you want to <em>update</em> the password field, you need to encode the new password into the base64 format and pass it to the Secrets Object.</p>
 <p>To encode a password or any other parameter, run the following command:</p>
@@ -7566,12 +7712,33 @@ kubectl<span class="w"> </span>logs<span class="w"> </span>&lt;cluster-name&gt;-
 </div>
 </div>
 </div>
+<h2 id="troubleshooting">Troubleshooting<a data-markdown-ignore class="headerlink" href="#troubleshooting" title="Permanent link">¶</a></h2>
+<h3 id="dashboards-show-no-database-or-collection-data">Dashboards show no database or collection data<a data-markdown-ignore class="headerlink" href="#dashboards-show-no-database-or-collection-data" title="Permanent link">¶</a></h3>
+<p><strong>Symptom:</strong> PMM dashboards show cluster and replica set metrics, but the database and collection panels are empty for every database.</p>
+<p><strong>Cause:</strong> One of the following applies:</p>
+<ul>
+<li><code>pmm.mongodParams</code> and <code>pmm.mongosParams</code> don’t include <code>--enable-all-collectors</code>.</li>
+<li>The database has more than 200 collections, so PMM turns off the database and collection collectors.</li>
+</ul>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>
+<p>Check the PMM parameters of the cluster:</p>
+<div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>psmdb<span class="w"> </span>my-cluster-name<span class="w"> </span>-n<span class="w"> </span>&lt;namespace&gt;<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.spec.pmm}'</span>
+</code></pre></div>
+</li>
+<li>
+<p>If <code>--enable-all-collectors</code> is missing, add it. See <a href="#collect-database-and-collection-metrics">Collect database and collection metrics</a>.</p>
+</li>
+<li>If the flag is set and the database has more than 200 collections, add <code>--max-collections-limit</code> and, to limit the load, <code>--stats-collections</code>. See <a href="#collect-metrics-on-clusters-with-more-than-200-collections">Collect metrics on clusters with more than 200 collections</a>.</li>
+</ol>
+<p>For other problems, see <a href="debug.html">Troubleshooting</a>.</p>
 <hr>
 <div class="md-source-file">
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 10, 2026 10:36:22 UTC">July 10, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 08:40:15 UTC">December 17, 2026</span>
       
         <br>
         Created:
