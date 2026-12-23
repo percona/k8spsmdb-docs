@@ -8,7 +8,6 @@ theme:
   custom_dir: _resourcepdf/overrides
 # Theme features
   features:
-    - search.highlight
     - navigation.top
     - navigation.tracking
     - navigation.indexes
