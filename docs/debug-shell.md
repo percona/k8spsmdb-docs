@@ -74,7 +74,7 @@ You can prevent such infinite boot loop by putting the Percona Server for MongoD
 containers into the "infinite sleep" *without* starting mongod. This behavior
 of the container entry point is triggered by the presence of the
 `/data/db/sleep-forever` file. The feature is available for both replica set and
-confg server Pods.
+config server Pods.
 
 For example, you can do it for the `mongod` container of an appropriate Percona
 Server for MongoDB Pod as follows:
