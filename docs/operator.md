@@ -889,7 +889,7 @@ The name of a custom environment variable for mongod containers in this replica 
 
 ### `replsets.env.value`
 
-The vallue for a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](env-vars-custom.md).
+The value for a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](env-vars-custom.md).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2971,7 +2971,7 @@ Number of seconds after which the readiness probe times out.
 ## <a name="operator-sharding-section"></a>Sharding Section
 
 The `sharding` section in the deploy/cr.yaml file contains configuration
-options for Percona Server for MondoDB [sharding](sharding.md).
+options for Percona Server for MongoDB [sharding](sharding.md).
 
 NOTE: sharding.configsvrReplSet create Kubernetes StatefulSets, and certain fields, such as spec.volumeClaimTemplates, are immutable after creation. Any subsequent changes to these fields in the sharding.configsvrReplSet configuration will not be applied to the existing StatefulSets. Such changes may require manual intervention, depending on the field being modified.
 
@@ -4380,7 +4380,7 @@ The name of the ConfigMap that contains a custom hook script that you can apply 
 
 ### `backup.hookScript.script`
 
-The inline hook script that you can apply to tthe `pbm-agent` container before the main process.
+The inline hook script that you can apply to the `pbm-agent` container before the main process.
 
 | Value type  | Example    |
 | ----------- | ---------- |

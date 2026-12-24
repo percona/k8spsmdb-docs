@@ -114,7 +114,7 @@ OpenShift environment demonstrates the process:
         percona-server-mongodb            docker-registry.default.svc:5000/psmdb/percona-server-mongodb  {{ mongodb70recommended }}  2 hours ago
         ```
 
-7. When the custom registry image is available, edit the the `image:` option in
+7. When the custom registry image is available, edit the `image:` option in
     `deploy/operator.yaml` configuration file with a Docker Repo + Tag string
     (it should look like `docker-registry.default.svc:5000/psmdb/percona-server-mongodb:{{ mongodb70recommended }}`)
 
