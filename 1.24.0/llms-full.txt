@@ -7101,7 +7101,7 @@ The steps are the following:
    kubectl run version-service --image=perconalab/version-service --env="SERVE_HTTP=true" --port 11000 --expose
    ```
 
-1. Specify the schedule to check for the new versions in in CRON format for the `upgradeOptions.schedule` option.
+1. Specify the schedule to check for the new versions in CRON format for the `upgradeOptions.schedule` option.
 
    The following example sets the midnight update checks with the official Percona’s Version Service:
 
@@ -19997,7 +19997,7 @@ export NAMESPACE=<namespace>
 
    The Operator creates or uses the encryption key Secret and rolls out the configuration to the MongoDB pods. This triggers the rolling restart of your database Pods. After the rollout completes, data written by MongoDB will be encrypted at rest.
 
-1. Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
+1. Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
    ```javascript
    db.serverStatus().encryptionAtRest
@@ -20463,7 +20463,7 @@ In a sharded cluster, you must specify the Vault configuration in both `replsets
 
 ## Verify encryption
 
-Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
+Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
 ```javascript
 db.serverStatus().encryptionAtRest
@@ -21094,7 +21094,7 @@ In a sharded cluster, you must specify the Vault configuration in both `replsets
 
 ## Verify encryption
 
-Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
+Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
 ```javascript
 db.serverStatus().encryptionAtRest
@@ -26015,7 +26015,7 @@ Using images from a private Docker registry may required for privacy, security o
    percona-server-mongodb            docker-registry.default.svc:5000/psmdb/percona-server-mongodb  7.0.48-25  2 hours ago
    ```
 
-1. When the custom registry image is available, edit the the `image:` option in `deploy/operator.yaml` configuration file with a Docker Repo + Tag string (it should look like `docker-registry.default.svc:5000/psmdb/percona-server-mongodb:7.0.48-25`)
+1. When the custom registry image is available, edit the `image:` option in `deploy/operator.yaml` configuration file with a Docker Repo + Tag string (it should look like `docker-registry.default.svc:5000/psmdb/percona-server-mongodb:7.0.48-25`)
 
    Note
 
@@ -27344,7 +27344,7 @@ In the following examples we will access the container `mongod` of the `my-clust
 
 The restart-on-fail loop takes place when the container entry point fails (e.g. `mongod` crashes). In such a situation, Pod is continuously restarting. Continuous restarts prevent to get console access to the container, and so a special approach is needed to make fixes.
 
-You can prevent such infinite boot loop by putting the Percona Server for MongoDB containers into the “infinite sleep” *without* starting mongod. This behavior of the container entry point is triggered by the presence of the `/data/db/sleep-forever` file. The feature is available for both replica set and confg server Pods.
+You can prevent such infinite boot loop by putting the Percona Server for MongoDB containers into the “infinite sleep” *without* starting mongod. This behavior of the container entry point is triggered by the presence of the `/data/db/sleep-forever` file. The feature is available for both replica set and config server Pods.
 
 For example, you can do it for the `mongod` container of an appropriate Percona Server for MongoDB Pod as follows:
 
@@ -29104,7 +29104,7 @@ The name of a custom environment variable for mongod containers in this replica 
 
 ### `replsets.env.value`
 
-The vallue for a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/env-vars-custom.md).
+The value for a custom environment variable for mongod containers in this replica set (available since Operator 1.22.0). See [Define custom environment variables](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/env-vars-custom.md).
 
 | Value type | Example    |
 | ---------- | ---------- |
@@ -29192,7 +29192,7 @@ Ensures the MongoDB instance is selected as Primary based on specified zone
 
 ### `replsets.priorityClassName`
 
-The [Kuberentes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the Replica Set nodes.
+The [Kubernetes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the Replica Set nodes.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -29732,7 +29732,7 @@ The [Kubernetes Pod tolerations](https://kubernetes.io/docs/concepts/configurati
 
 ### `replsets.nonvoting.priorityClassName`
 
-The [Kuberentes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the non-voting nodes.
+The [Kubernetes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the non-voting nodes.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -30044,7 +30044,7 @@ The [Kubernetes Pod tolerations](https://kubernetes.io/docs/concepts/configurati
 
 ### `replsets.hidden.priorityClassName`
 
-The [Kuberentes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the hidden nodes.
+The [Kubernetes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the hidden nodes.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -30324,7 +30324,7 @@ The [Kubernetes Pod tolerations](https://kubernetes.io/docs/concepts/configurati
 
 ### `replsets.arbiter.priorityClassName`
 
-The [Kuberentes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the Arbiter nodes.
+The [Kubernetes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the Arbiter nodes.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -31125,13 +31125,13 @@ Number of seconds after which the readiness probe times out.
 
 ## Sharding Section
 
-The `sharding` section in the deploy/cr.yaml file contains configuration options for Percona Server for MondoDB [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/sharding.md).
+The `sharding` section in the deploy/cr.yaml file contains configuration options for Percona Server for MongoDB [sharding](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/sharding.md).
 
 NOTE: sharding.configsvrReplSet create Kubernetes StatefulSets, and certain fields, such as spec.volumeClaimTemplates, are immutable after creation. Any subsequent changes to these fields in the sharding.configsvrReplSet configuration will not be applied to the existing StatefulSets. Such changes may require manual intervention, depending on the field being modified.
 
 ### `sharding.enabled`
 
-Enables or disables [Percona Server for MondoDB sharding](https://docs.mongodb.com/manual/sharding/) .
+Enables or disables [Percona Server for MongoDB sharding](https://docs.mongodb.com/manual/sharding/) .
 
 | Value type | Example |
 | ---------- | ------- |
@@ -31915,7 +31915,7 @@ The [Kubernetes Pod tolerations](https://kubernetes.io/docs/concepts/configurati
 
 ### `sharding.mongos.priorityClassName`
 
-The [Kuberentes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for mongos instances.
+The [Kubernetes Pod priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for mongos instances.
 
 | Value type | Example         |
 | ---------- | --------------- |
@@ -32515,7 +32515,7 @@ The name of the ConfigMap that contains a custom hook script that you can apply 
 
 ### `backup.hookScript.script`
 
-The inline hook script that you can apply to tthe `pbm-agent` container before the main process.
+The inline hook script that you can apply to the `pbm-agent` container before the main process.
 
 | Value type | Example                                              |
 | ---------- | ---------------------------------------------------- |

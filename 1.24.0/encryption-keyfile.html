@@ -7160,7 +7160,7 @@ with your value:</p>
 <p>The Operator creates or uses the encryption key Secret and rolls out the configuration to the MongoDB pods. This triggers the rolling restart of your database Pods. After the rollout completes, data written by MongoDB will be encrypted at rest.</p>
 </li>
 <li>
-<p>Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (<code>databaseAdmin</code> or <code>clusterAdmin</code>) and run the following command against the <code>admin</code> database:</p>
+<p>Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as a user with sufficient administrative privileges (<code>databaseAdmin</code> or <code>clusterAdmin</code>) and run the following command against the <code>admin</code> database:</p>
 <div class="language-javascript highlight"><pre><span></span><code><span class="nx">db</span><span class="p">.</span><span class="nx">serverStatus</span><span class="p">().</span><span class="nx">encryptionAtRest</span>
 </code></pre></div>
 <details class="example">
@@ -7188,7 +7188,7 @@ Note that changing this Secret on a running cluster does not re-encrypt existing
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="September 3, 2026 08:29:17 UTC">September 3, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 09:19:47 UTC">December 24, 2026</span>
       
         <br>
         Created:

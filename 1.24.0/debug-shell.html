@@ -7090,7 +7090,7 @@ special approach is needed to make fixes.</p>
 containers into the “infinite sleep” <em>without</em> starting mongod. This behavior
 of the container entry point is triggered by the presence of the
 <code>/data/db/sleep-forever</code> file. The feature is available for both replica set and
-confg server Pods.</p>
+config server Pods.</p>
 <p>For example, you can do it for the <code>mongod</code> container of an appropriate Percona
 Server for MongoDB Pod as follows:</p>
 <div class="language-bash highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>my-cluster-name-cfg-0<span class="w"> </span>-c<span class="w"> </span>mongod<span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'touch /data/db/sleep-forever'</span><span class="w"> </span>
@@ -7106,7 +7106,7 @@ to create the file, just substitute <code>touch</code> to <code>rm</code> in it)
   <small>
     
       Last update:
-      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 12, 2026 17:49:48 UTC">January 12, 2026</span>
+      <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 24, 2026 09:19:47 UTC">December 24, 2026</span>
       
         <br>
         Created:

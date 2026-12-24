@@ -110,7 +110,7 @@ Using images from a private Docker registry may required for privacy, security o
    percona-server-mongodb            docker-registry.default.svc:5000/psmdb/percona-server-mongodb  7.0.48-25  2 hours ago
    ```
 
-1. When the custom registry image is available, edit the the `image:` option in `deploy/operator.yaml` configuration file with a Docker Repo + Tag string (it should look like `docker-registry.default.svc:5000/psmdb/percona-server-mongodb:7.0.48-25`)
+1. When the custom registry image is available, edit the `image:` option in `deploy/operator.yaml` configuration file with a Docker Repo + Tag string (it should look like `docker-registry.default.svc:5000/psmdb/percona-server-mongodb:7.0.48-25`)
 
    Note
 

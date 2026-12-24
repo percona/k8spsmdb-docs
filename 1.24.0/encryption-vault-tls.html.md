@@ -613,7 +613,7 @@ In a sharded cluster, you must specify the Vault configuration in both `replsets
 
 ## Verify encryption
 
-Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
+Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
 ```javascript
 db.serverStatus().encryptionAtRest
