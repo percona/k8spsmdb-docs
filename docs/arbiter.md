@@ -2,7 +2,7 @@
 
 A Percona Server for MongoDB replica set is a group of `mongod` instances that hold the same data, so the cluster survives the loss of any single member. One member is **primary** and accepts all writes; the rest are **secondary**, replicating the data set and, optionally, serving reads to spread the load. Secondary members can also take on a special role - arbiter, non-voting, or hidden.
 
-The replica set picks its primary through [elections :octicons-link-external-16:](https://docs.mongodb.com/manual/core/replica-set-elections/#replica-set-elections), and elections only work reliably when the number of voting members is odd. An even count risks a tied vote.
+The replica set picks its primary through [elections :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/replica-set-elections/#replica-set-elections), and elections only work reliably when the number of voting members is odd. An even count risks a tied vote.
 
 By default, the Operator creates a three-member replica set: one primary and two secondaries. This is the minimum recommended configuration. A replica set can have up to 50 members, with a maximum of 7 voting among them.
 

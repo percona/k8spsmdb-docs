@@ -45,13 +45,13 @@ spec:
 ```
 
 
-Find the complete list of options in the [official manual  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/configuration-options/). Also refer to these pages in Percona Server for MongoDB documentation:
+Find the complete list of options in the [official manual  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/configuration-options/). Also refer to these pages in Percona Server for MongoDB documentation:
 
 * [Profiling rate limit :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/rate-limit.html)
-* [Percona memory engine :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/LATEST/inmemory.html)
+* [Percona memory engine :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/inmemory.html)
 * [Data-at-rest encryption  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/data-at-rest-encryption.html)
-* [Log redaction  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/LATEST/log-redaction.html)
-* [Audit logging :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/LATEST/audit-logging.html).
+* [Log redaction  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/log-redaction.html)
+* [Audit logging :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/audit-logging.html).
 
 ## Use a ConfigMap
 

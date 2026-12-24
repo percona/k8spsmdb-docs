@@ -57,7 +57,7 @@ Kubernetes versions newer than 1.15 required other certificate issuing sources
 ## Removal
 
 
-* The [MMAPv1 storage engine :octicons-link-external-16:](https://docs.mongodb.com/manual/core/storage-engines/)
+* The [MMAPv1 storage engine :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/storage-engines/)
 is no longer supported for all MongoDB versions starting from this version of
 the Operator. MMAPv1 was already deprecated by MongoDB for a long time.
 WiredTiger is the default storage engine since MongoDB 3.2, and MMAPv1 was

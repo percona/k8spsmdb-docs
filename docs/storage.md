@@ -24,7 +24,7 @@ read and write the files in the emptyDir volume.
 The `emptyDir` options in the [deploy/cr.yaml  :octicons-link-external-16:](https://github.com/percona/percona-server-mongodb-operator/blob/main/deploy/cr.yaml)
 file can be used to turn the emptyDir volume on by setting the directory name.
 
-The `emptyDir` is useful when you use [Percona Memory Engine  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/inmemory.html).
+The `emptyDir` is useful when you use [Percona Memory Engine  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/inmemory.html).
 
 ## hostPath
 

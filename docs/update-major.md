@@ -36,7 +36,7 @@ key in the `deploy/cr.yaml` Custom Resource manifest to `<version>-recommended`:
 ### Feature Compatibility Version
 
 By default, the Operator doesn't set
-[FeatureCompatibilityVersion (FCV)  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/command/setFeatureCompatibilityVersion/)
+[FeatureCompatibilityVersion (FCV)  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/command/setFeatureCompatibilityVersion/)
 to match the new version. This ensures that backwards-incompatible features
 are not automatically enabled with the major version upgrade (which the is
 recommended and safe behavior). 

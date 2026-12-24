@@ -30,7 +30,7 @@ Percona Server for MongoDB allows bypassing authentication by connecting from `l
 
 *Secret name field:* `spec.secrets.key`
 
-By default, the Operator creates a random, 1024-byte key for [MongoDB Internal Authentication :octicons-link-external-16:](https://docs.mongodb.com/manual/core/security-internal-authentication/) if it does not already exist. If you would like to deploy a different key, create the secret manually before starting the Operator. Example:
+By default, the Operator creates a random, 1024-byte key for [MongoDB Internal Authentication :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/security-internal-authentication/) if it does not already exist. If you would like to deploy a different key, create the secret manually before starting the Operator. Example:
 
 ```yaml title="deploy/mongodb-keyfile.yaml"
 apiVersion: v1

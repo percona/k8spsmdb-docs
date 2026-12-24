@@ -2,7 +2,7 @@
 
 ## About sharding
 
-[Sharding  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/glossary/#term-sharding)
+[Sharding  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-sharding)
 provides horizontal database scaling, distributing data across multiple MongoDB
 Pods. It is useful for large data sets when a single machine's overall
 processing speed or storage capacity turns out to be not enough.

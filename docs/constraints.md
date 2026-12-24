@@ -145,7 +145,7 @@ replsets:
   priorityClassName: high-priority
 ```
 
-See the [Kubernetes Pods Priority and Preemption documentation  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption)
+See the [Kubernetes Pods Priority and Preemption documentation  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)
 to find out how to define and use priority classes in your cluster.
 
 ## Pod Disruption Budgets
