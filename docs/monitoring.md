@@ -83,7 +83,7 @@ kubectl apply -f deploy/cr.yaml -n <namespace>
 
 ### Additional PMM Client parameters
 
-Optionally, you can specify additional parameters for the [`pmm-admin add mongodb`  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html?h=pmm+admin#__tabbed_1_1) command in the `pmm.mongodParams` and `pmm.mongosParams` keys for `mongod` and `mongos` Pods respectively.
+Optionally, you can specify additional parameters for the [`pmm-admin add mongodb`  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin/add.html#add-mongodb) command in the `pmm.mongodParams` and `pmm.mongosParams` keys for `mongod` and `mongos` Pods respectively.
 
 !!! warning
 
@@ -143,7 +143,7 @@ spec:
     mongosParams: --enable-all-collectors --max-collections-limit=0 --stats-collections=sales,inventory.orders
 ```
 
-For all flags, see the [`pmm-admin add mongodb` reference  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html?h=pmm+admin#__tabbed_1_1).
+For all flags, see the [`pmm-admin add mongodb` reference  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin/add.html#add-mongodb).
 
 ## Update the secrets file
 

@@ -61,9 +61,9 @@ kubectl get services
 
     - set `host` to the URL of the external replset instance. When exposed, a node has its own service, recognized by the domain name `<service-name>.<namespace>.svc.clusterset.local`
     - set `port` to the port number of the external node. If not set, the default `27017` port is used,
-    - set `priority` to define the [priority  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the external node. The default priority for local members of the cluster is `2`. When you add external nodes, set the lower priority to avoid an unmanaged node being elected
+    - set `priority` to define the [priority  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the external node. The default priority for local members of the cluster is `2`. When you add external nodes, set the lower priority to avoid an unmanaged node being elected
     as a primary. A zero `0` priority adds the node as a [non-voting member](arbiter.md#non-voting-nodes).
-    - set `votes` to the number of [votes  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) an external node can cast in a replica set election (`0` is default and
+    - set `votes` to the number of [votes  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) an external node can cast in a replica set election (`0` is default and
     should be used for non-voting members of the cluster).
 
     Here is an example:

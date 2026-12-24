@@ -172,7 +172,7 @@ The option is optional. If you omit it, the Operator writes its own version into
 
 ### `image`
 
-The Docker image of [Percona Server for MongoDB  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/index.html) to deploy (actual image names can be found [in the list of certified images](images.md)).
+The Docker image of [Percona Server for MongoDB  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/) to deploy (actual image names can be found [in the list of certified images](images.md)).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -568,7 +568,7 @@ Scheduled time to check for updates, specified in the [crontab format  :octicons
 
 ### `upgradeOptions.setFCV`
 
-If enabled, [FeatureCompatibilityVersion (FCV)  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/command/setFeatureCompatibilityVersion/) will be set to match the version during major version upgrade.
+If enabled, [FeatureCompatibilityVersion (FCV)  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/command/setFeatureCompatibilityVersion/) will be set to match the version during major version upgrade.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -581,7 +581,7 @@ has only two of them:
 
 ### `secrets.keyFile`
 
-The secret name for the [MongoDB Internal Auth Key file :octicons-link-external-16:](https://docs.mongodb.com/manual/core/security-internal-authentication/). This secret is auto-created by the operator if it doesn’t exist.
+The secret name for the [MongoDB Internal Auth Key file :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/security-internal-authentication/). This secret is auto-created by the operator if it doesn’t exist.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -630,7 +630,7 @@ A Secret with the client TLS certificate that the Operator and the backup agents
 
 ### `secrets.encryptionKey`
 
-Specifies a secret object with the [encryption key  :octicons-link-external-16:](https://docs.mongodb.com/manual/tutorial/configure-encryption/#local-key-management).
+Specifies a secret object with the [encryption key  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/tutorial/configure-encryption/#local-key-management).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -737,7 +737,7 @@ NOTE: Replsets create Kubernetes StatefulSets, and certain fields, such as spec.
 
 ### `replsets.name`
 
-The name of the [MongoDB Replica Set  :octicons-link-external-16:](https://docs.mongodb.com/manual/replication/).
+The name of the [MongoDB Replica Set  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/replication/).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -745,7 +745,7 @@ The name of the [MongoDB Replica Set  :octicons-link-external-16:](https://docs.
 
 ### `replsets.size`
 
-The size of the MongoDB Replica Set, must be >= 3 for [High-Availability  :octicons-link-external-16:](https://docs.mongodb.com/manual/replication/#redundancy-and-data-availability).
+The size of the MongoDB Replica Set, must be >= 3 for [High-Availability  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/replication/#redundancy-and-data-availability).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -849,7 +849,7 @@ The port number of the [external replset instance](replication-main.md).
 
 ### `replsets.externalNodes.votes`
 
-The number of [votes  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external replset instance](replication-main.md).
+The number of [votes  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external replset instance](replication-main.md).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -857,7 +857,7 @@ The number of [votes  :octicons-link-external-16:](https://docs.mongodb.com/manu
 
 ### `replsets.externalNodes.priority`
 
-The [priority :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external replset instance](replication-main.md).
+The [priority :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external replset instance](replication-main.md).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -873,7 +873,7 @@ Defines whether this [external replset instance](replication-multi-dc.md) acts a
 
 ### `replsets.configuration`
 
-Custom configuration options for mongod. Please refer to the [official manual  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/configuration-options/) for the full list of options, and [specific  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/rate-limit.html) [Percona  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/inmemory.html) [Server  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/data_at_rest_encryption.html) [for MongoDB  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/log-redaction.html) [docs  :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/audit-logging.html).
+Custom configuration options for mongod. Please refer to the [official manual  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/configuration-options/) for the full list of options, and [specific  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/rate-limit.html) [Percona  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/inmemory.html) [Server  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/data-at-rest-encryption.html) [for MongoDB  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/log-redaction.html) [docs  :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/audit-logging.html).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -977,7 +977,7 @@ Ensures the MongoDB instance is selected as Primary based on specified zone
 
 ### `replsets.priorityClassName`
 
-The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass)  for the Replica Set nodes.
+The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass)  for the Replica Set nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1341,7 +1341,7 @@ External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horiz
 
 ### `replsets.expose.enabled`
 
-Enable or disable exposing [MongoDB Replica Set  :octicons-link-external-16:](https://docs.mongodb.com/manual/replication/) nodes with dedicated IP addresses.
+Enable or disable exposing [MongoDB Replica Set  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/replication/) nodes with dedicated IP addresses.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1517,7 +1517,7 @@ The [Kubernetes Pod tolerations  :octicons-link-external-16:](https://kubernetes
 
 ### `replsets.nonvoting.priorityClassName`
 
-The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the non-voting nodes.
+The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) for the non-voting nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -1831,7 +1831,7 @@ The [Kubernetes Pod tolerations  :octicons-link-external-16:](https://kubernetes
 
 ### `replsets.hidden.priorityClassName`
 
-The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the hidden nodes.
+The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) for the hidden nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2048,7 +2048,7 @@ The size of the PVC that stores `mongod` logs of hidden members. Required when t
 
 ### `replsets.arbiter.enabled`
 
-Enable or disable creation of [Replica Set Arbiter  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/replica-set-arbiter/) nodes within the cluster.
+Enable or disable creation of [Replica Set Arbiter  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/replica-set-arbiter/) nodes within the cluster.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2056,7 +2056,7 @@ Enable or disable creation of [Replica Set Arbiter  :octicons-link-external-16:]
 
 ### `replsets.arbiter.size`
 
-The number of [Replica Set Arbiter  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/replica-set-arbiter/) instances within the cluster.
+The number of [Replica Set Arbiter  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/replica-set-arbiter/) instances within the cluster.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2112,7 +2112,7 @@ The [Kubernetes Pod tolerations  :octicons-link-external-16:](https://kubernetes
 
 ### `replsets.arbiter.priorityClassName`
 
-The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for the Arbiter nodes.
+The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) for the Arbiter nodes.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2609,7 +2609,7 @@ If omitted, the Operator does not pass the `--query-source` flag and PMM uses th
 
 ### `pmm.mongodParams`
 
-Additional parameters which will be passed to the [pmm-admin add mongodb  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html) command for `mongod` Pods. For example, pass `--enable-all-collectors` to [collect database and collection metrics](monitoring.md#collect-database-and-collection-metrics). Changing this value restarts the Pods.
+Additional parameters which will be passed to the [pmm-admin add mongodb  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin/add.html#add-mongodb) command for `mongod` Pods. For example, pass `--enable-all-collectors` to [collect database and collection metrics](monitoring.md#collect-database-and-collection-metrics). Changing this value restarts the Pods.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2617,7 +2617,7 @@ Additional parameters which will be passed to the [pmm-admin add mongodb  :octic
 
 ### `pmm.mongosParams`
 
-Additional parameters which will be passed to the [pmm-admin add mongodb  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin.html) command for `mongos` Pods. For example, pass `--enable-all-collectors` to [collect database and collection metrics](monitoring.md#collect-database-and-collection-metrics). Changing this value restarts the Pods.
+Additional parameters which will be passed to the [pmm-admin add mongodb  :octicons-link-external-16:](https://docs.percona.com/percona-monitoring-and-management/3/use/commands/pmm-admin/add.html#add-mongodb) command for `mongos` Pods. For example, pass `--enable-all-collectors` to [collect database and collection metrics](monitoring.md#collect-database-and-collection-metrics). Changing this value restarts the Pods.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2978,7 +2978,7 @@ NOTE: sharding.configsvrReplSet create Kubernetes StatefulSets, and certain fiel
 
 ### `sharding.enabled`
 
-Enables or disables [Percona Server for MondoDB sharding  :octicons-link-external-16:](https://docs.mongodb.com/manual/sharding/).
+Enables or disables [Percona Server for MondoDB sharding  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/sharding/).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -2986,7 +2986,7 @@ Enables or disables [Percona Server for MondoDB sharding  :octicons-link-externa
 
 ### `sharding.configsvrReplSet.size`
 
-The number of [Config Server instances  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/sharded-cluster-config-servers/) within the cluster.
+The number of [Config Server instances  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/sharded-cluster-config-servers/) within the cluster.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3058,7 +3058,7 @@ The port number of the [external config server instance](replication-main.md).
 
 ### `sharding.configsvrReplSet.externalNodes.votes`
 
-The number of [votes  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external config server instance](replication-main.md).
+The number of [votes  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.votes) of the [external config server instance](replication-main.md).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3066,7 +3066,7 @@ The number of [votes  :octicons-link-external-16:](https://docs.mongodb.com/manu
 
 ### `sharding.configsvrReplSet.externalNodes.priority`
 
-The [priority :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external config server instance](replication-main.md).
+The [priority :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/replica-configuration/#mongodb-rsconf-rsconf.members-n-.priority) of the [external config server instance](replication-main.md).
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3075,7 +3075,7 @@ The [priority :octicons-link-external-16:](https://docs.mongodb.com/manual/refer
 
 ### `sharding.configsvrReplSet.configuration`
 
-Custom configuration options for Config Servers. Please refer to the [official manual  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/configuration-options/) for the full list of options.
+Custom configuration options for Config Servers. Please refer to the [official manual  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/configuration-options/) for the full list of options.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3627,7 +3627,7 @@ External URI for [Split-horizon](expose.md#exposing-replica-set-with-split-horiz
 
 ### `sharding.mongos.size`
 
-The number of [mongos  :octicons-link-external-16:](https://docs.mongodb.com/manual/core/sharded-cluster-query-router/) instances within the cluster.
+The number of [mongos  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/core/sharded-cluster-query-router/) instances within the cluster.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3683,7 +3683,7 @@ What to do with a Pod if it doesn't satisfy the [Kubernetes Pod Topology Spread 
 
 ### `sharding.mongos.configuration`
 
-Custom configuration options for mongos. Please refer to the [official manual  :octicons-link-external-16:](https://docs.mongodb.com/manual/reference/configuration-options/) for the full list of options.
+Custom configuration options for mongos. Please refer to the [official manual  :octicons-link-external-16:](https://www.mongodb.com/docs/manual/reference/configuration-options/) for the full list of options.
 
 | Value type  | Example    |
 | ----------- | ---------- |
@@ -3771,7 +3771,7 @@ The [Kubernetes Pod tolerations  :octicons-link-external-16:](https://kubernetes
 
 ### `sharding.mongos.priorityClassName`
 
-The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/#priorityclass) for mongos instances.
+The [Kuberentes Pod priority class  :octicons-link-external-16:](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) for mongos instances.
 
 | Value type  | Example    |
 | ----------- | ---------- |

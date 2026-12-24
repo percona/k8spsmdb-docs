@@ -15,7 +15,7 @@ The Operator source code is available [in our Github repository :octicons-link-e
 * Also, two modes are implemented for updating the Percona Server for MongoDB `mongod.conf` configuration file: in *automatic configuration update* mode Percona Server for MongoDB Pods are immediately re-created to populate changed options from the Operator YAML file, while in *manual mode* changes are held until Percona Server for MongoDB Pods are re-created manually.
 
 
-* [Percona Server for MongoDB data-at-rest encryption :octicons-link-external-16:](https://www.percona.com/doc/percona-server-for-mongodb/LATEST/data_at_rest_encryption.html) is now supported by the Operator to ensure that encrypted data files cannot be decrypted by anyone except those with the decryption key.
+* [Percona Server for MongoDB data-at-rest encryption :octicons-link-external-16:](https://docs.percona.com/percona-server-for-mongodb/data-at-rest-encryption.html) is now supported by the Operator to ensure that encrypted data files cannot be decrypted by anyone except those with the decryption key.
 
 
 * A separate service account is now used by the Operator’s containers which need special privileges, and all other Pods run on default service account with limited permissions.
