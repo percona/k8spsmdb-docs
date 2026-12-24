@@ -39442,3 +39442,5 @@ The advantages are the following:
 ## Installation
 
 Installation is performed by following the documentation installation instructions [for Kubernetes](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/kubernetes.md) and [OpenShift](https://docs.percona.com/percona-operator-for-mongodb/1.24.0/openshift.md).
+
+# Search results
