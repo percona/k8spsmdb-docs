@@ -57,7 +57,7 @@ The steps are the following:
         kubectl run version-service --image=perconalab/version-service --env="SERVE_HTTP=true" --port 11000 --expose
         ```
 
-5. Specify the schedule to check for the new versions in in CRON format for the `upgradeOptions.schedule` option.
+5. Specify the schedule to check for the new versions in CRON format for the `upgradeOptions.schedule` option.
 
     The following example sets the midnight update checks with the official
     Percona’s Version Service:

@@ -217,7 +217,7 @@ Now, reference the Vault Secret in the Operator Custom Resource manifest. You al
 
 ## Verify encryption
 
-Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
+Check that the encryption is enabled. Execute into a Percona Server for MongoDB Pod as a user with sufficient administrative privileges (`databaseAdmin` or `clusterAdmin`) and run the following command against the `admin` database:
 
 ```javascript
 db.serverStatus().encryptionAtRest
